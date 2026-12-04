@@ -1,0 +1,263 @@
+/* Footprint-Schule. Ergänzt styles.css und styles-orderflow.css (die Seite
+   trägt auch .orderflow-page) und benutzt nur deren Farbtokens.
+   Alle Regeln hängen unter .footprint-page. */
+
+/* Gezeichnete Footprint-Kerze */
+.footprint-page .fp-figure {
+  margin: 6px 0 16px;
+}
+.footprint-page .fp-figure figcaption {
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.footprint-page .fp-wrap {
+  overflow-x: auto;
+}
+.footprint-page .fp-candle {
+  border-collapse: separate;
+  border-spacing: 0 3px;
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+.footprint-page .fp-candle th {
+  padding: 0 10px 2px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  text-align: center;
+}
+.footprint-page .fp-candle td {
+  padding: 6px 12px;
+  white-space: nowrap;
+}
+.footprint-page .fp-candle .fp-price {
+  padding-left: 0;
+  font-size: 12.5px;
+  color: var(--muted);
+  text-align: right;
+}
+.footprint-page .fp-candle td.fp-bid {
+  min-width: 58px;
+  text-align: right;
+  color: var(--red);
+  background: rgba(255, 120, 142, 0.1);
+  border-radius: 8px 0 0 8px;
+}
+.footprint-page .fp-candle td.fp-ask {
+  min-width: 58px;
+  text-align: left;
+  color: var(--green);
+  background: rgba(84, 239, 177, 0.1);
+  border-radius: 0 8px 8px 0;
+}
+.footprint-page .fp-candle th.fp-bid {
+  color: var(--red);
+}
+.footprint-page .fp-candle th.fp-ask {
+  color: var(--green);
+}
+.footprint-page .fp-candle .fp-x {
+  padding: 6px 3px;
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.03);
+}
+.footprint-page .fp-candle .fp-note {
+  padding-left: 14px;
+  font-family:
+    Inter,
+    ui-sans-serif,
+    -apple-system,
+    sans-serif;
+  font-size: 12.5px;
+  color: var(--muted);
+  white-space: normal;
+  min-width: 140px;
+}
+/* Oberste und unterste Zeile leicht abheben: dort wird die Auktion gelesen. */
+.footprint-page .fp-candle tr.fp-edge td.fp-bid,
+.footprint-page .fp-candle tr.fp-edge td.fp-ask,
+.footprint-page .fp-candle tr.fp-edge td.fp-x {
+  box-shadow:
+    inset 0 1px 0 var(--line-strong),
+    inset 0 -1px 0 var(--line-strong);
+}
+.footprint-page .fp-candle tr.fp-poc td.fp-bid,
+.footprint-page .fp-candle tr.fp-poc td.fp-ask,
+.footprint-page .fp-candle tr.fp-poc td.fp-x {
+  box-shadow:
+    inset 0 2px 0 var(--cyan),
+    inset 0 -2px 0 var(--cyan);
+}
+.footprint-page .fp-candle td.fp-zero {
+  color: var(--yellow);
+  font-weight: 800;
+  background: rgba(255, 211, 107, 0.18);
+  outline: 2px solid var(--yellow);
+  outline-offset: -2px;
+}
+.footprint-page .fp-candle td.fp-mark {
+  font-weight: 800;
+  background: rgba(173, 147, 255, 0.22);
+  outline: 2px solid var(--violet);
+  outline-offset: -2px;
+}
+.footprint-page .fp-candle td.fp-right {
+  font-weight: 800;
+  color: var(--text);
+  background: rgba(84, 239, 177, 0.35);
+  outline: 2px solid var(--green);
+  outline-offset: -2px;
+}
+.footprint-page .fp-candle td.fp-wrong {
+  font-weight: 800;
+  color: var(--text);
+  background: rgba(255, 120, 142, 0.35);
+  outline: 2px solid var(--red);
+  outline-offset: -2px;
+}
+.footprint-page .fp-candle td[role='button'] {
+  cursor: pointer;
+}
+.footprint-page .fp-candle td[role='button']:hover {
+  outline: 2px solid var(--line-strong);
+  outline-offset: -2px;
+}
+
+/* Kopfkarte */
+.footprint-page .fp-rule {
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 211, 107, 0.4);
+  background: rgba(255, 211, 107, 0.07);
+  line-height: 1.5;
+}
+.footprint-page .fp-rule b {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--yellow);
+}
+.footprint-page .fp-z {
+  font-weight: 800;
+  color: var(--yellow);
+}
+.footprint-page .fp-hero-stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* Trainer-Karte in der Übersicht */
+.footprint-page .fp-trainer-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.footprint-page .fp-trainer-card h3 {
+  margin: 0;
+  font-size: 15.5px;
+}
+.footprint-page .fp-trainer-card small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.footprint-page .fp-trainer-modes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.footprint-page .fp-trainer-modes .btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-height: 56px;
+  text-align: left;
+}
+.footprint-page .fp-trainer-modes .btn small {
+  font-weight: 500;
+  color: inherit;
+  opacity: 0.75;
+}
+.footprint-page .fp-lesson-trainer {
+  margin-top: 14px;
+}
+
+/* Trainer */
+.footprint-page .fp-trainer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.footprint-page .fp-trainer-candle .fp-candle {
+  font-size: 16px;
+}
+.footprint-page .fp-task {
+  margin: 0 0 12px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+.footprint-page .fp-hint {
+  margin: -4px 0 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.footprint-page .fp-q {
+  margin-bottom: 12px;
+}
+.footprint-page .fp-q > b {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.footprint-page .fp-choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.footprint-page .fp-choice {
+  text-align: center;
+}
+.footprint-page .fp-choice.sel {
+  border-color: var(--cyan);
+  background: rgba(112, 229, 255, 0.12);
+  font-weight: 650;
+}
+.footprint-page .fp-trainer .of-explain p {
+  margin: 0 0 6px;
+}
+.footprint-page .fp-trainer .of-explain p:last-child {
+  margin-bottom: 0;
+}
+.footprint-page .fp-trainer .of-explain p b {
+  display: inline;
+}
+.footprint-page .fp-trainer .actions {
+  margin-top: 12px;
+}
+.footprint-page .fp-session {
+  margin: 12px 0 0;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+@media (max-width: 760px) {
+  .footprint-page .fp-trainer {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .footprint-page .fp-hero-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .footprint-page .fp-trainer-modes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .footprint-page .fp-candle .fp-note {
+    min-width: 110px;
+  }
+}
