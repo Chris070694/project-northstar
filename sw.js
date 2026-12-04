@@ -1,4 +1,4 @@
-const CACHE = 'cprb-fabio-v2';
+const CACHE = 'cprb-footprint-v1';
 const APP_SHELL = [
   './',
   './index.html',
@@ -6,13 +6,14 @@ const APP_SHELL = [
   './styles-funded.css?v=1',
   './styles-psychology.css?v=1',
   './styles-orderflow.css?v=2',
+  './styles-footprint.css?v=1',
   './app.js',
   './config.js',
   './manifest.webmanifest?v=2',
   './icons/cprb-og-192.png',
   './icons/cprb-og-512.png',
   './icons/cprb-og-180.png',
-  './modules/core.js?v=7',
+  './modules/core.js?v=8',
   './modules/today.js?v=3',
   './modules/news.js?v=1',
   './modules/quotes.js?v=1',
@@ -35,6 +36,8 @@ const APP_SHELL = [
   './modules/orderflow.js?v=1',
   './modules/fabio-data.js?v=2',
   './modules/fabio.js?v=1',
+  './modules/footprint-data.js?v=1',
+  './modules/footprint.js?v=1',
   './modules/library.js',
   './modules/calendar.js?v=2',
   './modules/weekly.js?v=3',

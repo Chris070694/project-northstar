@@ -49,6 +49,7 @@ async function loadAll() {
     await renderAcademy();
     renderOrderflow();
     renderFabio();
+    renderFootprint();
     await renderLibrary();
     renderCalendar();
     renderWeeklyReview();
