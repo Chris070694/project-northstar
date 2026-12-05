@@ -1,4 +1,4 @@
-const CACHE = 'cprb-intentios-v1';
+const CACHE = 'cprb-intentios-v2';
 const APP_SHELL = [
   './',
   './index.html',
@@ -38,7 +38,7 @@ const APP_SHELL = [
   './modules/fabio.js?v=1',
   './modules/footprint-data.js?v=1',
   './modules/footprint.js?v=1',
-  './modules/intentios-data.js?v=1',
+  './modules/intentios-data.js?v=2',
   './modules/intentios.js?v=1',
   './modules/library.js',
   './modules/calendar.js?v=2',
