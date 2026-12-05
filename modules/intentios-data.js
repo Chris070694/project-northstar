@@ -263,7 +263,7 @@ const INTENTIOS_PARTS = [
     title: 'Optionflow',
     intro: [
       {
-        p: 'Für diesen Teil brauchst du Quant Data. Ohne die Daten kannst du ihn verstehen, aber nicht umsetzen.',
+        p: 'Für diesen Teil brauchst du Optionsdaten. Im Kurs nutzt er Quant Data, in den Videos auch gexbot.com und die Options-Level in Deepcharts. Ohne Daten kannst du ihn verstehen, aber nicht umsetzen.',
       },
     ],
     lessons: [
@@ -399,32 +399,64 @@ const INTENTIOS_PARTS = [
       },
       {
         id: 'it3.6',
-        title: 'Gamma-Regime und Option Discretion (grob)',
+        title: 'Gamma-Regime: nur zusammen mit der Liquidität',
         blocks: [
           {
-            p: '**Hinweis:** Die Untertitel dieser zwei Videos waren kaputt. Diese Lektion fasst nur zusammen, was sicher erkennbar war.',
+            p: 'Seine Folie beginnt mit: **„Positive/Negative Gamma Regime → keine Aussagekraft“**. Das Regime allein sagt also nichts. Erst zusammen mit der Liquidität im Orderbuch ergibt sich ein Bild:',
           },
           {
             table: [
-              ['', 'Long Gamma (positiv)', 'Short Gamma (negativ)'],
-              ['Liquidität', 'tief', 'dünn'],
+              ['', 'Tiefe Liquidität', 'Dünne Liquidität'],
               [
-                'Verhalten',
-                'Bewegungen werden aufgefangen (Absorption)',
-                'Bewegungen laufen weiter',
+                '**Long Gamma**',
+                'stärkere Absorption, Rückkehr zur Mitte, engere Ranges, mehr Chop',
+                'Rückkehr zur Mitte, aber trotzdem schnelle Sprünge',
               ],
-              ['Markt', 'pendelt zurück, Ranges, Chop', 'Trends, tiefe Rückläufe, Lücken'],
+              [
+                '**Short Gamma**',
+                'Trends werden verstärkt, aber Bewegungen werden eher aufgefangen',
+                'Trends werden verstärkt, kaum Absorption: größte Instabilität, Lücken, schnelle Bewegungen',
+              ],
             ],
           },
           {
-            ul: [
-              'Der **Gamma Flip** (Zero Gamma) ist ein eigenes Level und oft ein Magnet.',
-              'Er kombiniert QQQ- und SPX-Strikes mit seinen Volumenprofil-Leveln. Wichtig ist das Zusammentreffen.',
-              'Vor Marktöffnung macht er sich so einen Rahmen für die Session.',
+            p: 'Ob die Liquidität tief oder dünn ist, liest er an den Strikes im Optionsbuch und im Orderflow ab: Liegt um den Preis viel Gamma, ist die Liquidität tief.',
+          },
+          {
+            p: '**Hinweis:** Die Untertitel dieses Videos waren kaputt. Die Tabelle stammt von seiner Folie im Video.',
+          },
+          {
+            merk: 'Das Gamma-Regime allein sagt nichts. Short Gamma plus dünne Liquidität ist die gefährlichste Mischung.',
+          },
+        ],
+      },
+      {
+        id: 'it3.7',
+        title: 'Option Discretion: der Bias aus den Optionsdaten',
+        blocks: [
+          {
+            p: 'Vor Marktöffnung baut er sich einen Rahmen für die Session. Seine Folie zeigt die Reihenfolge:',
+          },
+          {
+            ol: [
+              '**Bias aus dem Volumenprofil:** Wo stehen wir zu Vortag und Vorwoche?',
+              '**Größter Strike:** Wo liegt das meiste Gamma? Dieser Strike wirkt oft wie ein Magnet.',
+              '**Gamma Flip / Zero Gamma:** Liegt der Preis darüber oder darunter?',
+              '**Positives oder negatives Gamma-Regime:** Wird eher gedämpft oder verstärkt?',
+              '**Daraus folgt:** Wohin wird der Markt wahrscheinlich weiterlaufen?',
             ],
           },
           {
-            merk: 'Long Gamma dämpft, Short Gamma verstärkt. Der Gamma Flip ist ein Level für sich.',
+            p: '**Werkzeuge im Video:** Er zeigt Deepcharts mit eingeblendeten Options-Leveln: Call Wall und Put Wall für 0DTE, GEX-P, GEX-H, GAMMA-P, GAMMA-E, OI-Level und daneben Gamma- und GEX-Balken pro Preis. Links läuft der S&P (ES), rechts der NQ.',
+          },
+          {
+            p: '**Anmerkung:** Prüf in deinem Deepcharts, ob diese Options-Level in deinem Abo enthalten sind. Dann hättest du einen Teil der Optionsdaten auch ohne Quant Data.',
+          },
+          {
+            p: '**Hinweis:** Die Untertitel dieses Videos waren kaputt. Inhalt aus seinen Folien und den gezeigten Charts.',
+          },
+          {
+            merk: 'Volumenprofil für den Bias, dann größter Strike, Gamma Flip, Regime. Daraus die wahrscheinliche Richtung.',
           },
         ],
       },
@@ -620,21 +652,68 @@ const INTENTIOS_PARTS = [
       },
       {
         id: 'it5.3',
-        title: 'Modell-Recap und VIX-Modell (grob)',
+        title: 'Modell-Recap: ein Beispieltag',
         blocks: [
           {
-            p: '**Hinweis:** Die Untertitel dieser zwei Videos waren kaputt. Hier steht nur, was sicher erkennbar war.',
+            p: '**Hinweis:** Dieses Video hatte keine brauchbaren Untertitel. Die Lektion ist aus Standbildern rekonstruiert, ohne Ton. Sie zeigt, was zu sehen ist, nicht seine genaue Erklärung.',
           },
           {
-            ul: [
-              'Im Recap geht er Trades durch: Level aus dem Daily Bias, Bestätigung durch GEX, Einstieg im Footprint.',
-              'Im **VIX-Modell** nutzt er Level im VIX selbst, z. B. GEX-Strikes und Zero Gamma im VIX.',
-              'Er sucht das Zusammentreffen von **VIX-Level, QQQ-Level und SPX-Level**. Wegen der Gegenläufigkeit soll eine Reaktion am VIX-Level eine Reaktion im NQ bestätigen.',
-              'Auch hier gilt: Einstieg nur mit Orderflow-Bestätigung.',
+            p: '**Der Tag (2. November 2026):** Auf dem NQ-Chart hat er gelbe Zonen (Value-Area-Level) und rote Linien (vermutlich GEX-Level) eingezeichnet.',
+          },
+          {
+            ol: [
+              'Gegen 10:20 Uhr New Yorker Zeit läuft der NQ nach oben in eine rote Linie bei rund 28.840 und wird abgewiesen.',
+              'Auf gexbot.com zeigt der QQQ um 10:29 Uhr: Preis 699,27, Zero Gamma rund 694,8, größter positiver Strike **700**. Auch die stärkste GEX-Veränderung liegt bei 700. Das ist eine runde QQQ-Marke, sein „5er-Level“.',
+              'Der NQ fällt danach unter die gelbe Value-Area-Zone und läuft bis zum Nachmittag auf rund 28.300.',
+              'Um 14:41 Uhr steht der QQQ bei 684,19, das Netto-GEX ist negativ, Zero Gamma (rund 693,6) liegt weit über dem Preis: negatives Gamma-Regime, der Abverkauf läuft weiter.',
             ],
           },
           {
-            merk: 'Mehrere Märkte, ein Level: VIX, QQQ und SPX sollen zusammenpassen.',
+            p: '**Was man daraus lernt:** Ein großer Call-Strike (QQQ 700) fiel mit einem NQ-Level zusammen. Dort kam die Umkehr. Danach rutschte der Markt unter Zero Gamma, und das negative Regime verstärkte den Trend. Den Einstieg zeigt er im 60-Range-Footprint mit markierten Ungleichgewichten.',
+          },
+          {
+            p: '**Anmerkung:** Für GEX nutzt er hier gexbot.com, nicht nur Quant Data.',
+          },
+          {
+            merk: 'Großer Strike plus NQ-Level = Umkehrzone. Rutscht der Preis unter Zero Gamma, läuft der Trend oft weiter.',
+          },
+        ],
+      },
+      {
+        id: 'it5.4',
+        title: 'Das VIX-Modell',
+        blocks: [
+          {
+            p: '**Hinweis:** Die Untertitel waren kaputt. Inhalt aus seinen Folien und Charts. Aufgenommen um den 20. November 2026, in einer Phase mit sehr hohem VIX (35,90, ein Tag mit +26 %) und einem NQ-Rückgang von 5,5 % an einem Tag.',
+          },
+          {
+            p: '**Grundidee:** VIX und NQ laufen gegenläufig. Reagiert der VIX an einem eigenen Schlüssel-Level, reagiert der NQ oft gleichzeitig in die Gegenrichtung.',
+          },
+          {
+            p: '**Ablauf laut Folie „VIX GEX“:**',
+          },
+          {
+            ol: [
+              '**Key Level im VIX** aus dem VIX-GEX (Quant Data zeigt GEX pro Strike auch für den VIX).',
+              '**Bias aus SPX und QQQ.**',
+              '**Reaktion an einem SPX- oder QQQ-Level** zur selben Zeit.',
+              '**Bestätigung im Orderflow.**',
+            ],
+          },
+          {
+            table: [
+              ['Vorteile laut Folie', 'Nachteile laut Folie'],
+              ['höhere Trefferquote', 'kleineres Chance-Risiko'],
+              ['bessere Übersicht über den Markt', 'man kann im Chop gefangen werden'],
+              ['mehr Sicherheit beim Einstieg', ''],
+              ['stärkerer Vorteil, anfängerfreundlicher', ''],
+            ],
+          },
+          {
+            p: '**Seine Level-Karte:** Auf dem NQ-Chart zeichnet er ein Gitter aus QQQ-Dollar-Marken, umgerechnet in NQ-Preise (z. B. eine Linie „26.476 (644)“ für QQQ 644). So sieht er jedes QQQ-Level direkt im NQ.',
+          },
+          {
+            merk: 'VIX-Level, SPX/QQQ-Level und Orderflow müssen gleichzeitig passen. Mehr Treffer, dafür kleinere Ziele.',
           },
         ],
       },
@@ -730,6 +809,7 @@ const INTENTIOS_PARTS = [
               'Ohne Quant Data fehlt die Pflicht-Bestätigung (Net Drift).',
               'Kleine Fachfehler (Mikrostruktur, positives Gamma) und widersprüchliche VIX-Schwellen.',
               'Die abgeschlossene Auktion fehlt im Footprint-Teil.',
+              'Trade-Recaps, Weekly Calls und Daily Bias laufen über den Discord und sind hier nicht enthalten.',
             ],
           },
           {
@@ -892,6 +972,28 @@ const INTENTIOS_QUIZ = {
       ],
       e: 'Nahe am Strike und kurz vor Verfall ändert sich das Delta schnell. Das bewegt den NQ innerhalb der Session.',
     },
+    {
+      id: 'it3-7',
+      q: 'Welche Mischung ist laut seiner Folie am gefährlichsten?',
+      o: [
+        'Short Gamma mit dünner Liquidität',
+        'Long Gamma mit tiefer Liquidität',
+        'Long Gamma mit dünner Liquidität',
+        'Short Gamma mit tiefer Liquidität',
+      ],
+      e: 'Trends werden verstärkt und kaum aufgefangen: größte Instabilität, Lücken, schnelle Bewegungen.',
+    },
+    {
+      id: 'it3-8',
+      q: 'Was sagt das Gamma-Regime allein laut seiner Folie aus?',
+      o: [
+        'Nichts, erst zusammen mit der Liquidität',
+        'Immer die Tagesrichtung',
+        'Wann du einsteigen musst',
+        'Wie hoch der VIX wird',
+      ],
+      e: '„Positive/Negative Gamma Regime → keine Aussagekraft“. Erst die Liquidität macht daraus ein Bild.',
+    },
   ],
   4: [
     {
@@ -978,6 +1080,17 @@ const INTENTIOS_QUIZ = {
         'Chop, Long, Cash',
       ],
       e: 'Kontext (AMT), Ort (Daily-Bias-Level) und Bestätigung (Net Drift und Footprint).',
+    },
+    {
+      id: 'it5-4',
+      q: 'Welchen Nachteil nennt er selbst beim VIX-Modell?',
+      o: [
+        'Kleineres Chance-Risiko und Gefahr, im Chop gefangen zu werden',
+        'Niedrigere Trefferquote',
+        'Es funktioniert nur am Freitag',
+        'Man braucht keinen Orderflow mehr',
+      ],
+      e: 'Laut Folie: höhere Trefferquote und mehr Übersicht, dafür kleinere Ziele und Chop-Gefahr.',
     },
   ],
   6: [
