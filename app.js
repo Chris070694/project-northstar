@@ -51,6 +51,7 @@ async function loadAll() {
     renderFabio();
     renderFootprint();
     renderIntentios();
+    renderVorwald();
     await renderLibrary();
     renderCalendar();
     renderWeeklyReview();

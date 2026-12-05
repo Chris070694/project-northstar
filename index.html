@@ -18,6 +18,7 @@
     <link rel="stylesheet" href="styles-orderflow.css?v=2" />
     <link rel="stylesheet" href="styles-footprint.css?v=1" />
     <link rel="stylesheet" href="styles-boost.css?v=1" />
+    <link rel="stylesheet" href="styles-vorwald.css?v=1" />
   </head>
   <body>
     <section id="auth" class="auth">
@@ -57,6 +58,7 @@
         ><button class="nav" data-page="fabio">🧠 Fabio</button
         ><button class="nav" data-page="footprint">👣 Footprint</button
         ><button class="nav" data-page="intentios">🎯 Intentios</button
+        ><button class="nav" data-page="vorwald">🏆 Vorwald</button
         ><button class="nav" data-page="calendar">📅 Kalender</button
         ><button class="nav" data-page="account">⚙ Konto</button>
       </aside>
@@ -773,6 +775,7 @@
               <div id="fabioTeaser"></div>
               <div id="footprintTeaser"></div>
               <div id="intentiosTeaser"></div>
+              <div id="vorwaldTeaser"></div>
               <div class="card academy-toolbar">
                 <input
                   id="academySearch"
@@ -846,6 +849,20 @@
                 </div>
               </div>
               <div id="intentiosRoot" class="of-root"></div>
+            </section>
+
+            <section id="vorwald" class="page orderflow-page vorwald-page">
+              <div class="top">
+                <div>
+                  <div class="eyebrow">Kurs · Deutsch</div>
+                  <h1>Tom Vorwald</h1>
+                  <div class="sub">
+                    PbD-Methode, Profile, Risiko und Trader-Typ — aus seinen kostenlosen
+                    Videos zusammengefasst.
+                  </div>
+                </div>
+              </div>
+              <div id="vorwaldRoot" class="of-root"></div>
             </section>
 
             <section id="library" class="page">
@@ -1344,6 +1361,10 @@
               <div class="icon">🎯</div>
               <b>Intentios</b><span>Order- und Optionflow-Modell</span>
             </div>
+            <div class="module-card" onclick="showPage('vorwald')">
+              <div class="icon">🏆</div>
+              <b>Vorwald</b><span>PbD-Methode und Trader-Typ</span>
+            </div>
             <div class="module-card" onclick="showPage('calendar')">
               <div class="icon">📅</div>
               <b>Kalender</b><span>Termine und Routinen</span>
@@ -1404,7 +1425,9 @@
             ><button data-page="footprint">
               <span>👣</span><b>Footprint</b><small>Auktionen üben</small></button
             ><button data-page="intentios">
-              <span>🎯</span><b>Intentios</b><small>Whop-Kurs</small>
+              <span>🎯</span><b>Intentios</b><small>Whop-Kurs</small></button
+            ><button data-page="vorwald">
+              <span>🏆</span><b>Vorwald</b><small>PbD-Methode</small>
             </button>
           </div>
         </section>
@@ -2329,7 +2352,9 @@
     <script src="modules/footprint.js?v=1"></script>
     <script src="modules/intentios-data.js?v=3"></script>
     <script src="modules/intentios.js?v=1"></script>
-    <script src="modules/boost.js?v=1"></script>
+    <script src="modules/vorwald-data.js?v=1"></script>
+    <script src="modules/vorwald.js?v=1"></script>
+    <script src="modules/boost.js?v=2"></script>
     <script src="modules/library.js"></script>
     <script src="modules/calendar.js?v=2"></script>
     <script src="modules/weekly.js?v=3"></script>

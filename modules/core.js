@@ -16,6 +16,7 @@ const mobileWissenPages = new Set([
   'fabio',
   'footprint',
   'intentios',
+  'vorwald',
 ]);
 const MOBILE_SHEETS = {
   wissen: { sheet: '#mobileWissenSheet', button: '#mobileWissenButton' },

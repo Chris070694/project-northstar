@@ -1,0 +1,91 @@
+/* Tom-Vorwald-Kurs: PbD-Profilbilder und Trader-Typ-Selbstcheck. Rest kommt
+   aus styles-orderflow.css und styles-boost.css. */
+
+.vorwald-page .tv-pbd {
+  margin: 4px 0 14px;
+  max-width: 320px;
+}
+.vorwald-page .tv-pbd svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--line);
+}
+.vorwald-page .tv-pbd-k {
+  font:
+    900 34px/1 Inter,
+    ui-sans-serif,
+    -apple-system,
+    sans-serif;
+}
+.vorwald-page .tv-pbd figcaption {
+  margin-top: 6px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.vorwald-page .tv-dna-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  border: 1px solid rgba(173, 147, 255, 0.4);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(173, 147, 255, 0.18), transparent 55%), var(--panel);
+}
+.vorwald-page .tv-dna-card.done {
+  border-color: rgba(84, 239, 177, 0.4);
+}
+.vorwald-page .tv-dna-card b {
+  display: block;
+  font-size: 15px;
+}
+.vorwald-page .tv-dna-card small {
+  display: block;
+  margin-top: 3px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.vorwald-page .tv-dna-card .btn {
+  flex: 0 0 auto;
+}
+
+.vorwald-page .tv-dna-result {
+  text-align: left;
+}
+.vorwald-page .tv-dna-icon {
+  font-size: 46px;
+  line-height: 1;
+}
+.vorwald-page .tv-dna-bars {
+  display: grid;
+  gap: 8px;
+  margin: 14px 0;
+}
+.vorwald-page .tv-dna-bar {
+  display: grid;
+  grid-template-columns: 170px 1fr 24px;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+.vorwald-page .tv-dna-bar.top {
+  color: var(--text);
+  font-weight: 700;
+}
+.vorwald-page .tv-dna-bar b {
+  text-align: right;
+}
+@media (max-width: 560px) {
+  .vorwald-page .tv-dna-card {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .vorwald-page .tv-dna-bar {
+    grid-template-columns: 130px 1fr 20px;
+    font-size: 12.5px;
+  }
+}

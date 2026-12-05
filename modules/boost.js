@@ -1,5 +1,5 @@
 /* Lern-Boost: XP, Level, Serie (Streak), Tagesmission und Farben fuer alle
-   Kurse (Orderflow-Bootcamp, Fabio, Footprint-Schule, Intentios).
+   Kurse (Orderflow-Bootcamp, Fabio, Footprint-Schule, Intentios, Tom Vorwald).
 
    Muss NACH allen Kurs-Modulen geladen werden. Es haengt sich an deren globale
    Funktionen (render*, open*Lesson, answer*, Trainer) und an saveOrderflow, ohne
@@ -202,6 +202,15 @@ const BOOST_COURSES = [
     quiz: () => INTENTIOS_QUIZ,
     start: (ids, label) => startIntentiosQuizWith(ids, label),
   },
+  {
+    key: 'vorwald',
+    root: 'vorwaldRoot',
+    view: () => vorwaldView,
+    next: () => vorwaldNextLesson(),
+    open: id => openVorwaldLesson(id),
+    quiz: () => VORWALD_QUIZ,
+    start: (ids, label) => startVorwaldQuizWith(ids, label),
+  },
 ].filter(c => {
   try {
     c.view();
@@ -347,6 +356,7 @@ function boostWrap(name, wrapper) {
     openFabioLesson: () => orderflowProgress.read,
     openFootprintLesson: () => orderflowProgress.read,
     openIntentiosLesson: () => orderflowProgress.read,
+    openVorwaldLesson: () => orderflowProgress.read,
   };
   Object.keys(lessonOpeners).forEach(name =>
     boostWrap(name, orig => async id => {
@@ -366,6 +376,7 @@ function boostWrap(name, wrapper) {
     answerFabio: () => (typeof fabioQuiz !== 'undefined' ? fabioQuiz : null),
     answerFootprint: () => (typeof footprintQuiz !== 'undefined' ? footprintQuiz : null),
     answerIntentios: () => (typeof intentiosQuiz !== 'undefined' ? intentiosQuiz : null),
+    answerVorwald: () => (typeof vorwaldQuiz !== 'undefined' ? vorwaldQuiz : null),
   };
   Object.entries(answerers).forEach(([name, getQuiz]) =>
     boostWrap(name, orig => async index => {
