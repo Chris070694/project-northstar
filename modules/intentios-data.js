@@ -51,6 +51,13 @@ const INTENTIOS_PARTS = [
             p: '**CLC** heißt Context, Location, Confirmation: Kontext, Ort, Bestätigung. Der Ablauf jeden Tag:',
           },
           {
+            flow: [
+              '**Kontext** (AMT)',
+              '**Ort** (Daily-Bias-Level)',
+              '**Bestätigung** (Net Drift + Footprint)',
+            ],
+          },
+          {
             ol: [
               '**Handelstag prüfen:** kein Trade an US-Bankfeiertagen, an Freitagen mit News und bei VIX unter 13.',
               '**VIX lesen:** niedriger VIX = kleinere Ziele (Chance-Risiko 2 bis 3), höherer VIX = größere Ziele (4 bis 5).',
@@ -438,6 +445,9 @@ const INTENTIOS_PARTS = [
             p: 'Vor Marktöffnung baut er sich einen Rahmen für die Session. Seine Folie zeigt die Reihenfolge:',
           },
           {
+            flow: ['Volumenprofil', 'Größter Strike', 'Gamma Flip', 'Regime', 'Richtung'],
+          },
+          {
             ol: [
               '**Bias aus dem Volumenprofil:** Wo stehen wir zu Vortag und Vorwoche?',
               '**Größter Strike:** Wo liegt das meiste Gamma? Dieser Strike wirkt oft wie ein Magnet.',
@@ -533,6 +543,24 @@ const INTENTIOS_PARTS = [
             ],
           },
           {
+            fp: {
+              top: 21506,
+              rows: [
+                [14, 113],
+                [28, 76],
+                [52, 61],
+                [66, 48],
+                [71, 40],
+              ],
+              mark: [
+                [0, 'a'],
+                [1, 'a'],
+              ],
+              notes: { 0: 'viele Käufe oben …', 1: '… aber kein höherer Preis' },
+            },
+            cap: 'Absorption am Hoch: Die Käufer stecken 189 Kontrakte in die zwei obersten Preise, trotzdem schließt die Kerze bärisch.',
+          },
+          {
             p: '**Beispiel Absorption:** Oben stehen 113 und 76 Käufe, die Kerze hat positives Delta, schließt aber bärisch. Die Käufer sind gefangen. Fällt der Preis, werden ihre Stops zu Verkäufen und treiben ihn weiter.',
           },
           {
@@ -552,6 +580,14 @@ const INTENTIOS_PARTS = [
         blocks: [
           {
             p: 'Der Delta-Flip ist sein Einstiegssignal, wenn Absorption oder Erschöpfung fehlen. Ablauf für einen **Short**:',
+          },
+          {
+            flow: [
+              'Viel −Delta am Level',
+              'Rücklauf mit +Delta',
+              'Bärische Kerze, rund 100+ −Delta',
+              'Short, Stop hinter Ungleichgewicht',
+            ],
           },
           {
             ol: [
@@ -631,6 +667,18 @@ const INTENTIOS_PARTS = [
         title: 'Modell-Zusammenfassung',
         blocks: [
           {
+            flow: [
+              'No-Trading-Day?',
+              'VIX',
+              'Daily Bias',
+              'GEX/DEX',
+              'VWAP · CVD · SMT',
+              'Net Drift',
+              'Footprint',
+              'Einstieg',
+            ],
+          },
+          {
             ol: [
               '**No-Trading-Day?** Wenn ja, Pause.',
               '**VIX:** Wie viel Bewegung ist drin? Danach richten sich die Ziele.',
@@ -691,6 +739,9 @@ const INTENTIOS_PARTS = [
           },
           {
             p: '**Ablauf laut Folie „VIX GEX“:**',
+          },
+          {
+            flow: ['VIX-Level', 'Bias SPX/QQQ', 'Reaktion am SPX/QQQ-Level', 'Orderflow'],
           },
           {
             ol: [
