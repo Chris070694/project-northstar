@@ -1,4 +1,4 @@
-const CACHE = 'cprb-footprint-v1';
+const CACHE = 'cprb-intentios-v1';
 const APP_SHELL = [
   './',
   './index.html',
@@ -13,7 +13,7 @@ const APP_SHELL = [
   './icons/cprb-og-192.png',
   './icons/cprb-og-512.png',
   './icons/cprb-og-180.png',
-  './modules/core.js?v=8',
+  './modules/core.js?v=9',
   './modules/today.js?v=3',
   './modules/news.js?v=1',
   './modules/quotes.js?v=1',
@@ -38,6 +38,8 @@ const APP_SHELL = [
   './modules/fabio.js?v=1',
   './modules/footprint-data.js?v=1',
   './modules/footprint.js?v=1',
+  './modules/intentios-data.js?v=1',
+  './modules/intentios.js?v=1',
   './modules/library.js',
   './modules/calendar.js?v=2',
   './modules/weekly.js?v=3',

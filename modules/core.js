@@ -15,6 +15,7 @@ const mobileWissenPages = new Set([
   'orderflow',
   'fabio',
   'footprint',
+  'intentios',
 ]);
 const MOBILE_SHEETS = {
   wissen: { sheet: '#mobileWissenSheet', button: '#mobileWissenButton' },

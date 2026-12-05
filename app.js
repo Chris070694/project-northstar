@@ -50,6 +50,7 @@ async function loadAll() {
     renderOrderflow();
     renderFabio();
     renderFootprint();
+    renderIntentios();
     await renderLibrary();
     renderCalendar();
     renderWeeklyReview();
