@@ -125,6 +125,118 @@ function vorwaldBlocks(blocks) {
     .join('');
 }
 
+/* ---------- Eigenes Trader-DNA-Profil (Bewusstseinsanalyse) ---------- */
+
+function vorwaldProfile() {
+  const p = orderflowProgress.answers.tvProfile;
+  return p && p.plus && p.minus ? p : null;
+}
+
+/* Staerken = die zwei hoechsten Plus-Werte, Baustellen = die zwei staerksten
+   Widerstaende (Minus-Werte am weitesten unter null). */
+function vorwaldProfileFocus(profile) {
+  const val = (side, key) => Number(profile[side][key]) || 0;
+  const byPlus = VORWALD_COLORS.slice().sort((a, b) => val('plus', b.key) - val('plus', a.key));
+  const byMinus = VORWALD_COLORS.slice().sort((a, b) => val('minus', a.key) - val('minus', b.key));
+  return {
+    strengths: byPlus.slice(0, 2),
+    blocks: byMinus.slice(0, 2).filter(c => val('minus', c.key) < 0),
+  };
+}
+
+function renderVorwaldProfileCard() {
+  const profile = vorwaldProfile();
+  if (!profile) {
+    return `<div class="card tv-dna-card">
+      <div><b>🎨 Dein Trader-DNA-Profil</b>
+      <small>Hast du Toms Bewusstseinsanalyse gemacht? Trag deine 16 Werte ein, dann zeigt die App deine Baustellen.</small></div>
+      <button class="btn" onclick="editVorwaldProfile()">Eintragen</button>
+    </div>`;
+  }
+  const focus = vorwaldProfileFocus(profile);
+  const chips = focus.blocks
+    .map(
+      c =>
+        `<span class="tv-chip" style="--cc:${c.css}">${escapeHtml(c.name)} ${profile.minus[c.key]}</span>`,
+    )
+    .join('');
+  return `<div class="card tv-dna-card done tv-profile-card">
+    <div><b>🎨 Deine Baustellen ${chips}</b>
+    <small>${focus.blocks.map(c => escapeHtml(c.rule)).join(' · ')}</small></div>
+    <button class="btn" onclick="showVorwaldProfile()">Profil</button>
+  </div>`;
+}
+
+function renderVorwaldProfile() {
+  const profile = vorwaldProfile();
+  if (!profile) return renderVorwaldProfileEdit();
+  const max = Math.max(
+    60,
+    ...VORWALD_COLORS.map(c => Math.abs(Number(profile.plus[c.key]) || 0)),
+    ...VORWALD_COLORS.map(c => Math.abs(Number(profile.minus[c.key]) || 0)),
+  );
+  const rows = VORWALD_COLORS.map(c => {
+    const plus = Number(profile.plus[c.key]) || 0;
+    const minus = Number(profile.minus[c.key]) || 0;
+    return `<div class="tv-prof-row" style="--cc:${c.css}">
+      <span class="tv-prof-name">${escapeHtml(c.name)}<small>${escapeHtml(c.words)}</small></span>
+      <span class="tv-prof-neg"><i style="width:${Math.round((100 * Math.abs(minus)) / max)}%"></i><b>${minus}</b></span>
+      <span class="tv-prof-pos"><i style="width:${Math.round((100 * plus) / max)}%"></i><b>${plus}</b></span>
+    </div>`;
+  }).join('');
+  const focus = vorwaldProfileFocus(profile);
+  const list = (items, field) =>
+    items
+      .map(
+        c =>
+          `<li><b style="color:${c.css}">${escapeHtml(c.name)}:</b> ${escapeHtml(c[field])}</li>`,
+      )
+      .join('');
+  return `
+    <div class="of-crumbs">
+      <button class="btn" onclick="showVorwaldOverview()">← Übersicht</button>
+      <span>Trader-DNA-Profil${profile.date ? ` · ${escapeHtml(profile.date)}` : ''}</span>
+    </div>
+    <div class="card of-lesson tv-profile">
+      <h2>Dein Trader-DNA-Profil</h2>
+      <div class="tv-prof-head"><span></span><span>Widerstand</span><span>Antrieb</span></div>
+      <div class="tv-prof-rows">${rows}</div>
+      <h3>Stärken</h3>
+      <ul>${list(focus.strengths, 'plus')}</ul>
+      <h3>Baustellen</h3>
+      <ul>${list(focus.blocks, 'minus')}</ul>
+      <div class="of-merk"><span>Deine Regeln</span>${focus.blocks.map(c => escapeHtml(c.rule)).join('<br>')}</div>
+      <p class="of-hint">Laut Tom ist die Widerstand-Seite die wichtigere: Dort sabotierst du dich unbewusst. Mehr dazu in Lektion 7.2.</p>
+      <div class="actions">
+        <button class="btn" onclick="editVorwaldProfile()">Werte ändern</button>
+        <button class="btn primary" onclick="openVorwaldLesson('tv7.2')">Lektion 7.2</button>
+      </div>
+    </div>`;
+}
+
+function renderVorwaldProfileEdit() {
+  const profile = vorwaldProfile() || { plus: {}, minus: {} };
+  const rows = VORWALD_COLORS.map(
+    c => `<label class="tv-edit-row" style="--cc:${c.css}">
+      <span>${escapeHtml(c.name)}</span>
+      <input type="number" inputmode="numeric" max="0" min="-100" id="tvMinus_${c.key}" value="${profile.minus[c.key] ?? ''}" placeholder="−">
+      <input type="number" inputmode="numeric" min="0" max="100" id="tvPlus_${c.key}" value="${profile.plus[c.key] ?? ''}" placeholder="+">
+    </label>`,
+  ).join('');
+  return `
+    <div class="of-crumbs">
+      <button class="btn" onclick="showVorwaldOverview()">← Übersicht</button>
+      <span>Profil eintragen</span>
+    </div>
+    <div class="card of-lesson tv-profile">
+      <h2>Werte aus „2.1 Das treibt dich an“</h2>
+      <p class="of-hint">Links den Widerstand (Minus-Balken), rechts den Antrieb (Plus-Balken), jeweils die Zahl der Farbe.</p>
+      <div class="tv-edit-head"><span></span><span>Widerstand</span><span>Antrieb</span></div>
+      ${rows}
+      <div class="actions"><button class="btn primary" onclick="saveVorwaldProfile()">Speichern</button></div>
+    </div>`;
+}
+
 /* ---------- Trader-Typ-Selbstcheck ---------- */
 
 function vorwaldDnaSaved() {
@@ -271,6 +383,7 @@ function renderVorwaldOverview() {
       </div>
       ${orderflowRemote ? '' : '<p class="of-hint">Fortschritt liegt nur auf diesem Gerät, bis die Tabelle orderflow_progress angelegt ist.</p>'}
     </div>
+    ${renderVorwaldProfileCard()}
     ${renderVorwaldDnaCard()}
     <div class="of-parts">${partCards}</div>`;
 }
@@ -380,7 +493,11 @@ function renderVorwald() {
               ? renderVorwaldDnaQuestion()
               : mode === 'dnaResult'
                 ? renderVorwaldDnaResult()
-                : renderVorwaldOverview();
+                : mode === 'profile'
+                  ? renderVorwaldProfile()
+                  : mode === 'profileEdit'
+                    ? renderVorwaldProfileEdit()
+                    : renderVorwaldOverview();
   }
   renderVorwaldTeaser();
 }
@@ -507,4 +624,33 @@ function showVorwaldDnaResult() {
   vorwaldView = { mode: 'dnaResult' };
   renderVorwald();
   orderflowScrollTop();
+}
+
+function showVorwaldProfile() {
+  vorwaldView = { mode: 'profile' };
+  renderVorwald();
+  orderflowScrollTop();
+}
+
+function editVorwaldProfile() {
+  vorwaldView = { mode: 'profileEdit' };
+  renderVorwald();
+  orderflowScrollTop();
+}
+
+/* Liest die 16 Felder. Minus-Werte werden immer negativ gespeichert, auch wenn
+   jemand die Zahl ohne Minus eintippt. */
+async function saveVorwaldProfile() {
+  const plus = {};
+  const minus = {};
+  VORWALD_COLORS.forEach(c => {
+    const p = Number($(`#tvPlus_${c.key}`)?.value);
+    const m = Number($(`#tvMinus_${c.key}`)?.value);
+    plus[c.key] = Number.isFinite(p) ? Math.round(Math.abs(p)) : 0;
+    minus[c.key] = Number.isFinite(m) ? -Math.round(Math.abs(m)) : 0;
+  });
+  const old = vorwaldProfile();
+  orderflowProgress.answers.tvProfile = { plus, minus, date: old?.date || null };
+  showVorwaldProfile();
+  await saveOrderflow();
 }

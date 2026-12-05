@@ -194,6 +194,48 @@ lektionsIds
   context.showVorwaldOverview();
   assert.match(element('vorwaldRoot').innerHTML, /Dein Typ: Swing-Trader/);
 
+  // Eigenes Profil: Formular speichern, Minus wird negativ, Baustellen stimmen
+  context.showVorwaldOverview();
+  assert.match(
+    element('vorwaldRoot').innerHTML,
+    /editVorwaldProfile\(\)/,
+    'Profil-Karte ohne Werte',
+  );
+  context.editVorwaldProfile();
+  const werte = {
+    koralle: [47, 28],
+    tuerkis: [28, 20],
+    gelb: [23, 18],
+    gruen: [41, 28],
+    orange: [21, 16],
+    blau: [29, 49],
+    rot: [23, 19],
+    lila: [18, 52],
+  };
+  Object.entries(werte).forEach(([k, [plus, minus]]) => {
+    element('tvPlus_' + k).value = String(plus);
+    element('tvMinus_' + k).value = String(minus);
+  });
+  await context.saveVorwaldProfile();
+  assert.strictEqual(gespeichert.answers.tvProfile.minus.lila, -52, 'Minus immer negativ');
+  assert.strictEqual(gespeichert.answers.tvProfile.plus.koralle, 47);
+  const fokus = wert('vorwaldProfileFocus(vorwaldProfile())');
+  assert.deepStrictEqual(
+    [...fokus.blocks.map(c => c.key)],
+    ['lila', 'blau'],
+    'stärkste Widerstände',
+  );
+  assert.deepStrictEqual(
+    [...fokus.strengths.map(c => c.key)],
+    ['koralle', 'gruen'],
+    'stärkster Antrieb',
+  );
+  assert.match(element('vorwaldRoot').innerHTML, /300 Trades/, 'Regel zu Lila');
+  context.showVorwaldOverview();
+  assert.match(element('vorwaldRoot').innerHTML, /Deine Baustellen/);
+  s = wert('vorwaldStats()');
+  assert.deepStrictEqual([s.right, s.wrong], [2, 0], 'Profil zählt nicht als Quiz');
+
   // -------------------------------------------------------------------------
   // Verdrahtung
   // -------------------------------------------------------------------------

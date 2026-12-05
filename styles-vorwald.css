@@ -89,3 +89,102 @@
     font-size: 12.5px;
   }
 }
+
+/* Eigenes Profil */
+.vorwald-page .tv-chip {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  border: 1px solid var(--cc);
+  color: var(--text);
+  background: color-mix(in srgb, var(--cc) 25%, transparent);
+}
+.vorwald-page .tv-prof-head,
+.vorwald-page .tv-prof-row {
+  display: grid;
+  grid-template-columns: 150px 1fr 1fr;
+  gap: 8px;
+  align-items: center;
+}
+.vorwald-page .tv-prof-head {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.vorwald-page .tv-prof-head span:nth-child(2) {
+  text-align: right;
+}
+.vorwald-page .tv-prof-rows {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.vorwald-page .tv-prof-name {
+  font-size: 13.5px;
+  font-weight: 700;
+  border-left: 4px solid var(--cc);
+  padding-left: 8px;
+}
+.vorwald-page .tv-prof-name small {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.vorwald-page .tv-prof-neg,
+.vorwald-page .tv-prof-pos {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 22px;
+  font-size: 12px;
+}
+.vorwald-page .tv-prof-neg {
+  flex-direction: row-reverse;
+}
+.vorwald-page .tv-prof-neg i,
+.vorwald-page .tv-prof-pos i {
+  display: block;
+  height: 16px;
+  border-radius: 4px;
+  background: var(--cc);
+}
+.vorwald-page .tv-prof-neg i {
+  opacity: 0.55;
+  background: repeating-linear-gradient(135deg, var(--cc) 0 6px, transparent 6px 9px);
+  border: 1px solid var(--cc);
+}
+.vorwald-page .tv-edit-head,
+.vorwald-page .tv-edit-row {
+  display: grid;
+  grid-template-columns: 1fr 90px 90px;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 6px;
+}
+.vorwald-page .tv-edit-head {
+  font-size: 11px;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+.vorwald-page .tv-edit-row span {
+  border-left: 4px solid var(--cc);
+  padding-left: 8px;
+  font-weight: 700;
+}
+.vorwald-page .tv-edit-row input {
+  width: 100%;
+}
+@media (max-width: 560px) {
+  .vorwald-page .tv-prof-head,
+  .vorwald-page .tv-prof-row {
+    grid-template-columns: 92px 1fr 1fr;
+  }
+  .vorwald-page .tv-prof-name small {
+    display: none;
+  }
+}
