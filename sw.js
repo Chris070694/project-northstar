@@ -1,4 +1,4 @@
-const CACHE = 'cprb-vorwald-v1';
+const CACHE = 'cprb-basics-v1';
 const APP_SHELL = [
   './',
   './index.html',
@@ -8,7 +8,7 @@ const APP_SHELL = [
   './styles-orderflow.css?v=2',
   './styles-footprint.css?v=1',
   './styles-boost.css?v=1',
-  './styles-vorwald.css?v=1',
+  './styles-vorwald.css?v=2',
   './app.js',
   './config.js',
   './manifest.webmanifest?v=2',
@@ -42,9 +42,11 @@ const APP_SHELL = [
   './modules/footprint.js?v=1',
   './modules/intentios-data.js?v=3',
   './modules/intentios.js?v=1',
-  './modules/vorwald-data.js?v=1',
-  './modules/vorwald.js?v=1',
-  './modules/boost.js?v=2',
+  './modules/vorwald-data.js?v=2',
+  './modules/vorwald.js?v=2',
+  './modules/basics-data.js?v=1',
+  './modules/basics.js?v=1',
+  './modules/boost.js?v=3',
   './modules/library.js',
   './modules/calendar.js?v=2',
   './modules/weekly.js?v=3',

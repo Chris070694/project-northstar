@@ -61,6 +61,8 @@ const context = vm.createContext({
   'modules/intentios.js',
   'modules/vorwald-data.js',
   'modules/vorwald.js',
+  'modules/basics-data.js',
+  'modules/basics.js',
   'modules/boost.js',
 ].forEach(f => vm.runInContext(read(f), context, { filename: f }));
 const wert = a => vm.runInContext(a, context);

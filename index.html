@@ -18,7 +18,7 @@
     <link rel="stylesheet" href="styles-orderflow.css?v=2" />
     <link rel="stylesheet" href="styles-footprint.css?v=1" />
     <link rel="stylesheet" href="styles-boost.css?v=1" />
-    <link rel="stylesheet" href="styles-vorwald.css?v=1" />
+    <link rel="stylesheet" href="styles-vorwald.css?v=2" />
   </head>
   <body>
     <section id="auth" class="auth">
@@ -54,6 +54,7 @@
         ><button class="nav" data-page="notes">📝 Notizen</button
         ><button class="nav" data-page="library">📖 Bibliothek</button
         ><button class="nav" data-page="academy">📚 Academy</button
+        ><button class="nav" data-page="basics">🧱 Basics</button
         ><button class="nav" data-page="orderflow">📈 Orderflow</button
         ><button class="nav" data-page="fabio">🧠 Fabio</button
         ><button class="nav" data-page="footprint">👣 Footprint</button
@@ -771,6 +772,7 @@
                 </div>
                 <button class="btn primary" onclick="openAcademyNote()">+ Lernnotiz</button>
               </div>
+              <div id="basicsTeaser"></div>
               <div id="orderflowTeaser"></div>
               <div id="fabioTeaser"></div>
               <div id="footprintTeaser"></div>
@@ -849,6 +851,20 @@
                 </div>
               </div>
               <div id="intentiosRoot" class="of-root"></div>
+            </section>
+
+            <section id="basics" class="page orderflow-page basics-page">
+              <div class="top">
+                <div>
+                  <div class="eyebrow">Kurs · Deutsch</div>
+                  <h1>Futures-Basics</h1>
+                  <div class="sub">
+                    Das Fundament: Börse, Produkte, Kontrakt und Tick, Rollover, Margin und
+                    Ordertypen.
+                  </div>
+                </div>
+              </div>
+              <div id="basicsRoot" class="of-root"></div>
             </section>
 
             <section id="vorwald" class="page orderflow-page vorwald-page">
@@ -1361,6 +1377,10 @@
               <div class="icon">🎯</div>
               <b>Intentios</b><span>Order- und Optionflow-Modell</span>
             </div>
+            <div class="module-card" onclick="showPage('basics')">
+              <div class="icon">🧱</div>
+              <b>Basics</b><span>Futures-Grundlagen</span>
+            </div>
             <div class="module-card" onclick="showPage('vorwald')">
               <div class="icon">🏆</div>
               <b>Vorwald</b><span>PbD-Methode und Trader-Typ</span>
@@ -1418,6 +1438,8 @@
               <span>📝</span><b>Notizen</b><small>Gedanken sammeln</small></button
             ><button data-page="academy">
               <span>📚</span><b>Academy</b><small>Trading lernen</small></button
+            ><button data-page="basics">
+              <span>🧱</span><b>Basics</b><small>Grundlagen</small></button
             ><button data-page="orderflow">
               <span>📈</span><b>Orderflow</b><small>Bootcamp lernen</small></button
             ><button data-page="fabio">
@@ -2352,9 +2374,11 @@
     <script src="modules/footprint.js?v=1"></script>
     <script src="modules/intentios-data.js?v=3"></script>
     <script src="modules/intentios.js?v=1"></script>
-    <script src="modules/vorwald-data.js?v=1"></script>
-    <script src="modules/vorwald.js?v=1"></script>
-    <script src="modules/boost.js?v=2"></script>
+    <script src="modules/vorwald-data.js?v=2"></script>
+    <script src="modules/vorwald.js?v=2"></script>
+    <script src="modules/basics-data.js?v=1"></script>
+    <script src="modules/basics.js?v=1"></script>
+    <script src="modules/boost.js?v=3"></script>
     <script src="modules/library.js"></script>
     <script src="modules/calendar.js?v=2"></script>
     <script src="modules/weekly.js?v=3"></script>

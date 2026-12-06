@@ -1019,6 +1019,85 @@ const VORWALD_QUIZ = {
   ],
 };
 
+/* Farben der Trader-DNA (Bewusstseinsanalyse nach Graves), Reihenfolge wie im
+   Bericht. plus = Staerke beim Traden, minus = was ein starker Widerstand beim
+   Traden ausloest, rule = Gegenmittel. Die eigenen Werte liegen NICHT hier,
+   sondern privat in answers.tvProfile = { plus: {farbe: n}, minus: {farbe: n} }. */
+const VORWALD_COLORS = [
+  {
+    key: 'koralle',
+    name: 'Koralle',
+    words: 'Sein, Inspiration, Bewegung',
+    css: '#ff8a73',
+    plus: 'Du reflektierst dich selbst gut. Ideal für ein ehrliches Tagebuch.',
+    minus: 'Du hörst ungern auf dein Bauchgefühl.',
+    rule: 'Im Tagebuch auch notieren, wie du dich vor dem Trade gefühlt hast.',
+  },
+  {
+    key: 'tuerkis',
+    name: 'Türkis',
+    words: 'Verbundenheit, großes Ganzes',
+    css: '#0f7c86',
+    plus: 'Du siehst Zusammenhänge zwischen Märkten.',
+    minus: 'Das große Bild blendest du gern aus.',
+    rule: 'Vor jeder Session Wochenprofil und Nachbarmärkte (ES, Anleihen, Dollar) ansehen.',
+  },
+  {
+    key: 'gelb',
+    name: 'Gelb',
+    words: 'Innovation, Analyse, Denken',
+    css: '#ffd84a',
+    plus: 'Du analysierst gern und verstehst Dinge in der Tiefe.',
+    minus: 'Langes Analysieren nervt dich.',
+    rule: 'Ein fester Backtest-Abend pro Woche.',
+  },
+  {
+    key: 'gruen',
+    name: 'Grün',
+    words: 'Empathie, Team, Harmonie',
+    css: '#3a9b3a',
+    plus: 'Im Austausch mit anderen wächst du am schnellsten.',
+    minus: 'Rückmeldung von anderen blockst du ab.',
+    rule: 'Einmal pro Woche deine Trades jemandem zeigen.',
+  },
+  {
+    key: 'orange',
+    name: 'Orange',
+    words: 'Ziele, Gewinnstreben, Erfolg',
+    css: '#ff9f3a',
+    plus: 'Du arbeitest zielstrebig auf Ergebnisse hin.',
+    minus: 'Konkrete Ziele und Zahlen meidest du.',
+    rule: 'Wochenziel in regelkonformen Trades, nicht in Euro.',
+  },
+  {
+    key: 'blau',
+    name: 'Blau',
+    words: 'Ordnung, Struktur, Disziplin',
+    css: '#2a2fb8',
+    plus: 'Du kannst Regeln einhalten, wenn sie Sinn ergeben.',
+    minus: 'Regeln, Tagebuch und feste Abläufe fühlen sich wie ein Käfig an.',
+    rule: 'Checkliste mit 5 Punkten statt 30 Regeln. Tagebuch jeden Tag, Serie nicht reißen lassen.',
+  },
+  {
+    key: 'rot',
+    name: 'Rot',
+    words: 'Durchsetzung, Macht, Tempo',
+    css: '#d0101e',
+    plus: 'Du handelst entschlossen, wenn es so weit ist.',
+    minus: 'Du zögerst, wenn es schnell gehen muss.',
+    rule: 'Einstieg vorher planen und als Order setzen, nicht im Moment entscheiden.',
+  },
+  {
+    key: 'lila',
+    name: 'Lila',
+    words: 'Loyalität, Tradition, Erfahrung',
+    css: '#6a3aa8',
+    plus: 'Du bleibst treu bei dem, was sich bewährt hat.',
+    minus: 'Bewährtes langweilt dich, du springst zur nächsten Methode.',
+    rule: 'Eine Methode, 300 Trades. Vorher kein neuer Kurs.',
+  },
+];
+
 /* Selbst-Check nach seinen vier Trader-Typen. Eigene Annaeherung, nicht sein
    Test. Jede Antwort zaehlt fuer einen Typ. */
 const VORWALD_DNA_TYPES = {
