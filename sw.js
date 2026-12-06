@@ -1,4 +1,4 @@
-const CACHE = 'cprb-vorwald-v2';
+const CACHE = 'cprb-basics-v1';
 const APP_SHELL = [
   './',
   './index.html',
@@ -44,7 +44,9 @@ const APP_SHELL = [
   './modules/intentios.js?v=1',
   './modules/vorwald-data.js?v=2',
   './modules/vorwald.js?v=2',
-  './modules/boost.js?v=2',
+  './modules/basics-data.js?v=1',
+  './modules/basics.js?v=1',
+  './modules/boost.js?v=3',
   './modules/library.js',
   './modules/calendar.js?v=2',
   './modules/weekly.js?v=3',
