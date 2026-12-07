@@ -783,6 +783,246 @@ const FABIO_PARTS = [
       },
     ],
   },
+  {
+    id: 9,
+    title: 'Die Live-Sessions Q3',
+    intro: [
+      {
+        p: 'Zusammengefasst aus 30 Aufzeichnungen (24 Session-Tage, 14. Juli bis 29. September 2026). Die Transkripte liegen im Ordner „Fabio Trading Q3/_Transkripte“. Sie sind mit einem kleinen Sprachmodell gemacht, einzelne Zahlen und Namen können darum ungenau sein.',
+      },
+    ],
+    lessons: [
+      {
+        id: 'f9.1',
+        title: 'Was in Q3 anders ist',
+        blocks: [
+          {
+            table: [
+              ['', 'Q2', 'Q3'],
+              ['Inhalt', 'Lektionen, PDFs, Live-Sessions', 'nur Live-Sessions'],
+              [
+                'Schwerpunkt',
+                'Optionen: Gamma, Open Interest, Volatilität (viel mit Freddy)',
+                '**Orderflow-Ausführung:** Big Trades, Absorption, Delta-Profil',
+              ],
+              ['Optionen', 'Kernthema', 'nur noch Richtungsfilter (Net GEX, Null-Gamma)'],
+            ],
+          },
+          {
+            ul: [
+              '**Bleibt gleich:** Nasdaq Effort als Einstiegszone, Ordertrack mit linearer Regression, fest 500 $ Risiko pro Trade.',
+              '**Neu fürs Scalping:** Big-Trades-Vorlage, Absorptions-Modell, „Volatility Cage“, Speed of Tape als Regime-Filter, Gold- und Deep-DOM-Scalping.',
+              '**Neu daneben:** Swing- und Positionsmodelle mit Zyklen, Gewinnüberraschungen mit Optionen, Käufe von US-Politikern, Krypto-Zyklen, ein Hedgefonds mit Andrea Cimitan.',
+              '**Nachrichten:** Die CME Group hat ihn als offiziellen Ausbilder angefragt. Am 24. September kündigt er an, dass **Q4 2026 das letzte Quartal mit Live-Trading** ist.',
+            ],
+          },
+          {
+            merk: 'Q3 ist weniger Optionen-Theorie und mehr Orderflow live. Genau der Teil, der zu deinem Weg passt.',
+          },
+        ],
+      },
+      {
+        id: 'f9.2',
+        title: 'Die Big-Trades-Vorlage',
+        blocks: [
+          {
+            p: 'Sein Lieblings-Werkzeug in Q3: große Market-Orders zusammen mit einem Delta-Profil. So stellt er es ein:',
+          },
+          {
+            ol: [
+              '**Big Trades** (Deepcharts: Deep Trades) auf **zusammengefasst** stellen, Filter **40 Kontrakte**.',
+              'In den Zonen-Einstellungen **„nur Umkehr“** und **„nur die größten“** aktivieren. Dann bleiben nur die extremen Orders übrig.',
+              'Dazu ein **Delta-Profil** in jeder Kerze, schlicht in Rot und Weiß. Keine Blasen, die verwirren nur.',
+              'Optional: **Speed of Tape** (wie schnell gehandelt wird) als Regime-Filter.',
+            ],
+          },
+          {
+            p: 'Was er damit sieht: wo eine Seite massiv **nachlädt** (z. B. große Verkäufe am Hoch) und wo starke **Absorption** war. Die Level bleiben stehen und wirken später oft als Unterstützung oder Widerstand.',
+          },
+          {
+            merk: 'Wenige, aber die größten Orders zeigen, wo das große Geld wirklich handelt.',
+          },
+        ],
+      },
+      {
+        id: 'f9.3',
+        title: 'Absorption und Nachladen',
+        blocks: [
+          {
+            ul: [
+              '**Absorption:** Eine Seite handelt aggressiv, aber der Preis kommt nicht weiter. Ein passiver großer Spieler fängt alles ab.',
+              'Die wichtigsten Wendepunkte (lokale Hochs und Tiefs) entstehen laut Fabio fast immer genau so: Absorption, dann Nachladen der Gegenseite.',
+              '**Am besten nahe am Rand der Value Area:** Absorption nahe Value Area High für Shorts, nahe Value Area Low für Longs.',
+              '**Immer mit dem Bias:** Absorption gegen eine klare Richtung ist kein Signal. Er wartet im starken Trend auf einen Rücklauf mit Absorption, statt dagegen zu handeln.',
+              'Einstieg nach der Absorption, Stop knapp dahinter, sobald die Idee bestätigt ist **sofort auf Einstand**.',
+            ],
+          },
+          {
+            merk: 'Aggression ohne Preisbewegung = Absorption = möglicher Wendepunkt.',
+          },
+        ],
+      },
+      {
+        id: 'f9.4',
+        title: 'Der „Volatility Cage“',
+        blocks: [
+          {
+            p: 'Ein neuer Begriff aus Q3, auf Deutsch etwa „Volatilitäts-Käfig“:',
+          },
+          {
+            flow: [
+              'Enge Zusammendrückung',
+              'Absorption oben **und** unten',
+              'Akzeptanz-Kerze außerhalb',
+              'Ausdehnung',
+            ],
+          },
+          {
+            ul: [
+              'Im Käfig wird weder die Aggression der Käufer noch die der Verkäufer belohnt. Beide Seiten werden passiv abgefangen.',
+              '**Im Käfig handelt er nicht.** Er wartet auf eine Kerze, die **außerhalb akzeptiert**, also dort schließt und Volumen aufbaut.',
+              'Danach erwartet er schnelle Bewegung. Fällt der Preis zurück in den Käfig, war es ein Fehlausbruch.',
+              'Das ist die gleiche Logik wie Toms Balance-Ausbruch (PbD), nur im Footprint gelesen.',
+            ],
+          },
+          {
+            merk: 'Nicht im Käfig handeln. Erst die Akzeptanz außerhalb.',
+          },
+        ],
+      },
+      {
+        id: 'f9.5',
+        title: 'AAA-Zone und zwei Einstiegsstufen',
+        blocks: [
+          {
+            ul: [
+              '**AAA-Zone:** In Q3 beschreibt er sie als den Preis mit dem **meisten Volumen des Tages**. Dort sind laut ihm die Trades mit der höchsten Trefferquote, „langweilig, aber sicher“. In Q2 hieß Triple A: stärkste Delta-Marke + VAL + Ablehnung.',
+              '**Zwei Einstiege:** das **Delta-Level** (Punkt der stärksten Aggression) als aggressiver Einstieg, das **Value Area Low** als konservativer.',
+              '**Rotations-Tag:** Läuft der Markt nur hin und her, gibt es für ihn nur eine Strategie: short am Value Area High, long am Value Area Low. Oder gar nicht handeln.',
+            ],
+          },
+          {
+            merk: 'Am Rotations-Tag Ränder handeln, am Trend-Tag die Richtung.',
+          },
+        ],
+      },
+      {
+        id: 'f9.6',
+        title: 'Regime zuerst: Speed of Tape und Volatilität',
+        blocks: [
+          {
+            ul: [
+              '**Speed of Tape** (Geschwindigkeit des Handels) ist für ihn ein starker **Regime-Filter**: Bleibt das Tempo lange neutral, ist der Markt eng und voller Absorption. Trendfolge bringt dann nur Stops.',
+              'Mit dem **Expected Move** aus den Optionen misst er, wie viel Bewegung der Markt erwartet. Im August war die Volatilität am Tiefpunkt.',
+              '**August-Lehre:** In ruhigen Phasen verdienen Optionsverkäufer mit dem Verkauf von „Versicherungen“ und drücken den Markt zusammen. Dann kleines Risiko, weniger handeln, lernen.',
+              'Volatilität kommt oft **spät in der Session**. Wer früh alles verspielt, verpasst die guten Bewegungen.',
+            ],
+          },
+          {
+            merk: 'Erst prüfen, ob der Markt sich bewegen will. Dann erst ein Setup suchen.',
+          },
+        ],
+      },
+      {
+        id: 'f9.7',
+        title: 'Ordertrack und das 1:1-Modell',
+        blocks: [
+          {
+            ul: [
+              '**Ziel:** dich auf die richtige Tagesseite bringen, mit linearer Regression (15 Perioden) und Optionsfluss.',
+              '**Bestätigung:** Die Value Area verschiebt sich in Richtung der Regression, z. B. auf einen höheren Gleichgewichtspunkt. Dann akzeptiert der Markt die neuen Preise.',
+              'In einer Zusammendrückung nicht handeln: Hoch und Tief der Zone markieren und warten.',
+              '**Einstieg:** an der Delta-Wand (stärkste Aggression der Kerze, die den Fluss gedreht hat), **Stop unter dem Value Area Low**, Ziel 1:1.',
+              '**Variante 1:2:** Bei 1:1 Stop auf Einstand, dann laufen lassen.',
+            ],
+          },
+          {
+            merk: 'Richtung von Regression und Optionsfluss, Einstieg an der Delta-Wand, Stop hinter die Value Area.',
+          },
+        ],
+      },
+      {
+        id: 'f9.8',
+        title: 'Sein Risiko in Q3',
+        blocks: [
+          {
+            table: [
+              ['Regel', 'Wie er es macht'],
+              ['Risiko pro Trade', 'fest **500 $** (ein R), meist mit Micros'],
+              ['Tagesbudget', 'z. B. 4R = **2.000–2.500 $**, ist es aufgebraucht, ist Schluss'],
+              ['Gewinndeckel', 'nach einem guten Ergebnis auch mal aufhören'],
+              ['Nach einem Gewinntag', 'höchstens den Gewinn vom Vortag riskieren'],
+              ['Stop auf Einstand', 'sobald die Idee bestätigt ist („risk free“)'],
+              ['Nach Fehlversuchen', 'Risiko verkleinern, nie vergrößern'],
+              ['Prop-Konto', 'niedriges Chance-Risiko, hohe Trefferquote'],
+              ['Eigenes Konto', 'höheres Chance-Risiko, Gewinner in Stufen ausbauen'],
+            ],
+          },
+          {
+            p: '**Mentale Klarheit:** Nach schlechten Nachrichten in der Familie hat er eine Session abgesagt. Seine Notiz am Bildschirm: Emotionale Auslöser bezahlt man im Trading sofort und in bar.',
+          },
+          {
+            merk: 'Tagesbudget vorher festlegen. Kein klarer Kopf, kein Trade.',
+          },
+        ],
+      },
+      {
+        id: 'f9.9',
+        title: 'Prop-Firmen und was du weglassen kannst',
+        blocks: [
+          {
+            ul: [
+              '**Prop-Firmen:** Früher skeptisch, in Q3 überzeugt. Auf einem Prop-Konto machte er an einem Tag rund 7.000 $. Sein Ziel: mehrere Prop-Konten parallel, mit einem eigenen „Prop-Scaling-Protokoll“.',
+              'Seine Warnung: Prop-Firmen leben davon, dass Leute die Prüfung nicht bestehen. Andere Regeln (nachlaufende Verlustgrenze, Tagesgrenze, Auszahlungsregeln) brauchen ein eigenes Risiko-Modell.',
+            ],
+          },
+          {
+            p: '**Was du für deinen Weg weglassen kannst:** Swing- und Positionsmodelle, Krypto-Zyklen, Gewinnüberraschungen mit Optionen, Politiker-Käufe, Single Stock Futures. Interessant, aber nicht dein Scalping.',
+          },
+          {
+            merk: 'Aus Q3 nur den Orderflow mitnehmen: Big Trades, Absorption, Volatility Cage, Risiko.',
+          },
+        ],
+      },
+      {
+        id: 'f9.10',
+        title: 'Alle Sessions auf einen Blick',
+        blocks: [
+          {
+            table: [
+              ['Tag', 'Thema', 'Ergebnis'],
+              ['14.7.', 'Auftakt: Programm und Bereiche', '–'],
+              ['16.7.', 'Gamma-Scalping: Null-Gamma, Net GEX', 'Short im Plus'],
+              ['21.7.', 'Big Trades + Speed of Tape als Regime-Filter', '–'],
+              ['23.7.', 'Freddys Bereich, Swing-Setups, Single Stock Futures', 'im Plus'],
+              ['28.7.', 'Nasdaq Effort am Open, Gamma-Squeeze', '–'],
+              ['31.7.', 'Mentale Klarheit, Null-Gamma-Setups, Masterclass', '–'],
+              ['4.8.', 'Prop-Konto, Ordertrack und 1:1-Modell', 'Prop rund +7.000 $'],
+              ['6.8.', 'Options-Magnet als Ziel, Nasdaq Effort 1:5', '–'],
+              ['11.8.', 'Neue Absorptions-Vorlage, Swing-Masterclass', '–'],
+              ['13.8.', 'Gast: Prop-Trader, Timing der Absorption', '–'],
+              ['18.8.', 'Tagesbudget 2.000 $, zäher August', '–'],
+              ['20.8.', 'Gewinnüberraschungen mit Optionen', '–'],
+              ['25.8.', 'Expected Move, Volatilität am Tiefpunkt', '–'],
+              ['27.8.', 'Krypto-Zyklen, Multi-Timeframe', '–'],
+              ['1.9.', 'Volatility Cage, Nasdaq Effort', '+2,1R'],
+              ['3.9.', 'Rotation: Ränder der Value Area', '+1,1R'],
+              ['8.9.', 'Zähe Phase durchhalten', '–'],
+              ['10.9.', 'Edge-Diskussion, Delta-Profil-Einstellungen', 'schwieriger Tag'],
+              ['15.9.', 'Big Trades „nur Umkehr“, Wendepunkte', '+2,1R'],
+              ['17.9.', 'CPI-Tag, Balance', 'im Plus'],
+              ['22.9.', 'Volatilitäts-Cluster, Bitcoin', '–'],
+              ['24.9.', 'Ankündigung: Q4 letztes Live-Quartal', '–'],
+              ['29.9.', 'Big Trades + Deep DOM, Abschluss Q3', '–'],
+            ],
+          },
+          {
+            merk: 'Auch Fabio hatte in Q3 viele zähe Tage. Der Unterschied: Er hält die Verluste klein und wartet auf die Volatilität.',
+          },
+        ],
+      },
+    ],
+  },
 ];
 
 /* Erste Antwort ist die richtige; angezeigt wird gemischt. */
@@ -1064,6 +1304,75 @@ const FABIO_QUIZ = {
         'Einen Gamma-Squeeze nach unten',
       ],
       e: 'Gekaufte Volatilität wirkt wie eine Bremse. Danach starten die Großen oft eine Kaufkampagne in den Futures.',
+    },
+  ],
+  9: [
+    {
+      id: 'f9-1',
+      q: 'Was ist der größte Unterschied zwischen Q2 und Q3?',
+      o: [
+        'Q3 ist mehr Orderflow-Ausführung, Optionen nur noch als Richtungsfilter',
+        'Q3 ist nur Optionen-Theorie',
+        'Q3 hat keine Live-Sessions',
+        'In Q3 handelt er nur Aktien',
+      ],
+      e: 'Q2 drehte sich viel um Gamma und Optionen mit Freddy. In Q3 stehen Big Trades, Absorption und das Delta-Profil im Mittelpunkt.',
+    },
+    {
+      id: 'f9-2',
+      q: 'Wie filtert Fabio die Big Trades?',
+      o: [
+        'Ab 40 Kontrakten, nur Umkehr und nur die größten',
+        'Ab 1 Kontrakt, alle anzeigen',
+        'Nur Limit-Orders',
+        'Gar nicht, er nutzt nur Kerzen',
+      ],
+      e: 'Mit Filter 40 und den Zonen-Einstellungen „nur Umkehr“ und „nur die größten“ bleiben nur die extremen Orders übrig.',
+    },
+    {
+      id: 'f9-3',
+      q: 'Was ist ein „Volatility Cage“?',
+      o: [
+        'Eine enge Zusammendrückung, in der beide Seiten absorbiert werden',
+        'Ein Gamma-Level aus den Optionen',
+        'Ein Prop-Firmen-Konto',
+        'Eine schnelle Trendbewegung',
+      ],
+      e: 'Im Käfig wird keine Seite für ihre Aggression belohnt. Gehandelt wird erst die Akzeptanz außerhalb.',
+    },
+    {
+      id: 'f9-4',
+      q: 'Der Markt rotiert den ganzen Tag. Was macht Fabio?',
+      o: [
+        'Short am Value Area High, long am Value Area Low, oder gar nicht handeln',
+        'Jeden Ausbruch kaufen',
+        'Das Risiko verdoppeln',
+        'Nur mit Market-Orders handeln',
+      ],
+      e: 'An Rotations-Tagen gibt es für ihn nur die Ränder der Value Area. Trendfolge bringt dort nur Stops.',
+    },
+    {
+      id: 'f9-5',
+      q: 'Wofür nutzt er Speed of Tape?',
+      o: ['Als Regime-Filter', 'Als Stop-Loss', 'Für die Positionsgröße', 'Für den Rollover'],
+      e: 'Bleibt das Tempo lange neutral, ist der Markt eng und voller Absorption. Dann wartet er.',
+    },
+    {
+      id: 'f9-6',
+      q: 'Wie viel riskiert er in Q3 pro Trade?',
+      o: ['500 $ (ein R)', '50 $', '5.000 $', 'Immer 10 % des Kontos'],
+      e: 'Fest 500 $ pro Trade, dazu ein Tagesbudget von etwa 4R. Ist es aufgebraucht, ist Schluss.',
+    },
+    {
+      id: 'f9-7',
+      q: 'Was kündigt Fabio am 24. September an?',
+      o: [
+        'Q4 2026 ist das letzte Quartal mit Live-Trading',
+        'Er hört sofort auf zu traden',
+        'Er handelt nur noch Krypto',
+        'Er gründet eine Prop-Firma',
+      ],
+      e: 'Q4 2026 wird das letzte Quartal mit Live-Sessions. Dazu kommt, dass die CME Group ihn als Ausbilder angefragt hat.',
     },
   ],
 };

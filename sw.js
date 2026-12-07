@@ -1,4 +1,4 @@
-const CACHE = 'cprb-basics-v1';
+const CACHE = 'cprb-fabio-q3-v1';
 const APP_SHELL = [
   './',
   './index.html',
@@ -36,7 +36,7 @@ const APP_SHELL = [
   './modules/academy.js',
   './modules/orderflow-data.js?v=1',
   './modules/orderflow.js?v=1',
-  './modules/fabio-data.js?v=2',
+  './modules/fabio-data.js?v=3',
   './modules/fabio.js?v=1',
   './modules/footprint-data.js?v=1',
   './modules/footprint.js?v=1',
