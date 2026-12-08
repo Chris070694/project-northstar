@@ -71,6 +71,16 @@ assert.match(reminder, /from\('diary_pages'\)/);
 assert.match(reminders, /diary_time:\s*\$\('#diaryReminderTime'\)\.value/);
 assert.match(html, /id="diaryReminderTime"/);
 
+/* Speichern: JSON muss in den Bucket dürfen, Fehler werden wiederholt */
+const mediaJson = read('supabase/migrations/20261208_media_json.sql');
+assert.match(mediaJson, /application\/json/, 'Bucket muss JSON erlauben');
+assert.match(
+  diary,
+  /diarySaveTimer\s*=\s*setTimeout\(saveDiary,\s*8000\)/,
+  'Kein neuer Versuch nach Fehler',
+);
+assert.match(diary, /async function shrinkDiaryImage/, 'Bilder werden nicht verkleinert');
+
 /* Nutzereingaben im HTML escapen */
 assert.match(diary, /escapeHtml\(diaryDayLabel\(page\.day\)\)/);
 

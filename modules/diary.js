@@ -768,11 +768,39 @@ function hideDiaryTextInput(commit) {
 
 /* ---------- Bilder ---------- */
 
+/* Handyfotos sind oft größer als die 5 MB, die der Speicher erlaubt.
+   Darum vor dem Hochladen auf max. 2000 px verkleinern und als JPG speichern. */
+async function shrinkDiaryImage(file, maxSide = 2000) {
+  const url = URL.createObjectURL(file);
+  try {
+    const image = await new Promise((resolve, reject) => {
+      const element = new Image();
+      element.onload = () => resolve(element);
+      element.onerror = () => reject(new Error('Bild konnte nicht gelesen werden.'));
+      element.src = url;
+    });
+    const scale = Math.min(1, maxSide / Math.max(image.naturalWidth, image.naturalHeight));
+    if (scale === 1 && file.size < 2 * 1024 * 1024 && /jpe?g|png|webp/.test(file.type)) return file;
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.round(image.naturalWidth * scale);
+    canvas.height = Math.round(image.naturalHeight * scale);
+    const context = canvas.getContext('2d');
+    context.fillStyle = '#fff';
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    context.drawImage(image, 0, 0, canvas.width, canvas.height);
+    const blob = await diaryCanvasBlob(canvas);
+    return new File([blob], 'bild.jpg', { type: 'image/jpeg' });
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
 async function addDiaryImage(file) {
   if (!file || !diaryDoc) return;
   if (!file.type.startsWith('image/')) return alert('Bitte ein Bild auswählen.');
   setDiarySaveState('Bild wird hochgeladen …');
   try {
+    file = await shrinkDiaryImage(file);
     const path = await uploadMediaToFolder(file, `diary/${diaryDay}`);
     const url = URL.createObjectURL(file);
     const image = await new Promise((resolve, reject) => {
@@ -891,7 +919,10 @@ async function saveDiary() {
     } catch (error) {
       console.error(error);
       diaryDirty = true;
-      setDiarySaveState('Nicht gespeichert – nochmal versuchen');
+      setDiarySaveState(`⚠ Nicht gespeichert: ${error?.message || 'Fehler'} – neuer Versuch …`);
+      /* Nicht stillschweigend aufgeben: in ein paar Sekunden nochmal probieren. */
+      clearTimeout(diarySaveTimer);
+      diarySaveTimer = setTimeout(saveDiary, 8000);
     }
   })();
   await diarySaving;
