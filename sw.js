@@ -1,4 +1,4 @@
-const CACHE = 'cprb-tagebuch-v1';
+const CACHE = 'cprb-tagebuch-v2';
 const APP_SHELL = [
   './',
   './index.html',
@@ -34,7 +34,7 @@ const APP_SHELL = [
   './modules/gymbag.js?v=1',
   './modules/habits.js?v=1',
   './modules/notes.js?v=2',
-  './modules/diary.js?v=1',
+  './modules/diary.js?v=2',
   './modules/academy.js',
   './modules/orderflow-data.js?v=1',
   './modules/orderflow.js?v=1',
