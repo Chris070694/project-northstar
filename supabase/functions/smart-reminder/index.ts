@@ -134,6 +134,27 @@ function dueHydrationReminder(settings:any,hydration:any,now:Date){
   }]
 }
 
+/* Tagebuch: zur eingestellten Zeit und 2,5 Stunden später noch einmal,
+   aber nur, wenn für heute noch keine Seite existiert. */
+function dueDiaryReminders(settings:any,writtenDays:Set<string>,now:Date){
+  if(settings.diary_enabled===false)return []
+  const clock=localClock(now,settings.timezone||'Europe/Vienna')
+  if(writtenDays.has(clock.date))return []
+  if(isQuiet(clock.time,shortTime(settings.quiet_start),shortTime(settings.quiet_end)))return []
+  const [hours,minutes]=shortTime(settings.diary_time||'18:30').split(':').map(Number)
+  const first=hours*60+minutes
+  const second=first+150
+  const pad=(value:number)=>String(value).padStart(2,'0')
+  const label=(total:number)=>`${pad(Math.floor(total/60)%24)}:${pad(total%60)}`
+  if(clock.time===label(first)){
+    return [{type:'diary',title:'Tagebuch-Zeit 📔',body:'Eine Seite für heute. Ein Satz reicht – Hauptsache, die Serie lebt.',url:'./?page=diary',deliveryKey:clock.date}]
+  }
+  if(second<24*60&&clock.time===label(second)){
+    return [{type:'diary-late',title:'Deine Serie wartet 🔥',body:'Heute fehlt noch die Tagebuch-Seite. Zwei Minuten, dann ist sie gerettet.',url:'./?page=diary',deliveryKey:clock.date}]
+  }
+  return []
+}
+
 function calendarEventOccursOnDate(event:any,date:string){
   if(event.event_date===date)return true
   return event.recurrence==='yearly'&&date>=event.event_date&&String(event.event_date).slice(5)===date.slice(5)
@@ -165,18 +186,28 @@ async function dispatchReminders(){
     config.private_key
   )
   const hydrationCutoff=new Date(Date.now()-36*60*60*1000).toISOString().slice(0,10)
-  const [settingsResult,calendarResult,hydrationSettingsResult,hydrationDaysResult]=await Promise.all([
+  const diaryCutoff=new Date(Date.now()-36*60*60*1000).toISOString().slice(0,10)
+  const [settingsResult,calendarResult,hydrationSettingsResult,hydrationDaysResult,diaryResult]=await Promise.all([
     admin.from('reminder_settings').select('*'),
     admin.from('calendar_events')
       .select('id,user_id,title,event_date,start_time,category,recurrence,reminder_enabled,reminder_time')
       .eq('reminder_enabled',true),
     admin.from('hydration_settings').select('user_id,daily_goal_ml'),
-    admin.from('hydration_days').select('user_id,day,amount_ml').gte('day',hydrationCutoff)
+    admin.from('hydration_days').select('user_id,day,amount_ml').gte('day',hydrationCutoff),
+    admin.from('diary_pages').select('user_id,day').gte('day',diaryCutoff)
   ])
   if(settingsResult.error)throw settingsResult.error
   if(calendarResult.error)throw calendarResult.error
   if(hydrationSettingsResult.error)throw hydrationSettingsResult.error
   if(hydrationDaysResult.error)throw hydrationDaysResult.error
+  /* Fehlt die Tagebuch-Tabelle noch, laufen alle anderen Erinnerungen normal weiter. */
+  if(diaryResult.error)console.warn('Tagebuch nicht lesbar',diaryResult.error.message)
+  const diaryByUser=new Map<string,Set<string>>()
+  for(const page of diaryResult.error?[]:diaryResult.data||[]){
+    const days=diaryByUser.get(page.user_id)||new Set<string>()
+    days.add(String(page.day))
+    diaryByUser.set(page.user_id,days)
+  }
   const now=new Date()
   const settingsByUser=new Map<string,any>((settingsResult.data||[]).map(row=>[row.user_id,row] as [string,any]))
   const calendarByUser=new Map<string,any[]>()
@@ -211,7 +242,8 @@ async function dispatchReminders(){
     return {row,due:[
       ...dueReminders(row,now),
       ...dueCalendarReminders(calendarByUser.get(userId)||[],row,now),
-      ...dueHydrationReminder(row,hydration,now)
+      ...dueHydrationReminder(row,hydration,now),
+      ...(diaryResult.error?[]:dueDiaryReminders(row,diaryByUser.get(userId)||new Set<string>(),now))
     ]}
   }).filter(item=>item.due.length)
   if(!dueUsers.length)return {sent:0,due:0}

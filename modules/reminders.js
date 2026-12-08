@@ -15,6 +15,8 @@ function defaultReminderSettings() {
     weekly_enabled: false,
     weekly_day: 0,
     weekly_time: '18:00',
+    diary_enabled: true,
+    diary_time: '18:30',
     quiet_start: '22:00',
     quiet_end: '07:00',
   };
@@ -87,6 +89,8 @@ function renderReminderSettings() {
   $('#weeklyReminderEnabled').checked = Boolean(settings.weekly_enabled);
   $('#weeklyReminderDay').value = String(settings.weekly_day ?? 0);
   $('#weeklyReminderTime').value = reminderTime(settings.weekly_time, '18:00');
+  $('#diaryReminderEnabled').checked = settings.diary_enabled !== false;
+  $('#diaryReminderTime').value = reminderTime(settings.diary_time, '18:30');
   $('#quietStart').value = reminderTime(settings.quiet_start, '22:00');
   $('#quietEnd').value = reminderTime(settings.quiet_end, '07:00');
   const fitnessDays = new Set((settings.fitness_days || []).map(Number));
@@ -259,6 +263,8 @@ $('#reminderForm')?.addEventListener('submit', async event => {
     weekly_enabled: $('#weeklyReminderEnabled').checked,
     weekly_day: Number($('#weeklyReminderDay').value),
     weekly_time: $('#weeklyReminderTime').value,
+    diary_enabled: $('#diaryReminderEnabled').checked,
+    diary_time: $('#diaryReminderTime').value,
     quiet_start: $('#quietStart').value,
     quiet_end: $('#quietEnd').value,
     updated_at: new Date().toISOString(),
@@ -266,7 +272,14 @@ $('#reminderForm')?.addEventListener('submit', async event => {
   const button = $('#saveRemindersBtn');
   button.disabled = true;
   button.textContent = 'Wird gespeichert…';
-  const { error } = await sb.from('reminder_settings').upsert(payload, { onConflict: 'user_id' });
+  let { error } = await sb.from('reminder_settings').upsert(payload, { onConflict: 'user_id' });
+  if (error && /diary_(enabled|time)/i.test(`${error.message} ${error.details || ''}`)) {
+    /* Tagebuch-Migration fehlt noch: Rest trotzdem speichern. */
+    const { diary_enabled, diary_time, ...rest } = payload;
+    ({ error } = await sb.from('reminder_settings').upsert(rest, { onConflict: 'user_id' }));
+    if (!error)
+      alert('Gespeichert. Für die Tagebuch-Erinnerung fehlt noch die Tagebuch-Migration.');
+  }
   if (error) {
     button.disabled = false;
     button.textContent = 'Erinnerungen speichern';

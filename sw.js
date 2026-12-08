@@ -1,4 +1,4 @@
-const CACHE = 'cprb-fabio-q3-v1';
+const CACHE = 'cprb-tagebuch-v1';
 const APP_SHELL = [
   './',
   './index.html',
@@ -9,6 +9,7 @@ const APP_SHELL = [
   './styles-footprint.css?v=1',
   './styles-boost.css?v=1',
   './styles-vorwald.css?v=2',
+  './styles-diary.css?v=1',
   './app.js',
   './config.js',
   './manifest.webmanifest?v=2',
@@ -33,6 +34,7 @@ const APP_SHELL = [
   './modules/gymbag.js?v=1',
   './modules/habits.js?v=1',
   './modules/notes.js?v=2',
+  './modules/diary.js?v=1',
   './modules/academy.js',
   './modules/orderflow-data.js?v=1',
   './modules/orderflow.js?v=1',
@@ -50,8 +52,8 @@ const APP_SHELL = [
   './modules/library.js',
   './modules/calendar.js?v=2',
   './modules/weekly.js?v=3',
-  './modules/reminders.js',
-  './modules/backup.js?v=8',
+  './modules/reminders.js?v=2',
+  './modules/backup.js?v=9',
   './modules/pwa.js?v=3',
 ];
 

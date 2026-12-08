@@ -19,6 +19,7 @@
     <link rel="stylesheet" href="styles-footprint.css?v=1" />
     <link rel="stylesheet" href="styles-boost.css?v=1" />
     <link rel="stylesheet" href="styles-vorwald.css?v=2" />
+    <link rel="stylesheet" href="styles-diary.css?v=1" />
   </head>
   <body>
     <section id="auth" class="auth">
@@ -51,6 +52,7 @@
         ><button class="nav" data-page="weekly">↻ Weekly Review</button
         ><button class="nav" data-page="reminders">🔔 Erinnerungen</button
         ><button class="nav" data-page="fitness">💪 Fitness</button
+        ><button class="nav" data-page="diary">📔 Tagebuch</button
         ><button class="nav" data-page="notes">📝 Notizen</button
         ><button class="nav" data-page="library">📖 Bibliothek</button
         ><button class="nav" data-page="academy">📚 Academy</button
@@ -739,6 +741,41 @@
               </div>
             </section>
 
+            <section id="diary" class="page diary-page">
+              <div class="top">
+                <div>
+                  <div class="eyebrow">Jeden Tag eine Seite</div>
+                  <h1>Tagebuch</h1>
+                  <div class="sub">
+                    Keine Regeln, kein Formular. Schreiben, malen, Screenshots einkleben –
+                    Hauptsache jeden Tag.
+                  </div>
+                </div>
+                <div class="actions">
+                  <button id="diaryTodayBtn" class="btn primary" onclick="openDiaryDay()">
+                    ✎ Heute schreiben
+                  </button>
+                </div>
+              </div>
+              <div id="diarySetupNotice" class="task-setup-notice hide">
+                Das Tagebuch muss noch mit der Migration
+                <code>supabase/migrations/20261208_diary_v1.sql</code> in Supabase aktiviert
+                werden.
+              </div>
+              <div class="card diary-streak-card">
+                <div class="diary-streak-number">
+                  <div><b id="diaryStreak">0</b><small>Tage am Stück</small></div>
+                </div>
+                <div class="diary-streak-copy">
+                  <h3>🔥 Serie</h3>
+                  <div id="diaryStreakText" class="sub"></div>
+                  <div class="diary-progress"><div id="diaryProgressBar"></div></div>
+                  <div id="diaryProgressLabel" class="diary-progress-label"></div>
+                </div>
+                <div id="diaryDays" class="diary-days" aria-label="Die letzten 21 Tage"></div>
+              </div>
+              <div id="diaryList" class="diary-grid"></div>
+            </section>
             <section id="notes" class="page">
               <div class="top">
                 <div>
@@ -1159,6 +1196,25 @@
                       /></label>
                     </div>
                   </article>
+                  <article class="card reminder-card">
+                    <div class="reminder-card-head">
+                      <div>
+                        <span class="reminder-icon">📔</span>
+                        <div>
+                          <h2>Tagebuch</h2>
+                          <p>Nur wenn heute noch keine Seite da ist. Später ein zweites Mal.</p>
+                        </div>
+                      </div>
+                      <label class="reminder-switch"
+                        ><input id="diaryReminderEnabled" type="checkbox" checked /><span></span
+                      ></label>
+                    </div>
+                    <div class="reminder-inline-fields">
+                      <label
+                        >Uhrzeit<input id="diaryReminderTime" type="time" value="18:30"
+                      /></label>
+                    </div>
+                  </article>
                   <article class="card reminder-card reminder-quiet-card">
                     <div class="reminder-card-head">
                       <div>
@@ -1479,6 +1535,8 @@
               <span>↻</span><b>Weekly Review</b><small>Woche abschließen</small></button
             ><button data-page="calendar">
               <span>📅</span><b>Kalender</b><small>Termine planen</small></button
+            ><button data-page="diary">
+              <span>📔</span><b>Tagebuch</b><small>Jeden Tag eine Seite</small></button
             ><button data-page="reminders">
               <span>🔔</span><b>Erinnerungen</b><small>Push & Routinen</small></button
             ><button data-page="account">
@@ -1941,6 +1999,81 @@
       </form>
     </div>
 
+    <div id="diaryModal" class="modal pencil-modal diary-modal">
+      <section
+        class="card pencil-editor-card diary-editor-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="diaryEditorHeading"
+      >
+        <header class="pencil-editor-header">
+          <div>
+            <div class="eyebrow">Tagebuch</div>
+            <h2 id="diaryEditorHeading">Heute</h2>
+          </div>
+          <div class="actions">
+            <span id="diarySaveState" class="diary-save-state"></span
+            ><button class="btn primary" type="button" onclick="closeDiary()">Fertig</button>
+          </div>
+        </header>
+        <div class="pencil-toolbar diary-toolbar" aria-label="Tagebuch-Werkzeuge">
+          <div class="pencil-tool-group">
+            <button class="pencil-tool diary-tool active" data-tool="pen" type="button" onclick="setDiaryTool('pen')">✎ Stift</button
+            ><button class="pencil-tool diary-tool" data-tool="marker" type="button" onclick="setDiaryTool('marker')">🖍 Marker</button
+            ><button class="pencil-tool diary-tool" data-tool="eraser" type="button" onclick="setDiaryTool('eraser')">⌫ Radierer</button
+            ><button class="pencil-tool diary-tool" data-tool="text" type="button" onclick="setDiaryTool('text')">T Text</button
+            ><button class="pencil-tool diary-tool" data-tool="move" type="button" onclick="setDiaryTool('move')">✥ Verschieben</button>
+          </div>
+          <div class="pencil-colors">
+            <button class="pencil-color diary-color active" data-color="#162033" style="--pencil-color: #162033" type="button" onclick="setDiaryColor('#162033')" aria-label="Schwarz"></button
+            ><button class="pencil-color diary-color" data-color="#1f5fd1" style="--pencil-color: #1f5fd1" type="button" onclick="setDiaryColor('#1f5fd1')" aria-label="Blau"></button
+            ><button class="pencil-color diary-color" data-color="#d0101e" style="--pencil-color: #d0101e" type="button" onclick="setDiaryColor('#d0101e')" aria-label="Rot"></button
+            ><button class="pencil-color diary-color" data-color="#1c9a4b" style="--pencil-color: #1c9a4b" type="button" onclick="setDiaryColor('#1c9a4b')" aria-label="Grün"></button
+            ><button class="pencil-color diary-color" data-color="#ff8a00" style="--pencil-color: #ff8a00" type="button" onclick="setDiaryColor('#ff8a00')" aria-label="Orange"></button
+            ><button class="pencil-color diary-color" data-color="#ffd21f" style="--pencil-color: #ffd21f" type="button" onclick="setDiaryColor('#ffd21f')" aria-label="Gelb"></button
+            ><button class="pencil-color diary-color" data-color="#8a3ad8" style="--pencil-color: #8a3ad8" type="button" onclick="setDiaryColor('#8a3ad8')" aria-label="Lila"></button
+            ><input id="diaryCustomColor" class="diary-color-input" type="color" value="#162033" aria-label="Eigene Farbe" />
+          </div>
+          <label class="pencil-size-control"
+            >Stärke <span id="diarySizeLabel">4</span
+            ><input id="diarySize" type="range" min="1" max="14" value="4"
+          /></label>
+          <div class="pencil-tool-group">
+            <label class="pencil-tool diary-file-btn"
+              >🖼 Bild<input id="diaryImageInput" type="file" accept="image/*"
+            /></label>
+            <select id="diaryPaper" aria-label="Papier">
+              <option value="lined">Liniert</option>
+              <option value="grid">Kariert</option>
+              <option value="dotted">Gepunktet</option>
+              <option value="blank">Blanko</option>
+            </select>
+            <button class="pencil-tool" type="button" onclick="extendDiaryPage()">↕ Länger</button
+            ><button id="diaryFingerBtn" class="pencil-tool" type="button" onclick="toggleDiaryFinger()">☝ Finger zeichnet</button>
+          </div>
+          <div id="diarySelectionTools" class="pencil-tool-group hide">
+            <button class="pencil-tool" type="button" onclick="scaleDiarySelected(0.85)">− Kleiner</button
+            ><button class="pencil-tool" type="button" onclick="scaleDiarySelected(1.18)">+ Größer</button
+            ><button class="pencil-tool" type="button" onclick="deleteDiarySelected()">🗑</button>
+          </div>
+          <div class="pencil-history">
+            <button id="diaryUndoBtn" class="btn" type="button" onclick="undoDiary()" aria-label="Rückgängig">↶</button
+            ><button id="diaryRedoBtn" class="btn" type="button" onclick="redoDiary()" aria-label="Wiederholen">↷</button>
+          </div>
+        </div>
+        <div class="pencil-hint diary-prompt">
+          <span>Impuls · kein Muss</span><em id="diaryPrompt"></em
+          ><button class="btn" type="button" onclick="nextDiaryPrompt()" aria-label="Anderer Impuls">↻</button>
+        </div>
+        <div id="diaryStage" class="pencil-stage diary-stage">
+          <div id="diarySheet" class="diary-sheet">
+            <canvas id="diaryCanvas" width="1200" height="1697" aria-label="Tagebuchseite"></canvas>
+            <textarea id="diaryTextInput" class="diary-text-input hide" rows="1"></textarea>
+          </div>
+        </div>
+      </section>
+    </div>
+
     <div id="pencilNoteModal" class="modal pencil-modal">
       <section
         class="card pencil-editor-card"
@@ -2365,6 +2498,7 @@
     <script src="modules/gymbag.js?v=1"></script>
     <script src="modules/habits.js?v=1"></script>
     <script src="modules/notes.js?v=2"></script>
+    <script src="modules/diary.js?v=1"></script>
     <script src="modules/academy.js"></script>
     <script src="modules/orderflow-data.js?v=1"></script>
     <script src="modules/orderflow.js?v=1"></script>
@@ -2382,8 +2516,8 @@
     <script src="modules/library.js"></script>
     <script src="modules/calendar.js?v=2"></script>
     <script src="modules/weekly.js?v=3"></script>
-    <script src="modules/reminders.js"></script>
-    <script src="modules/backup.js?v=8"></script>
+    <script src="modules/reminders.js?v=2"></script>
+    <script src="modules/backup.js?v=9"></script>
     <script src="modules/pwa.js?v=3"></script>
     <script src="app.js"></script>
   </body>

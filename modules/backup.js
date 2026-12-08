@@ -23,6 +23,7 @@ const CPRB_BACKUP_TABLES = [
   { name: 'habits' },
   { name: 'habit_entries' },
   { name: 'notes' },
+  { name: 'diary_pages', conflict: 'user_id,day' },
   { name: 'academy_notes' },
   { name: 'orderflow_progress', conflict: 'user_id' },
   { name: 'calendar_events' },
@@ -52,6 +53,7 @@ const CPRB_RESTORE_ORDER = [
   'habits',
   'habit_entries',
   'notes',
+  'diary_pages',
   'academy_notes',
   'orderflow_progress',
   'calendar_events',
@@ -60,13 +62,7 @@ const CPRB_RESTORE_ORDER = [
 ];
 
 const CPRB_EXPORT_MODULES = {
-  trading: [
-    'trades',
-    'trading_settings',
-    'funded_accounts',
-    'funded_phases',
-    'funded_payouts',
-  ],
+  trading: ['trades', 'trading_settings', 'funded_accounts', 'funded_phases', 'funded_payouts'],
   fitness: [
     'fitness_plans',
     'fitness_plan_exercises',
@@ -83,6 +79,7 @@ const CPRB_EXPORT_MODULES = {
     'recurring_tasks',
     'recurring_task_skips',
     'weekly_reviews',
+    'diary_pages',
   ],
   goals: ['vision_goals'],
 };
