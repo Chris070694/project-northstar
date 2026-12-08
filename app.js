@@ -20,6 +20,7 @@ async function loadAll() {
       loadGoals(),
       loadFitness(),
       loadNotes(),
+      loadDiary(),
       loadAcademy(),
       loadOrderflow(),
       loadCalendar(),
@@ -46,6 +47,7 @@ async function loadAll() {
     renderNews();
     renderQuote();
     renderNotes();
+    renderDiary();
     await renderAcademy();
     renderOrderflow();
     renderFabio();

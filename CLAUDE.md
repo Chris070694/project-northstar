@@ -60,6 +60,7 @@ tests/          Node-Testskripte
 | `trading.js` | Trading-Cockpit, Journal, Regel-Checkliste, Analytics |
 | `fitness.js` | Trainingspläne, Sessions, satzgenaues Logging, A/B-Vergleich |
 | `notes.js` | Notizen, inkl. Pencil-Handschrift |
+| `diary.js` | Tagebuch: freie Seite pro Tag (Stift, Marker, Text, Bilder), Serie |
 | `academy.js` | Trading Academy, Lernnotizen |
 | `library.js` | PDF-Bibliothek mit Supabase Storage |
 | `calendar.js` | Monatskalender, Termine |
@@ -118,7 +119,7 @@ Zwei Ebenen, eine Quelle: jede `<section class="page">` ist eine Seite, `showPag
 `fitness_plans` · `fitness_plan_exercises` · `fitness_sessions` ·
 `fitness_session_exercises` · `fitness_set_logs` ·
 `trading_cockpit` · `trading_journal_v2` · `library_books` ·
-`habits` + Smart Reminders · `weekly_review` · Academy + Calendar (V033)
+`habits` + Smart Reminders · `weekly_review` · Academy + Calendar (V033) · `diary_pages`
 
 Storage-Buckets: `northstar-media` (Bilder, Screenshots), `northstar-library` (PDFs).
 
