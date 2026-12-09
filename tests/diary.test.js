@@ -81,6 +81,18 @@ assert.match(
 );
 assert.match(diary, /async function shrinkDiaryImage/, 'Bilder werden nicht verkleinert');
 
+/* An Claude schicken */
+const claudeMigration = read('supabase/migrations/20261209_diary_claude.sql');
+assert.match(claudeMigration, /add column if not exists claude_text text/);
+assert.match(claudeMigration, /pg_notify\('pgrst',\s*'reload schema'\)/);
+assert.match(diary, /async function sendDiaryToClaude/);
+assert.match(html, /onclick="sendDiaryToClaude\(\)"/);
+const plain = vm.runInContext(
+  "diaryPlainText({ items: [{ type: 'text', x: 0, y: 200, text: 'zwei' }, { type: 'stroke', points: [] }, { type: 'text', x: 0, y: 10, text: ' eins ' }] })",
+  context,
+);
+assert.strictEqual(plain, 'eins\n\nzwei', 'Text wird von oben nach unten gelesen');
+
 /* Nutzereingaben im HTML escapen */
 assert.match(diary, /escapeHtml\(diaryDayLabel\(page\.day\)\)/);
 
