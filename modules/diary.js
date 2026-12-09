@@ -929,6 +929,71 @@ async function saveDiary() {
   diarySaving = null;
 }
 
+/* ---------- An Claude schicken ---------- */
+
+/* Getippter Text der Seite, von oben nach unten gelesen. */
+function diaryPlainText(doc = diaryDoc) {
+  return (doc?.items || [])
+    .filter(item => item.type === 'text' && String(item.text || '').trim())
+    .sort((a, b) => a.y - b.y || a.x - b.x)
+    .map(item => String(item.text).trim())
+    .join('\n\n');
+}
+
+function isMissingDiaryClaudeColumns(error) {
+  const message = `${error?.code || ''} ${error?.message || ''}`.toLowerCase();
+  return message.includes('claude_text') || message.includes('claude_shared_at');
+}
+
+/* Text landet in der Datenbank (nur geteilte Seiten), das Bild geht über das
+   Teilen-Menü in den Ordner "Cloude" – ein Browser darf nicht selbst auf den Mac schreiben. */
+async function sendDiaryToClaude() {
+  if (!diaryDoc || !diaryDay) return;
+  hideDiaryTextInput(true);
+  clearTimeout(diarySaveTimer);
+  if (diaryDirty) await saveDiary();
+  else if (diarySaving) await diarySaving;
+  if (diaryDirty) return alert('Die Seite ist noch nicht gespeichert. Bitte kurz warten.');
+
+  setDiarySaveState('Wird an Claude geschickt …');
+  const text = diaryPlainText();
+  const { error } = await sb
+    .from('diary_pages')
+    .update({ claude_text: text, claude_shared_at: new Date().toISOString() })
+    .eq('user_id', currentUser.id)
+    .eq('day', diaryDay);
+  if (error) {
+    console.error(error);
+    setDiarySaveState('Gespeichert ✓');
+    return alert(
+      isMissingDiaryClaudeColumns(error)
+        ? 'Für „An Claude“ fehlt noch die Migration 20261209_diary_claude.sql.'
+        : `Konnte nicht an Claude schicken: ${error.message}`,
+    );
+  }
+
+  renderDiaryCanvas(true);
+  const blob = await diaryCanvasBlob(diaryCanvas());
+  renderDiaryCanvas();
+  const file = new File([blob], `Tagebuch ${diaryDay}.jpg`, { type: 'image/jpeg' });
+  setDiarySaveState('An Claude geschickt ✓');
+  try {
+    if (navigator.canShare?.({ files: [file] })) {
+      await navigator.share({ files: [file], title: `Tagebuch ${diaryDay}` });
+      return;
+    }
+  } catch (shareError) {
+    if (shareError?.name === 'AbortError') return; // Teilen-Menü einfach geschlossen
+    console.error(shareError);
+  }
+  /* Kein Teilen-Menü (z. B. am PC): Bild herunterladen. */
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = file.name;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 4000);
+}
+
 /* ---------- Ereignisse ---------- */
 
 (() => {
