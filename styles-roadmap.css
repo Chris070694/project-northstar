@@ -1,0 +1,309 @@
+/* Trader-Weg – Welt-Karte im Stil eines Jump-'n'-Run */
+.trader-way {
+  margin-bottom: 28px;
+}
+.way-head h2 {
+  margin: 2px 0 12px;
+}
+.way-map {
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 60% 18% at 15% 100%, #3fae4f 0 60%, transparent 61%),
+    radial-gradient(ellipse 55% 16% at 85% 100%, #359a45 0 60%, transparent 61%),
+    linear-gradient(180deg, #5c94fc 0%, #7fb2ff 55%, #a9d1ff 100%);
+  border: 3px solid #1b2a4a;
+  box-shadow:
+    inset 0 -26px 0 #c86b2a,
+    inset 0 -30px 0 #3fae4f;
+}
+.way-cloud {
+  position: absolute;
+  width: 90px;
+  height: 26px;
+  border-radius: 20px;
+  background: #fff;
+  opacity: 0.9;
+  animation: way-drift 26s linear infinite;
+}
+.way-cloud::before,
+.way-cloud::after {
+  content: '';
+  position: absolute;
+  background: #fff;
+  border-radius: 50%;
+}
+.way-cloud::before {
+  width: 38px;
+  height: 38px;
+  left: 14px;
+  top: -18px;
+}
+.way-cloud::after {
+  width: 30px;
+  height: 30px;
+  left: 44px;
+  top: -12px;
+}
+.way-cloud.c1 {
+  top: 40px;
+  left: 8%;
+}
+.way-cloud.c2 {
+  top: 300px;
+  left: 60%;
+  animation-duration: 34s;
+}
+.way-cloud.c3 {
+  top: 560px;
+  left: 30%;
+  animation-duration: 30s;
+}
+@keyframes way-drift {
+  from {
+    transform: translateX(-30px);
+  }
+  50% {
+    transform: translateX(30px);
+  }
+  to {
+    transform: translateX(-30px);
+  }
+}
+.way-path {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.way-road,
+.way-road-done {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: round;
+}
+.way-road {
+  stroke: #e7c27d;
+  stroke-width: 16;
+}
+.way-road-done {
+  stroke: #ffd447;
+  stroke-width: 6;
+  stroke-dasharray: 2 12;
+}
+.way-node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #10203d;
+  cursor: pointer;
+  font: inherit;
+}
+.way-bubble {
+  display: grid;
+  place-items: center;
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  font-size: 32px;
+  background: #fff;
+  border: 4px solid #1b2a4a;
+  box-shadow: 0 6px 0 #1b2a4a;
+  transition: transform 0.15s ease;
+}
+.way-node:hover .way-bubble,
+.way-node.open .way-bubble {
+  transform: translateY(-3px) scale(1.06);
+}
+.way-node.done .way-bubble {
+  background: #ffd447;
+}
+.way-node.current .way-bubble {
+  background: #ff5a4f;
+  animation: way-pulse 1.4s ease-in-out infinite;
+}
+.way-node.locked .way-bubble {
+  background: #b9c3d6;
+  filter: grayscale(1);
+}
+.way-node.open .way-bubble {
+  outline: 4px solid #fff;
+  outline-offset: 3px;
+}
+@keyframes way-pulse {
+  50% {
+    box-shadow:
+      0 6px 0 #1b2a4a,
+      0 0 0 10px rgba(255, 90, 79, 0.25);
+  }
+}
+.way-hero {
+  position: absolute;
+  top: -34px;
+  font-size: 30px;
+  animation: way-jump 0.9s ease-in-out infinite;
+}
+@keyframes way-jump {
+  50% {
+    transform: translateY(-10px);
+  }
+}
+.way-label {
+  display: grid;
+  padding: 3px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 2px solid #1b2a4a;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
+}
+.way-label b {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #c0392b;
+}
+.way-stars {
+  font-size: 11px;
+  font-weight: 900;
+  color: #fff;
+  text-shadow: 0 1px 0 #1b2a4a;
+}
+.way-detail {
+  margin-top: 14px;
+}
+.way-detail h3 {
+  margin: 0 0 4px;
+}
+.way-detail.locked {
+  opacity: 0.7;
+}
+.way-tasks {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.way-task {
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.03);
+}
+.way-task.done {
+  border-color: rgba(84, 239, 177, 0.45);
+  background: rgba(84, 239, 177, 0.08);
+}
+.way-task-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-weight: 700;
+}
+.way-task-head small {
+  color: var(--muted);
+  font-weight: 500;
+}
+.way-task input[type='checkbox'] {
+  width: 24px;
+  height: 24px;
+  accent-color: var(--green);
+}
+.way-counter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+.way-counter .btn {
+  min-height: 34px;
+  padding: 4px 12px;
+}
+.way-amount {
+  width: 120px;
+}
+.way-progress {
+  height: 6px;
+  margin-top: 10px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+.way-progress div {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #ffd447, #ff5a4f);
+  transition: width 0.3s ease;
+}
+.way-win {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  background: rgba(0, 0, 0, 0.35);
+  animation: way-fade 3.2s ease forwards;
+}
+.way-win div {
+  display: grid;
+  gap: 8px;
+  padding: 26px 34px;
+  border-radius: 22px;
+  background: #ffd447;
+  border: 4px solid #1b2a4a;
+  box-shadow: 0 10px 0 #1b2a4a;
+  color: #1b2a4a;
+  font-size: 28px;
+  font-weight: 900;
+  text-align: center;
+  animation: way-pop 0.5s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+.way-win small {
+  font-size: 14px;
+  font-weight: 700;
+}
+@keyframes way-pop {
+  from {
+    transform: scale(0.4);
+  }
+}
+@keyframes way-fade {
+  85% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@media (max-width: 760px) {
+  .way-bubble {
+    width: 54px;
+    height: 54px;
+    font-size: 26px;
+  }
+  .way-label {
+    font-size: 11px;
+  }
+  .way-task-head {
+    flex-wrap: wrap;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .way-cloud,
+  .way-hero,
+  .way-node.current .way-bubble {
+    animation: none;
+  }
+}

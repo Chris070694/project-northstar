@@ -1,4 +1,4 @@
-const CACHE = 'cprb-tagebuch-v3';
+const CACHE = 'cprb-trader-weg-v1';
 const APP_SHELL = [
   './',
   './index.html',
@@ -10,6 +10,7 @@ const APP_SHELL = [
   './styles-boost.css?v=1',
   './styles-vorwald.css?v=2',
   './styles-diary.css?v=1',
+  './styles-roadmap.css?v=1',
   './app.js',
   './config.js',
   './manifest.webmanifest?v=2',
@@ -27,6 +28,7 @@ const APP_SHELL = [
   './modules/motion.js?v=1',
   './modules/focus.js?v=4',
   './modules/goals.js',
+  './modules/roadmap.js?v=1',
   './modules/fitness.js?v=4',
   './modules/fitness-progress.js?v=1',
   './modules/worktime.js?v=1',
@@ -34,7 +36,7 @@ const APP_SHELL = [
   './modules/gymbag.js?v=1',
   './modules/habits.js?v=1',
   './modules/notes.js?v=2',
-  './modules/diary.js?v=3',
+  './modules/diary.js?v=4',
   './modules/academy.js',
   './modules/orderflow-data.js?v=1',
   './modules/orderflow.js?v=1',
@@ -53,7 +55,7 @@ const APP_SHELL = [
   './modules/calendar.js?v=2',
   './modules/weekly.js?v=3',
   './modules/reminders.js?v=2',
-  './modules/backup.js?v=9',
+  './modules/backup.js?v=10',
   './modules/pwa.js?v=3',
 ];
 

@@ -18,6 +18,7 @@ async function loadAll() {
       loadTrades(),
       loadFunded(),
       loadGoals(),
+      loadRoadmap(),
       loadFitness(),
       loadNotes(),
       loadDiary(),
@@ -39,6 +40,7 @@ async function loadAll() {
     renderFunded();
     if (typeof renderTradingPsychology === 'function') renderTradingPsychology();
     await renderGoals();
+    renderRoadmap();
     renderFitness();
     renderGymBag();
     renderFitnessProgress();
