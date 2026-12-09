@@ -216,6 +216,7 @@ async function closeDiary() {
   diaryGesture = null;
   await loadDiary();
   renderDiary();
+  if (typeof renderRoadmap === 'function') renderRoadmap();
   if (typeof renderToday === 'function') renderToday();
 }
 

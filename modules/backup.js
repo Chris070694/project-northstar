@@ -24,6 +24,7 @@ const CPRB_BACKUP_TABLES = [
   { name: 'habit_entries' },
   { name: 'notes' },
   { name: 'diary_pages', conflict: 'user_id,day' },
+  { name: 'trader_roadmap', conflict: 'user_id' },
   { name: 'academy_notes' },
   { name: 'orderflow_progress', conflict: 'user_id' },
   { name: 'calendar_events' },
@@ -54,6 +55,7 @@ const CPRB_RESTORE_ORDER = [
   'habit_entries',
   'notes',
   'diary_pages',
+  'trader_roadmap',
   'academy_notes',
   'orderflow_progress',
   'calendar_events',
@@ -81,7 +83,7 @@ const CPRB_EXPORT_MODULES = {
     'weekly_reviews',
     'diary_pages',
   ],
-  goals: ['vision_goals'],
+  goals: ['vision_goals', 'trader_roadmap'],
 };
 
 function isMissingBackupTable(error) {
