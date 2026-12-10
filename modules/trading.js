@@ -45,15 +45,15 @@ function setTradeSession(value) {
    Regelbruch" ausruft. Darunter waere es Rauschen mit Ueberschrift. */
 const COCKPIT_MIN_TOP_BREAK = 5;
 
+/* Deine 5 Regeln (Regelwerk v2, Tom/Counter). Wenige, selbst gewaehlte Regeln
+   statt der alten ICT-Checkliste. Hart sperrt nur Regel 4 (2-Stop-Sperre in
+   openTrade), die anderen sind ein Spiegel. Gleicher Wortlaut wie HOME_GATE_RULES. */
 const TRADE_CHECKS = [
-  { key: 'scenario', label: 'Long- oder Short-Szenario vorab definiert' },
-  { key: 'liquidity', label: 'Ziel-Liquidität klar markiert' },
-  { key: 'sweep', label: 'Sweep oder sinnvolles SMT bestätigt' },
-  { key: 'structure', label: 'Displacement und MSS vorhanden' },
-  { key: 'entry_zone', label: 'Einstieg liegt an der geplanten Zone' },
-  { key: 'news', label: 'News und Session-Zeit geprüft' },
-  { key: 'invalidation', label: 'Invalidierung und Stop sind logisch' },
-  { key: 'emotion', label: 'Ruhig genug, den Verlust zu akzeptieren' },
+  { key: 'context', label: 'Kontext, Stop und Ziel stehen vor dem Einstieg' },
+  { key: 'my_setup', label: 'Nur mein Setup: Counter am Rand, im Trend nur Pullback' },
+  { key: 'stop_fixed', label: 'Stop wird nie verschoben' },
+  { key: 'stops_limit', label: 'Nach 2 Stops ist Schluss' },
+  { key: 'same_size', label: 'Gleiche Größe für jeden Trade' },
 ];
 
 function tradeDateKey(date = new Date()) {
@@ -288,8 +288,8 @@ function updateTradeCockpit() {
   if (gate) {
     gate.classList.toggle('allowed', allowed);
     gate.classList.toggle('blocked', !allowed);
-    $('#tradeGateTitle').textContent = allowed ? 'Trade erlaubt' : 'Trade noch nicht freigegeben';
-    let reason = 'Alle Regeln erfüllt. Jetzt nur noch sauber ausführen.';
+    $('#tradeGateTitle').textContent = allowed ? 'Alle 5 Regeln erfüllt' : 'Noch nicht freigegeben';
+    let reason = 'Deine Regeln stehen. Jetzt nur noch sauber ausführen.';
     if (blockedByDay)
       reason = dayState.stopLimitReached
         ? 'Heute ist Schluss. Das war dein Plan.'
@@ -297,7 +297,7 @@ function updateTradeCockpit() {
           ? 'Dein Tagesverlust-Limit ist erreicht.'
           : 'Dein maximales Trade-Limit für heute ist erreicht.';
     else if (stopTooWide) reason = 'Stop zu weit für dein Risiko – nicht handeln.';
-    else if (missing) reason = `Noch ${missing} Checklistenpunkt${missing === 1 ? '' : 'e'} offen.`;
+    else if (missing) reason = `Noch ${missing} Regel${missing === 1 ? '' : 'n'} offen.`;
     else if (!riskValid) reason = 'Entry, Stop und Risikodaten vollständig eingeben.';
     $('#tradeGateCopy').textContent = reason;
   }
@@ -344,7 +344,7 @@ async function openTrade(id = null) {
   $('#tradeModalTitle').textContent = id ? 'Trade bearbeiten' : 'Trade planen';
   resetTradePreview('Before');
   resetTradePreview('After');
-  applyTradeChecklist({});
+  applyTradeChecklist({ stops_limit: !getTodayTradingState().stopLimitReached });
   $('#tAccountBalance').value = tradingSettings.account_balance;
   $('#tRiskPercent').value = tradingSettings.default_risk_percent;
   $('#tContractValue').value = tradingSettings.contract_value;

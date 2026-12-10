@@ -1,4 +1,4 @@
-const CACHE = 'cprb-mnq-stops-v3';
+const CACHE = 'cprb-fuenf-regeln-v4';
 const APP_SHELL = [
   './',
   './index.html',
@@ -23,7 +23,7 @@ const APP_SHELL = [
   './modules/home.js?v=1',
   './modules/news.js?v=1',
   './modules/quotes.js?v=1',
-  './modules/trading.js?v=3',
+  './modules/trading.js?v=4',
   './modules/stats.js?v=2',
   './modules/funded.js?v=1',
   './modules/psychology.js?v=1',

@@ -183,11 +183,7 @@ assert.equal(a.altbestand, 3, 'Altbestand wird gezählt, nicht verschwiegen');
 assert.equal(a.offen, 1);
 assert.equal(a.aufbau, false);
 
-assert.deepEqual(
-  [a.emotion.gruppen[0].n, a.emotion.gruppen[0].wins],
-  [24, 14],
-  'Ruhig: 14 von 24',
-);
+assert.deepEqual([a.emotion.gruppen[0].n, a.emotion.gruppen[0].wins], [24, 14], 'Ruhig: 14 von 24');
 assert.deepEqual([a.emotion.gruppen[1].n, a.emotion.gruppen[1].wins], [26, 8], 'Unruhig: 8 von 26');
 assert.equal(a.emotion.vorgabeVerdacht, false, '24 von 50 sind kein Vorgabewert-Verdacht');
 assert.equal(
@@ -260,7 +256,9 @@ assert.doesNotMatch(htmlB, /–<|>–</, 'kein nacktes Zeichen als Wert');
 /* ---------------------------- 4. Datensatz C: Regelbrüche und Widersprüche */
 
 const sweep = LABELS[2];
-const news = LABELS[5];
+/* Seit dem 5-Regeln-Gate gibt es nur noch 5 Labels; der Test braucht nur zwei
+   verschiedene Regeln neben LABELS[0]. */
+const news = LABELS[4];
 seq = 0;
 const datenC = [
   ...viele(4, () =>
