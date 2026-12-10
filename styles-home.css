@@ -943,6 +943,998 @@ body.home-light .mobile-brand b {
   color: var(--home-text);
 }
 
+/* ---------- Unterer Teil: alle Karten als Bento-Kacheln ---------- */
+
+/* Eigene Farbe pro Bereich. Jede Karte bekommt einen weichen Verlauf in ihrer
+   Farbe, einen farbigen Eyebrow, große Zahlen und denselben Lichtschein wie die
+   Kacheln oben. Reihenfolge im DOM bleibt (Tests, Screenreader), das Raster
+   sortiert nur die Optik. */
+@property --sheen {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+
+.home-lower {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  font-family: var(--home-font);
+}
+.home-lower > * {
+  min-width: 0;
+}
+#newsCard {
+  --acc-a: #ff9f0a;
+  --acc-b: #ff453a;
+}
+#quoteCard {
+  --acc-a: #bf5af2;
+  --acc-b: #5e5ce6;
+}
+#workCard {
+  --acc-a: #30d158;
+  --acc-b: #64d2ff;
+}
+.today-tasks-card {
+  --acc-a: #0a84ff;
+  --acc-b: #5e5ce6;
+}
+#habitCard {
+  --acc-a: #ff9f0a;
+  --acc-b: #ff375f;
+}
+#hydrationCard {
+  --acc-a: #64d2ff;
+  --acc-b: #0a84ff;
+}
+#todayNextSection {
+  --acc-a: #ff453a;
+  --acc-b: #ff9f0a;
+}
+.today-momentum-card {
+  --acc-a: #64d2ff;
+  --acc-b: #30d158;
+}
+.today-stats-card {
+  --acc-a: #30d158;
+  --acc-b: #0a84ff;
+}
+.today-goals-card {
+  --acc-a: #bf5af2;
+  --acc-b: #ff375f;
+}
+#todayAnchor {
+  --acc-a: #ffd60a;
+  --acc-b: #ff9f0a;
+}
+#todayNow {
+  --acc-a: #64d2ff;
+  --acc-b: #5e5ce6;
+}
+#todayNow.accent-green {
+  --acc-a: #30d158;
+  --acc-b: #64d2ff;
+}
+#todayNow.accent-red {
+  --acc-a: #ff453a;
+  --acc-b: #ff9f0a;
+}
+#todayNow.accent-violet {
+  --acc-a: #bf5af2;
+  --acc-b: #5e5ce6;
+}
+body.home-light #newsCard {
+  --acc-a: #c93400;
+  --acc-b: #d70015;
+}
+body.home-light #workCard {
+  --acc-a: #248a3d;
+  --acc-b: #0071a4;
+}
+body.home-light .today-tasks-card {
+  --acc-a: #0066cc;
+  --acc-b: #5e5ce6;
+}
+body.home-light #habitCard {
+  --acc-a: #c93400;
+  --acc-b: #d30f45;
+}
+body.home-light #hydrationCard {
+  --acc-a: #0071a4;
+  --acc-b: #0066cc;
+}
+body.home-light #todayAnchor {
+  --acc-a: #b25000;
+  --acc-b: #c93400;
+}
+
+/* Die Kachel selbst: Glas + Farbverlauf + Lichtschein (--mx/--my aus home.js) */
+body.home-page #homeLower > .card,
+body.home-page #homeLower #hydrationCard,
+body.home-page #homeLower .today-overview-body > .card {
+  --mx: 50%;
+  --my: 0%;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  margin: 0;
+  padding: 22px;
+  border-radius: var(--home-radius);
+  border: 1px solid var(--home-line);
+  box-shadow: var(--home-shadow);
+  color: var(--home-text);
+  background:
+    radial-gradient(
+      380px circle at var(--mx) var(--my),
+      rgba(255, 255, 255, calc(var(--sheen) * 0.09)),
+      transparent 45%
+    ),
+    radial-gradient(
+      120% 85% at 100% 0%,
+      color-mix(in srgb, var(--acc-a, #2997ff) 24%, transparent),
+      transparent 62%
+    ),
+    radial-gradient(
+      90% 70% at 0% 100%,
+      color-mix(in srgb, var(--acc-b, #5e5ce6) 13%, transparent),
+      transparent 60%
+    ),
+    var(--home-tile);
+  transition:
+    transform 0.5s var(--home-ease),
+    box-shadow 0.5s var(--home-ease),
+    border-color 0.3s ease,
+    --sheen 0.4s ease;
+}
+body.home-light #homeLower > .card,
+body.home-light #homeLower #hydrationCard,
+body.home-light #homeLower .today-overview-body > .card {
+  background:
+    radial-gradient(
+      380px circle at var(--mx) var(--my),
+      rgba(255, 255, 255, calc(var(--sheen) * 0.9)),
+      transparent 45%
+    ),
+    radial-gradient(
+      120% 85% at 100% 0%,
+      color-mix(in srgb, var(--acc-a, #0066cc) 13%, transparent),
+      transparent 62%
+    ),
+    radial-gradient(
+      90% 70% at 0% 100%,
+      color-mix(in srgb, var(--acc-b, #5e5ce6) 7%, transparent),
+      transparent 60%
+    ),
+    var(--home-tile-solid);
+}
+/* Ringe-Kachel hat das Bento-Grundgerüst schon, nur der Abstand fehlt. */
+body.home-page #homeLower #hydrationSlot {
+  display: grid;
+}
+body.home-page #homeLower #hydrationSlot:empty {
+  display: none;
+}
+body.home-page #homeLower .hydration-card {
+  margin-top: 0;
+}
+body.home-page #homeLower #hydrationCard:after {
+  display: none;
+}
+@media (hover: hover) {
+  body.home-page #homeLower > .card:hover,
+  body.home-page #homeLower #hydrationCard:hover,
+  body.home-page #homeLower .today-overview-body > .card:hover {
+    --sheen: 1;
+    transform: translateY(-4px);
+    border-color: color-mix(in srgb, var(--acc-a, #fff) 34%, transparent);
+  }
+}
+body.home-page #homeLower .card .card:hover {
+  transform: none;
+}
+
+/* Farbiger Eyebrow statt Grau */
+body.home-page #homeLower .eyebrow,
+body.home-page #homeLower .today-card-head,
+body.home-page #homeLower .task-heading-link {
+  font-family: var(--home-font);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, var(--acc-a), var(--acc-b));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+body.home-page #homeLower .card h2 {
+  font-size: clamp(24px, 6.6vw, 30px);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  margin: 4px 0 0;
+}
+
+/* Status-Pillen (3 offen, 2/3 heute, 2/5 erledigt) als satte Farbpillen */
+body.home-page #homeLower .news-status,
+body.home-page #homeLower .habit-status,
+body.home-page #homeLower #homeTaskProgress {
+  font-family: var(--home-font);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 0;
+  color: #fff;
+  background: linear-gradient(135deg, var(--acc-a), var(--acc-b));
+  box-shadow: 0 8px 22px -10px var(--acc-a);
+  white-space: nowrap;
+}
+
+/* Zonen-Titel wie Apple-Abschnitte: groß und ruhig */
+body.home-page #homeLower > .today-zone,
+body.home-page #homeLower .today-zone-toggle {
+  grid-column: 1 / -1;
+  margin: 26px 2px 2px;
+  padding: 0;
+  font-size: clamp(28px, 8vw, 40px);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  text-transform: none;
+  color: var(--home-text);
+  border: 0;
+  background: none;
+}
+body.home-page #homeLower > .today-zone:after {
+  display: none;
+}
+
+/* ---- Wirtschaftskalender: Amber/Rot, Zeiten groß ---- */
+body.home-page #homeLower .news-head {
+  align-items: flex-start;
+}
+body.home-page #homeLower .news-next {
+  border-radius: 16px;
+  border: 0;
+  background: color-mix(in srgb, var(--acc-a) 14%, transparent);
+  color: var(--home-text);
+}
+body.home-page #homeLower .news-row {
+  border-radius: 16px;
+  padding: 10px 8px;
+}
+body.home-page #homeLower .news-time {
+  font-size: 17px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  color: var(--home-text);
+}
+body.home-page #homeLower .news-dot {
+  background: linear-gradient(135deg, var(--acc-a), var(--acc-b));
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--acc-b) 20%, transparent);
+}
+
+/* ---- Zitat: Violett, großes Anführungszeichen ---- */
+body.home-page #homeLower #quoteCard {
+  padding: 30px 24px 24px;
+  cursor: pointer;
+}
+body.home-page #homeLower #quoteCard:after {
+  display: none;
+}
+body.home-page #homeLower #quoteCard:before {
+  content: '“';
+  display: block;
+  position: absolute;
+  inset: auto;
+  top: -34px;
+  left: 14px;
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  z-index: -1;
+  font:
+    700 150px/1 Georgia,
+    'Times New Roman',
+    serif;
+  background: linear-gradient(135deg, var(--acc-a), var(--acc-b));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  opacity: 0.55;
+}
+body.home-page #homeLower .quote-text {
+  font-family: var(--home-font);
+  font-size: clamp(19px, 5.2vw, 23px);
+  font-style: normal;
+  font-weight: 600;
+  line-height: 1.32;
+  letter-spacing: -0.015em;
+  color: var(--home-text);
+  border: 0;
+  padding: 0;
+  margin: 18px 0 16px;
+}
+body.home-page #homeLower #quotePerson {
+  background: linear-gradient(90deg, var(--acc-a), var(--acc-b));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-size: 15px;
+}
+
+/* ---- Stempeluhr: Grün/Teal, riesige Uhr ---- */
+body.home-page #homeLower .work-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.home-work-ring {
+  position: relative;
+  width: 58px;
+  height: 58px;
+  flex: none;
+}
+.home-work-ring .home-ring {
+  width: 100%;
+  height: 100%;
+}
+.ring-work .home-ring-fill {
+  stroke: var(--acc-a, #30d158);
+}
+.home-work-ring .home-ring-num {
+  font-size: 14px;
+}
+body.home-page #homeLower .work-clockface strong {
+  font-size: clamp(52px, 15vw, 72px);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+  background: linear-gradient(135deg, var(--acc-a), var(--acc-b));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+body.home-page #homeLower .work-clockface.leer strong,
+body.home-page #homeLower .work-clockface.fertig strong {
+  background: none;
+  color: var(--home-text);
+}
+body.home-page #homeLower .work-clockface small {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 8px;
+}
+body.home-page #homeLower .work-clockface.laeuft small:before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--home-good);
+  flex: none;
+}
+.home-motion body.home-page #homeLower .work-clockface.laeuft small:before,
+html.home-motion #homeLower .work-clockface.laeuft small:before {
+  animation: home-pulse 2.4s ease-out infinite;
+}
+body.home-page #homeLower .work-main {
+  border-radius: 999px;
+  font-family: var(--home-font);
+  font-weight: 700;
+}
+body.home-page #homeLower .work-main.start,
+body.home-page #homeLower .work-main.weiter {
+  border: 0;
+  color: #04210f;
+  background: linear-gradient(135deg, var(--acc-a), var(--acc-b));
+}
+body.home-page #homeLower .work-second,
+body.home-page #homeLower .work-fix-btn,
+body.home-page #homeLower .work-row {
+  border-radius: 999px;
+  font-family: var(--home-font);
+}
+body.home-page #homeLower .work-balance {
+  border-radius: 18px;
+  border: 0;
+  background: color-mix(in srgb, var(--acc-a) 11%, transparent);
+}
+
+/* ---- Ringe-Kachel ---- */
+.home-rings-tile {
+  min-height: 0;
+  background:
+    radial-gradient(120% 90% at 0% 0%, rgba(255, 55, 95, 0.16), transparent 60%),
+    radial-gradient(120% 90% at 100% 100%, rgba(100, 210, 255, 0.14), transparent 60%),
+    var(--home-tile);
+}
+body.home-light .home-rings-tile {
+  background:
+    radial-gradient(120% 90% at 0% 0%, rgba(255, 55, 95, 0.09), transparent 60%),
+    radial-gradient(120% 90% at 100% 100%, rgba(10, 132, 255, 0.08), transparent 60%),
+    var(--home-tile-solid);
+}
+.rings-body {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 6px;
+}
+.rings-visual {
+  position: relative;
+  width: 132px;
+  height: 132px;
+  flex: none;
+}
+.home-rings {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+.rings-track,
+.rings-fill {
+  fill: none;
+  stroke-width: 11;
+}
+.rings-fill {
+  stroke-linecap: round;
+  stroke-dashoffset: var(--ring-off);
+  transition: stroke-dashoffset 1.4s var(--home-ease);
+}
+.rings-tasks {
+  --ring: #0a84ff;
+}
+.rings-habits {
+  --ring: #ff375f;
+}
+.rings-water {
+  --ring: #64d2ff;
+}
+body.home-light .rings-water {
+  --ring: #0a9fd8;
+}
+.rings-track {
+  stroke: color-mix(in srgb, var(--ring) 20%, transparent);
+}
+.rings-fill {
+  stroke: var(--ring);
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--ring) 55%, transparent));
+}
+/* Ringe laufen beim Hereingleiten von 0 auf ihren Wert */
+.home-motion #homeRings[data-reveal]:not(.is-in) .rings-fill {
+  stroke-dashoffset: 400;
+}
+.rings-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.rings-score {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  font-variant-numeric: tabular-nums;
+}
+.rings-score b {
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+.rings-score small {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--home-muted);
+}
+.rings-legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+.rings-item {
+  width: 100%;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas: 'dot label' 'dot num';
+  column-gap: 10px;
+  align-items: center;
+  padding: 4px 6px;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  color: var(--home-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+.rings-item:hover,
+.rings-item:focus-visible {
+  background: var(--home-soft);
+}
+.rings-item i {
+  grid-area: dot;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--ring);
+  box-shadow: 0 0 10px var(--ring);
+}
+.rings-item span {
+  grid-area: label;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--home-muted);
+}
+.rings-item b {
+  grid-area: num;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+  color: var(--ring);
+}
+.rings-item b small {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--home-muted);
+}
+.rings-chips {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+.rings-chip {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--home-soft);
+  color: var(--home-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    transform 0.3s var(--home-ease);
+}
+.rings-chip:hover {
+  transform: translateY(-2px);
+}
+.rings-chip span {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--home-muted);
+}
+.rings-chip b {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.chip-work b {
+  color: var(--home-good);
+}
+.chip-training b {
+  color: #ff9f0a;
+}
+.chip-events b {
+  color: #ff453a;
+}
+body.home-light .chip-training b {
+  color: #c93400;
+}
+body.home-light .chip-events b {
+  color: #d70015;
+}
+
+/* ---- Aufgaben: Blau ---- */
+body.home-page #homeLower .today-tasks-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+body.home-page #homeLower .task-heading-link {
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+body.home-page #homeLower .home-task {
+  border-radius: 18px;
+  border: 1px solid transparent;
+  background: var(--home-soft);
+}
+body.home-page #homeLower .home-task .task-check {
+  accent-color: var(--acc-a);
+}
+body.home-page #homeLower .home-task.priority {
+  border-color: color-mix(in srgb, var(--acc-a) 45%, transparent);
+}
+
+/* ---- Gewohnheiten: Orange/Pink ---- */
+body.home-page #homeLower .habit-item {
+  border-radius: 20px;
+  border: 1px solid transparent;
+  background: var(--home-soft);
+}
+body.home-page #homeLower .habit-item.done {
+  border-color: color-mix(in srgb, var(--acc-a) 40%, transparent);
+  background: color-mix(in srgb, var(--acc-a) 10%, transparent);
+}
+body.home-page #homeLower .habit-check {
+  border-radius: 16px;
+}
+body.home-page #homeLower .habit-item.done .habit-check {
+  border: 0;
+  background: linear-gradient(135deg, var(--acc-a), var(--acc-b));
+  color: #fff;
+  box-shadow: 0 8px 20px -10px var(--acc-b);
+}
+body.home-page #homeLower .habit-band i.on {
+  background: linear-gradient(180deg, var(--acc-a), var(--acc-b));
+}
+body.home-page #homeLower .habit-form input,
+body.home-page #homeLower .habit-form .btn {
+  border-radius: 999px;
+}
+
+/* ---- Trinken: Cyan, Wasserverlauf ---- */
+body.home-page #homeLower .hydration-value strong {
+  font-size: clamp(44px, 12vw, 58px);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  background: linear-gradient(135deg, var(--acc-a), var(--acc-b));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+body.home-page #homeLower .hydration-track {
+  height: 14px;
+  background: color-mix(in srgb, var(--acc-a) 16%, transparent);
+}
+body.home-page #homeLower .hydration-track span {
+  background: linear-gradient(90deg, var(--acc-a), var(--acc-b));
+  box-shadow: 0 0 16px color-mix(in srgb, var(--acc-a) 60%, transparent);
+}
+body.home-page #homeLower .hydration-actions .btn.primary {
+  border: 0;
+  color: #fff;
+  background: linear-gradient(135deg, var(--acc-a), var(--acc-b));
+}
+body.home-page #homeLower .hydration-goal-btn {
+  white-space: nowrap;
+}
+
+/* ---- Termine: rotes Kalenderblatt ---- */
+body.home-page #homeLower #todayNextSection {
+  padding-top: 20px;
+}
+body.home-page #homeLower #todayNextSection[data-day]:before {
+  content: attr(data-weekday);
+  position: absolute;
+  inset: auto;
+  top: 16px;
+  right: 18px;
+  left: auto;
+  width: 54px;
+  height: auto;
+  padding: 4px 0 24px;
+  border-radius: 14px;
+  text-align: center;
+  font: 700 10px/1.2 var(--home-font);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff;
+  background:
+    linear-gradient(#ff453a, #ff453a) top / 100% 20px no-repeat,
+    var(--home-tile-solid);
+  box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.55);
+}
+body.home-page #homeLower #todayNextSection[data-day]:after {
+  content: attr(data-day);
+  position: absolute;
+  inset: auto;
+  top: 37px;
+  right: 18px;
+  left: auto;
+  width: 54px;
+  height: auto;
+  text-align: center;
+  font: 700 22px/1 var(--home-font);
+  letter-spacing: -0.03em;
+  color: var(--home-text);
+  background: none;
+  opacity: 1;
+  pointer-events: none;
+}
+body.home-page #homeLower #todayNextSection .today-card-head {
+  margin-bottom: 18px;
+}
+body.home-page #homeLower .today-row {
+  border-radius: 16px;
+  border: 0;
+  background: var(--home-soft);
+  color: var(--home-text);
+}
+body.home-page #homeLower .today-row small {
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--acc-a);
+}
+body.home-page #homeLower .today-row-mark.cal {
+  border-color: var(--acc-a);
+}
+
+/* ---- Überblick: eigenes kleines Bento ---- */
+body.home-page #homeLower .today-overview {
+  grid-column: 1 / -1;
+  border: 0;
+  background: none;
+}
+body.home-page #homeLower .today-overview > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  cursor: pointer;
+}
+body.home-page #homeLower .today-overview > summary:after {
+  display: none;
+}
+body.home-page #homeLower .today-overview > summary i {
+  font-style: normal;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 15px;
+  background: var(--home-soft);
+  color: var(--home-text);
+  transition: transform 0.4s var(--home-ease);
+}
+body.home-page #homeLower .today-overview[open] > summary i {
+  transform: rotate(180deg);
+}
+body.home-page #homeLower .today-overview-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  margin-top: 12px;
+}
+body.home-page #homeLower .today-overview-body > .card {
+  margin: 0;
+}
+body.home-page #homeLower .today-stats-card .grid.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+body.home-page #homeLower .today-stats-card .stat {
+  padding: 14px;
+}
+body.home-page #homeLower .today-stats-card .stat .label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--home-muted);
+}
+body.home-page #homeLower .today-stats-card .stat .value {
+  margin-top: 6px;
+  font-size: clamp(26px, 7.4vw, 34px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+body.home-page #homeLower #pnl {
+  color: var(--home-good);
+}
+body.home-page #homeLower #winrate {
+  color: #0a84ff;
+}
+body.home-page #homeLower #profitFactor {
+  color: #bf5af2;
+}
+body.home-page #homeLower #tradeCount {
+  color: #ff9f0a;
+}
+body.home-light #homeLower #winrate {
+  color: #0066cc;
+}
+body.home-light #homeLower #profitFactor {
+  color: #8944ab;
+}
+body.home-light #homeLower #tradeCount {
+  color: #c93400;
+}
+body.home-page #homeLower .vision-card {
+  min-height: 170px;
+  --acc-a: #ff375f;
+  --acc-b: #ff9f0a;
+}
+body.home-page #homeLower .vision-card h2 {
+  font-size: clamp(28px, 8vw, 38px);
+}
+body.home-page #homeLower .today-goals-card .grid.thirds {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  margin-top: 12px;
+}
+
+/* ---- Priorität: Anker in Gold, Jetzt in seiner Farbe ---- */
+body.home-page #homeLower .today-anchor .pill,
+body.home-page #homeLower .today-now-eyebrow {
+  border: 0;
+  background: linear-gradient(90deg, var(--acc-a), var(--acc-b));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+body.home-page #homeLower .today-anchor-title,
+body.home-page #homeLower .today-now-title {
+  font-size: clamp(22px, 6vw, 28px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  margin: 8px 0 6px;
+}
+body.home-page #homeLower .today-anchor-flag {
+  display: inline-flex;
+  padding: 5px 11px;
+  border-radius: 999px;
+  color: #1d1d1f;
+  background: linear-gradient(135deg, var(--acc-a), var(--acc-b));
+  font-weight: 700;
+}
+body.home-page #homeLower .btn.today-now-action {
+  border-radius: 999px;
+  border: 0;
+  color: #fff;
+  background: linear-gradient(135deg, var(--acc-a), var(--acc-b));
+  font-weight: 700;
+}
+
+/* Hell: Eingaben in Karten flach, Mini-Knöpfe sichtbar, Nordstern bleibt dunkel */
+body.home-light #homeLower .habit-title {
+  background: transparent;
+  border-color: transparent;
+}
+body.home-light #homeLower .mini-btn {
+  background: rgba(0, 0, 0, 0.05);
+  border-color: transparent;
+  color: #3a3a3c;
+}
+body.home-light #homeLower .mini-btn.danger-text {
+  color: #d70015;
+}
+body.home-light #homeLower .work-row {
+  background: rgba(0, 0, 0, 0.045);
+  border-color: transparent;
+}
+body.home-light #homeLower .work-row-time {
+  color: var(--acc-a);
+}
+body.home-light #homeLower .work-row-label {
+  color: #3a3a3c;
+}
+body.home-page #homeLower .work-main.pause {
+  border: 0;
+  color: #2b1d00;
+  background: linear-gradient(135deg, #ffd60a, #ff9f0a);
+}
+body.home-light #homeLower .vision-card {
+  color: #f5f5f7;
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(255, 55, 95, 0.35), transparent 60%),
+    radial-gradient(90% 80% at 0% 100%, rgba(255, 159, 10, 0.22), transparent 60%), #1d1d1f;
+}
+body.home-light #homeLower .vision-card h2,
+body.home-light #homeLower .vision-card .sub {
+  color: #f5f5f7;
+}
+body.home-light #homeLower .today-streak-bar i:not(.on) {
+  background: rgba(0, 0, 0, 0.07);
+}
+
+body.home-light #homeLower .today-overview > summary {
+  color: var(--home-text);
+}
+body.home-light #homeLower .work-second,
+body.home-light #homeLower .work-fix-btn {
+  background: rgba(0, 0, 0, 0.05);
+  border-color: transparent;
+  color: var(--home-text);
+}
+body.home-light #todayNow,
+body.home-light .today-momentum-card {
+  --acc-a: #0071a4;
+  --acc-b: #5e5ce6;
+}
+body.home-light #todayNow.accent-green {
+  --acc-a: #248a3d;
+  --acc-b: #0071a4;
+}
+body.home-light #todayNow.accent-red {
+  --acc-a: #d70015;
+  --acc-b: #c93400;
+}
+body.home-light #todayNow.accent-violet {
+  --acc-a: #8944ab;
+  --acc-b: #5e5ce6;
+}
+
+/* Desktop: 4 Spalten wie oben, Paare nebeneinander */
+@media (min-width: 900px) {
+  .home-lower {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .home-lower > * {
+    grid-column: span 2;
+  }
+  .home-lower > #workCard,
+  .home-lower > #todayNextSection,
+  .home-lower > .today-zone,
+  .home-lower > .today-overview {
+    grid-column: 1 / -1;
+  }
+  body.home-page #homeLower .today-overview-body {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  body.home-page #homeLower .today-goals-card .grid.thirds {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.home-page #homeLower > .card,
+  body.home-page #homeLower #hydrationCard,
+  body.home-page #homeLower .today-overview-body > .card,
+  .rings-fill,
+  .rings-chip {
+    transition: none !important;
+    transform: none !important;
+  }
+  #homeLower .work-clockface small:before {
+    animation: none !important;
+  }
+}
+
 /* ---------- Scroll-Reveal ---------- */
 
 .home-motion [data-reveal] {

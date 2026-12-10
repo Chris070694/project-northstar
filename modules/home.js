@@ -7,8 +7,12 @@
      denen USA und Europa die Uhren an verschiedenen Tagen umstellen.
    - Tom und Fabio haben je eine eigene Kachel, eigene Farbe, eigenen
      Fortschritt. Nichts wird vermischt.
-   - Light Mode gilt vorerst nur für die Startseite (body.home-light). Die
-     übrigen Seiten bleiben dunkel, bis sie eigene Tokens haben.
+   - Der untere Teil (Kalender, Zitat, Stempeluhr, Aufgaben, Gewohnheiten,
+     Trinken, Termine, Überblick, Priorität) steht im selben Raster
+     (#homeLower) und bekommt eine Ringe-Kachel. Die Module rendern weiter in
+     ihre eigenen Karten; home.js liest nur mit.
+   - Hell/Dunkel gilt auf allen Seiten: homeSyncTheme setzt body.home-light
+     (Startseite) und über design.js body.ds-light (alle Seiten).
    - Bewegung (Reveal, Hover-Glanz, Countdown-Puls) nur ohne
      prefers-reduced-motion. */
 
@@ -645,6 +649,7 @@ function renderHomeBento() {
   homeReveal();
   homeStartTimer();
   homeSyncTheme();
+  renderHomeLower();
 }
 
 /* Countdown leise nachführen: jede halbe Minute, nur wenn sichtbar. */
@@ -656,17 +661,21 @@ function homeStartTimer() {
   }, 30000);
 }
 
-function homeBindTiles(root) {
-  root.querySelectorAll('[role="button"]').forEach(tile => {
-    tile.addEventListener('keydown', event => {
-      if (event.key === 'Enter' || event.key === ' ') {
-        event.preventDefault();
-        tile.click();
-      }
+function homeBindTiles(root, selector = '.bento-tile', keys = true) {
+  if (keys)
+    root.querySelectorAll('[role="button"]').forEach(tile => {
+      tile.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          tile.click();
+        }
+      });
     });
-  });
   if (typeof motionReduced !== 'undefined' && motionReduced) return;
-  root.querySelectorAll('.bento-tile').forEach(tile => {
+  root.querySelectorAll(selector).forEach(tile => {
+    /* Karten unten bleiben stehen und werden mehrfach gebunden -- nur einmal. */
+    if (tile.dataset.sheen === '1') return;
+    tile.dataset.sheen = '1';
     tile.addEventListener('pointermove', event => {
       const box = tile.getBoundingClientRect();
       tile.style.setProperty('--mx', ((event.clientX - box.left) / box.width) * 100 + '%');
@@ -680,7 +689,7 @@ function homeReveal() {
   const reduced = typeof motionReduced !== 'undefined' ? motionReduced : false;
   const targets = [
     ...document.querySelectorAll('#homeBento [data-reveal]'),
-    ...document.querySelectorAll('#today > .card, #today > .today-overview, #today > .today-zone'),
+    ...document.querySelectorAll('#homeLower > :not(.hide)'),
   ];
   if (reduced || typeof IntersectionObserver !== 'function') {
     targets.forEach(node => node.classList.add('is-in'));
@@ -706,6 +715,215 @@ function homeReveal() {
   });
 }
 
+/* ---------------- Unterer Teil: alte Karten als Bento ---------------- */
+
+/* Der untere Teil von "Heute" bleibt in seiner Reihenfolge im DOM (die Module
+   rendern weiter in ihre eigenen Karten), das Raster in styles-home.css ordnet
+   nur die Optik. home.js legt drei Dinge drüber:
+   - die Ringe-Kachel (Aufgaben, Gewohnheiten, Wasser wie bei der Watch),
+   - einen Ring für die Stempeluhr (Netto gegen Soll),
+   - das Datums-Badge an "Termine heute".
+   Es wird nichts gespeichert und keine Funktion der Karten ersetzt. */
+
+function homeLowerStats() {
+  const tasks = typeof dailyTasks !== 'undefined' && Array.isArray(dailyTasks) ? dailyTasks : [];
+  const habitList = typeof habits !== 'undefined' && Array.isArray(habits) ? habits : [];
+  const habitDone =
+    typeof isHabitDoneOn === 'function'
+      ? habitList.filter(habit => isHabitDoneOn(habit.id)).length
+      : 0;
+  const waterGoal =
+    typeof hydrationGoalMl !== 'undefined' && Number(hydrationGoalMl) > 0
+      ? Number(hydrationGoalMl)
+      : 0;
+  const waterMl = typeof hydrationAmountMl !== 'undefined' ? Number(hydrationAmountMl) || 0 : 0;
+  let workNet = 0;
+  let workTarget = 0;
+  let workMode = 'aus';
+  if (typeof workReady !== 'undefined' && workReady && typeof workStamps === 'function') {
+    const stamps = workStamps();
+    workNet = workNetSeconds(stamps, Date.now());
+    workTarget = workTargetFor(workDayKey()).soll;
+    workMode = typeof workState === 'function' ? workState(stamps) : 'aus';
+  }
+  const training = typeof todayTrainingSession === 'function' ? todayTrainingSession() : null;
+  const events = typeof todayEvents === 'function' ? todayEvents() : [];
+  return {
+    tasks: { done: tasks.filter(task => task.is_completed).length, total: tasks.length },
+    habits: { done: habitDone, total: habitList.length },
+    water: { done: waterMl, total: waterGoal },
+    work: { net: workNet, target: workTarget, state: workMode },
+    training,
+    events: events.length,
+  };
+}
+
+/* Anteil 0..1, sicher gegen 0/0. */
+function homeShare(part) {
+  return part && part.total ? Math.max(0, Math.min(1, part.done / part.total)) : 0;
+}
+
+/* Wie viel vom Tag geschafft ist: Mittel der Ringe, die etwas zu tun haben. */
+function homeDayScore(stats) {
+  const parts = [stats.tasks, stats.habits, stats.water].filter(part => part.total > 0);
+  if (!parts.length) return 0;
+  return Math.round((parts.reduce((sum, part) => sum + homeShare(part), 0) / parts.length) * 100);
+}
+
+function homeRingsSvg(stats) {
+  const rings = [
+    ['tasks', 52, homeShare(stats.tasks)],
+    ['habits', 39, homeShare(stats.habits)],
+    ['water', 26, homeShare(stats.water)],
+  ];
+  return (
+    '<svg class="home-rings" viewBox="0 0 120 120" aria-hidden="true">' +
+    rings
+      .map(([key, r, share]) => {
+        const c = 2 * Math.PI * r;
+        return (
+          '<circle class="rings-track rings-' +
+          key +
+          '" cx="60" cy="60" r="' +
+          r +
+          '"/>' +
+          '<circle class="rings-fill rings-' +
+          key +
+          '" cx="60" cy="60" r="' +
+          r +
+          '" style="stroke-dasharray:' +
+          c.toFixed(1) +
+          ';--ring-off:' +
+          (c * (1 - share)).toFixed(1) +
+          '"/>'
+        );
+      })
+      .join('') +
+    '</svg>'
+  );
+}
+
+function homeLiters(ml) {
+  return (Math.round((Number(ml) || 0) / 50) / 20).toFixed(2).replace('.', ',');
+}
+
+function homeHours(seconds) {
+  const min = Math.max(0, Math.round((Number(seconds) || 0) / 60));
+  return Math.floor(min / 60) + ':' + String(min % 60).padStart(2, '0');
+}
+
+function homeRingsTile(stats) {
+  const score = homeDayScore(stats);
+  const legend = [
+    ['tasks', 'Aufgaben', stats.tasks.done, '/' + stats.tasks.total, '.today-tasks-card'],
+    ['habits', 'Gewohnheiten', stats.habits.done, '/' + stats.habits.total, '#habitCard'],
+    [
+      'water',
+      'Trinken',
+      homeLiters(stats.water.done),
+      '/' + homeLiters(stats.water.total) + ' L',
+      '#hydrationSlot',
+    ],
+  ];
+  const work = stats.work.state === 'aus' ? '–' : homeHours(stats.work.net) + ' h';
+  const training = stats.training
+    ? escapeHtml(stats.training.title || stats.training.name || 'erledigt') + ' ✓'
+    : 'offen';
+  return (
+    '<div class="rings-head"><div class="tile-eyebrow">Dein Tag in Ringen</div>' +
+    '<span class="rings-score" aria-label="' +
+    score +
+    ' Prozent vom Tag geschafft"><b>' +
+    score +
+    '</b><small>%</small></span></div>' +
+    '<div class="rings-body">' +
+    '<div class="rings-visual">' +
+    homeRingsSvg(stats) +
+    '</div>' +
+    '<ul class="rings-legend">' +
+    legend
+      .map(
+        ([key, label, done, rest, target]) =>
+          '<li><button type="button" class="rings-item rings-' +
+          key +
+          '" onclick="homeScrollTo(\'' +
+          target +
+          '\')"><i aria-hidden="true"></i><span>' +
+          label +
+          '</span><b>' +
+          escapeHtml(String(done)) +
+          '<small>' +
+          escapeHtml(rest) +
+          '</small></b></button></li>',
+      )
+      .join('') +
+    '</ul></div>' +
+    '<div class="rings-chips">' +
+    '<button type="button" class="rings-chip chip-work" onclick="homeScrollTo(\'#workCard\')"><span>Arbeitszeit</span><b>' +
+    escapeHtml(work) +
+    '</b></button>' +
+    '<button type="button" class="rings-chip chip-training" onclick="showPage(\'fitness\')"><span>Training</span><b>' +
+    training +
+    '</b></button>' +
+    '<button type="button" class="rings-chip chip-events" onclick="showPage(\'calendar\')"><span>Termine</span><b>' +
+    stats.events +
+    '</b></button>' +
+    '</div>'
+  );
+}
+
+function homeScrollTo(selector) {
+  const node = document.querySelector(selector);
+  if (!node) return;
+  const reduced = typeof motionReduced !== 'undefined' && motionReduced;
+  node.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+}
+
+/* Kleiner Ring an der Stempeluhr: Netto gegen das Soll des Tages. */
+function homeWorkRing(stats) {
+  const box = $('#homeWorkRing');
+  if (!box) return;
+  if (!stats.work.target || stats.work.state === 'aus') {
+    box.innerHTML = '';
+    box.classList.add('hide');
+    return;
+  }
+  box.classList.remove('hide');
+  box.innerHTML = homeRing(stats.work.net, stats.work.target, 'ring-work');
+  box.setAttribute(
+    'title',
+    homeHours(stats.work.net) + ' von ' + homeHours(stats.work.target) + ' h Soll',
+  );
+}
+
+function homeDateBadge() {
+  const box = $('#todayNextSection');
+  if (!box) return;
+  const now = new Date();
+  box.dataset.day = String(now.getDate());
+  box.dataset.weekday = new Intl.DateTimeFormat('de-DE', { weekday: 'short' })
+    .format(now)
+    .replace('.', '');
+}
+
+function renderHomeLower() {
+  const tile = $('#homeRings');
+  if (!tile) return;
+  /* Wird aus fremden Render-Funktionen gerufen: ein Fehler hier darf die
+     Aufgaben, Gewohnheiten oder die Stempeluhr nie mitreissen. */
+  try {
+    const stats = homeLowerStats();
+    tile.innerHTML = homeRingsTile(stats);
+    homeWorkRing(stats);
+    homeDateBadge();
+    const lower = $('#homeLower');
+    if (lower) homeBindTiles(lower, '.home-lower > .card, #homeRings, #hydrationCard', false);
+    homeReveal();
+  } catch (error) {
+    console.warn('home.js: Ringe konnten nicht gezeichnet werden.', error);
+  }
+}
+
 /* ---------------- Hell / Dunkel ---------------- */
 
 function homeThemeSetting() {
@@ -726,9 +944,12 @@ function homeResolvedTheme() {
 
 function homeSyncTheme(pageId = $('.page.active')?.id) {
   const onHome = pageId === 'today';
-  const light = onHome && homeResolvedTheme() === 'light';
+  /* Hell/Dunkel gilt jetzt auf allen Seiten (design.js + styles-ds.css).
+     home-light bleibt für die Startseiten-Regeln in styles-home.css. */
+  const light = homeResolvedTheme() === 'light';
   document.body.classList.toggle('home-page', onHome);
-  document.body.classList.toggle('home-light', light);
+  document.body.classList.toggle('home-light', onHome && light);
+  if (typeof dsSyncPage === 'function') dsSyncPage(pageId, light);
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.setAttribute('content', light ? '#f5f5f7' : '#080b12');
   const btn = $('#homeThemeBtn');

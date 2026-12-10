@@ -1,0 +1,689 @@
+/* Design-System für alle Seiten (design.js setzt die Klassen).
+   Eine Quelle für Farben, Kacheln, Knöpfe, Felder und Bewegung -- im selben
+   Look wie Hero und Bento auf "Heute". Dunkel ist Standard, Hell über
+   body.ds-light (Einstellung "northstar-theme": Auto / Hell / Dunkel).
+   Jede Seite hat ihre eigene Akzentfarbe (body[data-ds-page]).
+   Wird NACH allen anderen Stylesheets geladen. Bewegung nur ohne
+   prefers-reduced-motion. */
+
+@property --sheen {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+
+:root {
+  --ds-font: var(
+    --home-font,
+    -apple-system,
+    BlinkMacSystemFont,
+    'SF Pro Display',
+    'SF Pro Text',
+    'Helvetica Neue',
+    Inter,
+    'Segoe UI',
+    Roboto,
+    sans-serif
+  );
+  --ds-radius: 28px;
+  --ds-radius-sm: 18px;
+  --ds-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ds-tile: rgba(28, 28, 32, 0.72);
+  --ds-tile-solid: #141417;
+  --ds-soft: rgba(255, 255, 255, 0.06);
+  --ds-soft-2: rgba(255, 255, 255, 0.1);
+  --ds-field: rgba(255, 255, 255, 0.07);
+  --ds-line: rgba(255, 255, 255, 0.08);
+  --ds-text: #f5f5f7;
+  --ds-muted: #8e8e93;
+  --ds-shadow: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 30px 60px -30px rgba(0, 0, 0, 0.7);
+  --acc-a: #0a84ff;
+  --acc-b: #5e5ce6;
+}
+
+/* ---------- Akzent pro Bereich ---------- */
+body[data-ds-page='trading'] {
+  --acc-a: #30d158;
+  --acc-b: #64d2ff;
+}
+body[data-ds-page='goals'] {
+  --acc-a: #ff375f;
+  --acc-b: #ff9f0a;
+}
+body[data-ds-page='tasks'] {
+  --acc-a: #0a84ff;
+  --acc-b: #5e5ce6;
+}
+body[data-ds-page='weekly'] {
+  --acc-a: #5e5ce6;
+  --acc-b: #bf5af2;
+}
+body[data-ds-page='reminders'] {
+  --acc-a: #ff453a;
+  --acc-b: #ff9f0a;
+}
+body[data-ds-page='fitness'] {
+  --acc-a: #ff9f0a;
+  --acc-b: #ff375f;
+}
+body[data-ds-page='diary'] {
+  --acc-a: #bf5af2;
+  --acc-b: #ff375f;
+}
+body[data-ds-page='notes'] {
+  --acc-a: #ffd60a;
+  --acc-b: #ff9f0a;
+}
+body[data-ds-page='library'] {
+  --acc-a: #ac8e68;
+  --acc-b: #ff9f0a;
+}
+body[data-ds-page='academy'] {
+  --acc-a: #bf5af2;
+  --acc-b: #5e5ce6;
+}
+body[data-ds-page='basics'] {
+  --acc-a: #64d2ff;
+  --acc-b: #0a84ff;
+}
+body[data-ds-page='orderflow'] {
+  --acc-a: #2fd3c5;
+  --acc-b: #0a84ff;
+}
+body[data-ds-page='fabio'] {
+  --acc-a: #2fd3c5;
+  --acc-b: #3d7bff;
+}
+body[data-ds-page='footprint'] {
+  --acc-a: #30d158;
+  --acc-b: #2fd3c5;
+}
+body[data-ds-page='intentios'] {
+  --acc-a: #5e5ce6;
+  --acc-b: #ff375f;
+}
+body[data-ds-page='vorwald'] {
+  --acc-a: #ff7a59;
+  --acc-b: #ffb340;
+}
+body[data-ds-page='calendar'] {
+  --acc-a: #ff453a;
+  --acc-b: #ff375f;
+}
+body[data-ds-page='account'] {
+  --acc-a: #8e8e93;
+  --acc-b: #0a84ff;
+}
+
+/* ---------- Hell: Tokens des alten Systems mit umstellen ---------- */
+body.ds-light {
+  --bg: #f5f5f7;
+  --bg2: #f5f5f7;
+  --panel: #fff;
+  --panel-solid: #fff;
+  --panel2: #f2f2f5;
+  --line: rgba(0, 0, 0, 0.08);
+  --line-strong: rgba(0, 0, 0, 0.16);
+  --text: #1d1d1f;
+  --muted: #6e6e73;
+  --cyan: #0071a4;
+  --green: #248a3d;
+  --violet: #8944ab;
+  --pink: #d30f45;
+  --red: #d70015;
+  --yellow: #b25000;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 24px 48px -28px rgba(0, 0, 0, 0.22);
+  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.04), 0 16px 32px -24px rgba(0, 0, 0, 0.2);
+  --ds-tile: rgba(255, 255, 255, 0.86);
+  --ds-tile-solid: #fff;
+  --ds-soft: rgba(0, 0, 0, 0.045);
+  --ds-soft-2: rgba(0, 0, 0, 0.07);
+  --ds-field: #f2f2f5;
+  --ds-line: rgba(0, 0, 0, 0.07);
+  --ds-text: #1d1d1f;
+  --ds-muted: #6e6e73;
+  --ds-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 24px 48px -28px rgba(0, 0, 0, 0.22);
+  color-scheme: light;
+}
+/* Im Hellen die Akzente eine Stufe dunkler, damit Text auf Weiss lesbar bleibt */
+body.ds-light {
+  --acc-ink: color-mix(in srgb, var(--acc-a) 72%, #000);
+}
+body.ds {
+  --acc-ink: var(--acc-a);
+}
+
+/* ---------- Grund: tiefes Schwarz / helles Grau, sanfter Farbschein ---------- */
+body.ds:not(.home-page) {
+  font-family: var(--ds-font);
+  color: var(--ds-text);
+  background:
+    radial-gradient(
+      900px 520px at 92% -8%,
+      color-mix(in srgb, var(--acc-a) 17%, transparent),
+      transparent 60%
+    ),
+    radial-gradient(
+      700px 480px at -10% 16%,
+      color-mix(in srgb, var(--acc-b) 10%, transparent),
+      transparent 60%
+    ),
+    #000;
+  background-attachment: fixed;
+}
+body.ds-light:not(.home-page) {
+  background:
+    radial-gradient(
+      1100px 560px at 90% -10%,
+      color-mix(in srgb, var(--acc-a) 11%, transparent),
+      transparent 60%
+    ),
+    radial-gradient(
+      800px 480px at -10% 12%,
+      color-mix(in srgb, var(--acc-b) 7%, transparent),
+      transparent 60%
+    ),
+    #f5f5f7;
+  background-attachment: fixed;
+}
+body.ds:before {
+  display: none;
+}
+
+/* ---------- Schale: Kopf, Tab-Leiste, Seitenleiste ---------- */
+body.ds .mobile-header {
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid var(--ds-line);
+}
+body.ds-light .mobile-header,
+body.ds-light .mobile-nav,
+body.ds-light .sidebar,
+body.ds-light .mobile-sheet {
+  background: rgba(250, 250, 252, 0.8);
+  border-color: rgba(0, 0, 0, 0.06);
+  color: var(--ds-text);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+}
+body.ds-light .sidebar .nav,
+body.ds-light .mobile-nav-btn,
+body.ds-light .mobile-brand small,
+body.ds-light .brand small,
+body.ds-light .sheet-link,
+body.ds-light .mobile-sheet button {
+  color: #6e6e73;
+}
+body.ds-light .sidebar .nav.active,
+body.ds-light .mobile-nav-btn.active {
+  color: var(--ds-text);
+  background: rgba(0, 0, 0, 0.05);
+}
+body.ds-light .brand,
+body.ds-light .mobile-brand b {
+  color: var(--ds-text);
+}
+.ds-theme-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  margin-right: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--ds-line);
+  border-radius: 999px;
+  background: var(--ds-soft);
+  color: var(--ds-text);
+  font: 600 12px/1 var(--ds-font);
+  cursor: pointer;
+}
+.ds-theme-btn i {
+  font-style: normal;
+  font-size: 14px;
+}
+.sidebar .ds-theme-btn {
+  margin: 14px 0 0;
+  width: 100%;
+  justify-content: center;
+}
+
+/* Auf dem Handy nur das Symbol, damit Logo und "+ Trade" Platz behalten */
+@media (max-width: 899px) {
+  .mobile-header .ds-theme-btn {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    justify-content: center;
+    font-size: 0;
+    flex: none;
+  }
+  .mobile-header .ds-theme-btn i {
+    font-size: 16px;
+  }
+}
+
+/* Schrift auf dem Akzent: Weiss, auf hellen Akzenten (Gelb, Cyan) dunkel */
+body.ds {
+  --acc-on: #fff;
+}
+body[data-ds-page='notes'],
+body[data-ds-page='basics'],
+body[data-ds-page='footprint'],
+body[data-ds-page='trading'] {
+  --acc-on: #0b1a10;
+}
+
+/* ---------- Seitenkopf wie Apple ---------- */
+body.ds .page:not(#today) {
+  font-family: var(--ds-font);
+}
+body.ds .page:not(#today) > .top {
+  margin: 10px 2px 22px;
+}
+body.ds .page:not(#today) > .top h1 {
+  font-size: clamp(34px, 9.5vw, 52px);
+  line-height: 1.04;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: var(--ds-text);
+}
+body.ds .page:not(#today) > .top .sub {
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--ds-muted);
+  max-width: 640px;
+}
+body.ds .page:not(#today) .eyebrow,
+body.ds .page:not(#today) .section-kicker {
+  font-family: var(--ds-font);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  background: linear-gradient(90deg, var(--acc-ink), var(--acc-b));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- Kachel: jede Karte auf jeder Seite ---------- */
+body.ds .page:not(#today) .card {
+  --mx: 50%;
+  --my: 0%;
+  border-radius: var(--ds-radius);
+  border: 1px solid var(--ds-line);
+  box-shadow: var(--ds-shadow);
+  color: var(--ds-text);
+  background:
+    radial-gradient(
+      380px circle at var(--mx) var(--my),
+      rgba(255, 255, 255, calc(var(--sheen) * 0.08)),
+      transparent 45%
+    ),
+    radial-gradient(
+      120% 80% at 100% 0%,
+      color-mix(in srgb, var(--acc-a) 13%, transparent),
+      transparent 60%
+    ),
+    var(--ds-tile);
+  backdrop-filter: saturate(180%) blur(24px);
+  -webkit-backdrop-filter: saturate(180%) blur(24px);
+  transition:
+    transform 0.5s var(--ds-ease),
+    box-shadow 0.5s var(--ds-ease),
+    border-color 0.3s ease,
+    --sheen 0.4s ease;
+}
+body.ds-light .page:not(#today) .card {
+  background:
+    radial-gradient(
+      380px circle at var(--mx) var(--my),
+      rgba(255, 255, 255, calc(var(--sheen) * 0.9)),
+      transparent 45%
+    ),
+    radial-gradient(
+      120% 80% at 100% 0%,
+      color-mix(in srgb, var(--acc-a) 8%, transparent),
+      transparent 60%
+    ),
+    var(--ds-tile-solid);
+}
+body.ds .page:not(#today) .card:before {
+  display: none;
+}
+/* Karten in Karten flach, sonst doppelter Rahmen */
+body.ds .page:not(#today) .card .card {
+  background: var(--ds-soft);
+  border-color: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-radius: var(--ds-radius-sm);
+}
+@media (hover: hover) {
+  body.ds .page:not(#today) .card:hover {
+    --sheen: 1;
+    transform: translateY(-3px);
+    border-color: color-mix(in srgb, var(--acc-a) 30%, transparent);
+    box-shadow: var(--ds-shadow);
+  }
+  body.ds .page:not(#today) .card .card:hover {
+    transform: none;
+  }
+}
+body.ds .page:not(#today) .card h2,
+body.ds .page:not(#today) .card h3 {
+  font-family: var(--ds-font);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--ds-text);
+}
+body.ds .page:not(#today) .card h2 {
+  font-size: clamp(21px, 5.6vw, 26px);
+  line-height: 1.15;
+}
+body.ds .page:not(#today) .sub,
+body.ds .page:not(#today) small {
+  color: var(--ds-muted);
+}
+
+/* Große Zahlen in Kennzahl-Kacheln */
+body.ds .page:not(#today) .stat .value,
+body.ds .page:not(#today) .stats-tile strong {
+  font-family: var(--ds-font);
+  font-size: clamp(28px, 8vw, 38px);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+}
+body.ds .page:not(#today) .stat:after {
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--acc-a) 22%, transparent),
+    transparent 70%
+  );
+}
+body.ds .page:not(#today) .stat .label {
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+/* ---------- Knöpfe ---------- */
+body.ds .btn {
+  border-radius: 999px;
+  font-family: var(--ds-font);
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  border: 1px solid transparent;
+  background: var(--ds-soft-2);
+  color: var(--ds-text);
+  box-shadow: none;
+}
+body.ds .btn:hover {
+  background: color-mix(in srgb, var(--acc-a) 16%, var(--ds-soft-2));
+  border-color: transparent;
+}
+body.ds .btn.primary,
+body.ds .primary.btn {
+  color: var(--acc-on, #fff);
+  background: linear-gradient(135deg, var(--acc-a), var(--acc-b));
+  box-shadow: 0 10px 26px -12px var(--acc-a);
+}
+body.ds .btn.primary:hover {
+  filter: brightness(1.06);
+}
+body.ds .mobile-trade-btn {
+  border-radius: 999px;
+  font-family: var(--ds-font);
+  font-weight: 700;
+}
+body.ds .mini-btn {
+  border-radius: 12px;
+}
+body.ds .pill {
+  font-family: var(--ds-font);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 5px 10px;
+  color: var(--acc-ink);
+  background: color-mix(in srgb, var(--acc-a) 15%, transparent);
+}
+
+/* ---------- Felder ---------- */
+body.ds input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='color']),
+body.ds select,
+body.ds textarea {
+  border-radius: 14px;
+  border: 1px solid var(--ds-line);
+  background: var(--ds-field);
+  color: var(--ds-text);
+  font-family: var(--ds-font);
+}
+body.ds input:not([type='checkbox']):not([type='radio']):focus,
+body.ds select:focus,
+body.ds textarea:focus {
+  border-color: color-mix(in srgb, var(--acc-a) 60%, transparent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--acc-a) 16%, transparent);
+}
+body.ds input[type='checkbox'],
+body.ds input[type='radio'],
+body.ds input[type='range'] {
+  accent-color: var(--acc-a);
+}
+body.ds label {
+  font-family: var(--ds-font);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+body.ds-light ::placeholder {
+  color: #a1a1a6;
+}
+
+/* ---------- Tabellen, Fortschritt, Tabs ---------- */
+body.ds table th {
+  color: var(--ds-muted);
+  font-weight: 600;
+}
+body.ds table td,
+body.ds table th {
+  border-color: var(--ds-line);
+}
+body.ds-light table tr:hover td {
+  background: rgba(0, 0, 0, 0.025);
+}
+
+/* ---------- Modale Fenster und Blätter ---------- */
+body.ds .modal-card,
+body.ds .modal .card,
+body.ds .sheet-card {
+  border-radius: var(--ds-radius);
+}
+body.ds-light .modal,
+body.ds-light .modal-backdrop {
+  background: rgba(0, 0, 0, 0.28);
+}
+body.ds-light .modal .card,
+body.ds-light .modal-card {
+  background: #fff;
+  color: var(--ds-text);
+}
+
+/* ================= Seiten-Feinschliff (Patch 03) =================
+   Was die allgemeinen Regeln oben nicht erreichen: Flächen mit fest
+   eingebautem Dunkelblau, eigene Häkchen und Schalter, Ringe. Pro Seite
+   gruppiert, damit man sie einzeln findet. */
+
+/* ---- Überall: Häkchen, Schalter, Balken ---- */
+body.ds .task-check:checked,
+body.ds .trade-rule-toggle input:checked {
+  background: linear-gradient(135deg, var(--acc-a), var(--acc-b));
+}
+body.ds-light .task-check:not(:checked),
+body.ds-light .trade-rule-toggle input:not(:checked),
+body.ds-light input[type='checkbox']:not(:checked) {
+  background: #fff;
+  border-color: rgba(0, 0, 0, 0.22);
+}
+body.ds-light .reminder-switch input:not(:checked) + span {
+  background: #e5e5ea;
+  border-color: transparent;
+}
+body.ds-light .progress,
+body.ds-light .task-progress-track,
+body.ds-light .trade-checklist-progress,
+body.ds-light .backup-progress > div,
+body.ds-light .fitness-progress {
+  background: rgba(0, 0, 0, 0.08);
+}
+body.ds .progress div {
+  background: linear-gradient(90deg, var(--acc-a), var(--acc-b));
+}
+
+body.ds input[type='range'] {
+  background: transparent;
+  border: 0;
+}
+body.ds-light .fitness-reminder-day,
+body.ds-light .reminder-day input {
+  background: #fff;
+}
+
+/* ---- Trading ---- */
+body.ds-light .trade-rule-toggle,
+body.ds-light .trade-risk-output > div,
+body.ds-light .trade-checklist-grid label > span,
+body.ds-light .trade-chart {
+  background: var(--ds-soft);
+  border-color: transparent;
+  color: var(--ds-text);
+}
+body.ds .page#trading .stat .value {
+  background: linear-gradient(135deg, var(--ds-text) 30%, var(--acc-ink));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---- Weekly Review: Ring in der Seitenfarbe ---- */
+body.ds .weekly-score-ring {
+  background: conic-gradient(
+    var(--acc-a) calc(var(--weekly-score) * 1%),
+    color-mix(in srgb, var(--acc-a) 16%, transparent) 0
+  );
+}
+body.ds .weekly-score-ring > div {
+  background: var(--ds-tile-solid);
+  box-shadow: none;
+}
+body.ds .weekly-score-ring strong {
+  font-size: 28px;
+  letter-spacing: -0.04em;
+}
+
+/* ---- Fitness ---- */
+body.ds-light .workout-set-row,
+body.ds-light .active-workout {
+  background: var(--ds-soft);
+  border-color: transparent;
+}
+
+/* ---- Notizen / Module ---- */
+body.ds-light .module-card,
+body.ds-light .pencil-toolbar {
+  background: #fff;
+  border-color: var(--ds-line);
+}
+
+/* ---- Bibliothek: Suche ohne Doppelrahmen ---- */
+body.ds .library-search {
+  border-radius: 14px;
+  border: 1px solid var(--ds-line);
+  background: var(--ds-field);
+}
+body.ds .library-search input:not([type='checkbox']) {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+body.ds-light .library-continue,
+body.ds-light .library-book-card {
+  background: #fff;
+  border-color: var(--ds-line);
+  color: var(--ds-text);
+}
+
+/* ---- Konto: Sicherungs-Auswahl ---- */
+body.ds .backup-choice {
+  border-radius: var(--ds-radius-sm);
+}
+body.ds-light .backup-choice {
+  background: var(--ds-soft);
+  border-color: transparent;
+  color: var(--ds-text);
+}
+body.ds-light .backup-choice.recommended {
+  background: color-mix(in srgb, var(--acc-b) 10%, #fff);
+  border-color: color-mix(in srgb, var(--acc-b) 30%, transparent);
+}
+
+/* ---- Kurse (Basics, Orderflow, Fabio, Footprint, Intentios, Vorwald):
+        Teile als Kacheln, erledigte Teile in der Kursfarbe ---- */
+body.ds .of-part.done {
+  border-color: color-mix(in srgb, var(--acc-a) 40%, transparent);
+}
+body.ds .of-hero .progress div,
+body.ds .bx-card .progress div {
+  background: linear-gradient(90deg, var(--acc-a), var(--acc-b));
+}
+
+/* ---- Startseite: Nordstern-Kachel bleibt auch im Hellen dunkel und lesbar ---- */
+body.home-light #homeLower .today-overview-body > .vision-card.card {
+  color: #f5f5f7;
+  background-color: #1d1d1f;
+  background-image:
+    radial-gradient(120% 90% at 100% 0%, rgba(255, 55, 95, 0.4), transparent 60%),
+    radial-gradient(90% 80% at 0% 100%, rgba(255, 159, 10, 0.25), transparent 60%);
+}
+body.home-light #homeLower .vision-card:after {
+  display: block;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.88), rgba(0, 0, 0, 0.15) 78%);
+}
+
+/* ---- Pausentimer (schwebt über allen Seiten) ---- */
+body.ds-light .rest-timer {
+  background: rgba(250, 250, 252, 0.92);
+  color: var(--ds-text);
+  border-color: var(--ds-line);
+}
+
+/* ---------- Bewegung: Karten gleiten herein (design.js) ---------- */
+.ds-motion .page:not(#today) [data-ds-reveal] {
+  opacity: 0;
+  transform: translateY(24px) scale(0.985);
+}
+.ds-motion .page:not(#today) [data-ds-reveal].is-in {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.7s var(--ds-ease) var(--reveal-delay, 0ms),
+    transform 0.8s var(--ds-ease) var(--reveal-delay, 0ms),
+    box-shadow 0.5s var(--ds-ease),
+    border-color 0.3s ease,
+    --sheen 0.4s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-motion .page:not(#today) [data-ds-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  body.ds .page:not(#today) .card,
+  body.ds .page:not(#today) .card:hover,
+  body.ds .btn,
+  body.ds .btn:hover {
+    transition: none;
+    transform: none;
+  }
+}

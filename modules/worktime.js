@@ -510,6 +510,8 @@ function workBalanceHtml(stempel, zustand, tag = workDayKey()) {
 }
 
 function renderWorkTime() {
+  /* Ringe auf "Heute" (home.js) lesen nur mit; die Daten stehen schon. */
+  if (typeof renderHomeLower === 'function') renderHomeLower();
   const karte = $('#workCard');
   if (!karte) {
     console.warn('worktime.js: #workCard fehlt — die Stempeluhr wird nicht angezeigt.');

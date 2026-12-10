@@ -243,6 +243,8 @@ function habitStreakText(serie) {
 }
 
 function renderHabits() {
+  /* Ringe auf "Heute" (home.js) lesen nur mit; die Daten stehen schon. */
+  if (typeof renderHomeLower === 'function') renderHomeLower();
   const karte = $('#habitCard');
   if (!karte) return;
   const setup = $('#habitSetupNotice');

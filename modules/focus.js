@@ -397,6 +397,8 @@ function dailyTaskMarkup(task) {
 }
 
 function renderDailyTasks() {
+  /* Ringe auf "Heute" (home.js) lesen nur mit; die Daten stehen schon. */
+  if (typeof renderHomeLower === 'function') renderHomeLower();
   const list = $('#dailyTaskList');
   const homeList = $('#homeTaskList');
   const completed = dailyTasks.filter(task => task.is_completed).length;

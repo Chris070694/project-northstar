@@ -521,13 +521,26 @@ vm.runInContext('var __gemeldet = [];', context);
 const meldungen = () => [...vm.runInContext('__gemeldet', context)];
 const leeren = () => vm.runInContext('__gemeldet = [];', context);
 
+/* Die Stempel stehen in UTC, die Eingabe im Dialog ist aber Ortszeit. Deshalb
+   die Eingaben aus den UTC-Zeiten ableiten -- sonst haengt das Ergebnis an der
+   Zeitzone des Rechners (in Wien lag 15:00 noch mitten im Arbeitstag). */
+const ortszeit = uhr => {
+  const d = new Date(`2026-09-01T${uhr}:00.000Z`);
+  return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+};
+const dialog = (von, bis) =>
+  vm.runInContext(
+    `prompt = frage => (/von/i.test(frage) ? '${ortszeit(von)}' : '${ortszeit(bis)}');`,
+    context,
+  );
+
 setzeEntries([stempel('work_start', '05:00'), stempel('work_end', '14:00')]);
-vm.runInContext("prompt = frage => (/von/i.test(frage) ? '04:00' : '04:30');", context);
+dialog('04:00', '04:30');
 leeren();
 wert('addWorkBreak("2026-09-01");');
 assert.match(meldungen().join(' '), /vor dem Arbeitsbeginn/, 'Pause vor dem Beginn wird abgelehnt');
 
-vm.runInContext("prompt = frage => (/von/i.test(frage) ? '15:00' : '15:30');", context);
+dialog('15:00', '15:30');
 leeren();
 wert('addWorkBreak("2026-09-01");');
 assert.match(meldungen().join(' '), /nach dem Feierabend/, 'Pause nach dem Feierabend wird abgelehnt');

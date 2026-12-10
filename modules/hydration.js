@@ -101,6 +101,8 @@ async function loadHydration() {
 }
 
 function renderHydration() {
+  /* Ringe auf "Heute" (home.js) lesen nur mit; die Daten stehen schon. */
+  if (typeof renderHomeLower === 'function') renderHomeLower();
   ensureHydrationStyles();
   ensureHydrationCard();
   const amount = document.getElementById('hydrationAmount');

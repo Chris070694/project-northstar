@@ -71,7 +71,7 @@ async function loadAll() {
 }
 async function boot() {
   try {
-    await loadOptionalModule('modules/hydration.js', 2);
+    await loadOptionalModule('modules/hydration.js', 3);
     sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
   } catch (err) {
     $('#authMsg').textContent = err.message || 'config.js konnte nicht geladen werden.';
