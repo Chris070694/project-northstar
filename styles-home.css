@@ -800,9 +800,82 @@ body.home-light .tile-session {
 
 /* ---------- Bestehende Karten unter dem Bento: Apple-Feinschliff ---------- */
 
-#today > .card,
-#today .today-overview .card {
+/* Alle alten Karten auf "Heute" bekommen denselben Look wie die Bento-Kacheln,
+   in Hell UND Dunkel. Sonst wirkt die Seite unter dem Bento wieder wie frueher. */
+body.home-page #today {
+  font-family: var(--home-font);
+}
+body.home-page #today .card {
   border-radius: var(--home-radius);
+  background: var(--home-tile);
+  border: 1px solid var(--home-line);
+  box-shadow: var(--home-shadow);
+  color: var(--home-text);
+  backdrop-filter: saturate(180%) blur(24px);
+  -webkit-backdrop-filter: saturate(180%) blur(24px);
+  padding: 22px;
+  margin-bottom: 14px;
+}
+body.home-page #today .card:hover {
+  border-color: var(--home-line);
+  transform: translateY(-2px);
+}
+/* Karten in Karten (z. B. Kennzahlen) flach halten, sonst doppelter Rahmen. */
+body.home-page #today .card .card {
+  background: var(--home-soft);
+  border: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-radius: 18px;
+  margin-bottom: 0;
+}
+body.home-page #today .card .card:hover {
+  transform: none;
+}
+body.home-page #today .card h2,
+body.home-page #today .card h3 {
+  font-family: var(--home-font);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--home-text);
+}
+body.home-page #today .eyebrow,
+body.home-page #today .today-zone {
+  font-family: var(--home-font);
+  color: var(--home-muted);
+  letter-spacing: 0.08em;
+  font-weight: 600;
+}
+body.home-page #today .today-zone {
+  font-size: 13px;
+  text-transform: none;
+  letter-spacing: -0.01em;
+  color: var(--home-text);
+  font-weight: 700;
+  margin: 34px 4px 12px;
+}
+body.home-page #today .sub,
+body.home-page #today small {
+  color: var(--home-muted);
+}
+body.home-page #today .btn {
+  border-radius: 999px;
+  font-family: var(--home-font);
+  font-weight: 600;
+}
+body.home-page #today .btn:not(.primary) {
+  background: var(--home-soft);
+  border-color: transparent;
+  color: var(--home-text);
+}
+body.home-page #today .today-overview summary {
+  border-radius: var(--home-radius);
+  background: var(--home-tile);
+  border: 1px solid var(--home-line);
+  color: var(--home-text);
+  font-family: var(--home-font);
+  font-weight: 600;
 }
 body.home-light #today .card {
   background: var(--home-tile-solid);

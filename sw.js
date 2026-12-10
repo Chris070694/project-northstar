@@ -1,4 +1,4 @@
-const CACHE = 'cprb-fuenf-regeln-v4';
+const CACHE = 'cprb-heute-einheitlich-v5';
 const APP_SHELL = [
   './',
   './index.html',
@@ -11,7 +11,7 @@ const APP_SHELL = [
   './styles-vorwald.css?v=2',
   './styles-diary.css?v=1',
   './styles-roadmap.css?v=1',
-  './styles-home.css?v=1',
+  './styles-home.css?v=2',
   './app.js',
   './config.js',
   './manifest.webmanifest?v=2',
