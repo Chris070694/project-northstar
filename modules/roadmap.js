@@ -149,9 +149,9 @@ function renderRoadmap() {
         style="left:${spots[index].x}%;top:${spots[index].y}px" onclick="openRoadmapWorld(${index})"
         aria-label="Welt ${index + 1}: ${escapeHtml(world.title)}">
         ${state === 'current' ? '<span class="way-hero">🏃‍♂️</span>' : ''}
-        <span class="way-bubble">${state === 'locked' ? '🔒' : world.icon}</span>
+        <span class="way-bubble">${state === 'locked' ? '🔒' : world.icon}${state === 'done' ? '<i class="way-check" aria-hidden="true">✓</i>' : ''}</span>
         <span class="way-label"><b>Welt ${index + 1}</b>${escapeHtml(world.title)}</span>
-        <span class="way-stars">${state === 'done' ? '⭐⭐⭐' : `${done}/${world.tasks.length}`}</span>
+        <span class="way-stars">${state === 'done' ? '★★★' : `${done}/${world.tasks.length}`}</span>
       </button>`;
   }).join('');
 
@@ -190,16 +190,30 @@ function renderRoadmap() {
     })
     .join('');
 
+  const overall = Math.round(
+    (Math.min(current, ROADMAP_WORLDS.length) / ROADMAP_WORLDS.length) * 100,
+  );
   host.innerHTML = `
     <div class="way-head">
       <div>
         <div class="eyebrow">Mein Trader-Weg</div>
         <h2>${allDone ? '🏰 Ziel erreicht – du bist Live-Trader!' : `Welt ${current + 1} von ${ROADMAP_WORLDS.length}: ${escapeHtml(ROADMAP_WORLDS[current].title)}`}</h2>
       </div>
+      <div class="way-overall" aria-label="${overall} Prozent geschafft">
+        <b>${overall}%</b><small>geschafft</small>
+      </div>
     </div>
     <div class="way-map" style="height:${height}px">
       <div class="way-cloud c1"></div><div class="way-cloud c2"></div><div class="way-cloud c3"></div>
+      <div class="way-stars-bg"></div>
       <svg class="way-path" viewBox="0 0 100 ${height}" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="wayDoneGradient" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffd60a" />
+            <stop offset="1" stop-color="#ff375f" />
+          </linearGradient>
+        </defs>
+        <path class="way-road-glow" d="${roadmapRoad(spots.slice(0, current + 1))}" />
         <path class="way-road" d="${roadmapRoad(spots)}" />
         <path class="way-road-done" d="${roadmapRoad(spots.slice(0, current + 1))}" />
       </svg>

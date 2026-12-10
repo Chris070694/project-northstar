@@ -1,183 +1,334 @@
-/* Trader-Weg – Welt-Karte im Stil eines Jump-'n'-Run */
+/* Trader-Weg – Welt-Karte im Look des Design-Systems:
+   Nachthimmel (Dunkel) bzw. Morgenhimmel (Hell), Glas-Schilder, leuchtende
+   Strecke für den geschafften Teil. Akzent kommt von der Goals-Seite
+   (--acc-a / --acc-b aus styles-ds.css). */
 .trader-way {
   margin-bottom: 28px;
 }
-.way-head h2 {
-  margin: 2px 0 12px;
+.way-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 14px;
 }
+.way-head h2 {
+  margin: 2px 0 0;
+  letter-spacing: -0.02em;
+}
+.way-overall {
+  display: grid;
+  justify-items: end;
+  flex: none;
+  line-height: 1;
+}
+.way-overall b {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  background: linear-gradient(135deg, var(--acc-a, #ff375f), var(--acc-b, #ff9f0a));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.way-overall small {
+  margin-top: 4px;
+  color: var(--ds-muted, var(--muted));
+  font-size: 12px;
+}
+
+/* ---------- Karte ---------- */
 .way-map {
   position: relative;
-  border-radius: 22px;
   overflow: hidden;
+  border: 1px solid var(--ds-line, rgba(255, 255, 255, 0.08));
+  border-radius: var(--ds-radius, 28px);
   background:
-    radial-gradient(ellipse 60% 18% at 15% 100%, #3fae4f 0 60%, transparent 61%),
-    radial-gradient(ellipse 55% 16% at 85% 100%, #359a45 0 60%, transparent 61%),
-    linear-gradient(180deg, #5c94fc 0%, #7fb2ff 55%, #a9d1ff 100%);
-  border: 3px solid #1b2a4a;
-  box-shadow:
-    inset 0 -26px 0 #c86b2a,
-    inset 0 -30px 0 #3fae4f;
+    radial-gradient(120% 50% at 50% 108%, rgba(48, 209, 88, 0.28), transparent 60%),
+    radial-gradient(80% 40% at 85% 0%, rgba(94, 92, 230, 0.45), transparent 70%),
+    radial-gradient(70% 35% at 10% 30%, rgba(255, 55, 95, 0.18), transparent 70%),
+    linear-gradient(180deg, #0b1026 0%, #131a3d 45%, #1a1f3f 100%);
+  box-shadow: var(
+    --ds-shadow,
+    0 1px 0 rgba(255, 255, 255, 0.05) inset,
+    0 30px 60px -30px rgba(0, 0, 0, 0.7)
+  );
+}
+body.ds-light .way-map {
+  border-color: rgba(0, 0, 0, 0.05);
+  background:
+    radial-gradient(120% 45% at 50% 110%, rgba(52, 199, 89, 0.3), transparent 60%),
+    radial-gradient(70% 40% at 88% 0%, rgba(255, 159, 10, 0.3), transparent 70%),
+    radial-gradient(70% 35% at 8% 25%, rgba(255, 55, 95, 0.14), transparent 70%),
+    linear-gradient(180deg, #dbe8ff 0%, #eef3ff 55%, #f6f8ff 100%);
+}
+/* Sterne – nur im Dunkeln */
+.way-stars-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 8%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 38% 14%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 68% 6%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 88% 22%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 22% 34%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 56% 41%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 8% 58%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 92% 63%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 46% 72%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 74% 86%, #fff 50%, transparent 51%);
+  opacity: 0.55;
+  animation: way-twinkle 6s ease-in-out infinite;
+}
+body.ds-light .way-stars-bg {
+  display: none;
+}
+@keyframes way-twinkle {
+  50% {
+    opacity: 0.25;
+  }
 }
 .way-cloud {
   position: absolute;
-  width: 90px;
-  height: 26px;
-  border-radius: 20px;
-  background: #fff;
-  opacity: 0.9;
-  animation: way-drift 26s linear infinite;
-}
-.way-cloud::before,
-.way-cloud::after {
-  content: '';
-  position: absolute;
-  background: #fff;
+  width: 140px;
+  height: 46px;
   border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  filter: blur(10px);
+  animation: way-drift 26s ease-in-out infinite;
+  pointer-events: none;
 }
-.way-cloud::before {
-  width: 38px;
-  height: 38px;
-  left: 14px;
-  top: -18px;
-}
-.way-cloud::after {
-  width: 30px;
-  height: 30px;
-  left: 44px;
-  top: -12px;
+body.ds-light .way-cloud {
+  background: rgba(255, 255, 255, 0.95);
+  filter: blur(6px);
 }
 .way-cloud.c1 {
-  top: 40px;
-  left: 8%;
+  top: 30px;
+  left: 4%;
 }
 .way-cloud.c2 {
-  top: 300px;
-  left: 60%;
+  top: 330px;
+  left: 56%;
   animation-duration: 34s;
 }
 .way-cloud.c3 {
-  top: 560px;
-  left: 30%;
+  top: 600px;
+  left: 18%;
   animation-duration: 30s;
 }
 @keyframes way-drift {
-  from {
-    transform: translateX(-30px);
-  }
   50% {
-    transform: translateX(30px);
-  }
-  to {
-    transform: translateX(-30px);
+    transform: translateX(40px);
   }
 }
+
+/* ---------- Strecke ---------- */
 .way-path {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+  overflow: visible;
 }
 .way-road,
-.way-road-done {
+.way-road-done,
+.way-road-glow {
   fill: none;
   vector-effect: non-scaling-stroke;
   stroke-linecap: round;
 }
 .way-road {
-  stroke: #e7c27d;
-  stroke-width: 16;
+  stroke: rgba(255, 255, 255, 0.14);
+  stroke-width: 4;
+  stroke-dasharray: 1 12;
+}
+body.ds-light .way-road {
+  stroke: rgba(60, 60, 90, 0.22);
+}
+.way-road-glow {
+  stroke: url(#wayDoneGradient);
+  stroke-width: 14;
+  opacity: 0.25;
+  filter: blur(6px);
 }
 .way-road-done {
-  stroke: #ffd447;
+  stroke: url(#wayDoneGradient);
   stroke-width: 6;
-  stroke-dasharray: 2 12;
+  stroke-dasharray: none;
 }
+
+/* ---------- Welten ---------- */
 .way-node {
   position: absolute;
   transform: translate(-50%, -50%);
   display: grid;
   justify-items: center;
-  gap: 4px;
+  gap: 6px;
   padding: 0;
   border: 0;
   background: none;
-  color: #10203d;
+  color: var(--ds-text, #f5f5f7);
   cursor: pointer;
   font: inherit;
+  -webkit-tap-highlight-color: transparent;
 }
 .way-bubble {
+  position: relative;
   display: grid;
   place-items: center;
-  width: 66px;
-  height: 66px;
-  border-radius: 50%;
-  font-size: 32px;
-  background: #fff;
-  border: 4px solid #1b2a4a;
-  box-shadow: 0 6px 0 #1b2a4a;
-  transition: transform 0.15s ease;
+  width: 64px;
+  height: 64px;
+  border-radius: 22px;
+  font-size: 30px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.25) inset,
+    0 14px 30px -14px rgba(0, 0, 0, 0.7);
+  transition: transform 0.35s var(--ds-ease, ease);
+}
+body.ds-light .way-bubble {
+  background: rgba(255, 255, 255, 0.75);
+  border-color: rgba(0, 0, 0, 0.05);
+  box-shadow:
+    0 1px 0 #fff inset,
+    0 14px 28px -16px rgba(30, 30, 80, 0.45);
 }
 .way-node:hover .way-bubble,
 .way-node.open .way-bubble {
   transform: translateY(-3px) scale(1.06);
 }
+.way-node:active .way-bubble {
+  transform: scale(0.94);
+}
 .way-node.done .way-bubble {
-  background: #ffd447;
+  background: linear-gradient(145deg, #ffd60a, #ff9f0a);
+  border-color: rgba(255, 255, 255, 0.4);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.5) inset,
+    0 14px 30px -12px rgba(255, 159, 10, 0.8);
 }
 .way-node.current .way-bubble {
-  background: #ff5a4f;
-  animation: way-pulse 1.4s ease-in-out infinite;
+  background: linear-gradient(145deg, var(--acc-a, #ff375f), var(--acc-b, #ff9f0a));
+  border-color: rgba(255, 255, 255, 0.45);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.45) inset,
+    0 16px 34px -12px var(--acc-a, #ff375f);
+  animation: way-pulse 2.2s ease-in-out infinite;
 }
 .way-node.locked .way-bubble {
-  background: #b9c3d6;
-  filter: grayscale(1);
+  font-size: 22px;
+  opacity: 0.75;
+}
+.way-node.locked .way-label,
+.way-node.locked .way-stars {
+  opacity: 0.6;
 }
 .way-node.open .way-bubble {
-  outline: 4px solid #fff;
-  outline-offset: 3px;
+  outline: 2px solid var(--ds-text, #fff);
+  outline-offset: 4px;
 }
 @keyframes way-pulse {
+  0%,
+  100% {
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.45) inset,
+      0 16px 34px -12px var(--acc-a, #ff375f),
+      0 0 0 0 color-mix(in srgb, var(--acc-a, #ff375f) 45%, transparent);
+  }
   50% {
     box-shadow:
-      0 6px 0 #1b2a4a,
-      0 0 0 10px rgba(255, 90, 79, 0.25);
+      0 1px 0 rgba(255, 255, 255, 0.45) inset,
+      0 16px 34px -12px var(--acc-a, #ff375f),
+      0 0 0 12px transparent;
   }
+}
+.way-check {
+  position: absolute;
+  right: -6px;
+  bottom: -6px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #30d158;
+  border: 2px solid #0b1026;
+  color: #fff;
+  font: normal 800 12px/1 var(--ds-font, sans-serif);
+}
+body.ds-light .way-check {
+  border-color: #fff;
 }
 .way-hero {
   position: absolute;
-  top: -34px;
-  font-size: 30px;
-  animation: way-jump 0.9s ease-in-out infinite;
+  top: -32px;
+  font-size: 26px;
+  filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.35));
+  animation: way-jump 1.1s var(--ds-ease, ease) infinite;
 }
 @keyframes way-jump {
   50% {
-    transform: translateY(-10px);
+    transform: translateY(-8px);
   }
 }
 .way-label {
   display: grid;
-  padding: 3px 10px;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.92);
-  border: 2px solid #1b2a4a;
-  font-size: 12px;
-  font-weight: 800;
+  padding: 5px 11px 6px;
+  border-radius: 12px;
+  background: rgba(20, 22, 40, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: var(--ds-text, #f5f5f7);
+  font-size: 12.5px;
+  font-weight: 650;
   line-height: 1.2;
   text-align: center;
   white-space: nowrap;
 }
+body.ds-light .way-label {
+  background: rgba(255, 255, 255, 0.8);
+  border-color: rgba(0, 0, 0, 0.05);
+  color: #1d1d1f;
+}
 .way-label b {
-  font-size: 10px;
-  letter-spacing: 0.08em;
+  color: var(--ds-muted, #8e8e93);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #c0392b;
+}
+.way-node.current .way-label b {
+  color: var(--acc-a, #ff375f);
 }
 .way-stars {
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--ds-muted, #8e8e93);
   font-size: 11px;
-  font-weight: 900;
-  color: #fff;
-  text-shadow: 0 1px 0 #1b2a4a;
+  font-weight: 700;
+  letter-spacing: 0.04em;
 }
+body.ds-light .way-stars {
+  background: rgba(0, 0, 0, 0.05);
+  color: #6e6e73;
+}
+.way-node.done .way-stars {
+  background: none;
+  color: #ffd60a;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+}
+body.ds-light .way-node.done .way-stars {
+  color: #e8a600;
+}
+
+/* ---------- Detail-Karte ---------- */
 .way-detail {
   margin-top: 14px;
 }
@@ -189,36 +340,41 @@
 }
 .way-tasks {
   list-style: none;
-  margin: 14px 0 0;
+  margin: 16px 0 0;
   padding: 0;
   display: grid;
   gap: 10px;
 }
 .way-task {
-  padding: 12px 14px;
-  border-radius: 14px;
-  border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.03);
+  padding: 14px 16px;
+  border-radius: var(--ds-radius-sm, 18px);
+  border: 1px solid var(--ds-line, var(--line));
+  background: var(--ds-soft, rgba(255, 255, 255, 0.03));
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease;
 }
 .way-task.done {
-  border-color: rgba(84, 239, 177, 0.45);
-  background: rgba(84, 239, 177, 0.08);
+  border-color: rgba(48, 209, 88, 0.35);
+  background: rgba(48, 209, 88, 0.1);
 }
 .way-task-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  font-weight: 700;
+  font-weight: 600;
 }
 .way-task-head small {
-  color: var(--muted);
+  color: var(--ds-muted, var(--muted));
   font-weight: 500;
 }
-.way-task input[type='checkbox'] {
+.way-task input[type='checkbox'],
+body.ds .way-task input[type='checkbox'] {
+  flex: none;
   width: 24px;
   height: 24px;
-  accent-color: var(--green);
+  accent-color: #30d158;
 }
 .way-counter {
   display: inline-flex;
@@ -227,25 +383,44 @@
   white-space: nowrap;
 }
 .way-counter .btn {
+  display: grid;
+  place-items: center;
+  width: 34px;
   min-height: 34px;
-  padding: 4px 12px;
+  height: 34px;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 18px;
+}
+.way-counter b {
+  min-width: 44px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.way-auto {
+  font-variant-numeric: tabular-nums;
 }
 .way-amount {
   width: 120px;
 }
 .way-progress {
   height: 6px;
-  margin-top: 10px;
+  margin-top: 12px;
   border-radius: 99px;
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--ds-soft-2, rgba(255, 255, 255, 0.08));
   overflow: hidden;
 }
 .way-progress div {
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, #ffd447, #ff5a4f);
-  transition: width 0.3s ease;
+  background: linear-gradient(90deg, var(--acc-b, #ff9f0a), var(--acc-a, #ff375f));
+  transition: width 0.6s var(--ds-ease, ease);
 }
+.way-task.done .way-progress div {
+  background: #30d158;
+}
+
+/* ---------- Welt geschafft ---------- */
 .way-win {
   position: fixed;
   inset: 0;
@@ -254,29 +429,33 @@
   place-items: center;
   pointer-events: none;
   background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   animation: way-fade 3.2s ease forwards;
 }
 .way-win div {
   display: grid;
   gap: 8px;
-  padding: 26px 34px;
-  border-radius: 22px;
-  background: #ffd447;
-  border: 4px solid #1b2a4a;
-  box-shadow: 0 10px 0 #1b2a4a;
-  color: #1b2a4a;
-  font-size: 28px;
-  font-weight: 900;
+  max-width: min(86vw, 420px);
+  padding: 28px 32px;
+  border-radius: var(--ds-radius, 28px);
+  background: linear-gradient(145deg, #ffd60a, #ff9f0a);
+  box-shadow: 0 30px 70px -20px rgba(255, 159, 10, 0.7);
+  color: #1d1d1f;
+  font: 800 26px/1.15 var(--ds-font, sans-serif);
+  letter-spacing: -0.02em;
   text-align: center;
-  animation: way-pop 0.5s cubic-bezier(0.2, 1.6, 0.4, 1);
+  animation: way-pop 0.6s var(--ds-ease, ease);
 }
 .way-win small {
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 600;
+  letter-spacing: 0;
 }
 @keyframes way-pop {
   from {
-    transform: scale(0.4);
+    opacity: 0;
+    transform: scale(0.7);
   }
 }
 @keyframes way-fade {
@@ -289,12 +468,13 @@
 }
 @media (max-width: 760px) {
   .way-bubble {
-    width: 54px;
-    height: 54px;
+    width: 56px;
+    height: 56px;
+    border-radius: 19px;
     font-size: 26px;
   }
   .way-label {
-    font-size: 11px;
+    font-size: 11.5px;
   }
   .way-task-head {
     flex-wrap: wrap;
@@ -303,6 +483,7 @@
 @media (prefers-reduced-motion: reduce) {
   .way-cloud,
   .way-hero,
+  .way-stars-bg,
   .way-node.current .way-bubble {
     animation: none;
   }

@@ -34,6 +34,11 @@ function openMobileSheet(name) {
   const entry = MOBILE_SHEETS[name];
   if (!entry) return;
   closeMobileSheet();
+  /* Die gerade offene Seite im Menü markieren */
+  const activePage = $('.page.active')?.id;
+  $$(`${entry.sheet} .mobile-more-grid button`).forEach(button =>
+    button.classList.toggle('is-current', button.dataset.page === activePage),
+  );
   $(entry.sheet)?.classList.add('show');
   $(entry.button)?.setAttribute('aria-expanded', 'true');
   document.body.classList.add('sheet-open');
