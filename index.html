@@ -22,7 +22,7 @@
     <link rel="stylesheet" href="styles-diary.css?v=1" />
     <link rel="stylesheet" href="styles-roadmap.css?v=1" />
     <link rel="stylesheet" href="styles-home.css?v=3" />
-    <link rel="stylesheet" href="styles-ds.css?v=2" />
+    <link rel="stylesheet" href="styles-ds.css?v=3" />
   </head>
   <body>
     <section id="auth" class="auth">
@@ -77,7 +77,16 @@
               <div id="pwaNotice" class="pwa-notice">
                 <span
                   >Installiere CPRB OS auf deinem Handy – schnell erreichbar und im App-Modus.</span
-                ><button id="installBtn" class="btn primary">Als App installieren</button>
+                ><button id="installBtn" class="btn primary">Als App installieren</button
+                ><button
+                  id="installDismissBtn"
+                  class="pwa-notice-close"
+                  type="button"
+                  onclick="dismissInstallNotice()"
+                  aria-label="Hinweis ausblenden"
+                >
+                  ✕
+                </button>
               </div>
 
               <!-- Startseite im Apple-Stil: grosse Ueberschrift, darunter Bento-Kacheln.
@@ -2524,7 +2533,7 @@
     <script src="modules/weekly.js?v=3"></script>
     <script src="modules/reminders.js?v=2"></script>
     <script src="modules/backup.js?v=10"></script>
-    <script src="modules/pwa.js?v=3"></script>
+    <script src="modules/pwa.js?v=4"></script>
     <script src="app.js"></script>
   </body>
 </html>

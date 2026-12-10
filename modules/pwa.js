@@ -12,12 +12,37 @@ function closeInstallGuide() {
   document.body.classList.remove('sheet-open');
 }
 
-if (isIos && !isStandalone) $('#pwaNotice')?.classList.add('show');
+// Hinweis "Als App installieren": nie in der installierten App, und weg, sobald man ihn wegklickt.
+const INSTALL_DISMISSED_KEY = 'cprb-install-dismissed';
+
+function installNoticeDismissed() {
+  try {
+    return localStorage.getItem(INSTALL_DISMISSED_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+function showInstallNotice() {
+  if (isStandalone || installNoticeDismissed()) return;
+  $('#pwaNotice')?.classList.add('show');
+}
+
+function dismissInstallNotice() {
+  try {
+    localStorage.setItem(INSTALL_DISMISSED_KEY, '1');
+  } catch {
+    /* privater Modus: dann nur fuer diese Sitzung weg */
+  }
+  $('#pwaNotice')?.classList.remove('show');
+}
+
+if (isIos) showInstallNotice();
 
 window.addEventListener('beforeinstallprompt', event => {
   event.preventDefault();
   deferredInstallPrompt = event;
-  $('#pwaNotice')?.classList.add('show');
+  showInstallNotice();
 });
 
 $('#installBtn')?.addEventListener('click', async () => {
@@ -38,7 +63,7 @@ $('#installBtn')?.addEventListener('click', async () => {
 
 window.addEventListener('appinstalled', () => {
   deferredInstallPrompt = null;
-  $('#pwaNotice')?.classList.remove('show');
+  dismissInstallNotice();
 });
 
 document.addEventListener('keydown', event => {

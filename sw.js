@@ -1,4 +1,4 @@
-const CACHE = 'cprb-seiten-v8';
+const CACHE = 'cprb-seiten-v9';
 const APP_SHELL = [
   './',
   './index.html',
@@ -12,7 +12,7 @@ const APP_SHELL = [
   './styles-diary.css?v=1',
   './styles-roadmap.css?v=1',
   './styles-home.css?v=3',
-  './styles-ds.css?v=2',
+  './styles-ds.css?v=3',
   './app.js',
   './config.js',
   './manifest.webmanifest?v=2',
@@ -60,7 +60,7 @@ const APP_SHELL = [
   './modules/weekly.js?v=3',
   './modules/reminders.js?v=2',
   './modules/backup.js?v=10',
-  './modules/pwa.js?v=3',
+  './modules/pwa.js?v=4',
 ];
 
 self.addEventListener('install', event => {

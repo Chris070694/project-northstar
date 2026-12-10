@@ -687,3 +687,25 @@ body.ds-light .rest-timer {
     transform: none;
   }
 }
+
+/* Installieren-Hinweis: Schliessen-Knopf, und in der installierten App nie sichtbar */
+.pwa-notice-close {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  opacity: 0.6;
+  font-size: 15px;
+  cursor: pointer;
+}
+.pwa-notice-close:hover {
+  opacity: 1;
+}
+@media (display-mode: standalone) {
+  #pwaNotice {
+    display: none !important;
+  }
+}
