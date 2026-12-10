@@ -858,6 +858,15 @@ const FABIO_PARTS = [
             ],
           },
           {
+            konflikt: {
+              thema: 'Break-even',
+              tom: 'Nie aus Angst auf Break-even. Stop nur an logischen Leveln nachziehen, Ziel vorher fest (Vorwald-Kurs, Lektion tv9.6).',
+              fabio:
+                'Scalper: früh auf Einstand, sobald die Idee bestätigt ist („risk free“), dann aktiv nachziehen.',
+              du: 'Nicht mischen. Im Fabio-Track gilt Fabios Regel, im Tom-Track Toms Regel. Pro Trade im Journal festhalten, welche Methode galt, und eine Regel 20 Trades lang durchhalten.',
+            },
+          },
+          {
             merk: 'Aggression ohne Preisbewegung = Absorption = möglicher Wendepunkt.',
           },
         ],
@@ -935,6 +944,15 @@ const FABIO_PARTS = [
               '**Einstieg:** an der Delta-Wand (stärkste Aggression der Kerze, die den Fluss gedreht hat), **Stop unter dem Value Area Low**, Ziel 1:1.',
               '**Variante 1:2:** Bei 1:1 Stop auf Einstand, dann laufen lassen.',
             ],
+          },
+          {
+            konflikt: {
+              thema: 'Break-even',
+              tom: 'Nie aus Angst auf Break-even. Stop nur an logischen Leveln nachziehen, Ziel vorher fest (Vorwald-Kurs, Lektion tv9.6).',
+              fabio:
+                'Scalper: früh auf Einstand, sobald die Idee bestätigt ist („risk free“), dann aktiv nachziehen.',
+              du: 'Nicht mischen. Im Fabio-Track gilt Fabios Regel, im Tom-Track Toms Regel. Pro Trade im Journal festhalten, welche Methode galt, und eine Regel 20 Trades lang durchhalten.',
+            },
           },
           {
             merk: 'Richtung von Regression und Optionsfluss, Einstieg an der Delta-Wand, Stop hinter die Value Area.',
@@ -1019,6 +1037,263 @@ const FABIO_PARTS = [
           {
             merk: 'Auch Fabio hatte in Q3 viele zähe Tage. Der Unterschied: Er hält die Verluste klein und wartet auf die Volatilität.',
           },
+        ],
+      },
+    ],
+  },
+  {
+    id: 10,
+    title: 'Blood, Sweat & Scalps: der Kern auf einen Blick',
+    intro: [
+      'Die Kurs-PDFs (IVBAAA, PropModel, PFRP, MindsetMap) und Pillar 1–4 als kompakte Regeln. Nur Fabio, nichts von Tom. Wo die beiden sich widersprechen, steht eine Konflikt-Box.',
+    ],
+    lessons: [
+      {
+        id: 'f10.1',
+        title: 'Triple A: Auktion, Absorption, Aggression',
+        blocks: [
+          {
+            p: 'Jeder Trade liest dasselbe Signal: **Absorption auf der einen Seite, Aggression auf der anderen.** „The rest is just risk management.“ (IVBAAA.pdf, S. 6)',
+          },
+          {
+            ul: [
+              '**Auktion:** Der Markt sucht einen fairen Preis. An den Rändern der Value Area entscheidet sich, ob neuer Wert akzeptiert wird.',
+              '**Absorption:** Aggressive Market-Orders treffen auf große passive Limits und bewegen den Preis nicht. Viel Aufwand, kein Ergebnis.',
+              '**Aggression:** Große Market-Orders, die den Preis bewegen. Wird sie „belohnt“, übernimmt diese Seite.',
+              '**Big Trades:** Fabio filtert ab rund **60 Kontrakten**. Hunderte an einem Level = dort hat jemand „eine Flagge gesetzt“.',
+              '**Delta-Flip:** Das Delta kippt von negativ zu positiv (oder umgekehrt), die Auktion wechselt die Richtung.',
+              '**Range-Kerzen:** oft 40 Range statt Zeitkerzen, manchmal 20 oder 80.',
+            ],
+          },
+          { merk: 'Absorption hier, Aggression dort. Ohne beides kein Trade.' },
+        ],
+      },
+      {
+        id: 'f10.2',
+        title: 'IVB: Richtung für den Tag',
+        blocks: [
+          {
+            p: 'Das IVB ist die Spanne der ersten 30 Minuten der NY-Session: 9:30–10:00 ET = **15:30–16:00 Wiener Zeit**. Fabio nennt es „ein Bias-System, nicht einmal eine Strategie“.',
+          },
+          {
+            table: [
+              ['Schluss der 30-Min-Kerze', 'Erlaubt'],
+              ['Über dem IVB-Hoch', 'Trendtrades nur long'],
+              ['Unter dem IVB-Tief', 'Trendtrades nur short'],
+              ['Innerhalb', 'Nur Mean Reversion oder zuschauen'],
+            ],
+          },
+          {
+            ul: [
+              '**Vor 16:00 gibt es keinen Bias** (Pillar 4).',
+              'Ein gültiger Ausbruch braucht Volumen: vertikales Volumen, Aggression, idealerweise Big Trades über dem Level.',
+              'Das IVB sagt dir die **Richtung**, nicht den Einstieg.',
+              'Fremd-Backtest im Kurs (IVB Model Validation): Long-Ausbruch über das IVB-Hoch, NQ 2021–2026, 823 Trades, 58 % Treffer, Profit-Faktor 1,31 (nach Kosten 1,28). Kleiner Vorteil, keine Garantie.',
+            ],
+          },
+          {
+            merk: 'Bis 16:00 kein Bias. Danach entscheidet die 30-Minuten-Kerze, in welche Richtung du darfst.',
+          },
+        ],
+      },
+      {
+        id: 'f10.3',
+        title: 'Mean Reversion an VAH/VAL (max. 2 Stops)',
+        blocks: [
+          {
+            table: [
+              ['', 'Regel'],
+              ['Wo', 'Short am VAH, Long am VAL'],
+              [
+                'Auslöser',
+                'Auffälliges Delta im Footprint, Docht + Absorption, dann Kerze mit Aggressions-Flip',
+              ],
+              ['Stop', 'Knapp hinter dem absorbierten Docht'],
+              ['Ziel 1 / 2', 'POC / gegenüberliegender Rand der Value Area'],
+              ['Limit', '**Maximal 2 Stops pro Tag** mit diesem Setup, kleinere Größe'],
+            ],
+          },
+          {
+            p: 'Quelle: IVBAAA.pdf S. 3, Pillar 4 („maximum of two bullets per session“). Pillar 1 nennt es Balance-Modell: Startet der Tag innerhalb der vorherigen Cash-Session, von der Absorption am Rand zurück zum POC.',
+          },
+          {
+            p: 'Live-Regeln dazu: nicht in der Mitte der Range handeln, kein Gegentrend-Trade an einer Absorption, wenn der Haupttrend klar dagegen läuft, und Zeitstopp: Kommt keine sofortige Ablehnung am Level, ist das Setup ungültig.',
+          },
+          {
+            merk: 'Rand, Absorption, Flip. Zwei Kugeln pro Tag, dann ist das Setup für heute aus.',
+          },
+        ],
+      },
+      {
+        id: 'f10.4',
+        title: 'Triple AAA im Trend: drei Auslöser',
+        blocks: [
+          {
+            p: 'Der IVB-Ausbruch ist nur die Erlaubnis. Einer von drei Auslösern macht daraus einen Trade (IVBAAA.pdf S. 4–5):',
+          },
+          {
+            ol: [
+              '**Ausbruch + Abprallen** an einem Cluster mit hohem Delta beim ersten Rücklauf.',
+              '**Break and Retest:** Der Preis kommt zum IVB-Level zurück, die Gegenseite wird absorbiert, dann geht es weiter.',
+              '**Deep Effort** (NQ, nur 40 Range): Rücklauf in eine Zone mit großem Aufwand der Gegenseite, Einstieg dort, Stop knapp dahinter.',
+            ],
+          },
+          {
+            p: '**Candle Framing:** Im AAA-Bereich liest er das Delta in Prozent jeder Kerze, z. B. −18 % (kein Long), −4 % (Verkäufer werden schwächer), dann ins Plus. Einstieg vorsichtig am VAL der Flip-Kerze mit engem Stop oder früher mit größerem Stop. Alternative „Block and Reload“.',
+          },
+          {
+            p: 'Hinweis: Triple AAA nicht als schnellen Scalp spielen, sondern als Rücklauf mit Bestätigung.',
+          },
+          {
+            merk: 'Richtung vom IVB, Absorption im Rücklauf, dann sichtbar mehr Delta in Trendrichtung.',
+          },
+        ],
+      },
+      {
+        id: 'f10.5',
+        title: 'A+: Ausbruch, tiefer Rücklauf, Start',
+        blocks: [
+          {
+            ol: [
+              '**Überzeugender Ausbruch:** Das IVB bricht mit sichtbar mehr Delta und Volumen als die Kerzen davor.',
+              '**Tiefer Rücklauf:** Der Preis läuft bis zum VAL zurück, späte Longs werden ausgestoppt.',
+              '**Start:** Am VAL wird der Verkauf absorbiert, die nächste Kerze kauft aggressiv. Stop knapp unter dem Docht, Ziel das vorherige Hoch oder darüber.',
+            ],
+          },
+          {
+            p: 'Laut IVBAAA.pdf S. 6 das Setup mit dem besten Chance-Risiko. Für 2026 nennt er ein „AAA+“: Käufer über dem VAH absorbiert, Test mit bestätigter Absorption bei Big Trades, Ziel VAL.',
+          },
+          { merk: 'Das beste Setup kommt oft erst, nachdem die anderen ausgestoppt wurden.' },
+        ],
+      },
+      {
+        id: 'f10.6',
+        title: 'Prop-Modell: 40 Range, 1:1',
+        blocks: [
+          {
+            table: [
+              ['', 'Regel'],
+              ['Chart', '40-Range-Kerzen mit Value Area pro Kerze (Template „OrderTrack“)'],
+              ['Einstieg', 'Limit am VAH der geschlossenen Kerze (Long) bzw. am VAL (Short)'],
+              ['Stop / Ziel', 'VAL der Kerze bzw. Kerzentief / **1:1 per OCO**'],
+              ['Tageslimit', 'Nach **3 Stops** Schluss, nach **+6R** Schluss'],
+              ['Zeitfenster', 'Pre-Market und die ersten zwei Stunden NY; Mittag und Abend meiden'],
+            ],
+          },
+          {
+            ol: [
+              '**Auktions-Flip:** Das Delta kippt.',
+              '**Value-Area-Verschiebung:** Die neue Kerze hat eine höhere (Long) bzw. tiefere (Short) Value Area.',
+              '**Seitenkontrolle in Echtzeit:** Kippt die Kontrolle, während die Kerze entsteht, Limit sofort löschen.',
+            ],
+          },
+          {
+            p: 'Q2-Version: erst ab 15:45 Wiener Zeit, nur in Richtung der Linearen Regression, zwei oder mehr Flips kurz hintereinander = seitwärts.',
+          },
+          {
+            p: '**Ehrlich:** Ein Community-Nachtest mit 200 Trades ergab 50 % Treffer und unterm Strich ungefähr null. Ein 1:1-Modell lebt nur von hoher Trefferquote und hängt stark vom Regime ab.',
+          },
+          { merk: 'Mechanisch, aber kein Selbstläufer. Erst im Simulator beweisen.' },
+        ],
+      },
+      {
+        id: 'f10.7',
+        title: 'Risiko-Größen und MNQ-Umrechnung',
+        blocks: [
+          {
+            table: [
+              ['Regel', 'Wert'],
+              ['Risiko pro Trade (Evaluation)', '0,10–0,15 %'],
+              ['Risiko pro Trade (Funded)', '0,05–0,10 %'],
+              ['Wöchentliches Verlustlimit', '2,0–2,5 %'],
+              ['Max. Trade-Ideen pro Tag', '3'],
+              ['Verluste in Folge', '3, dann Schluss'],
+              ['Nach 2 Verlusten', 'Größe 25–50 % runter'],
+              ['Nach 2 roten Tagen', 'Halbe Größe'],
+              ['Gewinnziel pro Session (Prop-Modell)', '6R, dann Schluss'],
+            ],
+          },
+          {
+            table: [
+              ['', 'NQ', 'MNQ'],
+              ['Wert pro Punkt', '20 $', '2 $'],
+              ['Tick (0,25)', '5 $', '0,50 $'],
+              ['20 Punkte Stop', '400 $', '40 $'],
+              ['250 $ Risiko bei 25 Punkten Stop', '0,5 Kontrakte – geht nicht', '5 Kontrakte'],
+            ],
+          },
+          {
+            p: 'Grundidee: Die Limits der Prop-Firma sind eine Notbremse, nicht dein Budget. 1 % pro Trade hält er für zu viel: drei Stops wären schon 3 %.',
+          },
+          {
+            konflikt: {
+              thema: 'Risiko pro Trade',
+              tom: 'Rund 0,3–0,5 %, aus der Trefferquote zurückgerechnet. Starre Prozentregeln lehnt er ab.',
+              fabio: '0,05–0,15 % im Prop-Konto, feste R-Tageslimits (3 Stops, +6R).',
+              du: 'Kein Widerspruch im Kern: beide rechnen vom Tageslimit rückwärts. Fabios Zahlen gelten fürs Prop-Konto, Toms fürs eigene Konto. Nimm die Regel des Tracks, den du gerade handelst, und misch sie nicht.',
+            },
+          },
+          { merk: 'Am NQ lesen, mit dem MNQ handeln. So passt die Größe zum Konto.' },
+        ],
+      },
+      {
+        id: 'f10.8',
+        title: 'Positionsmanagement nach Fabio',
+        blocks: [
+          {
+            ul: [
+              'Stop **eng hinter das Absorptions-Level**. Liegt es weiter weg, wird das Chance-Risiko schlechter.',
+              'Schneller Squeeze in deine Richtung: Risiko sofort um **40–60 % reduzieren**, beim Bruch des nächsten Levels auf **Break-even**, oft nach 1–4 Minuten.',
+              'Dann Stop in den Gewinn und hinter das jeweils letzte Aggressions-Level nachziehen.',
+              'Teilgewinne an Levels mit großen passiven Orders.',
+              'Aufstocken in drei Stufen: klein testen (0,10–0,15 %), nach Bestätigung erhöhen, erst wenn der Trade bezahlt ist nochmal. **Nie einen Verlierer verbilligen.**',
+              'Minus-Tag: nicht den großen Runner suchen, sondern auf Break-even oder leicht ins Plus zurück.',
+            ],
+          },
+          {
+            konflikt: {
+              thema: 'Break-even',
+              tom: 'Nie aus Angst auf Break-even. Stop nur an logischen Leveln, Take Profit vorher fest.',
+              fabio:
+                'Früh risikofrei: bei 1:1 oder nach dem Bruch des nächsten Levels auf Einstand, dann aktiv nachziehen.',
+              du: 'Fabio ist Scalper mit schnellem Management, Tom Daytrader mit festem Ziel. Wenn du den Fabio-Track handelst, gilt Fabios Regel. Im Tom-Track Toms Regel. Pro Trade im Journal festhalten, welche Methode galt.',
+            },
+          },
+          { merk: 'Im Fabio-Track wird aktiv gemanagt. Das ist Handwerk, kein Bauchgefühl.' },
+        ],
+      },
+      {
+        id: 'f10.9',
+        title: 'Vorbereitung vor der Session und Zeitplan',
+        blocks: [
+          {
+            p: 'Fabio nennt keine feste Checkliste. Diese Liste ist aus Aussagen zusammengestellt, die in den Live-Sessions immer wiederkehren:',
+          },
+          {
+            ol: [
+              '**Wochen-Bias:** Profile Framing und COT ansehen (kein Pflicht-Filter, sagt er selbst).',
+              '**Optionskontext:** Net-GEX positiv oder negativ? Wo liegt Zero Gamma? Negatives Gamma = schnelle Bewegungen.',
+              '**Levels markieren:** Value Area, POC, ungetestete („virgin“) Level, Nasdaq-Effort-Zonen, Delta-Spitzen.',
+              '**Erst zuschauen:** IVB-Ausbruch abwarten, bevor Trendtrades kommen.',
+              '**Risiko vorher festlegen:** fester Betrag pro Trade.',
+              '**Stop und Ziel vor dem Einstieg**, mindestens etwa 1:2 (unter 1:1,6 ohne Absorptionskerze: auslassen).',
+            ],
+          },
+          {
+            table: [
+              ['Zeit (Wien)', 'Was'],
+              ['vor 15:30', 'Levels markieren, News checken, Bias notieren'],
+              ['15:30–16:00', 'IVB bildet sich: zuschauen, kein Trendtrade'],
+              ['ab 15:45', 'Prop-Modell frühestens (Q2-Regel)'],
+              ['ab 16:00', 'IVB-Bias steht: Triple AAA in Bias-Richtung, sonst Mean Reversion'],
+              ['15:30–17:30', 'Bestes Fenster laut PropModel'],
+              ['ca. 18:00–19:30', 'NY-Mittag meiden'],
+            ],
+          },
+          {
+            p: 'Wenn USA und Europa die Uhren an verschiedenen Tagen umstellen (einige Wochen im März und Ende Oktober), öffnet die US-Session um 14:30 Wiener Zeit.',
+          },
+          { merk: 'Vorbereitet in die Session, IVB abwarten, dann nur A- und A+-Setups.' },
         ],
       },
     ],
@@ -1373,6 +1648,88 @@ const FABIO_QUIZ = {
         'Er gründet eine Prop-Firma',
       ],
       e: 'Q4 2026 wird das letzte Quartal mit Live-Sessions. Dazu kommt, dass die CME Group ihn als Ausbilder angefragt hat.',
+    },
+  ],
+  10: [
+    {
+      id: 'f10-1',
+      q: 'Wofür stehen die drei A in Fabios „Triple AAA“?',
+      o: [
+        'Auction, Absorption, Aggression',
+        'Analyse, Ausführung, Auswertung',
+        'ATR, ADX, Average',
+        'Asia, America, Australia',
+      ],
+      e: 'Auktion, Absorption, Aggression (IVBAAA.pdf). Jeder Einstieg liest dasselbe Signal: Absorption auf der einen, Aggression auf der anderen Seite.',
+    },
+    {
+      id: 'f10-2',
+      q: 'Die 30-Minuten-Kerze schließt innerhalb des IVB. Was ist erlaubt?',
+      o: ['Nur Mean Reversion oder zuschauen', 'Trendtrades long', 'Trendtrades short', 'Alles'],
+      e: 'Über dem IVB-Hoch nur Long-Trend, darunter nur Short-Trend, innerhalb nur Mean Reversion oder zuschauen.',
+    },
+    {
+      id: 'f10-3',
+      q: 'Ab wann gibt es laut Fabio einen IVB-Bias?',
+      o: ['Ab 16:00 Wiener Zeit (10:00 ET)', 'Ab 15:30', 'Ab 14:30', 'Schon am Vorabend'],
+      e: 'Das IVB bildet sich 15:30–16:00. Vorher gibt es keinen Bias (Pillar 4).',
+    },
+    {
+      id: 'f10-4',
+      q: 'Wie viele Stops pro Tag erlaubt Fabio bei der Mean Reversion an VAH/VAL?',
+      o: ['Maximal 2', 'Maximal 5', 'Unbegrenzt', 'Keinen'],
+      e: '„Maximum of two bullets per session“, mit kleinerer Größe.',
+    },
+    {
+      id: 'f10-5',
+      q: 'Was ist das Ziel 1 der Mean Reversion am VAH?',
+      o: ['Der POC', 'Das Tageshoch', 'Das IVB-Hoch', 'Der Vortagesschluss'],
+      e: 'Ziel 1 ist der POC, Ziel 2 der gegenüberliegende Rand der Value Area.',
+    },
+    {
+      id: 'f10-6',
+      q: 'Welche Tageslimits hat das Prop-Modell (40 Range, 1:1)?',
+      o: [
+        'Nach 3 Stops oder +6R Schluss',
+        'Nach 1 Stop Schluss',
+        'Kein Limit',
+        'Nach 10 Trades Schluss',
+      ],
+      e: 'Drei Stops oder +6R, dann ist der Tag vorbei.',
+    },
+    {
+      id: 'f10-7',
+      q: 'Was ergab der Community-Nachtest des OrderTrack-Modells (200 Trades)?',
+      o: ['Ungefähr null unterm Strich', 'Plus 50R', 'Minus 50R', '90 % Trefferquote'],
+      e: '50 % Treffer und etwa +100 $ bei 250 $ Risiko pro Trade: ungefähr null. Ein 1:1-Modell braucht eine hohe Trefferquote.',
+    },
+    {
+      id: 'f10-8',
+      q: 'Welches Setup hat laut IVBAAA.pdf das beste Chance-Risiko?',
+      o: [
+        'A+: Ausbruch, tiefer Rücklauf bis VAL, Start',
+        'Mean Reversion am POC',
+        'Prop-Modell 1:1',
+        'Kauf am Tageshoch',
+      ],
+      e: 'Das A+: überzeugender IVB-Ausbruch, tiefer Rücklauf zum VAL, Absorption und aggressiver Start.',
+    },
+    {
+      id: 'f10-9',
+      q: '250 $ Risiko bei 25 Punkten Stop – wie viele MNQ?',
+      o: ['5', '1', '10', '0,5'],
+      e: '25 Punkte × 2 $ = 50 $ pro MNQ. 250 / 50 = 5 Kontrakte. Beim NQ wären es 0,5 – geht nicht.',
+    },
+    {
+      id: 'f10-10',
+      q: 'Fabio und Tom widersprechen sich beim Break-even. Was ist die saubere Lösung?',
+      o: [
+        'Pro Track eine Regel, im Journal festhalten, welche Methode galt',
+        'Beide Regeln mischen, je nach Gefühl',
+        'Immer sofort auf Einstand',
+        'Stop ganz weglassen',
+      ],
+      e: 'Fabio (Scalper) geht früh risikofrei, Tom nie aus Angst. Im Fabio-Track Fabios Regel, im Tom-Track Toms Regel. Nicht mischen.',
     },
   ],
 };

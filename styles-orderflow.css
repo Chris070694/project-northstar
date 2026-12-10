@@ -388,3 +388,54 @@
     flex: 1;
   }
 }
+
+/* Konflikt-Box: Tom (Koralle) und Fabio (Teal) nebeneinander, nie vermischt. */
+.orderflow-page .of-konflikt {
+  margin: 16px 0;
+  padding: 14px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 214, 10, 0.35);
+  background: rgba(255, 214, 10, 0.06);
+}
+.orderflow-page .of-konflikt-head {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #ffd60a;
+}
+.orderflow-page .of-konflikt-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+}
+.orderflow-page .of-konflikt-side {
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.orderflow-page .of-konflikt-side b {
+  display: block;
+  margin-bottom: 4px;
+}
+.orderflow-page .of-konflikt-side.tom {
+  background: rgba(255, 122, 89, 0.1);
+  border-left: 3px solid #ff7a59;
+}
+.orderflow-page .of-konflikt-side.tom b {
+  color: #ff9a7f;
+}
+.orderflow-page .of-konflikt-side.fabio {
+  background: rgba(47, 211, 197, 0.1);
+  border-left: 3px solid #2fd3c5;
+}
+.orderflow-page .of-konflikt-side.fabio b {
+  color: #5fe3d7;
+}
+.orderflow-page .of-konflikt-du {
+  margin: 10px 0 0;
+  font-size: 14px;
+}

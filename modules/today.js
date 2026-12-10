@@ -303,4 +303,6 @@ function renderToday() {
   renderTodayNext(state);
   renderTodayMomentum();
   restoreTodayOverview();
+  /* Hero und Bento-Kacheln oben (home.js). */
+  if (typeof renderHomeBento === 'function') renderHomeBento();
 }

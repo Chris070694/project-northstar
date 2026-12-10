@@ -65,6 +65,8 @@ function showPage(id) {
     $$('.page').forEach(page => page.classList.remove('active'));
     target.classList.add('active');
     if (id === 'today') renderToday();
+    /* Light Mode gilt vorerst nur fuer die Startseite. */
+    if (typeof homeSyncTheme === 'function') homeSyncTheme(id);
     if (id === 'fitness' && typeof onFitnessPageOpen === 'function') onFitnessPageOpen();
     if (typeof motionAfterPage === 'function') motionAfterPage();
   };

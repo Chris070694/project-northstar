@@ -25,13 +25,14 @@ const VORWALD_PARTS = [
             ul: [
               'Tradet seit 2003/2004, Gründer von **TradeTheTraders** (Schweiz, Reutlingen, Zypern).',
               'Hat die **PbD-Methode** und die **Trader-DNA** entwickelt.',
-              'Mentor von Patrick Nill (2× Trading-Weltmeister), Christoph Radecker und **Fabio Valentini**. Der Fabio-Kurs in deiner App kommt also aus derselben Schule.',
+              'Mentor von Patrick Nill (2× Trading-Weltmeister) und Christoph Radecker.',
+              'Fabio Valentini kennt Tom und lobt sein Mindset, sagt aber selbst, dass Tom und Patrick eher langfristig handeln und kein Scalping betreiben (Fabio, Live-Session Q2, 11. Juni). Ein Mentor-Verhältnis ist **nicht belegt**. Darum sind Tom und Fabio in der App zwei getrennte Kurse.',
               'Märkte: vor allem **DAX-Future**, dazu US-Index-Futures (ES, NQ), Gold, Öl, Währungs-Futures.',
               'Werkzeuge: Volumenprofil, Market Profile, Footprint, Orderbuch.',
             ],
           },
           {
-            p: 'Sein Bezahlkurs kostet rund 8.000 €. Dieser Kurs fasst nur zusammen, was er **kostenlos** auf YouTube und in Interviews zeigt.',
+            p: 'Sein Mentoring kostet laut Webinar **6.999,95 €** (virtueller Trading Floor: 3.600 €), den genauen Preis nennt er im Erstgespräch. Dieser Kurs fasst nur zusammen, was er **kostenlos** auf YouTube, in Interviews und im E-Book zeigt.',
           },
           {
             merk: 'Er liest den Markt wie ein Auktionator: Preis, Volumen und Zeit zusammen.',
@@ -760,6 +761,366 @@ const VORWALD_PARTS = [
       },
     ],
   },
+  {
+    id: 9,
+    title: 'Neu: Toms Coaching-Videos (Stand Dezember 2026)',
+    intro: [
+      'Aus 18 weiteren Videos, Podcasts, seinem E-Book und seinem Manifest. „Tom sagt“ heißt: Er sagt es selbst. „Anmerkung“ heißt: eigene Übertragung auf NQ/MNQ.',
+    ],
+    lessons: [
+      {
+        id: 'tv9.1',
+        title: 'PbD gilt nur in rund 30 % der Phasen',
+        blocks: [
+          {
+            p: 'Tom sagt: Die PbD-Logik ist **nur in rund 30 % der Marktphasen** anwendbar. P und b sind Trend-Setups, sie entstehen, wenn der Markt beschleunigt.',
+          },
+          {
+            ul: [
+              'In den anderen **rund 70 % (Balance)** handelt er **Value**: oben short, unten long.',
+              'Die **Schlusskurse** grenzen den fairen Bereich (die Box) ein. Alles darüber und darunter sind unfaire Preise, die Dochte bleiben trotzdem im Chart.',
+              '**Break-in:** Fällt der Markt unter die Box, bildet dort ein P und kauft stark zurück in die Box, geht es eher weiter nach oben.',
+              '**Fehlausbruch:** Bestätigt ein Schlusskurs den Bruch nach unten, liegt das nächste Ziel unter dem Start des Impulses, obwohl vorher ein bullisches Setup kam.',
+              '**D-Setup:** Bleiben Fortsetzungen per Schlusskurs aus und wirst du ein- oder zweimal ausgestoppt, entsteht Balance. Dann oben short, unten long.',
+              'Er nutzt PbD auf **jedem Zeitrahmen**: Tageschart, 5 Minuten, 1-Minuten-Scalping.',
+            ],
+          },
+          {
+            p: 'Offen bleibt auch hier: Wie viele Schlusskurse eine Box mindestens braucht und wo genau der Stop je Formation liegt, sagt er öffentlich nicht.',
+          },
+          {
+            merk: 'Erst fragen: Balance oder Trend? PbD ist das Werkzeug für die 30 %, Value-Handel für die 70 %.',
+          },
+        ],
+      },
+      {
+        id: 'tv9.2',
+        title: 'Business-Zonen und „Kotzgrenzen“',
+        blocks: [
+          {
+            p: '**Business-Zonen** sind Preisbereiche, in denen große Spieler ihr Geschäft machen: faire Preise, viel Umsatz. Tom findet sie, indem er Market Profile (wer dominiert?) und Volume Profile (wo ist Gleichgewicht?) übereinanderlegt. **Kotzgrenzen** sind die Level, an denen die Großen aufgeben müssen und der Markt schnell wird.',
+          },
+          {
+            ol: [
+              '**Wochenprofile ansehen:** VAH, VAL und VPOC der letzten Wochen. Liegt der neue VPOC schon tiefer als die davor? Erstes Warnsignal.',
+              '**Getestete und ungetestete Level trennen:** Getestete Level sind schwächer. Das nächste ungetestete Gleichgewicht ist das Ziel.',
+              '**Strecke planen:** von Gleichgewicht zu Gleichgewicht. Single Prints werden meist „repariert“, wenn alles andere getestet ist.',
+              '**In die Intraday-Profile übertragen:** Die Kotzgrenzen kommen in die Cash-Profile des Tages.',
+              '**Beweis abwarten:** Erst wenn der Markt an der Zone zeigt, dass das Erwartete gespielt wird, ist das sein Timing.',
+            ],
+          },
+          {
+            p: 'Im Volume Profile interessieren ihn die **Low Volume Nodes** oft mehr als der POC. Gaps schließen sich nicht automatisch: Hat ein Trendprofil das Gleichgewicht verschoben, kann ein Gap lange offen bleiben.',
+          },
+          {
+            merk: 'Idee, Beweis der Großen, logisches Level, dann Bestätigung im Orderflow. In dieser Reihenfolge.',
+          },
+        ],
+      },
+      {
+        id: 'tv9.3',
+        title: 'Multi-Timeframe: Woche → Tag → 30 Min → 5 Min → 1 Min',
+        blocks: [
+          {
+            table: [
+              ['Zeitrahmen', 'Wofür Tom ihn nutzt'],
+              ['Wochenprofil', 'Kotzgrenzen, VPOC-Verschiebung, ungetestete Level'],
+              [
+                'Tageschart',
+                'Struktur: Impuls, Balance, P oder b, letzter Startpunkt der großen Käufer',
+              ],
+              [
+                '30 Minuten',
+                'Angelehnt ans Market Profile: wann dominieren die Großen? Auch sein Swing-Chart',
+              ],
+              [
+                '5 Minuten',
+                'Sein Handelschart: hier entstehen P-, b- und D-Setups an den geplanten Zonen',
+              ],
+              ['1 Minute', 'Mehr Trades auf derselben Strecke, aber Strukturen brechen schneller'],
+              ['Orderbuch / Footprint', 'Feintiming: wird gespielt, was ich erwarte?'],
+            ],
+          },
+          {
+            p: 'Seine Regel: Immer zuerst der große Zeitrahmen, Level nach unten übertragen. Je größer der Zeitrahmen, desto besser halten Support und Resist.',
+          },
+          {
+            merk: 'Von oben nach unten. Nie im 1-Minuten-Chart eine Idee suchen, die der Tageschart nicht trägt.',
+          },
+        ],
+      },
+      {
+        id: 'tv9.4',
+        title: 'Tagestyp: Eröffnung, Open Range, ATR',
+        blocks: [
+          {
+            table: [
+              ['Beobachtung', 'Erwartung', 'Erlaubt'],
+              [
+                'Eröffnung **in** der Value Area des Vortags, breite Open Range',
+                'Balance',
+                'Counter an VAH/VAL, mindestens halbe Box als Strecke',
+              ],
+              [
+                'Ausbruch über Selling Tail oder aus der Balance, **schmale** Open Range',
+                'Trendtag möglich',
+                'Nur Trendfolge (PbD-Pullback, Break-in), kein Counter',
+              ],
+              [
+                'Explosiver Start',
+                'Eher Counter zurück Richtung Eröffnung',
+                'Abwarten, dann an der Zone',
+              ],
+              ['Kleine Open Range + Single Prints', 'Echtes Trendprofil', 'Mit dem Trend'],
+            ],
+          },
+          {
+            ul: [
+              'Die erwartete Tagesgröße schätzt er über die **ATR typischer Trend- bzw. Balance-Tage** (sein Beispiel: ca. 300 Punkte, ohne Marktangabe).',
+              'Läuft der Markt weiter als eine normale Balance-Box, „spielt er etwas anderes“. Zwei Stops sind dann normal.',
+            ],
+          },
+          {
+            p: 'Anmerkung: Eigene NQ-Werte für die ATR von Trend- und Balance-Tagen sammeln. Toms 300 Punkte sind nur ein Beispiel.',
+          },
+          {
+            merk: 'Um 16:00 legst du den Tagestyp fest: Balance, Trend oder unklar. Unklar heißt zuschauen.',
+          },
+        ],
+      },
+      {
+        id: 'tv9.5',
+        title: 'Nasdaq: die ersten 30 Minuten nicht handeln',
+        blocks: [
+          {
+            p: 'Im Coaching eines reinen Nasdaq-Traders sagt Tom: „Hör auf, in den ersten 30 Minuten der New York Session zu traden, und schau dir an, wie groß die Open Range ist.“ Das ist die NQ-nächste Quelle, die es öffentlich gibt.',
+          },
+          {
+            ul: [
+              '**Nur Cash-Profile:** Wer nur die Cash-Session handelt (15:30–22:00 Wiener Zeit), nimmt Cash-Profile, keine 24-Stunden-Profile. Der dünne Nachthandel verschiebt die Value Area.',
+              '**Gaps ab 22:00:** Gaps zählen ab dem Cash-Schluss, nicht ab Mitternacht. In der Schlussauktion handeln die ETFs große Volumen.',
+              'Der **Nasdaq springt mehr als der S&P**, weil er Liquidität suchen muss. Das triggert Aktionismus. S&P als Gegencheck ansehen.',
+              '**Nicht am POC traden**, also nicht mitten im fairen Bereich.',
+              '**Zur News flat:** Zum Zeitpunkt einer Veröffentlichung handelt er nicht. Geht vorher Liquidität aus dem Markt, steigt er aus.',
+            ],
+          },
+          {
+            p: 'Anmerkung für MNQ: 15:30–16:00 nur beobachten, Levels aus dem Cash-Profil des Vortags, um US-Daten (oft 14:30 Wiener Zeit) flat sein. Fabios IVB-Regel kommt aus einer anderen Richtung zum selben Zeitfenster, bleibt aber Fabios Regel (siehe Fabio-Kurs).',
+          },
+          { merk: '15:30 bis 16:00: Hände weg, Augen auf. Open Range lesen.' },
+        ],
+      },
+      {
+        id: 'tv9.6',
+        title: 'Stop nie aus Angst auf Break-even',
+        blocks: [
+          {
+            p: 'Tom sagt: „Ich habe noch nie Stop Loss auf Break Even gezogen in den letzten Jahren, weil das nur eine psychologische Geschichte ist. Ein Stop Loss gehört immer dorthin, wo ich das Gegenteil von der Bewegung erwarte.“',
+          },
+          {
+            ul: [
+              '**Stop-Platz:** jenseits des Bereichs, wo zuletzt der große Umsatz war.',
+              '**Nachziehen nur an logischen Leveln** (Low Volume Bereiche, Level aus dem Orderbuch), „niemals nach irgendwelchen Punkten“.',
+              'Statt Break-even: Stop auf die **Oberkante der letzten Seitwärtsphase**.',
+              '**Teilgewinn „Safety First“ ab etwa 1:2**, wenn du mehrere Kontrakte hast. Mit einem Kontrakt bleibt er drin.',
+              '**Take Profit vorher fest.** Statistisch „um ein Vielfaches besser“, als zu schauen, ob es weiterläuft.',
+              '**Nicht vorzeitig eingreifen.** Wer immer früher rausgeht, weiß nach 100 Trades nicht mehr, ob sein geplantes CRV funktioniert.',
+            ],
+          },
+          {
+            konflikt: {
+              thema: 'Break-even',
+              tom: 'Nie aus Angst auf Break-even. Stop nur an logischen Leveln nachziehen, Ziel vorher fest.',
+              fabio:
+                'Scalper: Bei 1:1 oder nach einem schnellen Squeeze früh auf Einstand („risk free“), dann hinter Aggressions-Level nachziehen.',
+              du: 'Beides funktioniert nur im eigenen System. Als Counter-Trader mit wenigen Trades passt Toms Weg. Wähle EINE Regel und halte sie 20 Trades lang durch, dann auswerten.',
+            },
+          },
+          {
+            p: 'Anmerkung für MNQ: Teilausstiege gehen erst ab 2 MNQ. Für den Anfang reicht 1 Kontrakt mit festem Ziel.',
+          },
+          {
+            merk: 'Der Stop steht dort, wo die Idee falsch ist. Nicht dort, wo die Angst aufhört.',
+          },
+        ],
+      },
+      {
+        id: 'tv9.7',
+        title: 'Größe nach Trefferquote: oft nur 0,3 %',
+        blocks: [
+          {
+            ul: [
+              'Starre Regeln wie „immer 1 % pro Trade“ hält Tom für falsch. Die Größe hängt am **Stop-Abstand**: 30 statt 15 Punkte Stop bei gleicher Stückzahl = doppeltes Risiko.',
+              'Feste Stops in Punkten („immer 15 Punkte“) lehnt er ab. Der Stop kann 7, 31 oder 56 Punkte sein, je nach Idee.',
+              '**Getrennt messen:** sein Beispiel 39 % Trefferquote bei Counter-Trades, 65 % bei Trendfolge. Höhere Quote = kürzere Verlustserien = mehr Größe möglich.',
+              '**Rückwärts rechnen:** Wie viele Stops in Folge darf ich haben, bevor das Tageslimit erreicht ist? Daraus wird statt 1–2 % schnell **0,3 % pro Trade**.',
+              'Nach mehreren Verlusttagen hört er erst einmal auf und prüft, ob er oder der Markt „unrund“ ist.',
+            ],
+          },
+          {
+            table: [
+              ['Beispiel (Anmerkung)', 'Wert'],
+              ['Konto', '10.000 $'],
+              ['Tageslimit', '1 % = 100 $'],
+              ['Erlaubte Stops in Folge (Counter, 39 %)', 'ca. 3'],
+              ['Risiko pro Trade', '100 $ / 3 ≈ 33 $ ≈ 0,33 %'],
+              ['Stop 15 Punkte im MNQ (2 $/Punkt)', '30 $ pro Kontrakt → 1 MNQ'],
+            ],
+          },
+          { merk: 'Erst Quote messen, dann Größe ableiten. Nicht umgekehrt.' },
+        ],
+      },
+      {
+        id: 'tv9.8',
+        title: 'Weitere Setups: VWAP, Outside Day, VAH-Ausbruch',
+        blocks: [
+          {
+            ul: [
+              '**VWAP als Magnet:** In Balance-Phasen (rund 70 % der Zeit) läuft der Preis gern zum VWAP zurück. Für Counter-Trades und für Breakouts, wenn der Markt über dem VWAP sammelt. An starken News-Trendtagen kommt er nicht zurück.',
+              '**Nach 2 Fehltrades den Trendtag akzeptieren, nie verbilligen.** Für einen Counter-Trader die wichtigste Bremse.',
+              '**Outside Day:** 1. Vortageshoch überhandelt, 2. Vortagestief erreicht und getestet, 3. das getestete Tief wird erneut unterschritten. Dann erwartet er einen schnellen, kurzen Move. Seine Angabe: über 80 % Treffer (nicht geprüft).',
+              '**Ausbruch über das VAH des Vortags:** Ein P knapp unter dem VAH hat nur bis zum VAH Platz (sein Beispiel: CRV 0,8). Besser warten, bis der Markt **über** dem VAH Akzeptanz findet, dann den Ausbruch handeln.',
+              '**Low Volume Node als Scheidegrenze:** Rutscht der Markt impulsiv durch einen dünnen Bereich und baut darüber neue Liquidität auf, sind höhere Preise akzeptiert.',
+            ],
+          },
+          {
+            merk: 'Zwei Counter-Stops am selben Tag heißen: Das ist vielleicht ein Trendtag. Schluss.',
+          },
+        ],
+      },
+      {
+        id: 'tv9.9',
+        title: 'Fünf Trade-Beispiele aus seinen Videos',
+        blocks: [
+          {
+            table: [
+              ['Video', 'Markt', 'Setup', 'Risiko / Ergebnis', 'Management'],
+              [
+                '16.07.2026',
+                'DAX-Future',
+                'P nach oben, dann zurück unter die Balance, Short',
+                '23 Ticks Risiko, CRV fast 3, später ca. 90 Punkte',
+                'Stop auf Oberkante der Seitwärtsphase, dann über die letzte Liquidität',
+              ],
+              [
+                '22.10.2026',
+                'DAX + Nasdaq',
+                'Counter: großes b im DAX, große Orders im S&P vorbörslich',
+                'DAX mehr als 3:1, Nasdaq bei ca. 1:1 beendet',
+                'Nasdaq raus, als DAX-Ziel und Big-Order-Level erreicht waren',
+              ],
+              [
+                '13.08.2026',
+                'S&P, 1 Min',
+                'Kauf per Schlusskurs knapp unter dem VAH des Vortags',
+                'CRV ca. 0,8: Negativbeispiel',
+                'Besser: Ausbruch nach Akzeptanz über dem VAH',
+              ],
+              [
+                '22.09.2026',
+                'Index, 5 Min',
+                'Outside Day: Vortageshoch überhandelt, Tief getestet und gebrochen',
+                'Schneller Short-Move',
+                'Kurze Bewegung mitnehmen',
+              ],
+              [
+                '24.05.2026',
+                'DAX, Swing',
+                'Short-Ausbruch unter die Balance',
+                'Ziel: der VPOC, der „repariert“ wird',
+                'Ziel aus dem nächsten Gleichgewicht',
+              ],
+            ],
+          },
+          {
+            p: 'Datum = Upload-Datum des Videos. Preise aus automatischen Untertiteln, können leicht abweichen.',
+          },
+          {
+            merk: 'Jedes Beispiel hat vorher Stop und Ziel aus der Struktur. Keins wurde nach Gefühl gemanagt.',
+          },
+        ],
+      },
+      {
+        id: 'tv9.10',
+        title: 'Toms Trading-Plan: 4 Teile + Emotion',
+        blocks: [
+          { p: 'Fehlt einer der vier Teile, „darfst du gar nicht umsetzen“:' },
+          {
+            ol: [
+              '**Einstieg:** Ist das wirklich der richtige Punkt, mathematisch geprüft?',
+              '**Stop:** dort, wo das Gegenteil deiner Idee startet.',
+              '**Ziel:** klar definiert (altes Hoch, Vortageshoch). Was liegt im Weg?',
+              '**Größe:** aus Stop-Abstand und Risiko pro Trade.',
+            ],
+          },
+          {
+            p: 'Der fünfte Punkt sind die **Emotionen**: Gewinne zu früh nehmen = Mangel. Stops verschieben = Recht haben wollen. Zu groß handeln = Gier oder Verluste zurückholen. Und: „Du musst nicht jeden Tag traden.“',
+          },
+          {
+            ul: [
+              'Seine Scalping-Phase am US-Open dauert „eine Stunde, anderthalb, dann ist genug“.',
+              'Nach einem schlechten Tag, an dem du deine Stop-Regeln gehalten hast: belohnen.',
+              'Stops sind „Verschleißmaterial“, wie die Kosten eines Taxiunternehmens.',
+              'Ohne Journal arbeitet er mit einem Schüler „keine Sekunde“.',
+            ],
+          },
+          { merk: 'Einstieg, Stop, Ziel, Größe. Vier Felder, sonst kein Trade.' },
+        ],
+      },
+      {
+        id: 'tv9.11',
+        title: 'Praxis-Checkliste für NQ und MNQ (15 Punkte)',
+        blocks: [
+          {
+            table: [
+              ['#', 'Wann', 'Was du tust'],
+              [
+                '1',
+                'Vorabend',
+                'Cash-Profil des Vortags (15:30–22:00): VAH, VAL, VPOC, Single Prints, LVN. Kein 24-h-Profil',
+              ],
+              [
+                '2',
+                'Wochenende',
+                'Wochenprofile: VPOCs, Value Areas, getestet vs. ungetestet, Kotzgrenzen',
+              ],
+              ['3', 'Morgens', 'Top-down: Tag, 30 Min, 5 Min als Handelschart. Level übertragen'],
+              ['4', 'Vor 15:30', 'News-Zeiten notieren (z. B. 14:30). Zur Veröffentlichung flat'],
+              ['5', '15:30–16:00', 'Nicht handeln. Open Range und Eröffnung beobachten'],
+              ['6', '16:00', 'Tagestyp: Balance → Counter an VAH/VAL. Trend → nur Trendfolge'],
+              ['7', '16:00', 'Tagesgröße über die ATR von Trend- bzw. Balance-Tagen schätzen'],
+              ['8', 'Vor jedem Trade', 'Nur an vorgeplanten Zonen, nie am POC'],
+              ['9', 'Vor jedem Trade', 'Plan mit 4 Teilen schriftlich'],
+              ['10', 'Vor jedem Trade', 'Größe = Risiko $ / (Stop-Punkte × 2 $) = Anzahl MNQ'],
+              [
+                '11',
+                'Im Trade',
+                'Fester TP, Stop nur an logischen Leveln, Teilgewinn erst ab 2 MNQ',
+              ],
+              ['12', 'Im Trade', 'Orderflow als Bestätigung: Tempo, Absorption, Big Orders'],
+              [
+                '13',
+                'Nach 2 Fehltrades',
+                'Trendtag akzeptieren. Kein weiterer Counter, nie verbilligen',
+              ],
+              [
+                '14',
+                'Abends',
+                'Journal getrennt nach Counter und Trend: Quote, CRV, Eingriffe, Gefühl',
+              ],
+              ['15', 'Immer', 'Nasdaq springt mehr als S&P: Geduld, S&P als Gegencheck'],
+            ],
+          },
+          {
+            p: 'Punkte 1–9, 11–15 sagt Tom so. Die Uhrzeiten in Wiener Zeit und die MNQ-Rechnung sind Übertragung.',
+          },
+          {
+            merk: 'Die Liste ist ein Spiegel, kein Käfig. Streich, was nicht zu dir passt, aber schreib auf, warum.',
+          },
+        ],
+      },
+    ],
+  },
 ];
 
 const VORWALD_QUIZ = {
@@ -1015,6 +1376,108 @@ const VORWALD_QUIZ = {
       q: 'Wie oft am Stück soll man eine neue Gewohnheit laut Tom ungefähr wiederholen?',
       o: ['70–90 Mal ohne Pause', '3 Mal', '10 Mal', 'Einmal reicht'],
       e: 'Etwa 70–90 Wiederholungen ohne Ausnahme, dann hat sich das Gehirn umgestellt.',
+    },
+  ],
+  9: [
+    {
+      id: 'tv9-1',
+      q: 'In wie viel Prozent der Marktphasen ist die PbD-Logik laut Tom anwendbar?',
+      o: ['Rund 30 %', 'Rund 70 %', 'Immer', 'Nur am Montag'],
+      e: 'P und b sind Trend-Setups für rund 30 % der Phasen. In den rund 70 % Balance handelt er Value: oben short, unten long.',
+    },
+    {
+      id: 'tv9-2',
+      q: 'Was tust du laut Tom in den ersten 30 Minuten der New-York-Session?',
+      o: [
+        'Nicht handeln, die Open Range beobachten',
+        'Den ersten Ausbruch kaufen',
+        'Gegen den ersten Impuls shorten',
+        'Die Größe verdoppeln',
+      ],
+      e: 'Sein Rat an einen Nasdaq-Trader: In den ersten 30 Minuten nicht traden und lernen, was aus der Größe der Open Range folgt.',
+    },
+    {
+      id: 'tv9-3',
+      q: 'Welches Profil nimmst du als Basis, wenn du nur die Cash-Session handelst?',
+      o: [
+        'Das Cash-Profil 15:30–22:00',
+        'Das 24-Stunden-Profil',
+        'Das Profil der Asia-Session',
+        'Egal',
+      ],
+      e: 'Der dünne Nachthandel verschiebt die Value Area. Wer Cash handelt, nimmt Cash-Profile. Gaps zählen ab 22:00.',
+    },
+    {
+      id: 'tv9-4',
+      q: 'Schmale Open Range nach der Eröffnung – was erwartet Tom eher?',
+      o: [
+        'Einen trendigen Tag',
+        'Einen ruhigen Balance-Tag',
+        'Einen Counter zur Eröffnung',
+        'Gar nichts',
+      ],
+      e: 'Schmale Open Range → mit hoher Wahrscheinlichkeit trendig. Ein explosiver Start bringt dagegen häufig einen Counter Richtung Eröffnung.',
+    },
+    {
+      id: 'tv9-5',
+      q: 'Wohin zieht Tom den Stop statt auf Break-even?',
+      o: [
+        'An logische Level, z. B. die Oberkante der letzten Seitwärtsphase',
+        'Immer 10 Punkte hinter den Kurs',
+        'Auf Einstand, sobald 1:1 erreicht ist',
+        'Er entfernt ihn',
+      ],
+      e: 'Nie aus Angst auf Break-even. Nachziehen nur an logischen Leveln, niemals nach Punkten.',
+    },
+    {
+      id: 'tv9-6',
+      q: 'Wie leitet Tom das Risiko pro Trade ab?',
+      o: [
+        'Rückwärts: Wie viele Stops in Folge erlaubt das Tageslimit?',
+        'Immer 1 %',
+        'Immer 15 Punkte Stop',
+        'Nach Gefühl',
+      ],
+      e: 'Trefferquote je Setup messen, dann zurückrechnen. Daraus werden oft nur rund 0,3 % pro Trade.',
+    },
+    {
+      id: 'tv9-7',
+      q: 'Was tust du nach zwei Fehltrades im Counter am selben Tag?',
+      o: [
+        'Trendtag akzeptieren, kein weiterer Counter, nie verbilligen',
+        'Mit doppelter Größe nochmal',
+        'Den Stop weiter weg legen',
+        'In die Gegenrichtung zurückholen',
+      ],
+      e: 'Tom: Nach zwei Fehltrades am VWAP den Trendtag akzeptieren, nie verbilligen.',
+    },
+    {
+      id: 'tv9-8',
+      q: 'Ab welchem Chance-Risiko nimmt Tom einen Teilgewinn („Safety First“)?',
+      o: ['Etwa 1:2, wenn er mehrere Kontrakte hat', 'Sofort bei 1:0,5', 'Nie', 'Erst bei 1:10'],
+      e: 'Teilgewinn ab etwa 1:2 bei mehreren Kontrakten. Mit einem Kontrakt bleibt er drin. Beim MNQ also erst ab 2 Stück.',
+    },
+    {
+      id: 'tv9-9',
+      q: 'Welche vier Teile braucht Toms Trading-Plan?',
+      o: [
+        'Einstieg, Stop, Ziel, Größe',
+        'Indikator, Signal, Gefühl, Glück',
+        'Bias, News, Sentiment, Chat',
+        'Nur Einstieg und Stop',
+      ],
+      e: 'Fehlt einer der vier Teile, „darfst du gar nicht umsetzen“. Der fünfte Punkt sind die Emotionen.',
+    },
+    {
+      id: 'tv9-10',
+      q: 'Ein P liegt knapp unter dem VAH des Vortags. Was ist laut Tom besser?',
+      o: [
+        'Akzeptanz über dem VAH abwarten, dann den Ausbruch handeln',
+        'Sofort kaufen, Ziel weit über dem VAH',
+        'Am POC kaufen',
+        'Short am P',
+      ],
+      e: 'Unter dem VAH ist nur bis zum VAH Platz (sein Beispiel: CRV 0,8). Besser der Ausbruch nach Akzeptanz.',
     },
   ],
 };

@@ -173,6 +173,15 @@ function orderflowBlocks(blocks) {
       }
       if (block.merk)
         return `<div class="of-merk"><span>Merksatz</span>${orderflowInline(block.merk)}</div>`;
+      /* Konflikt-Box: Tom und Fabio sagen Verschiedenes. Beide Seiten stehen
+         nebeneinander, nichts wird vermischt; "du" ist die Einordnung. */
+      if (block.konflikt) {
+        const k = block.konflikt;
+        return `<div class="of-konflikt"><span class="of-konflikt-head">Konflikt zwischen Tom und Fabio: ${orderflowInline(k.thema)}</span>
+          <div class="of-konflikt-grid"><div class="of-konflikt-side tom"><b>Tom Vorwald</b>${orderflowInline(k.tom)}</div>
+          <div class="of-konflikt-side fabio"><b>Fabio Valentini</b>${orderflowInline(k.fabio)}</div></div>
+          ${k.du ? `<p class="of-konflikt-du"><b>Für dich:</b> ${orderflowInline(k.du)}</p>` : ''}</div>`;
+      }
       if (block.img) return orderflowImage(block.img, block.cap);
       if (block.table) {
         const [head, ...rows] = block.table;
