@@ -1,4 +1,5 @@
 let editingTradeId = null;
+let tradePlanBreak = false;
 let tradingV2Ready = true;
 let tradingCockpitReady = true;
 let tradingSettings = {};
@@ -6,10 +7,39 @@ let tradingSettings = {};
 const DEFAULT_TRADING_SETTINGS = {
   account_balance: 10000,
   default_risk_percent: 0.25,
-  contract_value: 100,
+  /* MNQ: 2 $ pro Indexpunkt. NQ 20, MES 5, ES 50. */
+  contract_value: 2,
   daily_loss_limit_r: 2,
   max_trades_per_day: 2,
+  max_stops_per_day: 2,
 };
+
+/* Sessions fuer den Nasdaq-Future. Alte Trades mit London/Asia behalten ihren
+   Wert (setTradeSession haengt die Option bei Bedarf an). */
+const TRADE_SESSIONS = ['US-Cash', 'Pre-Market', 'Andere'];
+
+/* Futures gibt es nur in ganzen Kontrakten. 0 heisst: Stop zu weit fuer dein
+   Risiko -- dann nicht handeln, statt aufzurunden. */
+function wholeContracts(riskAmount, distance, pointValue) {
+  const risk = Number(riskAmount) || 0;
+  const dist = Number(distance) || 0;
+  const value = Number(pointValue) || 0;
+  if (risk <= 0 || dist <= 0 || value <= 0) return 0;
+  return Math.floor(risk / (dist * value) + 1e-9);
+}
+
+function setTradeSession(value) {
+  const select = $('#tSession');
+  if (!select) return;
+  const wanted = value || TRADE_SESSIONS[0];
+  if (![...select.options].some(option => option.value === wanted)) {
+    const option = document.createElement('option');
+    option.value = wanted;
+    option.textContent = wanted;
+    select.appendChild(option);
+  }
+  select.value = wanted;
+}
 
 /* Mindestzahl an Vorkommen, bevor die Cockpit-Kachel einen "haeufigsten
    Regelbruch" ausruft. Darunter waere es Rauschen mit Ueberschrift. */
@@ -140,11 +170,19 @@ function getTodayTradingState() {
   const todayR = todayTrades.reduce((sum, trade) => sum + (Number(trade.r_multiple) || 0), 0);
   const maxTrades = Number(tradingSettings.max_trades_per_day) || 2;
   const lossLimit = Number(tradingSettings.daily_loss_limit_r) || 2;
+  /* Die harte Grenze zaehlt Stops, nicht Trades: 2 Stops = der Tag ist vorbei. */
+  const maxStops = Number(tradingSettings.max_stops_per_day) || 2;
+  const stopsToday = todayTrades.filter(
+    trade => (trade.result || deriveTradeResult(trade.pnl_usd)) === 'loss',
+  ).length;
   return {
     todayTrades,
     todayR,
     maxTrades,
     lossLimit,
+    maxStops,
+    stopsToday,
+    stopLimitReached: stopsToday >= maxStops,
     tradeLimitReached: todayTrades.length >= maxTrades,
     lossLimitReached: todayR <= -lossLimit,
   };
@@ -212,23 +250,25 @@ function updateTradeCockpit() {
   const target = targetRaw !== '' ? Number(targetRaw) : Number.NaN;
   const riskAmount = balance > 0 && riskPercent > 0 ? (balance * riskPercent) / 100 : 0;
   const distance = Number.isFinite(entry) && Number.isFinite(stop) ? Math.abs(entry - stop) : 0;
-  const positionSize =
-    distance > 0 && contractValue > 0 ? riskAmount / (distance * contractValue) : 0;
+  const positionSize = wholeContracts(riskAmount, distance, contractValue);
+  const realRisk = positionSize * distance * contractValue;
+  const stopTooWide = riskAmount > 0 && distance > 0 && contractValue > 0 && positionSize === 0;
   const rewardDistance =
     Number.isFinite(entry) && Number.isFinite(target) ? Math.abs(target - entry) : 0;
   const plannedR = distance > 0 && rewardDistance > 0 ? rewardDistance / distance : 0;
 
   if ($('#tRisk')) $('#tRisk').value = riskAmount ? riskAmount.toFixed(2) : '';
-  if ($('#tPositionSize'))
-    $('#tPositionSize').value = positionSize
-      ? positionSize.toFixed(8).replace(/0+$/, '').replace(/\.$/, '')
-      : '';
+  if ($('#tPositionSize')) $('#tPositionSize').value = positionSize ? String(positionSize) : '';
   if ($('#tradeRiskAmount'))
     $('#tradeRiskAmount').textContent = riskAmount ? money(riskAmount) : '$0.00';
   if ($('#tradeStopDistance'))
     $('#tradeStopDistance').textContent = distance ? formatTradeNumber(distance) : '–';
   if ($('#tradePositionSize'))
-    $('#tradePositionSize').textContent = positionSize ? formatTradeNumber(positionSize, 8) : '–';
+    $('#tradePositionSize').textContent = positionSize
+      ? `${positionSize} Kontrakt${positionSize === 1 ? '' : 'e'} (echtes Risiko ${money(realRisk)})`
+      : stopTooWide
+        ? '0 – Stop zu weit'
+        : '–';
   if ($('#tradePlannedR'))
     $('#tradePlannedR').textContent = plannedR ? `${plannedR.toFixed(2)}R` : '–';
 
@@ -236,7 +276,9 @@ function updateTradeCockpit() {
   const score = tradeRuleScore(checklist);
   const missing = TRADE_CHECKS.length - TRADE_CHECKS.filter(item => checklist[item.key]).length;
   const dayState = getTodayTradingState();
-  const blockedByDay = !editingTradeId && (dayState.tradeLimitReached || dayState.lossLimitReached);
+  const blockedByDay =
+    !editingTradeId &&
+    (dayState.stopLimitReached || dayState.tradeLimitReached || dayState.lossLimitReached);
   const riskValid = riskAmount > 0 && distance > 0 && contractValue > 0 && positionSize > 0;
   const allowed = score === 100 && riskValid && !blockedByDay;
   const gate = $('#tradeGate');
@@ -249,9 +291,12 @@ function updateTradeCockpit() {
     $('#tradeGateTitle').textContent = allowed ? 'Trade erlaubt' : 'Trade noch nicht freigegeben';
     let reason = 'Alle Regeln erfüllt. Jetzt nur noch sauber ausführen.';
     if (blockedByDay)
-      reason = dayState.lossLimitReached
-        ? 'Dein Tagesverlust-Limit ist erreicht.'
-        : 'Dein maximales Trade-Limit für heute ist erreicht.';
+      reason = dayState.stopLimitReached
+        ? 'Heute ist Schluss. Das war dein Plan.'
+        : dayState.lossLimitReached
+          ? 'Dein Tagesverlust-Limit ist erreicht.'
+          : 'Dein maximales Trade-Limit für heute ist erreicht.';
+    else if (stopTooWide) reason = 'Stop zu weit für dein Risiko – nicht handeln.';
     else if (missing) reason = `Noch ${missing} Checklistenpunkt${missing === 1 ? '' : 'e'} offen.`;
     else if (!riskValid) reason = 'Entry, Stop und Risikodaten vollständig eingeben.';
     $('#tradeGateCopy').textContent = reason;
@@ -259,7 +304,9 @@ function updateTradeCockpit() {
   if ($('#tradeSubmitHint'))
     $('#tradeSubmitHint').textContent = allowed
       ? 'Freigegebener A-Plan.'
-      : 'Du kannst den Trade trotzdem speichern - CPRB dokumentiert den Regelverstoß ehrlich.';
+      : blockedByDay && dayState.stopLimitReached
+        ? 'Speichern geht nur noch als Planbruch – ehrlich dokumentiert.'
+        : 'Du kannst den Trade trotzdem speichern - CPRB dokumentiert den Regelverstoß ehrlich.';
   const hasPnl = $('#tPnl')?.value !== '';
   if ($('#tradeSubmitLabel'))
     $('#tradeSubmitLabel').textContent = editingTradeId
@@ -274,6 +321,20 @@ async function openTrade(id = null) {
     return alert('Bitte zuerst die Trading-Journal-v2-Migration in Supabase ausführen.');
   if (!tradingCockpitReady)
     return alert('Bitte zuerst die Trading-Cockpit-Migration in Supabase ausführen.');
+  /* 2-Stop-Sperre: Ein neuer Trade ist nach der Grenze nur noch als Planbruch
+     moeglich. Nicht verhindern (Ehrlichkeit), aber sichtbar machen. */
+  tradePlanBreak = false;
+  if (!id) {
+    const dayState = getTodayTradingState();
+    if (dayState.stopLimitReached) {
+      const ok = confirm(
+        `Heute ist Schluss. Das war dein Plan.\n\n${dayState.stopsToday} von ${dayState.maxStops} Stops sind erreicht. ` +
+          'Willst du den Trade trotzdem als Planbruch dokumentieren?',
+      );
+      if (!ok) return;
+      tradePlanBreak = true;
+    }
+  }
   const form = $('#tradeForm');
   form.reset();
   editingTradeId = id;
@@ -287,6 +348,7 @@ async function openTrade(id = null) {
   $('#tAccountBalance').value = tradingSettings.account_balance;
   $('#tRiskPercent').value = tradingSettings.default_risk_percent;
   $('#tContractValue').value = tradingSettings.contract_value;
+  setTradeSession('US-Cash');
   $('#tExecutionScore').value = 7;
   $('#tEmotion').value = 'Ruhig';
   $('#tEmotionAfter').value = 'Ruhig';
@@ -299,7 +361,7 @@ async function openTrade(id = null) {
       $('#tFundedPhase').innerHTML = fundedTradeOptionsHtml(trade.funded_phase_id);
     $('#tMarket').value = trade.market || '';
     $('#tDirection').value = trade.direction || 'Long';
-    $('#tSession').value = trade.session || 'London';
+    setTradeSession(trade.session);
     $('#tSetup').value = trade.setup || '';
     $('#tTags').value = (trade.setup_tags || []).join(', ');
     $('#tPnl').value = trade.result === 'open' ? '' : (trade.pnl_usd ?? '');
@@ -352,7 +414,7 @@ $('#tradingSettingsForm')?.addEventListener('submit', async event => {
     user_id: currentUser.id,
     account_balance: Number($('#tradeAccountBalance').value) || 0,
     default_risk_percent: Number($('#tradeDefaultRisk').value) || 0.25,
-    contract_value: Number($('#tradeDefaultContract').value) || 100,
+    contract_value: Number($('#tradeDefaultContract').value) || 2,
     daily_loss_limit_r: Number($('#tradeDailyLossLimit').value) || 2,
     max_trades_per_day: Number($('#tradeMaxTrades').value) || 2,
     updated_at: new Date().toISOString(),
@@ -404,7 +466,8 @@ $('#tradeForm').onsubmit = async event => {
         $('#tTags')
           .value.split(',')
           .map(tag => tag.trim())
-          .filter(Boolean),
+          .filter(Boolean)
+          .concat(tradePlanBreak ? ['Planbruch'] : []),
       ),
     ];
     const payload = {
@@ -429,7 +492,7 @@ $('#tradeForm').onsubmit = async event => {
       emotion: $('#tEmotion').value,
       emotion_after: $('#tEmotionAfter').value,
       execution_score: Number($('#tExecutionScore').value) || 7,
-      followed_plan: $('#tFollowedPlan').checked,
+      followed_plan: tradePlanBreak ? false : $('#tFollowedPlan').checked,
       pre_trade_checklist: checklist,
       rule_score: score,
       rule_breaks: tradeRuleBreaks(checklist),
@@ -553,17 +616,23 @@ function renderTradingSettings() {
 
 function renderTradingCockpitStatus() {
   const state = getTodayTradingState();
-  const locked = state.tradeLimitReached || state.lossLimitReached;
+  const locked = state.stopLimitReached || state.tradeLimitReached || state.lossLimitReached;
   const status = $('#cockpitDayStatus');
   status.classList.toggle('ready', !locked);
   status.classList.toggle('locked', locked);
   $('#cockpitDayIcon').textContent = locked ? '■' : '✓';
-  $('#cockpitDayTitle').textContent = locked ? 'Tageslimit erreicht' : 'Bereit für deinen Plan';
-  $('#cockpitDayCopy').textContent = locked
-    ? state.lossLimitReached
-      ? `Bei ${state.todayR.toFixed(2)}R ist für heute Schluss.`
-      : `${state.todayTrades.length} von ${state.maxTrades} Trades genutzt.`
-    : 'Checkliste vollständig machen, Risiko berechnen und nur ein A-Setup ausführen.';
+  $('#cockpitDayTitle').textContent = state.stopLimitReached
+    ? 'Heute ist Schluss'
+    : locked
+      ? 'Tageslimit erreicht'
+      : 'Bereit für deinen Plan';
+  $('#cockpitDayCopy').textContent = state.stopLimitReached
+    ? `${state.stopsToday} von ${state.maxStops} Stops. Das war dein Plan – morgen geht's weiter.`
+    : locked
+      ? state.lossLimitReached
+        ? `Bei ${state.todayR.toFixed(2)}R ist für heute Schluss.`
+        : `${state.todayTrades.length} von ${state.maxTrades} Trades genutzt.`
+      : 'Checkliste vollständig machen, Risiko berechnen und nur ein A-Setup ausführen.';
   $('#cockpitTodayTrades').textContent = `${state.todayTrades.length}/${state.maxTrades}`;
   $('#cockpitTodayR').textContent = `${state.todayR.toFixed(2)}R`;
   $('#cockpitTodayR').className = state.todayR >= 0 ? 'pos' : 'neg';

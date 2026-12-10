@@ -1,4 +1,4 @@
-const CACHE = 'cprb-startseite-v2';
+const CACHE = 'cprb-mnq-stops-v3';
 const APP_SHELL = [
   './',
   './index.html',
@@ -19,11 +19,11 @@ const APP_SHELL = [
   './icons/cprb-og-512.png',
   './icons/cprb-og-180.png',
   './modules/core.js?v=10',
-  './modules/today.js?v=4',
+  './modules/today.js?v=5',
   './modules/home.js?v=1',
   './modules/news.js?v=1',
   './modules/quotes.js?v=1',
-  './modules/trading.js?v=2',
+  './modules/trading.js?v=3',
   './modules/stats.js?v=2',
   './modules/funded.js?v=1',
   './modules/psychology.js?v=1',

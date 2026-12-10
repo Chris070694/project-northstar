@@ -101,6 +101,16 @@ function todayNowCard(state) {
 
   if (state.kind === 'trading') {
     const count = state.trades.length;
+    if (state.state?.stopLimitReached) {
+      return {
+        accent: 'red',
+        eyebrow: 'JETZT — 2 STOPS ERREICHT',
+        title: 'Heute ist Schluss',
+        sub: `${state.state.stopsToday} von ${state.state.maxStops} Stops · das war dein Plan`,
+        action: 'Trades ansehen',
+        onclick: "showPage('trading')",
+      };
+    }
     if (state.state?.lossLimitReached) {
       return {
         accent: 'red',

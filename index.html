@@ -305,7 +305,7 @@
                         required
                     /></label>
                     <label
-                      >Kontraktwert je 1.0 Bewegung<input
+                      >Punktwert in $ (MNQ = 2)<input
                         id="tradeDefaultContract"
                         type="number"
                         min=".000001"
@@ -332,8 +332,8 @@
                     /></label>
                   </div>
                   <small class="cockpit-contract-hint"
-                    >Bei XAUUSD entspricht 1 Standard-Lot häufig ungefähr 100 USD je 1.0
-                    Preisbewegung. Bitte die Spezifikation deines Brokers prüfen.</small
+                    >Punktwert je Kontrakt: MNQ 2 $, NQ 20 $, MES 5 $, ES 50 $. Die Positionsgröße
+                    wird auf ganze Kontrakte abgerundet. Nach 2 Stops ist der Tag vorbei.</small
                   >
                   <button id="saveTradingSettingsBtn" class="btn" type="submit">
                     Cockpit speichern
@@ -1622,7 +1622,7 @@
             <label>Konto</label><select id="tFundedPhase"></select>
           </div>
           <div>
-            <label>Markt</label><input id="tMarket" required maxlength="20" placeholder="XAUUSD" />
+            <label>Markt</label><input id="tMarket" required maxlength="20" placeholder="MNQ" />
           </div>
           <div>
             <label>Richtung</label
@@ -1634,18 +1634,17 @@
           <div>
             <label>Session</label
             ><select id="tSession">
-              <option>London</option>
-              <option>New York</option>
-              <option>Asia</option>
+              <option>US-Cash</option>
+              <option>Pre-Market</option>
               <option>Andere</option>
             </select>
           </div>
           <div>
-            <label>Setup</label><input id="tSetup" maxlength="100" placeholder="SMT + MSS + FVG" />
+            <label>Setup</label><input id="tSetup" maxlength="100" placeholder="Counter am VAL" />
           </div>
           <div>
             <label>Setup-Tags</label
-            ><input id="tTags" maxlength="200" placeholder="SMT, MSS, FVG" />
+            ><input id="tTags" maxlength="200" placeholder="Balance, VAL, Absorption" />
           </div>
         </div>
 
@@ -2500,14 +2499,14 @@
     </div>
     <div id="orderflowZoom" onclick="closeOrderflowImage()"><img alt="Chart vergrößert" /></div>
     <script src="modules/core.js?v=10"></script>
-    <script src="modules/today.js?v=4"></script>
+    <script src="modules/today.js?v=5"></script>
     <script src="modules/home.js?v=1"></script>
     <script src="modules/news.js?v=1"></script>
     <script src="modules/quotes.js?v=1"></script>
     <script src="modules/focus.js?v=4"></script>
     <script src="modules/goals.js"></script>
     <script src="modules/roadmap.js?v=1"></script>
-    <script src="modules/trading.js?v=2"></script>
+    <script src="modules/trading.js?v=3"></script>
     <script src="modules/stats.js?v=2"></script>
     <script src="modules/funded.js?v=1"></script>
     <script src="modules/psychology.js?v=1"></script>
