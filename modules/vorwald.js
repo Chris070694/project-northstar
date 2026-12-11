@@ -430,14 +430,14 @@ function renderVorwaldOverview() {
       </div>
       ${orderflowRemote ? '' : '<p class="of-hint">Fortschritt liegt nur auf diesem Gerät, bis die Tabelle orderflow_progress angelegt ist.</p>'}
     </div>
+    ${renderVorwaldReset()}
     ${renderVorwaldProfileCard()}
     ${renderVorwaldDnaCard()}
     <label class="tv-buch-suche">Kapitel suchen
       <input id="tvBuchQ" type="search" enterkeyhint="search" placeholder="Zum Beispiel Avatar, Gap, Punkt 8" oninput="filterVorwaldBuch()" />
     </label>
     <div class="tv-chips tv-partnav" aria-label="Teile">${partNav}</div>
-    <div class="of-parts">${partCards}</div>
-    ${renderVorwaldReset()}`;
+    <div class="of-parts">${partCards}</div>`;
 }
 
 function renderVorwaldLesson(id) {
@@ -802,18 +802,8 @@ function vorwaldOwnKey(key) {
 }
 
 async function resetVorwaldProgress() {
-  Object.keys(orderflowProgress.read).forEach(key => {
-    if (vorwaldOwnKey(key)) delete orderflowProgress.read[key];
-  });
-  Object.keys(orderflowProgress.answers).forEach(key => {
-    if (vorwaldOwnKey(key)) delete orderflowProgress.answers[key];
-  });
-  vorwaldQuiz = null;
-  vorwaldDna = null;
-  vorwaldMegaUi = { topic: 'alle', size: '10' };
-  vorwaldView = { mode: 'overview', tab: 'book' };
-  await saveOrderflow();
-  renderVorwald();
+  if (typeof resetLearnFolder !== 'function') return false;
+  return resetLearnFolder('vorwald');
 }
 
 async function askResetVorwald() {
@@ -823,8 +813,7 @@ async function askResetVorwald() {
       'Fortschritt und Quiz von Tom Vorwald wirklich zurücksetzen? Alle tv-Lektionen und Tom-Quizze werden gelöscht. Andere Kurse bleiben unberührt.',
     );
   if (!ok) return false;
-  await resetVorwaldProgress();
-  return true;
+  return resetVorwaldProgress();
 }
 
 function vorwaldMegaRecord() {

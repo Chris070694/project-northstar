@@ -123,6 +123,7 @@ function renderBasicsOverview() {
       </div>
       ${orderflowRemote ? '' : '<p class="of-hint">Fortschritt liegt nur auf diesem Gerät, bis die Tabelle orderflow_progress angelegt ist.</p>'}
     </div>
+    ${typeof renderLearnResetCard === 'function' ? renderLearnResetCard('basics') : ''}
     <div class="of-parts">${partCards}</div>`;
 }
 

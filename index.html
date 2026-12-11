@@ -14,7 +14,7 @@
     <link rel="icon" href="favicon-16x16.png" sizes="16x16" type="image/png" />
     <link rel="apple-touch-icon" sizes="180x180" href="icons/chrova-180.png" />
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <link rel="stylesheet" href="styles.css?v=15" />
+    <link rel="stylesheet" href="styles.css?v=16" />
     <link rel="stylesheet" href="styles-funded.css?v=1" />
     <link rel="stylesheet" href="styles-psychology.css?v=1" />
     <link rel="stylesheet" href="styles-orderflow.css?v=3" />
@@ -904,6 +904,19 @@
                   </div>
                 </div>
                 <button class="btn primary" onclick="openAcademyNote()">+ Lernnotiz</button>
+              </div>
+              <div class="card learn-reset learn-reset-all">
+                <div>
+                  <b>Alle Lern-Ordner zurücksetzen</b>
+                  <small
+                    >Löscht Lese- und Quiz-Fortschritt in allen Kursen: Orderflow, Fabio,
+                    Footprint, Intentio, Tom Vorwald und Futures-Basics. Trading-Journal, Körper,
+                    Fokus, Notizen, Bibliothek und Einstellungen bleiben.</small
+                  >
+                </div>
+                <button class="btn danger" type="button" onclick="askResetAllLearnCourses()">
+                  Alle zurücksetzen
+                </button>
               </div>
               <div id="basicsTeaser"></div>
               <div id="orderflowTeaser"></div>
@@ -2586,17 +2599,18 @@
     <script src="modules/diary.js?v=4"></script>
     <script src="modules/academy.js"></script>
     <script src="modules/orderflow-data.js?v=1"></script>
-    <script src="modules/orderflow.js?v=2"></script>
+    <script src="modules/orderflow.js?v=3"></script>
     <script src="modules/fabio-data.js?v=4"></script>
-    <script src="modules/fabio.js?v=1"></script>
+    <script src="modules/fabio.js?v=2"></script>
     <script src="modules/footprint-data.js?v=1"></script>
-    <script src="modules/footprint.js?v=1"></script>
+    <script src="modules/footprint.js?v=2"></script>
     <script src="modules/intentios-data.js?v=4"></script>
-    <script src="modules/intentios.js?v=1"></script>
+    <script src="modules/intentios.js?v=2"></script>
     <script src="modules/vorwald-data.js?v=5"></script>
-    <script src="modules/vorwald.js?v=4"></script>
+    <script src="modules/vorwald.js?v=5"></script>
     <script src="modules/basics-data.js?v=1"></script>
-    <script src="modules/basics.js?v=1"></script>
+    <script src="modules/basics.js?v=2"></script>
+    <script src="modules/learn-reset.js?v=1"></script>
     <script src="modules/boost.js?v=3"></script>
     <script src="modules/library.js"></script>
     <script src="modules/calendar.js?v=2"></script>
