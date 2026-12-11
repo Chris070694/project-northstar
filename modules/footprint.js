@@ -239,6 +239,7 @@ function renderFootprintOverview() {
       </div>
       ${orderflowRemote ? '' : '<p class="of-hint">Fortschritt liegt nur auf diesem Gerät, bis die Tabelle orderflow_progress angelegt ist.</p>'}
     </div>
+    ${typeof renderLearnResetCard === 'function' ? renderLearnResetCard('footprint') : ''}
     <div class="card fp-trainer-card">
       <div>
         <h3>Trainer</h3>

@@ -7326,3 +7326,44 @@ body.ds-light .intentio-gate {
     transition: none;
   }
 }
+
+/* Reset von Lese- und Quiz-Fortschritt. Gleiche Karte wie beim Vorwald-Reset,
+   auf jeder Kursseite und oben in der Academy. Auf dem Handy untereinander,
+   der Knopf bleibt mit dem Daumen erreichbar. */
+.learn-reset {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 15px;
+}
+.orderflow-page .learn-reset {
+  margin-bottom: 0;
+}
+.learn-reset small {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+.learn-reset .btn {
+  flex: none;
+}
+.learn-reset-all {
+  border-color: color-mix(in srgb, var(--red) 45%, var(--line));
+}
+body.ds-light .learn-reset .danger {
+  color: var(--red);
+  background: rgba(215, 0, 21, 0.08);
+  border-color: rgba(215, 0, 21, 0.28);
+}
+@media (max-width: 800px) {
+  .learn-reset {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .learn-reset .btn {
+    width: 100%;
+    min-height: 44px;
+  }
+}

@@ -8,6 +8,7 @@ const ofDaten = fs.readFileSync('modules/orderflow-data.js', 'utf8');
 const ofQuelle = fs.readFileSync('modules/orderflow.js', 'utf8');
 const daten = fs.readFileSync('modules/vorwald-data.js', 'utf8');
 const quelle = fs.readFileSync('modules/vorwald.js', 'utf8');
+const resetQuelle = fs.readFileSync('modules/learn-reset.js', 'utf8');
 
 const elemente = {};
 const element = id =>
@@ -67,6 +68,7 @@ vm.runInContext(ofDaten, context);
 vm.runInContext(ofQuelle, context);
 vm.runInContext(daten, context);
 vm.runInContext(quelle, context);
+vm.runInContext(resetQuelle, context);
 const wert = ausdruck => vm.runInContext(ausdruck, context);
 const imKurs = code => vm.runInContext(code, context);
 
