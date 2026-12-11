@@ -20,6 +20,8 @@ function dsSyncPage(pageId, light) {
     btn.innerHTML = '<i aria-hidden="true">' + (light ? '☀︎' : '☾') + '</i>' + text;
     btn.setAttribute('aria-label', 'Darstellung: ' + text + ' (tippen zum Wechseln)');
   });
+  /* Bento v2: seiteneigene Hero-Kachel (bento.js) vor dem Dekorieren zeichnen. */
+  if (pageId && pageId !== 'today' && typeof renderBento === 'function') renderBento(pageId);
   if (pageId && pageId !== 'today') dsDecoratePage(pageId);
 }
 

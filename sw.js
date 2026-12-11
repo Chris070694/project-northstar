@@ -1,4 +1,4 @@
-const CACHE = 'cprb-seiten-v10';
+const CACHE = 'cprb-bento-v2-1';
 const APP_SHELL = [
   './',
   './index.html',
@@ -12,6 +12,7 @@ const APP_SHELL = [
   './styles-diary.css?v=1',
   './styles-roadmap.css?v=2',
   './styles-home.css?v=3',
+  './styles-bento.css?v=1',
   './styles-ds.css?v=4',
   './app.js',
   './config.js',
@@ -21,11 +22,11 @@ const APP_SHELL = [
   './icons/cprb-og-180.png',
   './modules/core.js?v=12',
   './modules/today.js?v=5',
-  './modules/design.js?v=1',
+  './modules/design.js?v=2',
   './modules/home.js?v=3',
   './modules/news.js?v=1',
   './modules/quotes.js?v=1',
-  './modules/trading.js?v=4',
+  './modules/trading.js?v=5',
   './modules/stats.js?v=2',
   './modules/funded.js?v=1',
   './modules/psychology.js?v=1',
@@ -33,11 +34,11 @@ const APP_SHELL = [
   './modules/focus.js?v=5',
   './modules/goals.js',
   './modules/roadmap.js?v=2',
-  './modules/fitness.js?v=4',
+  './modules/fitness.js?v=5',
   './modules/fitness-progress.js?v=1',
   './modules/worktime.js?v=2',
   './modules/resttimer.js?v=1',
-  './modules/gymbag.js?v=1',
+  './modules/gymbag.js?v=2',
   './modules/habits.js?v=2',
   './modules/notes.js?v=2',
   './modules/diary.js?v=4',
@@ -61,6 +62,7 @@ const APP_SHELL = [
   './modules/reminders.js?v=2',
   './modules/backup.js?v=10',
   './modules/pwa.js?v=4',
+  './modules/bento.js?v=1',
 ];
 
 self.addEventListener('install', event => {

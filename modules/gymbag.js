@@ -246,4 +246,6 @@ function renderGymBag() {
       </div>`;
     })
     .join('');
+  /* Bento v2: Ring "Tasche gepackt" auf der Fitness-Seite mitziehen. */
+  if (typeof renderFitnessBento === 'function') renderFitnessBento();
 }

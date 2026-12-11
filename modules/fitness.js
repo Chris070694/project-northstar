@@ -753,4 +753,6 @@ function renderFitness() {
 
   renderActiveFitnessWorkout();
   renderHomeFitness();
+  /* Bento v2 (bento.js): Hero mit Ringen und Wochenleiste. */
+  if (typeof renderFitnessBento === 'function') renderFitnessBento();
 }

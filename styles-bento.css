@@ -1,0 +1,970 @@
+/* Bento v2: Hero-Kacheln, Ringe und große Zahlen pro Seite (modules/bento.js).
+   Nutzt die Variablen aus styles-ds.css (Farben, Akzent je Seite, Hell/Dunkel).
+   Wird VOR styles-ds.css geladen (design-system.test.js: ds kommt zuletzt).
+   Bewegung nur ohne prefers-reduced-motion. */
+
+.bv-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 18px;
+}
+.bv-grid.hide {
+  display: none;
+}
+@media (min-width: 900px) {
+  #tradingBento,
+  #fitnessBento {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  #tradingBento .bv-hero,
+  #fitnessBento .bv-hero {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+}
+
+.bv-tile {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--ds-radius, 28px);
+  padding: 18px;
+  background: var(--ds-tile, rgba(28, 28, 32, 0.72));
+  border: 1px solid var(--ds-line, rgba(255, 255, 255, 0.08));
+  box-shadow: var(--ds-shadow);
+  color: var(--ds-text, #f5f5f7);
+  min-width: 0;
+  isolation: isolate;
+}
+.bv-tile::before {
+  content: '';
+  position: absolute;
+  inset: auto -30% -60% auto;
+  width: 70%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--acc-a) 22%, transparent),
+    transparent 70%
+  );
+  z-index: -1;
+  pointer-events: none;
+}
+.bv-wide {
+  grid-column: 1 / -1;
+}
+.bv-eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--acc-ink, var(--acc-a));
+  margin-bottom: 6px;
+}
+.bv-big {
+  display: block;
+  font-size: 40px;
+  line-height: 1.02;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+}
+.bv-big small,
+.bv-mega small {
+  font-size: 0.45em;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ds-muted);
+  margin-left: 2px;
+}
+.bv-mega {
+  display: block;
+  font-size: 68px;
+  line-height: 0.98;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+  margin: 10px 0 4px;
+  background: linear-gradient(120deg, var(--acc-a), var(--acc-b));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.bv-mega.neg {
+  background: linear-gradient(120deg, #ff453a, #ff9f0a);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.bv-big.pos {
+  color: #30d158;
+}
+.bv-big.neg {
+  color: #ff453a;
+}
+body.ds-light .bv-big.pos {
+  color: #248a3d;
+}
+body.ds-light .bv-big.neg {
+  color: #d70015;
+}
+.bv-sub {
+  margin: 6px 0 0;
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--ds-muted);
+}
+.bv-title {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+.bv-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  border: 0;
+  background: var(--ds-soft-2);
+  color: var(--ds-text);
+  font-family: inherit;
+  white-space: nowrap;
+}
+button.bv-pill {
+  cursor: pointer;
+}
+.bv-pill::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.pill-ready {
+  color: #30d158;
+  background: rgba(48, 209, 88, 0.14);
+}
+.pill-lock {
+  color: #ff9f0a;
+  background: rgba(255, 159, 10, 0.14);
+}
+.pill-stop {
+  color: #ff453a;
+  background: rgba(255, 69, 58, 0.14);
+}
+.pill-goal {
+  color: var(--acc-ink, var(--acc-a));
+  background: color-mix(in srgb, var(--acc-a) 14%, transparent);
+}
+body.ds-light .pill-ready {
+  color: #248a3d;
+}
+body.ds-light .pill-lock {
+  color: #b25000;
+}
+body.ds-light .pill-stop {
+  color: #d70015;
+}
+.bv-cta {
+  margin-top: 14px;
+}
+
+/* ---------- Hero mit Ringen ---------- */
+.bv-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 132px;
+  grid-template-areas: 'copy rings' 'legend legend' 'strip strip';
+  gap: 10px 14px;
+  padding: 22px;
+  background:
+    radial-gradient(
+      120% 90% at 100% 0%,
+      color-mix(in srgb, var(--acc-a) 26%, transparent),
+      transparent 60%
+    ),
+    radial-gradient(
+      90% 70% at 0% 100%,
+      color-mix(in srgb, var(--acc-b) 18%, transparent),
+      transparent 65%
+    ),
+    var(--ds-tile-solid, #141417);
+}
+.bv-hero::before {
+  display: none;
+}
+.bv-hero-copy {
+  grid-area: copy;
+  min-width: 0;
+}
+.bv-hero-rings {
+  grid-area: rings;
+  align-self: center;
+}
+.bv-hero .bv-legend {
+  grid-area: legend;
+}
+.bv-week-strip {
+  grid-area: strip;
+}
+.bv-hero-trading.is-stop {
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(255, 69, 58, 0.26), transparent 60%),
+    radial-gradient(90% 70% at 0% 100%, rgba(255, 159, 10, 0.14), transparent 65%),
+    var(--ds-tile-solid, #141417);
+}
+
+.bv-rings {
+  width: 132px;
+  height: 132px;
+  transform: rotate(-90deg);
+  overflow: visible;
+}
+.bv-ring-track,
+.bv-ring-fill {
+  fill: none;
+  stroke-width: 11;
+  stroke-linecap: round;
+}
+.bv-ring-track {
+  opacity: 0.2;
+}
+.bv-ring-fill {
+  stroke-dashoffset: var(--ring-off);
+  filter: drop-shadow(0 0 6px currentColor);
+}
+.bv-ring-fill[style*='--ring-off:0.0'] {
+  stroke-linecap: butt;
+}
+.bv-k-win {
+  stroke: #30d158;
+  color: #30d158;
+}
+.bv-k-budget {
+  stroke: #ff9f0a;
+  color: #ff9f0a;
+}
+.bv-k-rules {
+  stroke: #64d2ff;
+  color: #64d2ff;
+}
+.bv-k-move {
+  stroke: #ff375f;
+  color: #ff375f;
+}
+.bv-k-bag {
+  stroke: #ff9f0a;
+  color: #ff9f0a;
+}
+.bv-k-rhythm {
+  stroke: #ffd60a;
+  color: #ffd60a;
+}
+.bv-k-goals,
+.bv-k-tasks,
+.bv-k-habits,
+.bv-k-diary,
+.bv-k-library,
+.bv-k-of,
+.bv-k-fp,
+.bv-k-in,
+.bv-k-ba {
+  stroke: var(--acc-a);
+  color: var(--acc-a);
+}
+.bv-k-tom {
+  stroke: #ff9f0a;
+  color: #ff9f0a;
+}
+.bv-k-fabio {
+  stroke: #bf5af2;
+  color: #bf5af2;
+}
+body.ds-light .bv-ring-fill {
+  filter: none;
+}
+
+.bv-legend {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.bv-legend li {
+  padding: 10px 10px 9px;
+  border-radius: var(--ds-radius-sm, 18px);
+  background: var(--ds-soft);
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.bv-legend i {
+  width: 18px;
+  height: 4px;
+  border-radius: 4px;
+  background: currentColor;
+}
+.bv-legend span {
+  font-size: 11.5px;
+  color: var(--ds-muted);
+  font-weight: 600;
+}
+.bv-legend b {
+  font-size: 15px;
+  color: var(--ds-text);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+body.ds-light .bv-k-win {
+  color: #248a3d;
+}
+body.ds-light .bv-k-budget,
+body.ds-light .bv-k-bag {
+  color: #c45f00;
+}
+body.ds-light .bv-k-rules {
+  color: #0071a4;
+}
+body.ds-light .bv-k-rhythm {
+  color: #b28f00;
+}
+
+/* ---------- Einzelring ---------- */
+.bv-ring-one {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  flex: none;
+}
+.bv-ring-one svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  overflow: visible;
+}
+.bv-ring-one .bv-ring-track,
+.bv-ring-one .bv-ring-fill {
+  stroke-width: 8;
+}
+.bv-ring-one span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.bv-ring-one span b {
+  font: inherit;
+}
+.bv-ring-one span small {
+  font-size: 0.5em;
+  color: var(--ds-muted);
+}
+
+/* ---------- Stop-Budget / Trades ---------- */
+.bv-dots {
+  display: flex;
+  gap: 6px;
+  margin-top: 12px;
+}
+.bv-dots i {
+  flex: 1;
+  height: 8px;
+  border-radius: 8px;
+  background: var(--ds-soft-2);
+}
+.bv-dots.stops i.used {
+  background: linear-gradient(90deg, #ff9f0a, #ff453a);
+}
+.bv-dots.trades i.used {
+  background: linear-gradient(90deg, var(--acc-a), var(--acc-b));
+}
+.bv-budget.is-out {
+  background:
+    radial-gradient(100% 80% at 100% 0%, rgba(255, 69, 58, 0.18), transparent 60%), var(--ds-tile);
+}
+
+/* ---------- Session-Uhr ---------- */
+.bv-session-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.bv-session-head h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.bv-session-head p {
+  margin: 2px 0 0;
+  font-size: 13.5px;
+  color: var(--ds-muted);
+}
+.bv-timeline {
+  position: relative;
+  height: 10px;
+  margin: 16px 0 6px;
+  border-radius: 10px;
+  background: linear-gradient(
+    90deg,
+    var(--ds-soft-2),
+    color-mix(in srgb, var(--acc-a) 30%, transparent)
+  );
+}
+.bv-or {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  border-radius: 6px;
+  background: repeating-linear-gradient(45deg, #ff9f0a 0 4px, rgba(255, 159, 10, 0.45) 4px 8px);
+}
+.bv-now {
+  position: absolute;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow:
+    0 0 0 4px color-mix(in srgb, var(--acc-a) 45%, transparent),
+    0 4px 12px rgba(0, 0, 0, 0.4);
+}
+.bv-timeline-labels {
+  position: relative;
+  height: 14px;
+  font-size: 11px;
+  color: var(--ds-muted);
+  font-variant-numeric: tabular-nums;
+}
+.bv-timeline-labels span {
+  position: absolute;
+  transform: translateX(-50%);
+}
+.bv-timeline-labels span:nth-child(1) {
+  left: 0;
+  transform: none;
+}
+.bv-timeline-labels span:nth-child(2) {
+  left: 21.9%;
+  color: #ff9f0a;
+  font-weight: 700;
+}
+body.ds-light .bv-timeline-labels span:nth-child(2) {
+  color: #b25000;
+}
+.bv-timeline-labels span:nth-child(3) {
+  right: 0;
+  transform: none;
+}
+.bv-sources {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+.bv-source {
+  text-align: left;
+  border: 0;
+  border-radius: var(--ds-radius-sm, 18px);
+  padding: 11px 12px;
+  font-family: inherit;
+  color: var(--ds-text);
+  cursor: pointer;
+  display: grid;
+  gap: 3px;
+}
+.bv-source small {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.bv-source b {
+  font-size: 13px;
+  line-height: 1.3;
+  font-weight: 600;
+}
+/* Tom und Fabio bleiben farblich getrennt: Tom Amber, Fabio Lila. */
+.src-tom {
+  background: rgba(255, 159, 10, 0.13);
+}
+.src-tom small {
+  color: #ff9f0a;
+}
+.src-fabio {
+  background: rgba(191, 90, 242, 0.13);
+}
+.src-fabio small {
+  color: #bf5af2;
+}
+body.ds-light .src-tom small {
+  color: #b25000;
+}
+body.ds-light .src-fabio small {
+  color: #8944ab;
+}
+.phase-open .bv-session-head h3 {
+  color: #ff9f0a;
+}
+
+/* ---------- Kurve + Tage ---------- */
+.bv-curve-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+.bv-streak {
+  text-align: right;
+  padding: 8px 12px;
+  border-radius: 14px;
+  background: var(--ds-soft);
+}
+.bv-streak small {
+  display: block;
+  font-size: 11px;
+  color: var(--ds-muted);
+  font-weight: 600;
+}
+.bv-streak b {
+  font-size: 15px;
+}
+.bv-spark {
+  display: block;
+  width: 100%;
+  height: 84px;
+  margin: 10px 0 6px;
+}
+.bv-spark-zero {
+  stroke: var(--ds-line);
+  stroke-dasharray: 3 4;
+}
+.bv-spark-line {
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.bv-spark.pos .bv-spark-line {
+  stroke: #30d158;
+}
+.bv-spark.neg .bv-spark-line {
+  stroke: #ff453a;
+}
+.bv-spark.pos .bv-spark-area {
+  fill: rgba(48, 209, 88, 0.14);
+}
+.bv-spark.neg .bv-spark-area {
+  fill: rgba(255, 69, 58, 0.14);
+}
+.bv-spark-empty {
+  padding: 24px 0;
+  color: var(--ds-muted);
+  font-size: 14px;
+}
+.bv-days {
+  display: flex;
+  gap: 6px;
+  align-items: flex-end;
+  height: 64px;
+}
+.bv-day {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px;
+}
+.bv-day span {
+  width: 100%;
+  height: var(--h);
+  max-height: 44px;
+  border-radius: 6px;
+  background: var(--ds-soft-2);
+}
+.bv-day.pos span {
+  background: linear-gradient(180deg, #30d158, rgba(48, 209, 88, 0.5));
+}
+.bv-day.neg span {
+  background: linear-gradient(180deg, #ff453a, rgba(255, 69, 58, 0.5));
+}
+.bv-day small {
+  font-size: 10.5px;
+  color: var(--ds-muted);
+}
+.bv-day.today small {
+  color: var(--ds-text);
+  font-weight: 800;
+}
+
+/* ---------- Regeln ---------- */
+.bv-rule-list {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.bv-rule-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 5px 10px;
+  font-size: 13.5px;
+}
+.bv-rule-list li span {
+  color: var(--ds-text);
+}
+.bv-rule-list li b {
+  font-variant-numeric: tabular-nums;
+}
+.bv-rule-list li i {
+  grid-column: 1 / -1;
+  height: 6px;
+  border-radius: 6px;
+  background:
+    linear-gradient(90deg, var(--bar-a), var(--bar-b)) 0 0 / var(--w) 100% no-repeat,
+    var(--ds-soft-2);
+}
+.bv-rule-list li.good {
+  --bar-a: #30d158;
+  --bar-b: #64d2ff;
+}
+.bv-rule-list li.ok {
+  --bar-a: #ffd60a;
+  --bar-b: #ff9f0a;
+}
+.bv-rule-list li.bad {
+  --bar-a: #ff9f0a;
+  --bar-b: #ff453a;
+}
+.bv-rule-list li.bad b {
+  color: #ff453a;
+}
+
+/* ---------- Fitness ---------- */
+.bv-week-strip {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 4px;
+}
+.bv-wday {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+.bv-wday small {
+  font-size: 11px;
+  color: var(--ds-muted);
+  font-weight: 700;
+}
+.bv-wday i {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-style: normal;
+  font-size: 13px;
+  font-weight: 700;
+  background: var(--ds-soft);
+  color: var(--ds-muted);
+}
+.bv-wday.on i {
+  background: linear-gradient(135deg, #ff375f, #ff9f0a);
+  color: #fff;
+  box-shadow: 0 6px 16px -6px rgba(255, 55, 95, 0.7);
+}
+.bv-wday.today i {
+  outline: 2px solid var(--acc-a);
+  outline-offset: 2px;
+}
+.bv-wday span {
+  font-size: 10px;
+  color: var(--ds-muted);
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-height: 12px;
+}
+.bv-next-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.bv-next-row .bv-cta {
+  margin: 0;
+  flex: none;
+}
+.bv-next {
+  background:
+    linear-gradient(120deg, color-mix(in srgb, var(--acc-a) 20%, transparent), transparent 70%),
+    var(--ds-tile);
+}
+.bv-stat .bv-big {
+  font-size: 34px;
+}
+
+/* ---------- Leichte Heros ---------- */
+.bv-mini {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px;
+  background:
+    radial-gradient(
+      110% 100% at 100% 0%,
+      color-mix(in srgb, var(--acc-a) 22%, transparent),
+      transparent 60%
+    ),
+    var(--ds-tile-solid, #141417);
+}
+.bv-mini::before {
+  display: none;
+}
+.bv-mini-copy {
+  min-width: 0;
+}
+.bv-mini-title .bv-big {
+  font-size: 26px;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+}
+.bv-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.bv-chips span {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--ds-soft-2);
+  font-size: 12px;
+  font-weight: 600;
+}
+.course-tom {
+  background:
+    radial-gradient(110% 100% at 100% 0%, rgba(255, 159, 10, 0.26), transparent 60%),
+    var(--ds-tile-solid, #141417);
+}
+.course-fabio {
+  background:
+    radial-gradient(110% 100% at 100% 0%, rgba(191, 90, 242, 0.26), transparent 60%),
+    var(--ds-tile-solid, #141417);
+}
+body.ds-light .bv-hero,
+body.ds-light .bv-mini {
+  --ds-tile-solid: #fff;
+}
+
+/* ---------- Alte Karten neben dem Bento ---------- */
+/* Die Statuskarte steckt jetzt im Hero (gleiche Daten, gleicher Knopf). Sie bleibt
+   im DOM, renderTradingCockpitStatus() schreibt weiter hinein. */
+#trading.bv-on .cockpit-day-status {
+  display: none;
+}
+#trading.bv-on .trading-cockpit-grid {
+  display: block;
+}
+.bv-settings {
+  margin: 0 0 16px;
+}
+.bv-settings > summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 16px 18px;
+  border-radius: var(--ds-radius-sm, 18px);
+  background: var(--ds-tile);
+  border: 1px solid var(--ds-line);
+  font-weight: 700;
+}
+.bv-settings > summary::-webkit-details-marker {
+  display: none;
+}
+.bv-settings > summary small {
+  color: var(--ds-muted);
+  font-weight: 600;
+}
+.bv-settings > summary::after {
+  content: '›';
+  font-size: 22px;
+  color: var(--ds-muted);
+  transition: transform 0.3s var(--ds-ease, ease);
+}
+.bv-settings[open] > summary::after {
+  transform: rotate(90deg);
+}
+.bv-settings[open] > summary {
+  margin-bottom: 10px;
+}
+#trading.bv-on .cockpit-analytics,
+#trading.bv-on .grid.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+#trading.bv-on .cockpit-analytics .cockpit-break-stat {
+  grid-column: 1 / -1;
+}
+#trading.bv-on .grid.stats .value {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+#fitness.bv-on .fitness-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+#fitness.bv-on .fitness-stats .card:last-child {
+  grid-column: 1 / -1;
+}
+#fitness.bv-on .fitness-stats .card.stat {
+  padding: 12px;
+  min-height: 0;
+}
+#fitness.bv-on .fitness-stats .label {
+  font-size: 10.5px;
+}
+#fitness.bv-on .fitness-stats .value {
+  font-size: 18px;
+}
+
+/* ---------- Bewegung ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .bv-ring-fill {
+    animation: bv-ring-in 1.4s var(--ds-ease, ease) both;
+  }
+  .bv-rings circle:nth-of-type(4) {
+    animation-delay: 0.12s;
+  }
+  .bv-rings circle:nth-of-type(6) {
+    animation-delay: 0.24s;
+  }
+  .bv-mega,
+  .bv-hero .bv-legend li,
+  .bv-wday i {
+    animation: bv-rise 0.7s var(--ds-ease, ease) both;
+  }
+  .bv-hero .bv-legend li:nth-child(2),
+  .bv-wday:nth-child(2) i {
+    animation-delay: 0.06s;
+  }
+  .bv-hero .bv-legend li:nth-child(3),
+  .bv-wday:nth-child(3) i {
+    animation-delay: 0.12s;
+  }
+  .bv-wday:nth-child(n + 4) i {
+    animation-delay: 0.18s;
+  }
+  .bv-day span {
+    animation: bv-grow 0.9s var(--ds-ease, ease) both;
+    transform-origin: bottom;
+  }
+  .bv-now {
+    animation: bv-pulse 2.4s ease-in-out infinite;
+  }
+  .phase-open .bv-or {
+    animation: bv-stripes 1.2s linear infinite;
+    background-size: 11.3px 11.3px;
+  }
+  .bv-spark-line {
+    stroke-dasharray: 2000;
+    animation: bv-draw 1.6s var(--ds-ease, ease) both;
+  }
+  .bv-tile {
+    transition:
+      transform 0.35s var(--ds-ease, ease),
+      box-shadow 0.35s var(--ds-ease, ease);
+  }
+  .bv-tile:active {
+    transform: scale(0.985);
+  }
+}
+@keyframes bv-ring-in {
+  from {
+    stroke-dashoffset: var(--ring-c);
+  }
+}
+@keyframes bv-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@keyframes bv-grow {
+  from {
+    transform: scaleY(0.1);
+  }
+}
+@keyframes bv-pulse {
+  50% {
+    box-shadow:
+      0 0 0 9px color-mix(in srgb, var(--acc-a) 12%, transparent),
+      0 4px 12px rgba(0, 0, 0, 0.4);
+  }
+}
+@keyframes bv-stripes {
+  to {
+    background-position: 11.3px 0;
+  }
+}
+@keyframes bv-draw {
+  from {
+    stroke-dashoffset: 2000;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bv-ring-fill,
+  .bv-mega,
+  .bv-legend li,
+  .bv-wday i,
+  .bv-day span,
+  .bv-now,
+  .bv-or,
+  .bv-spark-line {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Schmale iPhones: Ringe etwas kleiner, Zahlen bleiben groß. */
+@media (max-width: 380px) {
+  .bv-hero {
+    grid-template-columns: minmax(0, 1fr) 112px;
+  }
+  .bv-rings {
+    width: 112px;
+    height: 112px;
+  }
+  .bv-mega {
+    font-size: 56px;
+  }
+}

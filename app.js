@@ -64,6 +64,7 @@ async function loadAll() {
     renderHydration();
     renderBackupCenter();
     renderToday();
+    if (typeof renderBento === 'function') renderBento();
   } catch (err) {
     console.error(err);
     alert('Daten konnten nicht geladen werden: ' + err.message);
