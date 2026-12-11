@@ -179,7 +179,7 @@ function psyDirection(a, b) {
   if (a.n < PSY_MIN_VERGLEICH || b.n < PSY_MIN_VERGLEICH)
     return {
       klar: false,
-      text: `Für einen Richtungssatz braucht CPRB ${PSY_MIN_VERGLEICH} Trades je Gruppe — hier sind es ${a.n} (${a.label}) und ${b.n} (${b.label}).`,
+      text: `Für einen Richtungssatz braucht Chrova ${PSY_MIN_VERGLEICH} Trades je Gruppe — hier sind es ${a.n} (${a.label}) und ${b.n} (${b.label}).`,
     };
   if (!a.quote || !b.quote) return { klar: false, text: 'Eine der beiden Gruppen ist leer.' };
   const disjunkt = a.quote.high < b.quote.low || b.quote.high < a.quote.low;
@@ -435,7 +435,7 @@ function psyAuswertung(list, today = new Date()) {
    "3 von 7", darunter nur der Aufbaustand — nie ein nacktes Zeichen. */
 function psyQuoteText(gruppe) {
   if (gruppe.n < PSY_MIN_ANZEIGE)
-    return `${psyCount(gruppe.n, 'Trade', 'Trades')} — ab ${PSY_MIN_QUOTE} zeigt CPRB hier eine Quote.`;
+    return `${psyCount(gruppe.n, 'Trade', 'Trades')} — ab ${PSY_MIN_QUOTE} zeigt Chrova hier eine Quote.`;
   if (gruppe.n < PSY_MIN_QUOTE)
     return `${gruppe.wins} von ${gruppe.n} gewonnen — ab ${PSY_MIN_QUOTE} Trades kommt eine Quote dazu.`;
   return `${psyPercent(gruppe.quote.rate)} (${psyPercent(gruppe.quote.low)}–${psyPercent(gruppe.quote.high)}) über ${gruppe.n} Trades`;
@@ -519,7 +519,7 @@ function psyEmotionHtml(daten) {
       <p class="psy-sub">${escapeHtml(
         e.rangfaehig
           ? `Eine Rangfolge trägt, sobald mehrere Gefühle über ${PSY_MIN_QUOTE} Trades liegen — das ist hier der Fall.`
-          : `Eine Rangfolge der Gefühle zeigt CPRB erst, wenn mindestens zwei Werte ${PSY_MIN_QUOTE} Trades erreichen.`,
+          : `Eine Rangfolge der Gefühle zeigt Chrova erst, wenn mindestens zwei Werte ${PSY_MIN_QUOTE} Trades erreichen.`,
       )}</p>
     </section>`;
 }
@@ -528,7 +528,7 @@ function psyPlanHtml(daten) {
   const p = daten.plan;
   const preis =
     p.preis === null
-      ? `<p class="psy-sub">${escapeHtml(`Den Preis des Abweichens rechnet CPRB ab ${PSY_MIN_VERGLEICH} Plan-Trades mit verwertbarem R.`)}</p>`
+      ? `<p class="psy-sub">${escapeHtml(`Den Preis des Abweichens rechnet Chrova ab ${PSY_MIN_VERGLEICH} Plan-Trades mit verwertbarem R.`)}</p>`
       : `<div class="psy-preis">
           <strong>${escapeHtml(psyR(p.preis))}</strong>
           <span>${escapeHtml(`Preis des Abweichens über ${psyCount(p.preisBasis, 'Trade', 'Trades')} ohne Plan.`)}</span>
@@ -583,7 +583,7 @@ function psyRhoText(ergebnis, n, gleichSatz) {
   if (ergebnis)
     return `rho = ${psyRho(ergebnis.rho)} über ${ergebnis.n} Trades. Das ist ein Zusammenhang, keine Ursache.`;
   if (n >= PSY_MIN_KORRELATION) return gleichSatz;
-  return `Eine Rangkorrelation zeigt CPRB ab ${PSY_MIN_KORRELATION} Paaren — hier sind es ${n}.`;
+  return `Eine Rangkorrelation zeigt Chrova ab ${PSY_MIN_KORRELATION} Paaren — hier sind es ${n}.`;
 }
 
 function psyExecutionHtml(daten) {
@@ -669,7 +669,7 @@ function psyDocHtml(daten) {
   if (d.n < PSY_MIN_DOKU)
     return `<section class="psy-block">
         <h3>Dokumentationsdisziplin</h3>
-        <p class="psy-sub">${escapeHtml(`${psyCount(d.n, 'abgeschlossener Trade', 'abgeschlossene Trades')} — ab ${PSY_MIN_DOKU} zeigt CPRB hier deine Journalführung.`)}</p>
+        <p class="psy-sub">${escapeHtml(`${psyCount(d.n, 'abgeschlossener Trade', 'abgeschlossene Trades')} — ab ${PSY_MIN_DOKU} zeigt Chrova hier deine Journalführung.`)}</p>
       </section>`;
   /* Nur bei eindeutiger Spitze. Liegen mehrere Regelbrueche gleichauf, sagt der
      Abschnitt darueber genau das -- eine Leseliste zu einer einzelnen Regel
@@ -686,7 +686,7 @@ function psyDocHtml(daten) {
             `<li><small>${escapeHtml(trade.trade_date || 'ohne Datum')}</small><p>${escapeHtml(trade.mistakes || '')}</p><p>${escapeHtml(trade.learning || '')}</p></li>`,
         )
         .join('')}</ul>
-      <p class="psy-sub">Lesestoff, keine Analyse — Freitexte wertet CPRB nicht aus.</p>`
+      <p class="psy-sub">Lesestoff, keine Analyse — Freitexte wertet Chrova nicht aus.</p>`
     : '';
   return `<section class="psy-block">
       <h3>Dokumentationsdisziplin</h3>
@@ -705,7 +705,7 @@ function psyBuildHtml(daten) {
   return `<section class="psy-block">
       <h3>Aufbaustand</h3>
       <div class="psy-progress"><i style="width:${anteil}%"></i></div>
-      <p class="psy-sub">${escapeHtml(`${daten.cockpit.length} von ${PSY_MIN_MODUL} Cockpit-Trades. Erst dann rechnet CPRB hier etwas aus.`)}</p>
+      <p class="psy-sub">${escapeHtml(`${daten.cockpit.length} von ${PSY_MIN_MODUL} Cockpit-Trades. Erst dann rechnet Chrova hier etwas aus.`)}</p>
       <p class="psy-sub">${escapeHtml(
         `Ab ${PSY_MIN_MODUL} abgeschlossenen Trades mit Checkliste beginnt die Auswertung, ab ${PSY_MIN_QUOTE} je Gruppe kommen Quoten mit Intervall dazu, ab ${PSY_MIN_VERGLEICH} je Gruppe ein Richtungssatz, ab ${PSY_MIN_KORRELATION} Paaren die Rangkorrelation zur Ausführungsnote.`,
       )}</p>

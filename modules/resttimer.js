@@ -118,8 +118,8 @@ async function showRestNotification() {
   const title = 'Pause vorbei';
   const options = {
     body: restTimerExerciseName ? `Weiter mit ${restTimerExerciseName}.` : 'Weiter geht’s.',
-    icon: './icons/cprb-og-192.png',
-    badge: './icons/cprb-og-192.png',
+    icon: './icons/chrova-192.png',
+    badge: './icons/chrova-192.png',
     tag: 'cprb-rest-timer',
     renotify: true,
   };

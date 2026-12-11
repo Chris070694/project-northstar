@@ -1,4 +1,4 @@
-# CPRB OS (project-northstar)
+# Chrova (früher CPRB OS, project-northstar)
 
 Persönliches Betriebssystem: Trading, Fitness, Fokus, Ziele, Bibliothek, Kalender.
 PWA ohne Build-Step, Backend über Supabase, dazu native iPhone- und Watch-Apps.

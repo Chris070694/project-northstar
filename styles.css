@@ -291,6 +291,16 @@ label {
 .brand b {
   color: var(--cyan);
 }
+.brand-logo {
+  width: 34px;
+  height: 34px;
+  margin-right: 8px;
+  vertical-align: middle;
+  object-fit: contain;
+}
+.brand-logo + span {
+  vertical-align: middle;
+}
 .brand-mark {
   display: inline-grid;
   place-items: center;
@@ -308,7 +318,7 @@ label {
   font-size: 10px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  margin: 6px 0 0 41px;
+  margin: 6px 0 0 42px;
 }
 .nav {
   width: 100%;
@@ -2500,11 +2510,11 @@ tbody tr:hover td {
     display: block;
     width: 38px;
     height: 38px;
-    object-fit: cover;
+    object-fit: contain;
     border-radius: 13px;
     box-shadow:
       0 5px 18px rgba(0, 0, 0, 0.35),
-      0 0 0 1px rgba(255, 206, 77, 0.28);
+      0 0 0 1px rgba(214, 220, 228, 0.18);
   }
   .mobile-brand b,
   .mobile-brand small {
@@ -2518,8 +2528,10 @@ tbody tr:hover td {
     font-size: 10px;
     color: var(--muted);
     margin-top: 2px;
+    white-space: nowrap;
   }
   .mobile-trade-btn {
+    white-space: nowrap;
     min-height: 40px;
     padding: 0 14px;
     border: 1px solid rgba(112, 229, 255, 0.25);

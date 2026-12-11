@@ -3,16 +3,18 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-    <title>CPRB OS</title>
-    <link rel="manifest" href="manifest.webmanifest?v=2" />
+    <title>Chrova</title>
+    <link rel="manifest" href="manifest.webmanifest?v=3" />
     <meta name="theme-color" content="#080b12" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="CPRB OS" />
-    <link rel="icon" href="icons/cprb-og-192.png" type="image/png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="icons/cprb-og-180.png" />
+    <meta name="apple-mobile-web-app-title" content="Chrova" />
+    <link rel="icon" href="favicon.ico" sizes="any" />
+    <link rel="icon" href="favicon-32x32.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="favicon-16x16.png" sizes="16x16" type="image/png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="icons/chrova-180.png" />
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <link rel="stylesheet" href="styles.css?v=13" />
+    <link rel="stylesheet" href="styles.css?v=14" />
     <link rel="stylesheet" href="styles-funded.css?v=1" />
     <link rel="stylesheet" href="styles-psychology.css?v=1" />
     <link rel="stylesheet" href="styles-orderflow.css?v=3" />
@@ -28,7 +30,7 @@
   <body>
     <section id="auth" class="auth">
       <div class="authbox">
-        <h1><span style="color: var(--cyan)">CPRB</span> OS</h1>
+        <h1>Chrova</h1>
         <p class="sub">Dein persönliches Operating System.</p>
         <label>E-Mail</label><input id="email" type="email" /><label>Passwort</label
         ><input id="password" type="password" /><button class="btn primary" onclick="login()">
@@ -40,8 +42,8 @@
     <div id="app" class="app hide">
       <header class="mobile-header">
         <div class="mobile-brand">
-          <img class="mobile-brand-logo" src="icons/cprb-og-192.png" alt="CPRB OG" />
-          <div><b>CPRB OS</b><small>Personal Operating System</small></div>
+          <img class="mobile-brand-logo" src="icons/chrova-header-128.png" alt="Chrova" />
+          <div><b>Chrova</b><small>Personal OS</small></div>
         </div>
         <button class="ds-theme-btn" type="button" data-theme-btn onclick="cycleHomeTheme()" aria-label="Darstellung wechseln">Auto</button>
         <button class="mobile-trade-btn" onclick="openTrade()" aria-label="Neuen Trade erfassen">
@@ -49,7 +51,10 @@
         </button>
       </header>
       <aside class="sidebar">
-        <div class="brand">CPRB <b>OS</b><small>Personal Operating System</small></div>
+        <div class="brand">
+          <img class="brand-logo" src="icons/chrova-header-128.png" alt="" /><span>Chrova</span
+          ><small>Personal OS</small>
+        </div>
         <button class="nav active" data-page="today">◎ Heute</button
         ><button class="nav" data-page="trading">↗ Trading</button
         ><button class="nav" data-page="goals">🎯 Goals & Vision</button
@@ -77,7 +82,7 @@
             <section id="today" class="page active">
               <div id="pwaNotice" class="pwa-notice">
                 <span
-                  >Installiere CPRB OS auf deinem Handy – schnell erreichbar und im App-Modus.</span
+                  >Installiere Chrova auf deinem Handy – schnell erreichbar und im App-Modus.</span
                 ><button id="installBtn" class="btn primary">Als App installieren</button
                 ><button
                   id="installDismissBtn"
@@ -263,7 +268,7 @@
             <section id="trading" class="page">
               <div class="top">
                 <div>
-                  <div class="eyebrow">CPRB Trading Cockpit</div>
+                  <div class="eyebrow">Chrova Trading Cockpit</div>
                   <h1>Trading Journal</h1>
                   <div class="sub">
                     Plan prüfen, Risiko berechnen und Ausführung ehrlich auswerten.
@@ -485,7 +490,7 @@
                       <label class="task-repeat-toggle"
                         ><input id="taskRepeatDaily" type="checkbox" /><span
                           >↻ Jeden Tag wiederholen</span
-                        ><small>CPRB erstellt die Aufgabe automatisch jeden Morgen.</small></label
+                        ><small>Chrova erstellt die Aufgabe automatisch jeden Morgen.</small></label
                       ><label class="task-carry-toggle"
                         ><input id="taskKeepUntilDone" type="checkbox" /><span
                           >◎ Offen lassen, bis erledigt</span
@@ -563,7 +568,7 @@
                   <div><strong id="weeklyScoreValue">0%</strong><small>System Score</small></div>
                 </div>
                 <div>
-                  <div class="eyebrow">CPRB SYSTEM CHECK</div>
+                  <div class="eyebrow">CHROVA SYSTEM CHECK</div>
                   <h2 id="weeklyScoreTitle">Jetzt Kurs setzen</h2>
                   <p id="weeklyScoreCopy" class="sub">Deine Woche wird analysiert…</p>
                 </div>
@@ -670,7 +675,7 @@
                 <aside class="card weekly-insights-card">
                   <div class="eyebrow">Automatische Analyse</div>
                   <h2>Deine Insights</h2>
-                  <p class="sub">CPRB bewertet deinen Prozess – nicht nur das Ergebnis.</p>
+                  <p class="sub">Chrova bewertet deinen Prozess – nicht nur das Ergebnis.</p>
                   <div id="weeklyInsights" class="weekly-insights"></div>
                 </aside>
               </div>
@@ -1053,7 +1058,7 @@
             <section id="calendar" class="page">
               <div class="top">
                 <div>
-                  <div class="eyebrow">CPRB Kalender v2</div>
+                  <div class="eyebrow">Chrova Kalender v2</div>
                   <h1>Kalender</h1>
                   <div class="sub">Termine, Geburtstage und Erinnerungen an einem Ort.</div>
                 </div>
@@ -1085,10 +1090,10 @@
             <section id="reminders" class="page">
               <div class="top">
                 <div>
-                  <div class="eyebrow">CPRB Smart Reminders</div>
+                  <div class="eyebrow">Chrova Smart Reminders</div>
                   <h1>Erinnerungen</h1>
                   <div class="sub">
-                    CPRB meldet sich zur richtigen Zeit – du entscheidest wann und wofür.
+                    Chrova meldet sich zur richtigen Zeit – du entscheidest wann und wofür.
                   </div>
                 </div>
               </div>
@@ -1268,7 +1273,7 @@
                         <span class="reminder-icon">☾</span>
                         <div>
                           <h2>Ruhezeit</h2>
-                          <p>In diesem Zeitraum sendet CPRB keine geplanten Erinnerungen.</p>
+                          <p>In diesem Zeitraum sendet Chrova keine geplanten Erinnerungen.</p>
                         </div>
                       </div>
                       <span id="reminderTimezone" class="timezone-pill">Europe/Vienna</span>
@@ -1300,7 +1305,7 @@
                   <div class="eyebrow">Deine Daten gehören dir</div>
                   <h1>Konto & Backup</h1>
                   <div class="sub">
-                    Sichere CPRB unabhängig von Supabase auf deinem eigenen Gerät.
+                    Sichere Chrova unabhängig von Supabase auf deinem eigenen Gerät.
                   </div>
                 </div>
                 <button class="btn" onclick="logout()">Abmelden</button>
@@ -1309,7 +1314,7 @@
                 <article class="card account-profile-card">
                   <span class="account-avatar">CP</span>
                   <div>
-                    <small>Angemeldet als</small><b id="who"></b><em>Persönliches CPRB-Konto</em>
+                    <small>Angemeldet als</small><b id="who"></b><em>Persönliches Chrova-Konto</em>
                   </div>
                 </article>
                 <article id="backupStatusCard" class="card backup-status-card due">
@@ -1327,8 +1332,8 @@
                     <span>↓</span>
                     <div>
                       <div class="eyebrow">Backup erstellen</div>
-                      <h2>Deine CPRB-Sicherung</h2>
-                      <p class="sub">Mit Passwort verschlüsselt und nur von CPRB wieder lesbar.</p>
+                      <h2>Deine Chrova-Sicherung</h2>
+                      <p class="sub">Mit Passwort verschlüsselt und nur von Chrova wieder lesbar.</p>
                     </div>
                   </div>
                   <label
@@ -1387,7 +1392,7 @@
                   <label class="backup-file-zone" for="backupFile"
                     ><span>📦</span>
                     <div>
-                      <b id="backupFileName">CPRB-Backup auswählen</b><small>.cprbbackup</small>
+                      <b id="backupFileName">Chrova-Backup auswählen</b><small>.cprbbackup</small>
                     </div>
                     <input
                       id="backupFile"
@@ -1416,7 +1421,7 @@
                     <small id="restoreProgressText">Backup wird geprüft…</small>
                   </div>
                   <small class="backup-safe-note"
-                    >✓ Sichere Zusammenführung: CPRB löscht beim Wiederherstellen keine neueren
+                    >✓ Sichere Zusammenführung: Chrova löscht beim Wiederherstellen keine neueren
                     Einträge.</small
                   >
                 </article>
@@ -1529,7 +1534,7 @@
           <div class="mobile-sheet-handle"></div>
           <div class="mobile-sheet-title">
             <div>
-              <div class="eyebrow">CPRB OS</div>
+              <div class="eyebrow">Chrova</div>
               <h2 id="mobileWissenTitle">Wissen</h2>
             </div>
             <button class="btn" type="button" onclick="closeMobileSheet()">✕</button>
@@ -1568,7 +1573,7 @@
           <div class="mobile-sheet-handle"></div>
           <div class="mobile-sheet-title">
             <div>
-              <div class="eyebrow">CPRB OS</div>
+              <div class="eyebrow">Chrova</div>
               <h2 id="mobileMoreTitle">Ich</h2>
             </div>
             <button class="btn" type="button" onclick="closeMobileSheet()">✕</button>
@@ -1604,7 +1609,7 @@
           <div class="mobile-sheet-title">
             <div>
               <div class="eyebrow">iPhone Installation</div>
-              <h2 id="installGuideTitle">CPRB als App nutzen</h2>
+              <h2 id="installGuideTitle">Chrova als App nutzen</h2>
             </div>
             <button class="btn" type="button" onclick="closeInstallGuide()">✕</button>
           </div>
@@ -1638,7 +1643,7 @@
       <form id="tradeForm" class="card trade-form-card">
         <div class="top">
           <div>
-            <div class="eyebrow">CPRB PRE-TRADE SYSTEM</div>
+            <div class="eyebrow">CHROVA PRE-TRADE SYSTEM</div>
             <h2 id="tradeModalTitle">Trade planen</h2>
             <div class="sub">Erst freigeben, dann ausführen, danach ehrlich reviewen.</div>
           </div>
@@ -1895,7 +1900,7 @@
               ></textarea>
             </div>
             <div class="full trade-submit-row">
-              <small id="tradeSubmitHint">CPRB prüft gerade deinen Plan.</small
+              <small id="tradeSubmitHint">Chrova prüft gerade deinen Plan.</small
               ><button id="tradeSubmitLabel" class="btn primary">Trade-Plan speichern</button>
             </div>
           </div>
@@ -2243,7 +2248,7 @@
           <div>
             <div class="eyebrow">Private PDF-Bibliothek</div>
             <h2>Buch hinzufügen</h2>
-            <div class="sub">CPRB erstellt automatisch ein Cover und erkennt die Seitenzahl.</div>
+            <div class="sub">Chrova erstellt automatisch ein Cover und erkennt die Seitenzahl.</div>
           </div>
           <button type="button" class="btn" onclick="closeLibraryUpload()">✕</button>
         </div>
@@ -2510,15 +2515,15 @@
     <script src="modules/focus.js?v=5"></script>
     <script src="modules/goals.js"></script>
     <script src="modules/roadmap.js?v=2"></script>
-    <script src="modules/trading.js?v=5"></script>
+    <script src="modules/trading.js?v=6"></script>
     <script src="modules/stats.js?v=2"></script>
     <script src="modules/funded.js?v=1"></script>
-    <script src="modules/psychology.js?v=1"></script>
+    <script src="modules/psychology.js?v=2"></script>
     <script src="modules/motion.js?v=2"></script>
     <script src="modules/fitness.js?v=5"></script>
     <script src="modules/fitness-progress.js?v=1"></script>
     <script src="modules/worktime.js?v=2"></script>
-    <script src="modules/resttimer.js?v=1"></script>
+    <script src="modules/resttimer.js?v=2"></script>
     <script src="modules/gymbag.js?v=2"></script>
     <script src="modules/habits.js?v=2"></script>
     <script src="modules/notes.js?v=2"></script>
@@ -2540,8 +2545,8 @@
     <script src="modules/library.js"></script>
     <script src="modules/calendar.js?v=2"></script>
     <script src="modules/weekly.js?v=3"></script>
-    <script src="modules/reminders.js?v=2"></script>
-    <script src="modules/backup.js?v=10"></script>
+    <script src="modules/reminders.js?v=3"></script>
+    <script src="modules/backup.js?v=11"></script>
     <script src="modules/pwa.js?v=4"></script>
     <script src="modules/bento.js?v=1"></script>
     <script src="app.js"></script>

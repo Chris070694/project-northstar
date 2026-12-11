@@ -306,7 +306,7 @@ function updateTradeCockpit() {
       ? 'Freigegebener A-Plan.'
       : blockedByDay && dayState.stopLimitReached
         ? 'Speichern geht nur noch als Planbruch – ehrlich dokumentiert.'
-        : 'Du kannst den Trade trotzdem speichern - CPRB dokumentiert den Regelverstoß ehrlich.';
+        : 'Du kannst den Trade trotzdem speichern - Chrova dokumentiert den Regelverstoß ehrlich.';
   const hasPnl = $('#tPnl')?.value !== '';
   if ($('#tradeSubmitLabel'))
     $('#tradeSubmitLabel').textContent = editingTradeId

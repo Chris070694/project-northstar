@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "CPRB OS",
-  "short_name": "CPRB OS",
+  "name": "Chrova",
+  "short_name": "Chrova",
   "description": "Dein persönliches Operating System für Trading, Fitness, Fokus und Ziele.",
   "start_url": "./",
   "scope": "./",
@@ -21,16 +21,22 @@
   ],
   "icons": [
     {
-      "src": "icons/cprb-og-192.png",
+      "src": "icons/chrova-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icons/cprb-og-512.png",
+      "src": "icons/chrova-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "icons/chrova-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ],
   "shortcuts": [

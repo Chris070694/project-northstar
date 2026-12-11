@@ -115,15 +115,15 @@ function renderReminderSettings() {
     copy.textContent = 'Dieser Browser unterstützt keine Web-Push-Benachrichtigungen.';
   } else if (!capability.standalone && /iphone|ipad|ipod/i.test(navigator.userAgent)) {
     copy.textContent =
-      'Auf dem iPhone muss CPRB zuerst zum Home-Bildschirm hinzugefügt und von dort geöffnet werden.';
+      'Auf dem iPhone muss Chrova zuerst zum Home-Bildschirm hinzugefügt und von dort geöffnet werden.';
   } else if (capability.permission === 'denied') {
     copy.textContent = 'Benachrichtigungen sind in den Geräte-Einstellungen blockiert.';
   } else if (active) {
     copy.textContent =
-      'Dieses Gerät empfängt deine CPRB-Erinnerungen – auch wenn die App geschlossen ist.';
+      'Dieses Gerät empfängt deine Chrova-Erinnerungen – auch wenn die App geschlossen ist.';
   } else {
     copy.textContent =
-      'Aktiviere Push einmal auf diesem Gerät. CPRB fragt erst nach deinem Klick um Erlaubnis.';
+      'Aktiviere Push einmal auf diesem Gerät. Chrova fragt erst nach deinem Klick um Erlaubnis.';
   }
   enable.classList.toggle('hide', active);
   disable.classList.toggle('hide', !active);
@@ -163,11 +163,11 @@ async function enableSmartNotifications() {
     return alert('Web Push wird auf diesem Gerät oder Browser nicht unterstützt.');
   if (!capability.standalone && /iphone|ipad|ipod/i.test(navigator.userAgent)) {
     return alert(
-      'Bitte CPRB zuerst zum Home-Bildschirm hinzufügen, von dort öffnen und dann Push aktivieren.',
+      'Bitte Chrova zuerst zum Home-Bildschirm hinzufügen, von dort öffnen und dann Push aktivieren.',
     );
   }
   if (Notification.permission === 'denied')
-    return alert('Bitte Benachrichtigungen in den Geräte-Einstellungen für CPRB erlauben.');
+    return alert('Bitte Benachrichtigungen in den Geräte-Einstellungen für Chrova erlauben.');
 
   const button = $('#enableNotificationsBtn');
   button.disabled = true;
@@ -199,10 +199,10 @@ async function enableSmartNotifications() {
     if (error) throw error;
     pushSubscription = { endpoint: json.endpoint };
     renderReminderSettings();
-    await registration.showNotification('CPRB Erinnerungen sind aktiv ✓', {
+    await registration.showNotification('Chrova Erinnerungen sind aktiv ✓', {
       body: 'Dein persönliches System meldet sich ab jetzt zu den von dir gewählten Zeiten.',
-      icon: './icons/cprb-og-192.png',
-      badge: './icons/cprb-og-192.png',
+      icon: './icons/chrova-192.png',
+      badge: './icons/chrova-192.png',
       tag: 'cprb-push-enabled',
       data: { url: './?page=reminders' },
     });
@@ -236,10 +236,10 @@ async function disableSmartNotifications() {
 async function testSmartNotification() {
   if (Notification.permission !== 'granted') return alert('Bitte Push zuerst aktivieren.');
   const registration = await navigator.serviceWorker.ready;
-  await registration.showNotification('CPRB Test-Erinnerung 🔔', {
+  await registration.showNotification('Chrova Test-Erinnerung 🔔', {
     body: 'Perfekt – Benachrichtigungen funktionieren auf diesem Gerät.',
-    icon: './icons/cprb-og-192.png',
-    badge: './icons/cprb-og-192.png',
+    icon: './icons/chrova-192.png',
+    badge: './icons/chrova-192.png',
     tag: 'cprb-test',
     data: { url: './?page=reminders' },
   });

@@ -1,4 +1,4 @@
-CPRB MAIN v0.3.3
+Chrova (früher CPRB MAIN) v0.3.3
 
 NEU
 - voll funktionsfähige Trading Academy

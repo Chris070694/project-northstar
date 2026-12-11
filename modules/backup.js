@@ -282,9 +282,9 @@ async function decryptBackupBytes(bytes, password) {
   const encoder = new TextEncoder();
   const magic = encoder.encode(CPRB_BACKUP_MAGIC);
   if (bytes.length < magic.length + 16 + 12 + 16)
-    throw new Error('Die Datei ist kein gültiges CPRB-Backup.');
+    throw new Error('Die Datei ist kein gültiges Chrova-Backup.');
   if (!magic.every((value, index) => bytes[index] === value))
-    throw new Error('Die Datei ist kein gültiges CPRB-Backup.');
+    throw new Error('Die Datei ist kein gültiges Chrova-Backup.');
   const salt = bytes.slice(magic.length, magic.length + 16);
   const iv = bytes.slice(magic.length + 16, magic.length + 28);
   const encrypted = bytes.slice(magic.length + 28);
@@ -440,7 +440,7 @@ async function restoreBackupTables(tables, onProgress) {
 async function restoreCprbBackup() {
   const file = $('#backupFile')?.files?.[0];
   const password = $('#restorePassword')?.value || '';
-  if (!file) return alert('Bitte zuerst eine CPRB-Backup-Datei auswählen.');
+  if (!file) return alert('Bitte zuerst eine Chrova-Backup-Datei auswählen.');
   if (password.length < 6) return alert('Bitte das Passwort der Sicherung eingeben.');
   if (
     !confirm(
@@ -462,7 +462,7 @@ async function restoreCprbBackup() {
     if (manifest.format !== 'cprb-backup' || manifest.version !== CPRB_BACKUP_VERSION)
       throw new Error('Diese Backup-Version wird noch nicht unterstützt.');
     if (manifest.owner_id !== currentUser.id)
-      throw new Error('Dieses Backup gehört zu einem anderen CPRB-Konto.');
+      throw new Error('Dieses Backup gehört zu einem anderen Chrova-Konto.');
 
     const files = Array.isArray(manifest.files) ? manifest.files : [];
     if (files.length) {
@@ -575,5 +575,5 @@ $('#backupFile')?.addEventListener('change', event => {
   const file = event.target.files?.[0];
   $('#backupFileName').textContent = file
     ? `${file.name} · ${formatBackupBytes(file.size)}`
-    : 'CPRB-Backup auswählen';
+    : 'Chrova-Backup auswählen';
 });
