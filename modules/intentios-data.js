@@ -1,10 +1,9 @@
 /* Intentios-Kurs — Inhalt fuer modules/intentios.js.
 
-   Zusammengefasst aus den Untertiteln des Whop-Kurses „Intentios Institution“
-   (23 Lektionen, Stand Dezember 2026). Vier Videos hatten nur kaputte
-   Untertitel (Gamma Regime, Option Discretion, Modell Recap, VIX Modell) —
-   diese Lektionen sind als grob markiert. Eigene Anmerkungen stehen als
-   „Anmerkung“ im Text, damit sie nicht mit dem Kursinhalt verwechselt werden.
+   Zusammengefasst aus dem Whop-Kurs „Intentios Institution“.
+   Gamma-Regime, Option Discretion, Modell-Recap und VIX-Modell sind anhand
+   der deutschen Transkripte nachgezogen. Asia Modell 2 hängt als it7.3 an,
+   it7.2 bleibt die Checkliste. Eigene Anmerkungen stehen als „Anmerkung“.
    Gleiche Auszeichnung wie orderflow-data.js: **fett** und `code`.
 
    Wichtig: Lektions-IDs ("it2.1") und Quiz-IDs ("it2-1") sind Schluessel im
@@ -409,31 +408,39 @@ const INTENTIOS_PARTS = [
         title: 'Gamma-Regime: nur zusammen mit der Liquidität',
         blocks: [
           {
-            p: 'Seine Folie beginnt mit: **„Positive/Negative Gamma Regime → keine Aussagekraft“**. Das Regime allein sagt also nichts. Erst zusammen mit der Liquidität im Orderbuch ergibt sich ein Bild:',
+            p: 'Ob Long- oder Short-Gamma macht keinen riesigen Unterschied. Seine Folie sagt es direkt: **„Positive/Negative Gamma Regime → keine Aussagekraft“**. Entscheidend ist die Liquidität: wie viele große Strikes über und unter dem Preis liegen. Das ist Deep Liquidity gegen Thin Liquidity.',
           },
           {
             table: [
-              ['', 'Tiefe Liquidität', 'Dünne Liquidität'],
+              ['', 'Deep Liquidity', 'Thin Liquidity'],
               [
-                '**Long Gamma**',
-                'stärkere Absorption, Rückkehr zur Mitte, engere Ranges, mehr Chop',
-                'Rückkehr zur Mitte, aber trotzdem schnelle Sprünge',
+                '**Long Gamma** (über Zero Gamma)',
+                'stärkere Absorption, Mean Reversion, engere Ranges, mehr Chop',
+                'weiter Mean Reversion, aber schnelle Sprünge bleiben möglich',
               ],
               [
-                '**Short Gamma**',
-                'Trends werden verstärkt, aber Bewegungen werden eher aufgefangen',
-                'Trends werden verstärkt, kaum Absorption: größte Instabilität, Lücken, schnelle Bewegungen',
+                '**Short Gamma** (unter Zero Gamma)',
+                'Trend, aber Moves werden an den großen Strikes eher absorbiert',
+                'beschleunigte Dumps und Gaps, kaum Absorption',
               ],
             ],
           },
           {
-            p: 'Ob die Liquidität tief oder dünn ist, liest er an den Strikes im Optionsbuch und im Orderflow ab: Liegt um den Preis viel Gamma, ist die Liquidität tief.',
+            ul: [
+              '**Long Gamma + tief:** Market-Maker müssen gegen den Move hedgen. Viel Größe um den Preis bremst, die Range bleibt eng.',
+              '**Long Gamma + dünn:** Die Rückkehr zur Mitte bleibt die Idee, ein Sprung kann trotzdem schnell kommen.',
+              '**Short Gamma + tief:** Der Trend wird verstärkt, die großen Strikes zwingen aber ständig zum Nachhedgen. Bewegungen werden eher aufgefangen.',
+              '**Short Gamma + dünn:** Die gefährlichste Mischung. Beispiel aus dem Video: QQQ von 640 nach 630, straight nach unten, mit Gaps.',
+            ],
           },
           {
-            p: '**Hinweis:** Die Untertitel dieses Videos waren kaputt. Die Tabelle stammt von seiner Folie im Video.',
+            p: 'Das Regime liest er am **SPX**. Dort hat es für ihn mehr Aussagekraft, und die CBOE-Daten sind genauer. Die Strikes für den NQ schaut er trotzdem am **QQQ**. Ein SPX-Level, das mit einem QQQ-Level zusammenfällt, wiegt mehr als das Regime allein.',
           },
           {
-            merk: 'Das Gamma-Regime allein sagt nichts. Short Gamma plus dünne Liquidität ist die gefährlichste Mischung.',
+            p: 'Break-even folgt derselben Logik: im positiven Gamma-Regime kommt der Trade langsamer auf Break-even, im negativen schneller.',
+          },
+          {
+            merk: 'Gamma-Regime immer zusammen mit der Liquidität lesen. Short Gamma plus dünne Liquidität ist die gefährlichste Mischung.',
           },
         ],
       },
@@ -442,31 +449,30 @@ const INTENTIOS_PARTS = [
         title: 'Option Discretion: der Bias aus den Optionsdaten',
         blocks: [
           {
-            p: 'Vor Marktöffnung baut er sich einen Rahmen für die Session. Seine Folie zeigt die Reihenfolge:',
+            p: 'Vor der Session kommt die Grundidee aus dem **Volumenprofil**: Value Area von Vortag und Vorwoche, Akzeptanz oder Ablehnung an den Key Levels. Die Optionen kommen danach. Nicht umgekehrt, und nicht nur ein einziges Gamma-Level.',
           },
           {
-            flow: ['Volumenprofil', 'Größter Strike', 'Gamma Flip', 'Regime', 'Richtung'],
+            flow: ['Volumenprofil', 'Größter Strike', 'Gamma Flip', 'Regime + Liquidität', 'VIX'],
           },
           {
             ol: [
-              '**Bias aus dem Volumenprofil:** Wo stehen wir zu Vortag und Vorwoche?',
-              '**Größter Strike:** Wo liegt das meiste Gamma? Dieser Strike wirkt oft wie ein Magnet.',
-              '**Gamma Flip / Zero Gamma:** Liegt der Preis darüber oder darunter?',
-              '**Positives oder negatives Gamma-Regime:** Wird eher gedämpft oder verstärkt?',
-              '**Daraus folgt:** Wohin wird der Markt wahrscheinlich weiterlaufen?',
+              '**Größter Strike:** Wo liegt er, und wo liegen die größten Strikes drumherum? Der größte wirkt oft wie ein Magnet.',
+              '**Gamma Flip / Zero Gamma:** Ein Flip, der angetippt und respektiert wird, hat eine positive Erwartung in diese Richtung.',
+              '**Regime zusammen mit der Liquidität:** Positiv oder negativ sagt allein wenig. Die Frage ist, wie wahrscheinlich ein Wechsel ist und wohin es von dort weitergeht.',
+              '**VIX als vierter Schritt:** Passt die Volatilität dazu? Beispiel aus dem Video: der VIX läuft an 30 und wird abgewiesen, dann steigt der NQ.',
             ],
           },
           {
-            p: '**Werkzeuge im Video:** Er zeigt Deepcharts mit eingeblendeten Options-Leveln: Call Wall und Put Wall für 0DTE, GEX-P, GEX-H, GAMMA-P, GAMMA-E, OI-Level und daneben Gamma- und GEX-Balken pro Preis. Links läuft der S&P (ES), rechts der NQ.',
+            p: 'Er geht das am **SPX** durch, weil die CBOE-Daten genauer sind als die QQQ-Daten. QQQ bleibt die zweite Ansicht und die Strikes für den NQ. Ein respektiertes SPX-Level plus Volumenprofil plus Orderflow ist die Discretion, kein einzelnes Signal.',
           },
           {
-            p: '**Anmerkung:** Prüf in deinem Deepcharts, ob diese Options-Level in deinem Abo enthalten sind. Dann hättest du einen Teil der Optionsdaten auch ohne Quant Data.',
+            p: 'Discretion trainiert er abends: den Tag durchgehen, wer wo warum reagiert hat. Das steht in keiner Checkliste. So wird aus einem B+-Setup ein A oder A+, und ein schlechter Trade fällt weg.',
           },
           {
-            p: '**Hinweis:** Die Untertitel dieses Videos waren kaputt. Inhalt aus seinen Folien und den gezeigten Charts.',
+            p: '**Anmerkung:** Prüf in deinem Deepcharts, ob Call Wall, Put Wall und die Gamma-Level im Abo liegen. Einen Teil der Optionsdaten hast du dann auch ohne Quant Data.',
           },
           {
-            merk: 'Volumenprofil für den Bias, dann größter Strike, Gamma Flip, Regime. Daraus die wahrscheinliche Richtung.',
+            merk: 'Erst das Volumenprofil. Dann größter Strike, Gamma Flip, Regime mit Liquidität, und der VIX als vierter Schritt.',
           },
         ],
       },
@@ -703,27 +709,22 @@ const INTENTIOS_PARTS = [
         title: 'Modell-Recap: ein Beispieltag',
         blocks: [
           {
-            p: '**Hinweis:** Dieses Video hatte keine brauchbaren Untertitel. Die Lektion ist aus Standbildern rekonstruiert, ohne Ton. Sie zeigt, was zu sehen ist, nicht seine genaue Erklärung.',
-          },
-          {
-            p: '**Der Tag (2. November 2026):** Auf dem NQ-Chart hat er gelbe Zonen (Value-Area-Level) und rote Linien (vermutlich GEX-Level) eingezeichnet.',
+            p: 'Im Recap geht er einen Tag als **Context, Location, Confirmation** durch. Zwölf Stunden Akkumulation ab 20 Uhr sind Kontext: Der Preis kann aus der Zone ausbrechen oder nicht. Der Trade wartet auf das bestätigte Level, nicht auf die Akkumulation selbst.',
           },
           {
             ol: [
-              'Gegen 10:20 Uhr New Yorker Zeit läuft der NQ nach oben in eine rote Linie bei rund 28.840 und wird abgewiesen.',
-              'Auf gexbot.com zeigt der QQQ um 10:29 Uhr: Preis 699,27, Zero Gamma rund 694,8, größter positiver Strike **700**. Auch die stärkste GEX-Veränderung liegt bei 700. Das ist eine runde QQQ-Marke, sein „5er-Level“.',
-              'Der NQ fällt danach unter die gelbe Value-Area-Zone und läuft bis zum Nachmittag auf rund 28.300.',
-              'Um 14:41 Uhr steht der QQQ bei 684,19, das Netto-GEX ist negativ, Zero Gamma (rund 693,6) liegt weit über dem Preis: negatives Gamma-Regime, der Abverkauf läuft weiter.',
+              '**Nur die Top 2–3 Strikes zählen.** Den achtgrößten will er nicht sehen, auch der viertgrößte ist ihm egal. Die Größe gilt relativ zu den Nachbar-Strikes, nicht ab einer festen Millionenzahl.',
+              '**Schrumpfen streicht den Strike.** Wächst er oder bleibt er groß, bleibt er interessant. Wird er kleiner, ist er eher ein Bruch als ein Level.',
+              'Was nicht im Daily Bias steht und nicht zu diesen Strikes gehört, handelt er nicht. Im Recap fällt 695 weg, weil es nicht bestätigt wird. 696 ist leer. Er wartet auf 698 nahe am POC, weil 700 als größter Strike zieht.',
+              '**Nach Chop ist der Net Drift tot.** Das Open Interest verschiebt sich in der Session, danach liefert der Drift zu viele Fehlsignale.',
+              'Der VIX ist mean-reverting und nur die Bestätigung neben den Strikes, nicht der Grund für den Trade.',
             ],
           },
           {
-            p: '**Was man daraus lernt:** Ein großer Call-Strike (QQQ 700) fiel mit einem NQ-Level zusammen. Dort kam die Umkehr. Danach rutschte der Markt unter Zero Gamma, und das negative Regime verstärkte den Trend. Den Einstieg zeigt er im 60-Range-Footprint mit markierten Ungleichgewichten.',
+            p: 'Der Ablauf bleibt derselbe: Level aus dem Daily Bias, nur die größten Strikes dazu, dann Orderflow. War er mit dem Tag fertig, lässt er den nächsten Trade liegen. Verpassen ist erlaubt.',
           },
           {
-            p: '**Anmerkung:** Für GEX nutzt er hier gexbot.com, nicht nur Quant Data.',
-          },
-          {
-            merk: 'Großer Strike plus NQ-Level = Umkehrzone. Rutscht der Preis unter Zero Gamma, läuft der Trend oft weiter.',
+            merk: 'Nur die Top 2–3 Strikes, und sie dürfen nicht schrumpfen. Nach Chop gilt der Net Drift nicht mehr.',
           },
         ],
       },
@@ -732,39 +733,37 @@ const INTENTIOS_PARTS = [
         title: 'Das VIX-Modell',
         blocks: [
           {
-            p: '**Hinweis:** Die Untertitel waren kaputt. Inhalt aus seinen Folien und Charts. Aufgenommen um den 20. November 2026, in einer Phase mit sehr hohem VIX (35,90, ein Tag mit +26 %) und einem NQ-Rückgang von 5,5 % an einem Tag.',
+            p: 'Das VIX-Modell ist ein **Bestätigungs-Layer**. Den Bias liefern immer SPX- und QQQ-Level. **Nie die VIX-Level.** Der VIX muss nur dazu passen. Er ist selbst mean-reverting, also nie ein 100-Prozent-Bias und nie der Grund, einen Trade zu nehmen.',
           },
           {
-            p: '**Grundidee:** VIX und NQ laufen gegenläufig. Reagiert der VIX an einem eigenen Schlüssel-Level, reagiert der NQ oft gleichzeitig in die Gegenrichtung.',
+            flow: ['Bias aus SPX/QQQ', 'VIX-Level passt nur', 'Orderflow'],
           },
           {
-            p: '**Ablauf laut Folie „VIX GEX“:**',
+            p: 'VIX und NQ laufen gegenläufig. Die Key-Level kommen aus dem VIX-GEX, zum Beispiel 20, 21, 22/23, 25 und 27. Bricht der VIX so ein Level, kann das den NQ-Move anfachen. Hält der VIX 27 in dem Moment, in dem ein wichtiges SPX-Level hält, ist das Alignment. Bricht der VIX 25, während der QQQ ein Level verliert, läuft der Move oft weiter.',
           },
           {
-            flow: ['VIX-Level', 'Bias SPX/QQQ', 'Reaktion am SPX/QQQ-Level', 'Orderflow'],
+            p: 'Drei Arten, den Layer zu benutzen:',
           },
           {
             ol: [
-              '**Key Level im VIX** aus dem VIX-GEX (Quant Data zeigt GEX pro Strike auch für den VIX).',
-              '**Bias aus SPX und QQQ.**',
-              '**Reaktion an einem SPX- oder QQQ-Level** zur selben Zeit.',
-              '**Bestätigung im Orderflow.**',
+              'Am QQQ-Level warten, bis der VIX sein Level bricht, dann mit Orderflow rein.',
+              'Der VIX hat früher am eigenen Level schon reagiert. Das ist Zusatzvertrauen, kein Einstieg für sich.',
+              'Früher rein, in Erwartung des VIX-Bruchs. Das bleibt Discretion und braucht den Bias aus SPX oder QQQ.',
             ],
+          },
+          {
+            p: 'Steht der VIX um 30, plant er generell **größere Stops**. Ein Bruch eines VIX-Levels allein reicht nicht. Erst die Reaktion am SPX- oder QQQ-Level, dann der Orderflow.',
           },
           {
             table: [
-              ['Vorteile laut Folie', 'Nachteile laut Folie'],
-              ['höhere Trefferquote', 'kleineres Chance-Risiko'],
-              ['bessere Übersicht über den Markt', 'man kann im Chop gefangen werden'],
-              ['mehr Sicherheit beim Einstieg', ''],
-              ['stärkerer Vorteil, anfängerfreundlicher', ''],
+              ['Was es bringt', 'Was es kostet'],
+              ['höhere Trefferquote, mehr Übersicht', 'kleineres Chance-Risiko'],
+              ['mehr Sicherheit, anfängerfreundlicher', 'Chop an den größten Strikes'],
+              ['gut für spätere Einstiege und Continuations', 'kein eigener Bias'],
             ],
           },
           {
-            p: '**Seine Level-Karte:** Auf dem NQ-Chart zeichnet er ein Gitter aus QQQ-Dollar-Marken, umgerechnet in NQ-Preise (z. B. eine Linie „26.476 (644)“ für QQQ 644). So sieht er jedes QQQ-Level direkt im NQ.',
-          },
-          {
-            merk: 'VIX-Level, SPX/QQQ-Level und Orderflow müssen gleichzeitig passen. Mehr Treffer, dafür kleinere Ziele.',
+            merk: 'Der VIX bestätigt den Bias aus SPX und QQQ. Er liefert ihn niemals selbst.',
           },
         ],
       },
@@ -878,18 +877,43 @@ const INTENTIOS_PARTS = [
           {
             ol: [
               'Kein Bankfeiertag, kein News-Freitag, VIX über 13?',
-              'Ziel an den VIX angepasst (2 bis 3 R oder 4 bis 5 R)?',
+              'Net Drift nicht flach und in Trade-Richtung? Nach Chop in der Session gilt er nicht mehr.',
+              'Ziel an den VIX angepasst (2 bis 3 R unter 15, 4 bis 5 R über 20)?',
               'Daily Bias mit rund 4 Leveln vor 15:30 Uhr notiert?',
-              'Level bei Öffnung durch GEX oder DEX bestätigt?',
+              'Level nur bestätigt, wenn es zu den Top 2–3 Strikes gehört und der Strike nicht schrumpft?',
               'Balance oder Imbalance: passt die Richtung zur AMT-Logik?',
               'VWAP, CVD, SMT geprüft (Zusatz, kein Muss)?',
-              'Net Drift in Trade-Richtung und nicht flach?',
               'Footprint-Signal am Level: Absorption, Erschöpfung oder Delta-Flip mit Kerze in Trade-Richtung?',
-              'Stop hinter dem Ungleichgewicht, Risiko fix, höchstens 2 Trades heute?',
+              'Stop hinter dem Ungleichgewicht, Risiko fix?',
+              'Höchstens 2 Trades, Schluss nach 1 Gewinner oder 2 Verlierern?',
+              'Spätestens um 17:00 Uhr vom Chart?',
             ],
           },
           {
-            merk: 'Ein Nein, kein Trade.',
+            merk: 'Ein Nein, kein Trade. Nach einem Gewinner ist der Tag zu.',
+          },
+        ],
+      },
+      {
+        id: 'it7.3',
+        title: 'Asia Modell 2: erst den Sweep',
+        blocks: [
+          {
+            p: 'Das Asia-Modell nutzt nur das Volumenprofil, keine Optionslevel. 0DTE-GEX wird erst in New York relevant. Zwei Profile: der Vortag (18:00 bis 16:55 New Yorker Zeit) und die RTH-Session. Vortages-Level wiegen mehr. Außerhalb der Value Area ist Chop, also kein Trade.',
+          },
+          {
+            p: 'Nach einem Sweep des Hochs geht es öfter weiter als zurück. Ein Reverse direkt am Hoch hat keine Edge. Über dem Hoch liegt Liquidität, in Asia gut sichtbar auf Heatmap oder Bookmap.',
+          },
+          {
+            ol: [
+              'Für einen Short erst warten, bis das Hoch genommen ist.',
+              'Dann Absorption und die Rückkehr unter das VAH. Stop über das Hoch.',
+              'Fällt das VAH mit dem Vortageshoch zusammen: kein Trade, oder erst mit deutlich mehr Bestätigung.',
+              'Verpasste Trades sind in Ordnung. Es gibt keine Strategie, bei der du keinen Trade verpasst.',
+            ],
+          },
+          {
+            merk: 'Erst den Sweep des Hochs abwarten. Liegt das VAH auf dem Vortageshoch, bleib draußen.',
           },
         ],
       },
@@ -1045,6 +1069,17 @@ const INTENTIOS_QUIZ = {
       ],
       e: '„Positive/Negative Gamma Regime → keine Aussagekraft“. Erst die Liquidität macht daraus ein Bild.',
     },
+    {
+      id: 'it3-9',
+      q: 'Wo liest er das Gamma-Regime, und wo die Strikes für den NQ?',
+      o: [
+        'Regime am SPX, Strikes trotzdem am QQQ',
+        'Beides nur am VIX',
+        'Regime am QQQ, Strikes am VIX',
+        'Nur im Footprint, Optionen egal',
+      ],
+      e: 'Das Regime hat am SPX mehr Aussagekraft. Die Strikes, die den NQ führen, schaut er am QQQ.',
+    },
   ],
   4: [
     {
@@ -1143,6 +1178,28 @@ const INTENTIOS_QUIZ = {
       ],
       e: 'Laut Folie: höhere Trefferquote und mehr Übersicht, dafür kleinere Ziele und Chop-Gefahr.',
     },
+    {
+      id: 'it5-5',
+      q: 'Woher kommt der Bias im VIX-Modell?',
+      o: [
+        'Aus SPX- und QQQ-Leveln, der VIX bestätigt nur',
+        'Aus den VIX-Leveln selbst',
+        'Nur aus dem Net Drift',
+        'Aus der Farbe der VIX-Kerze',
+      ],
+      e: 'Der VIX ist ein Bestätigungs-Layer. Den Bias liefert er nie, auch nicht bei einem Bruch seines eigenen Levels.',
+    },
+    {
+      id: 'it5-6',
+      q: 'Welche Strikes zählen beim Modell-Recap?',
+      o: [
+        'Nur die größten zwei bis drei, und sie dürfen nicht schrumpfen',
+        'Alle Strikes über 100 Mio.',
+        'Der achtgrößte, weil er leise ist',
+        'Jeder Strike, der einmal groß war',
+      ],
+      e: 'Den achtgrößten will er nicht sehen. Schrumpft ein Strike, ist er nicht mehr interessant.',
+    },
   ],
   6: [
     {
@@ -1172,6 +1229,19 @@ const INTENTIOS_QUIZ = {
         'Ein Tag mit VIX bei 11',
       ],
       e: 'Ein normaler Tag mit VIX zwischen 15 und 18 ist für ihn ein normaler Handelstag.',
+    },
+  ],
+  7: [
+    {
+      id: 'it7-1',
+      q: 'Asia Modell 2: Das VAH liegt auf dem Vortageshoch. Was machst du?',
+      o: [
+        'Keinen Trade, oder erst mit deutlich mehr Bestätigung',
+        'Sofort short am VAH',
+        'Long, weil zwei Level zusammenfallen',
+        'Den Stop mitten in die Value Area legen',
+      ],
+      e: 'Ohne Sweep des Hochs fehlt die Liquidität darüber. Fällt das VAH mit dem Vortageshoch zusammen, bleibt er draußen.',
     },
   ],
 };

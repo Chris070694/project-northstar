@@ -1,8 +1,8 @@
-const CACHE = 'cprb-chrova-1';
+const CACHE = 'cprb-chrova-2';
 const APP_SHELL = [
   './',
   './index.html',
-  './styles.css?v=14',
+  './styles.css?v=15',
   './styles-funded.css?v=1',
   './styles-psychology.css?v=1',
   './styles-orderflow.css?v=3',
@@ -25,10 +25,10 @@ const APP_SHELL = [
   './modules/core.js?v=12',
   './modules/today.js?v=5',
   './modules/design.js?v=2',
-  './modules/home.js?v=3',
+  './modules/home.js?v=4',
   './modules/news.js?v=1',
   './modules/quotes.js?v=1',
-  './modules/trading.js?v=6',
+  './modules/trading.js?v=7',
   './modules/stats.js?v=2',
   './modules/funded.js?v=1',
   './modules/psychology.js?v=2',
@@ -51,7 +51,7 @@ const APP_SHELL = [
   './modules/fabio.js?v=1',
   './modules/footprint-data.js?v=1',
   './modules/footprint.js?v=1',
-  './modules/intentios-data.js?v=3',
+  './modules/intentios-data.js?v=4',
   './modules/intentios.js?v=1',
   './modules/vorwald-data.js?v=3',
   './modules/vorwald.js?v=2',
@@ -62,7 +62,7 @@ const APP_SHELL = [
   './modules/calendar.js?v=2',
   './modules/weekly.js?v=3',
   './modules/reminders.js?v=3',
-  './modules/backup.js?v=11',
+  './modules/backup.js?v=12',
   './modules/pwa.js?v=4',
   './modules/bento.js?v=1',
 ];

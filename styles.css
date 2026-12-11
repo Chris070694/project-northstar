@@ -4372,7 +4372,8 @@ tbody tr:hover td {
   letter-spacing: 0.04em;
 }
 .cockpit-settings-grid label:nth-child(3),
-.cockpit-settings-grid label:nth-child(5) {
+.cockpit-settings-grid label:nth-child(5),
+.cockpit-settings-grid label:nth-child(6) {
   grid-column: 1/-1;
 }
 .cockpit-settings-grid input {
@@ -4382,6 +4383,141 @@ tbody tr:hover td {
   color: var(--muted);
   font-size: 9px;
   line-height: 1.45;
+}
+.trading-cockpit-grid > .cockpit-day-status {
+  order: 1;
+}
+.trading-cockpit-grid > .intentio-gate {
+  order: 2;
+  grid-column: 1 / -1;
+}
+.trading-cockpit-grid > .bv-settings {
+  order: 3;
+}
+.intentio-gate {
+  display: grid;
+  gap: 10px;
+  border-color: rgba(94, 92, 230, 0.45);
+  background:
+    linear-gradient(135deg, rgba(94, 92, 230, 0.16), rgba(255, 55, 95, 0.08)),
+    var(--panel);
+}
+.intentio-gate.is-locked {
+  border-color: rgba(255, 55, 95, 0.55);
+}
+.intentio-kicker {
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 0.06em;
+  background: linear-gradient(90deg, #5e5ce6, #ff375f);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.intentio-gate-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.intentio-gate h2 {
+  margin: 2px 0 0;
+  font-size: 18px;
+}
+.intentio-gate .sub {
+  margin: 0;
+}
+.intentio-pill {
+  flex: none;
+  border-radius: 999px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 750;
+  line-height: 1.2;
+}
+.intentio-pill.ok {
+  color: #06301f;
+  background: #54efb1;
+}
+.intentio-pill.no {
+  color: #fff;
+  background: linear-gradient(90deg, #5e5ce6, #ff375f);
+}
+.intentio-chips,
+.intentio-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.intentio-chip {
+  border-radius: 999px;
+  padding: 3px 8px;
+  background: rgba(94, 92, 230, 0.14);
+  font-size: 12px;
+}
+.intentio-chip.warn {
+  background: rgba(255, 55, 95, 0.16);
+}
+.intentio-toggles button {
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  padding: 8px 12px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+}
+.intentio-toggles button[aria-pressed='true'] {
+  border-color: transparent;
+  color: #fff;
+  background: linear-gradient(90deg, #5e5ce6, #ff375f);
+}
+.trade-track-note {
+  margin: 0 0 12px;
+  line-height: 1.45;
+}
+#tradeForm.is-method-tom {
+  border-left: 3px solid #ffb340;
+}
+#tradeForm.is-method-fabio {
+  border-left: 3px solid #bf5af2;
+}
+#tradeForm.is-method-intentio {
+  border-left: 3px solid #5e5ce6;
+}
+.method-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 750;
+  vertical-align: 1px;
+}
+.method-badge.method-tom {
+  color: #ffb340;
+  background: rgba(255, 179, 64, 0.16);
+}
+.method-badge.method-fabio {
+  color: #d7a6ff;
+  background: rgba(191, 90, 242, 0.18);
+}
+.method-badge.method-intentio {
+  color: #fff;
+  background: linear-gradient(90deg, #5e5ce6, #ff375f);
+}
+body.ds-light .method-badge.method-tom {
+  color: #8a4b00;
+  background: rgba(255, 179, 64, 0.35);
+}
+body.ds-light .method-badge.method-fabio {
+  color: #5b2d86;
+  background: rgba(191, 90, 242, 0.2);
+}
+body.ds-light .intentio-gate {
+  background:
+    linear-gradient(135deg, rgba(94, 92, 230, 0.1), rgba(255, 55, 95, 0.06)),
+    #fff;
 }
 .cockpit-settings > .btn {
   width: 100%;
@@ -4770,7 +4906,8 @@ tbody tr:hover td {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .cockpit-settings-grid label:nth-child(3),
-  .cockpit-settings-grid label:nth-child(5) {
+  .cockpit-settings-grid label:nth-child(5),
+  .cockpit-settings-grid label:nth-child(6) {
     grid-column: auto;
   }
   .cockpit-analytics {
@@ -4818,7 +4955,8 @@ tbody tr:hover td {
     grid-template-columns: 1fr 1fr;
   }
   .cockpit-settings-grid label:nth-child(3),
-  .cockpit-settings-grid label:nth-child(5) {
+  .cockpit-settings-grid label:nth-child(5),
+  .cockpit-settings-grid label:nth-child(6) {
     grid-column: 1/-1;
   }
   .cockpit-analytics {

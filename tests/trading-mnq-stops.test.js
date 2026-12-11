@@ -14,9 +14,13 @@ const pick = name => {
 };
 
 const context = vm.createContext({ trades: [], tradingSettings: {} });
-['tradeDateKey', 'deriveTradeResult', 'wholeContracts', 'getTodayTradingState'].forEach(name =>
-  vm.runInContext(pick(name), context),
-);
+[
+  'tradeDateKey',
+  'deriveTradeResult',
+  'wholeContracts',
+  'tradeTrack',
+  'getTodayTradingState',
+].forEach(name => vm.runInContext(pick(name), context));
 const run = code => vm.runInContext(code, context);
 
 /* Ganze Kontrakte: 50 $ Risiko, 25 Punkte Stop, MNQ 2 $ -> genau 1. */
@@ -62,6 +66,7 @@ assert.equal(run('getTodayTradingState()').stopLimitReached, true);
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 assert.ok(!html.includes('placeholder="XAUUSD"'), 'Platzhalter XAUUSD entfernt');
 assert.ok(html.includes('<option>US-Cash</option>'), 'Session US-Cash vorhanden');
+assert.ok(html.includes('<option>Asia</option>'), 'Session Asia vorhanden');
 assert.ok(/contract_value:\s*2,/.test(source), 'Standard-Punktwert ist MNQ (2 $)');
 
 console.log('trading-mnq-stops.test.js: alles grün');
