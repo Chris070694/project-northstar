@@ -188,3 +188,330 @@
     display: none;
   }
 }
+
+/* Couch-Lesen: Typo, Tabs, Fortschritt, Riesen-Quiz, Spickzettel. */
+
+.vorwald-page .tv-lead {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 15.5px;
+  line-height: 1.55;
+}
+.vorwald-page .tv-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0 0 14px;
+  padding: 4px;
+  position: sticky;
+  top: 8px;
+  z-index: 6;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--panel-solid) 92%, transparent);
+  backdrop-filter: blur(16px);
+}
+.vorwald-page .tv-tab {
+  min-height: 44px;
+  padding: 8px 6px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1.2;
+  cursor: pointer;
+}
+.vorwald-page .tv-tab.on {
+  background: var(--text);
+  color: var(--bg);
+}
+.vorwald-page .of-lesson {
+  font-size: 17px;
+  line-height: 1.65;
+}
+.vorwald-page .of-lesson h2 {
+  font-size: 1.45rem;
+  line-height: 1.25;
+  margin-bottom: 14px;
+}
+.vorwald-page .of-lesson li {
+  margin-bottom: 8px;
+}
+.vorwald-page .of-merk {
+  font-size: 16.5px;
+  line-height: 1.45;
+  padding: 14px 16px;
+}
+.vorwald-page .of-table {
+  font-size: 13.5px;
+}
+.vorwald-page .of-table td {
+  color: var(--text);
+}
+.vorwald-page details.of-part > summary {
+  list-style: none;
+  cursor: pointer;
+}
+.vorwald-page details.of-part > summary::-webkit-details-marker {
+  display: none;
+}
+.vorwald-page .tv-buch-suche {
+  display: block;
+  margin: 4px 0 10px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 750;
+}
+.vorwald-page .tv-buch-suche input {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 6px;
+  padding: 10px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  background: var(--panel);
+  color: var(--text);
+}
+.vorwald-page .tv-partnav {
+  margin-bottom: 12px;
+}
+.vorwald-page .tv-nicht,
+.vorwald-page .tv-widerspruch {
+  margin: 12px 0 16px;
+  padding: 12px 14px;
+  border-radius: 14px;
+}
+.vorwald-page .tv-nicht {
+  border: 1px solid color-mix(in srgb, var(--red) 48%, var(--line));
+  background: color-mix(in srgb, var(--red) 12%, transparent);
+}
+.vorwald-page .tv-widerspruch {
+  border: 1px solid color-mix(in srgb, var(--yellow) 55%, var(--line));
+  background: color-mix(in srgb, var(--yellow) 14%, transparent);
+}
+.vorwald-page .tv-nicht span,
+.vorwald-page .tv-widerspruch span {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.vorwald-page .tv-nicht span {
+  color: var(--red);
+}
+.vorwald-page .tv-widerspruch span {
+  color: var(--yellow);
+}
+.vorwald-page .tv-nicht ul,
+.vorwald-page .tv-widerspruch ul {
+  margin: 0;
+  padding-left: 18px;
+}
+.vorwald-page .tv-read {
+  margin: 0 0 10px;
+}
+.vorwald-page .tv-read-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 750;
+}
+.vorwald-page .tv-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 4px 0 16px;
+}
+.vorwald-page.tv-focus .top {
+  display: none;
+}
+.vorwald-page .tv-flow span {
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--acc-a, #ff7a59) 55%, var(--line));
+  background: color-mix(in srgb, var(--acc-a, #ff7a59) 18%, var(--panel-solid));
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.vorwald-page .tv-flow i {
+  color: var(--muted);
+  font-style: normal;
+  font-weight: 700;
+}
+.vorwald-page .of-pager {
+  align-items: stretch;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--panel-solid) 92%, transparent);
+}
+.vorwald-page .tv-pager-next {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+.vorwald-page .of-pager .btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 1px;
+  min-height: 48px;
+  white-space: normal;
+  text-align: left;
+}
+.vorwald-page .tv-pager-k {
+  font-weight: 800;
+}
+.vorwald-page .tv-pager-id {
+  font-size: 12px;
+  font-weight: 650;
+  opacity: 0.75;
+}
+.vorwald-page .tv-mega-hero h2 {
+  margin: 0 0 6px;
+}
+.vorwald-page .tv-mega-hero .of-hero-stats {
+  margin: 12px 0;
+}
+.vorwald-page .tv-mega-hero .of-hero-stats small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.vorwald-page .tv-filter-label {
+  margin: 12px 0 6px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.vorwald-page .tv-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.vorwald-page .tv-chip-btn {
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 750;
+  cursor: pointer;
+}
+.vorwald-page .tv-chip-btn.on {
+  border-color: transparent;
+  background: var(--text);
+  color: var(--bg);
+}
+.vorwald-page .tv-gloss-head h2,
+.vorwald-page .tv-gloss h3 {
+  margin: 0 0 6px;
+}
+.vorwald-page .tv-gloss-head p,
+.vorwald-page .tv-gloss p {
+  margin: 0;
+  line-height: 1.55;
+}
+.vorwald-page .tv-gloss-head input {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 12px;
+  padding: 10px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  background: var(--panel);
+  color: var(--text);
+}
+.vorwald-page .tv-gloss-list {
+  display: grid;
+  gap: 10px;
+}
+.vorwald-page .tv-gloss h3 {
+  font-size: 16px;
+}
+.vorwald-page .tv-reset {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+}
+.vorwald-page .tv-reset small {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+body.ds-light .vorwald-page .tv-pbd svg {
+  background: rgba(0, 0, 0, 0.03);
+}
+body.ds-light .vorwald-page .of-lesson code {
+  background: rgba(0, 0, 0, 0.06);
+}
+@media (min-width: 900px) {
+  .vorwald-page .tv-read,
+  .vorwald-page .of-lesson,
+  .vorwald-page .of-pager,
+  .vorwald-page .of-quiz,
+  .vorwald-page .of-result,
+  .vorwald-page .tv-gloss-head,
+  .vorwald-page .tv-gloss,
+  .vorwald-page .tv-mega-hero,
+  .vorwald-page .tv-reset {
+    max-width: 42rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+@media (max-width: 800px) {
+  .vorwald-page .top .sub {
+    display: none;
+  }
+  .vorwald-page .top {
+    margin-bottom: 8px;
+  }
+  .vorwald-page .tv-tabs {
+    top: 72px;
+  }
+  .vorwald-page .tv-mega-hero .of-hero-stats {
+    gap: 8px;
+    margin: 8px 0;
+  }
+  .vorwald-page .tv-tab {
+    font-size: 12px;
+  }
+  .vorwald-page .tv-flow {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .vorwald-page .tv-flow i {
+    text-align: center;
+  }
+  .vorwald-page .tv-reset {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .vorwald-page .of-lesson {
+    font-size: 16.5px;
+  }
+}

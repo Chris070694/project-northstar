@@ -1,4 +1,4 @@
-const CACHE = 'cprb-chrova-2';
+const CACHE = 'cprb-chrova-4';
 const APP_SHELL = [
   './',
   './index.html',
@@ -8,7 +8,7 @@ const APP_SHELL = [
   './styles-orderflow.css?v=3',
   './styles-footprint.css?v=1',
   './styles-boost.css?v=1',
-  './styles-vorwald.css?v=2',
+  './styles-vorwald.css?v=4',
   './styles-diary.css?v=1',
   './styles-roadmap.css?v=2',
   './styles-home.css?v=3',
@@ -53,8 +53,8 @@ const APP_SHELL = [
   './modules/footprint.js?v=1',
   './modules/intentios-data.js?v=4',
   './modules/intentios.js?v=1',
-  './modules/vorwald-data.js?v=3',
-  './modules/vorwald.js?v=2',
+  './modules/vorwald-data.js?v=5',
+  './modules/vorwald.js?v=4',
   './modules/basics-data.js?v=1',
   './modules/basics.js?v=1',
   './modules/boost.js?v=3',
