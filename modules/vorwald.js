@@ -23,6 +23,7 @@ const VORWALD_MEGA_TOPICS = [
   { id: 'entry', label: 'Footprint & Entry' },
   { id: 'risk', label: 'Risiko & Psychologie' },
   { id: 'praxis', label: 'Praxis-Szenarien' },
+  { id: 'avatar', label: 'Vier Avatare' },
 ];
 
 /* ---------- Abfragen auf den Inhalt ---------- */
@@ -143,11 +144,22 @@ function vorwaldFlow(steps) {
     .join('')}</div>`;
 }
 
+function vorwaldCallout(kind, label, body) {
+  const inner = Array.isArray(body)
+    ? `<ul>${body.map(item => `<li>${orderflowInline(item)}</li>`).join('')}</ul>`
+    : orderflowInline(body);
+  return `<div class="tv-${kind}"><span>${label}</span>${inner}</div>`;
+}
+
 function vorwaldBlocks(blocks) {
   return blocks
     .map(block => {
       if (block.pbd) return vorwaldPbdSvg(block.pbd);
       if (block.flow) return vorwaldFlow(block.flow);
+      if (block.nicht) return vorwaldCallout('nicht', 'Was Tom nicht macht', block.nicht);
+      if (block.widerspruch) {
+        return vorwaldCallout('widerspruch', 'Widerspruch, nicht fürs Quiz', block.widerspruch);
+      }
       return orderflowBlocks([block]);
     })
     .join('');
@@ -362,6 +374,11 @@ function renderVorwaldOverview() {
   const stats = vorwaldStats();
   const next = vorwaldNextLesson();
   const wrong = vorwaldWrongIds().length;
+  const openPart = next ? next.part.id : VORWALD_PARTS[0].id;
+  const partNav = VORWALD_PARTS.map(
+    part =>
+      `<button type="button" class="tv-chip-btn ${part.id === openPart ? 'on' : ''}" onclick="showVorwaldPart(${part.id})">${part.id}</button>`,
+  ).join('');
   const partCards = VORWALD_PARTS.map(part => {
     const readCount = part.lessons.filter(l => orderflowProgress.read[l.id]).length;
     const score = vorwaldPartScore(part.id);
@@ -378,17 +395,17 @@ function renderVorwaldOverview() {
       ? `<button class="btn ${score.right === score.total ? '' : 'primary'}"
           onclick="startVorwaldQuiz('${part.id}')">Quiz · ${score.right}/${score.total}</button>`
       : '';
-    return `<div class="card of-part ${done ? 'done' : ''}">
-      <div class="of-part-head">
+    return `<details class="card of-part ${done ? 'done' : ''}" id="tvPart${part.id}" ${part.id === openPart ? 'open' : ''}>
+      <summary class="of-part-head">
         <span class="of-part-num">${part.id}</span>
         <div>
           <h3>${escapeHtml(`Teil ${part.id} – ${part.title}`)}</h3>
           <small>${readCount}/${part.lessons.length} gelesen</small>
         </div>
-      </div>
+      </summary>
       <div class="of-lessons">${lessons}</div>
       ${quizButton ? `<div class="actions">${quizButton}</div>` : ''}
-    </div>`;
+    </details>`;
   }).join('');
   return `
     ${renderVorwaldTabs('book')}
@@ -415,6 +432,10 @@ function renderVorwaldOverview() {
     </div>
     ${renderVorwaldProfileCard()}
     ${renderVorwaldDnaCard()}
+    <label class="tv-buch-suche">Kapitel suchen
+      <input id="tvBuchQ" type="search" enterkeyhint="search" placeholder="Zum Beispiel Avatar, Gap, Punkt 8" oninput="filterVorwaldBuch()" />
+    </label>
+    <div class="tv-chips tv-partnav" aria-label="Teile">${partNav}</div>
     <div class="of-parts">${partCards}</div>
     ${renderVorwaldReset()}`;
 }
@@ -951,6 +972,31 @@ function renderVorwaldGlossar() {
     </div>
     <div class="tv-gloss-list" id="tvGlossarList">${cards}</div>
     ${renderVorwaldReset()}`;
+}
+
+function showVorwaldPart(id) {
+  if (typeof document === 'undefined' || typeof document.getElementById !== 'function') return;
+  const el = document.getElementById('tvPart' + id);
+  if (!el) return;
+  el.open = true;
+  el.hidden = false;
+  el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function filterVorwaldBuch() {
+  if (typeof document === 'undefined' || typeof document.querySelectorAll !== 'function') return;
+  const q = ($('#tvBuchQ')?.value || '').trim().toLowerCase();
+  document.querySelectorAll('#vorwaldRoot .of-part').forEach(part => {
+    const title = (part.querySelector('h3')?.textContent || '').toLowerCase();
+    let any = false;
+    part.querySelectorAll('.of-lesson-link').forEach(btn => {
+      const hit = !q || title.includes(q) || (btn.textContent || '').toLowerCase().includes(q);
+      btn.hidden = Boolean(q) && !hit;
+      if (hit) any = true;
+    });
+    part.hidden = Boolean(q) && !any;
+    if (q && any) part.open = true;
+  });
 }
 
 function filterVorwaldGlossar() {

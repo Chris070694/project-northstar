@@ -76,9 +76,9 @@ const teile = JSON.parse(JSON.stringify(wert('VORWALD_PARTS')));
 const quiz = JSON.parse(JSON.stringify(wert('VORWALD_QUIZ')));
 const lektionen = teile.flatMap(t => t.lessons);
 const kapitel = Object.values(quiz).flat();
-const themen = new Set(['pbd', 'balance', 'entry', 'risk', 'praxis']);
+const themen = new Set(['pbd', 'balance', 'entry', 'risk', 'praxis', 'avatar']);
 
-assert.ok(mega.length >= 60, 'mindestens 60 Riesen-Quiz-Fragen');
+assert.ok(mega.length >= 90, 'mindestens 90 Riesen-Quiz-Fragen');
 assert.strictEqual(new Set(mega.map(q => q.id)).size, mega.length, 'Mega-IDs eindeutig');
 mega.forEach(q => {
   assert.match(q.id, /^tvm-\d+$/, q.id);
@@ -112,6 +112,32 @@ assert.ok(praxis, 'Teil 10 ist das Praxis-Handbuch');
     id,
   ),
 );
+const teil11 = teile.find(t => t.id === 11);
+assert.ok(teil11, 'Teil 11 ist das belegte Dossier');
+['tv11.1', 'tv11.2', 'tv11.4', 'tv11.9', 'tv11.10'].forEach(id =>
+  assert.ok(
+    teil11.lessons.some(l => l.id === id),
+    id,
+  ),
+);
+assert.ok(
+  teil11.lessons.some(l => l.blocks.some(b => b.nicht)),
+  'Kasten: Was Tom nicht macht',
+);
+assert.ok(
+  teil11.lessons.some(l => l.blocks.some(b => b.widerspruch)),
+  'Widersprüche sind markiert und nicht als Quiz-Fakt getarnt',
+);
+mega
+  .filter(q => q.topic === 'avatar')
+  .forEach(q => assert.ok(!/2003|2004|150 Fragen|200 Fragen|16 Personen/.test(q.q + q.e)));
+mega.forEach(q => {
+  assert.ok(
+    !/Killzone|Silver Bullet|Order Block/.test(q.o[0]),
+    `${q.id}: richtige Antwort ist keine ICT-Schule`,
+  );
+});
+
 const verboten = [
   'Fabio',
   'Valentini',
@@ -122,7 +148,7 @@ const verboten = [
   '40R',
   'Net Drift',
 ];
-const neu = JSON.stringify({ praxis, mega, glossar });
+const neu = JSON.stringify({ praxis, teil11, mega, glossar });
 verboten.forEach(wort => assert.ok(!neu.includes(wort), `kein ${wort} im neuen Tom-Material`));
 
 (async () => {

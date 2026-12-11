@@ -1359,6 +1359,401 @@ const VORWALD_PARTS = [
       },
     ],
   },
+  {
+    id: 11,
+    title: 'Belegt: freie Videos und das Avatar-Buch 2024',
+    intro: [
+      {
+        p: 'Dieser Teil fasst nur zusammen, was Tom in frei zugänglichen Videos sagt oder in „Die Vier Trader Avatare“ (Ausgabe 11/24, tradethetraders.com) schreibt. Wo zwei Quellen sich widersprechen, steht das ausdrücklich. Diese Stellen kommen nicht ins Quiz.',
+      },
+    ],
+    lessons: [
+      {
+        id: 'tv11.1',
+        title: 'Was Tom nicht lehrt',
+        blocks: [
+          {
+            p: 'In über hundert freien Videos ist seine Methode Market Profile, Volume Profile, PbD, Orderflow und Risikomathematik. Begriffe aus anderen Schulen benutzt er nicht als System.',
+          },
+          {
+            nicht: [
+              '**Killzones, Silver Bullet, SMT, Premium und Discount, Breaker, MSS.** In den freien Transkripten kommen sie nicht als Teil seiner Methode vor.',
+              '**Order Block als Einstiegsblock.** Wenn er „Orderblock“ sagt, meint er eine große Order im Buch, und er bezweifelt, dass man hinterher sicher weiß, wer sie noch hält.',
+              '**Stop-Loss-Hunting.** Er nennt das „Quark“. Bewegung erklärt er über Auktion, Angebot und Nachfrage, nicht über eine Jagd auf Stops.',
+              '**Fair Value Gap als alleiniger Knopf.** Bei ihm ist ein FVG ein schneller Trend **ohne Rücksetzer**, also Space, eine Single-Print-Zone. Nutzen darfst du ihn als Counter-Idee, als Ausstieg oder als neue Range. Nie stumpf als Entry.',
+              '**Indikatoren als Basis.** Er nennt sie einen Zusatz, der die Vergangenheit in die Zukunft schiebt. „Volume and price is everything I need, but the order flow gives me the moment.“',
+              '**Heatmap als Hauptwerkzeug.** Er ist kein Freund davon. Solange der Markt im Gleichgewicht ist, holt er die großen Orders oft gar nicht ab. Er nimmt Footprint und Orderbuch.',
+            ],
+          },
+          {
+            p: '**Liquidität** heißt bei ihm Umsatzzone im Profil („hier liegt mehr Liquidität“), nicht ein Stop-Nest über dem Hoch. Den Begriff „Smart Money“ streift er und sagt, es gebe viel einfachere Wege: das Ungleichgewicht im Volumenprofil.',
+          },
+          {
+            merk: 'Wenn das Wort nicht aus Profil, Orderflow oder Risiko kommt, ist es nicht Toms Einstieg.',
+          },
+        ],
+      },
+      {
+        id: 'tv11.2',
+        title: 'Der 13-Punkte-Morgenplan',
+        blocks: [
+          {
+            p: 'Im Video „1.000 Trading Strategien getestet“ nennt er einen 13-Punkte-Plan. Laut ausgesprochen nummeriert er **Punkt 4, 7, 8 und 9**. Die anderen Schritte stehen in der Reihenfolge, in der er sie spricht. Die App zitiert nur diese vier Nummern als seine Nummern.',
+          },
+          {
+            table: [
+              ['Schritt', 'Was er tut', 'Nummer von ihm?'],
+              [
+                'News',
+                '14:30 Uhr MEZ im Chart markieren. Als Daytrader dann keine offene Position.',
+                'gesprochen, nicht nummeriert',
+              ],
+              [
+                'Handel ja oder nein',
+                'Bei extremem Overnight oder Gap die Füße stillhalten.',
+                'gesprochen',
+              ],
+              [
+                'Gap-Art',
+                'Schließbar oder Breakaway. Jedes fünfte, sechste Gap bleibt offen.',
+                'gesprochen',
+              ],
+              ['Marktstruktur', 'Balance oder aggressiver Trend. Wo steht der Kurs?', 'Punkt 4'],
+              [
+                'Wochenprofile',
+                'VPOC steigend, flach oder fallend. Tails, Zufluss oder Abflachen.',
+                'gesprochen',
+              ],
+              [
+                'Business-Zonen',
+                'Was ist Ziel, was ist ein schlauer Counter-Bereich.',
+                'gesprochen',
+              ],
+              [
+                'Tagesfahrplan',
+                'Wo wird es schnell, wo seitwärts. Das wählt die Setups.',
+                'Punkt 7',
+              ],
+              ['Setups', 'Erst jetzt: PbD, Orderflow, Footprint. Entscheidend ist, wo.', 'Punkt 8'],
+              ['Eröffnung', 'Spanne groß oder klein, Liquidität wie an den Vortagen?', 'Punkt 9'],
+              [
+                'Emotion und Risiko',
+                '„Müssen zu 100 % sitzen.“ Auch: habe ich einen schlechten Morgen?',
+                'gesprochen',
+              ],
+              [
+                'Journal',
+                'Strategien getrennt: Trefferquote und durchschnittliches CRV je Setup.',
+                'gesprochen',
+              ],
+            ],
+          },
+          {
+            p: 'Die Kurzform aus dem 4-Schritte-Video: **15 Minuten** reichen. Wo stehe ich, was sagt Vorwoche und Cash-Profil, welches Ziel, welches Risiko, welches Setup. Dann warten. „You build Lego first, after that you play with Lego.“ Nicht vom Handy am Strand.',
+          },
+          {
+            flow: [
+              'News und Gap',
+              'Struktur, Punkt 4',
+              'Fahrplan, Punkt 7',
+              'Setup, Punkt 8',
+              'Eröffnung, Punkt 9',
+            ],
+          },
+          {
+            merk: 'Das Setup ist Punkt 8. Vorher kommen Struktur und Fahrplan, nicht der Knopf.',
+          },
+        ],
+      },
+      {
+        id: 'tv11.3',
+        title: 'Space, Gaps und VWAP',
+        blocks: [
+          {
+            p: '**Space** ist sein Wort für Single-Print-Zonen: der Markt ist schnell durch, ohne faire Auktion. Ein **Fair Value Gap** ist bei ihm genau das, ein Fast-Trend ohne Pullback. Er unterscheidet drei Trendarten: schnell, normal, schleichend.',
+          },
+          {
+            ul: [
+              'Warum Space oft gefüllt wird: dort hat keine faire Auktion stattgefunden, und große Teilnehmer müssen Positionen noch legen. Trotzdem ist der Fill kein Automat.',
+              'Drei Verwendungen: Counter-Idee **mit** Ziel und CRV, reiner Ausstieg, oder es entsteht dort eine Range und nichts passiert schnell.',
+              'Zitat sinngemäß: Vergiss, FVGs zu programmieren und immer dagegen zu handeln. Das geht nur mit Kontext, Ziel und echter Trefferquote.',
+            ],
+          },
+          {
+            table: [
+              ['Lage', 'Was er daraus liest'],
+              [
+                'Gap durch Notenbank, Wachstum, Inflation',
+                'Eher nachhaltig, kann ein Breakaway bleiben',
+              ],
+              ['Gap politisch getrieben', 'Eher ein Close'],
+              [
+                'Jedes fünfte, sechste Gap',
+                'Wird nicht geschlossen. „Alle Gaps schließen“ ist falsch',
+              ],
+              [
+                'VWAP des Tages',
+                'In rund 70 % zieht es zurück. In den rund 30 % extremem Trend nie. Darum ein Stop',
+              ],
+            ],
+          },
+          {
+            merk: 'Space ist Kontext. Ohne Ziel, Stop und CRV ist es kein Trade.',
+          },
+        ],
+      },
+      {
+        id: 'tv11.4',
+        title: 'Die vier Trader-Avatare',
+        blocks: [
+          {
+            p: 'Aus dem Buch **Die Vier Trader Avatare**, Ausgabe 11/24. Tom schreibt: Der Heilige Gral ist keine Strategie zum Kopieren. Er ist eine Strategie mit positivem Erwartungswert, die zu deiner Persönlichkeit passt. Quellenangabe: Tom Vorwald, tradethetraders.com.',
+          },
+          {
+            table: [
+              ['Avatar', 'Wie er tickt', 'Worauf die Strategie setzt'],
+              [
+                'Breakout',
+                'Will Bestätigung, bleibt im Trend, überwindet kurze Zweifel',
+                'Ausbruch, wenn Angebot und Nachfrage das Gleichgewicht verlassen',
+              ],
+              [
+                'Counter',
+                'Unabhängig, schwimmt gegen den Strom, wartet auf Übertreibung',
+                'Umkehr, wenn Liquidität am Trendende nachlässt. Hohes CRV',
+              ],
+              [
+                'Scalper',
+                'Hohe Energie, will sofortiges Feedback, kurze Haltedauer',
+                'Orderbuch und Footprint. Konzentration und Disziplin',
+              ],
+              [
+                'Swing / Position',
+                'Analytisch, lässt sich von der nächsten Kerze nicht werfen',
+                'Große Zahlen, hohes CRV, Makro plus Profil',
+              ],
+            ],
+          },
+          {
+            p: 'Im englischen Interview sagt er dasselbe in einem Satz: aggressiv und schnell passt zu Orderflow-Scalping und Breakout, geduldig und langsam zu Counter und Swing. Eine Strategie zum Copy-and-paste halte auf Dauer nicht.',
+          },
+          {
+            merk: 'Der Gral ist nicht das Setup der anderen. Der Gral ist das Setup, das zu dir passt.',
+          },
+        ],
+      },
+      {
+        id: 'tv11.5',
+        title: 'Avatar Breakout: Strategie aus dem Buch',
+        blocks: [
+          {
+            p: 'Im Buch positioniert sich der Breakout-Trader, wenn Umsätze am oberen oder unteren Rand einer Bewegung liegen. Footprint zeigt, wo groß gehandelt wird. Market Profile und Volumenprofil geben den Kontext. So will er die Bewegung mitnehmen, nicht dem Ausbruch hinterherrennen.',
+          },
+          {
+            p: 'In den Videos ergänzt er die Filter, ohne die ein Bruch über ein „vermeintliches Hoch“ oft scheitert:',
+          },
+          {
+            ol: [
+              '**Platz nach links.** Kein Volumen davor, also Space.',
+              '**Speed im Orderbuch.** Tempo heißt Interesse.',
+              '**Location.** Nicht an einem nackten Hoch ohne Struktur. Unfaire Preise laufen zum fairen Preis zurück.',
+              'Kommt der Bruch nicht, ist der Stop sofort fällig. Das CRV von Breakouts ist oft klein, darum muss der Ort stimmen.',
+            ],
+          },
+          {
+            flow: [
+              'Umsatz am Rand',
+              'Platz nach links',
+              'Speed im Buch',
+              'Location',
+              'Stop sofort, wenn es nicht läuft',
+            ],
+          },
+          {
+            merk: 'Ein Hoch ist kein Ausbruch. Erst Umsatz, Platz und Tempo.',
+          },
+        ],
+      },
+      {
+        id: 'tv11.6',
+        title: 'Avatar Counter: Strategie aus dem Buch',
+        blocks: [
+          {
+            p: 'Im Buch ist der Counter-Trader das Gegenstück zum Breakout. Er wartet, bis die Liquidität am Ende eines Trends nachlässt. Footprint zeigt ihm erschöpfte Käufer oder Verkäufer. Er will hohe Chance-Risiko-Verhältnisse in Übertreibung, und er braucht Geduld.',
+          },
+          {
+            p: 'Das Buch nennt dafür **P- und B-Formationen** als Zeichen, dass ein Gleichgewicht erreicht ist und die Liquidität versiegt. In den Videos heißt P die aggressive Phase nach oben, b die nach unten, und das **D** ist die große Balance für Gegentrend. Das sind zwei Formulierungen. Im Quiz wird daraus keine einzelne Eselsbrücke.',
+          },
+          {
+            ul: [
+              'In den Videos: oben short, unten long, solange der Markt ins Gleichgewicht zurückwill.',
+              'Trefferquote oft **unter 50 %**. Dafür lange Strecken. Wer zu früh aussteigt, zerstört das CRV.',
+              'Reversal: Stop jenseits der Volumen-Liquidität, Ziel der letzte große Volumenberg. Höchste mathematische Chance, nicht die höchste Trefferquote.',
+              'Stop nie einfach über das Hoch. Über dem Hoch kommt oft die Beschleunigung. Das Level sucht er im Footprint, dort wo die großen Umsätze liegen.',
+            ],
+          },
+          {
+            merk: 'Counter ist Geduld und großes CRV. Die Form liest du im Profil, nicht als Reflex.',
+          },
+        ],
+      },
+      {
+        id: 'tv11.7',
+        title: 'Avatar Scalper: Strategie aus dem Buch',
+        blocks: [
+          {
+            p: 'Im Buch arbeitet der Scalper mit dem Orderbuch und dem Footprint, in sehr kurzen Zeitfenstern, auf hohe Trefferquote. Genannt werden Absorption, Speed und das Erkennen von Spoofing im Buch. Diese App erklärt nicht, wie man selbst Scheinorders legt. Das Buch gibt dafür keine Anleitung, und eine solche Anleitung gehört hier nicht hin.',
+          },
+          {
+            ul: [
+              'Er sagt, er nutzt vier oder fünf Setups, nicht fünfzig.',
+              'Im 1-Minuten-Scalp auf dem S&P gilt ein P nur **im Kontext** des Vortags-Gleichgewichts. Ziel ist dieses Gleichgewicht, nicht die Hoffnung, dass es „viel weiter“ läuft. Weiter nur bei Akzeptanz darüber.',
+              'Er sagt, 90 % der Scalper verlieren, oft weil zu viele Indikatoren im Chart liegen.',
+              'Fehlt im Profil die Farbe Blau, hält die Person laut ihm weder Tagebuch noch Stops. Nach dem fünften oder sechsten Stop fängt sie an zu zocken. Ein Breakout-Avatar braucht dazu Orange: zielorientiert, in gesundem Maß.',
+            ],
+          },
+          {
+            merk: 'Scalpen ist Footprint und Tempo an einem Preis, den du vorher geplant hast.',
+          },
+        ],
+      },
+      {
+        id: 'tv11.8',
+        title: 'Avatar Swing: Strategie aus dem Buch',
+        blocks: [
+          {
+            p: 'Im Buch setzt der Positions- und Swing-Trader auf das Gesetz der großen Zahlen und auf hohes CRV, nicht auf die nächste Trefferquote. Er verbindet Volumenprofil-Composite und Business-Zonen mit dem großen Bild. Daytrading-Setups darf er nutzen, um den Einstieg zu schärfen, nicht um die Idee zu ersetzen.',
+          },
+          {
+            ul: [
+              'In den Swing-Videos: Makro-Phasen Reflation, Recovery, Overheat, Stagflation. Sie sagen, welche Märkte gerade mit Liquidität bestückt werden. Ob Inflation und Wachstum die Idee noch tragen, prüft er danach.',
+              'Gewinnstrecke mindestens **doppelt so groß** wie das Risiko.',
+              'Risiko dort, wo du die Gegenbewegung erwarten würdest, wenn der Markt die Range wieder akzeptiert.',
+              'Beispiel aus einem Video: 0,7 % Risiko, simulierter maximaler Drawdown 12,9 %. Das ist ein Beispiel, keine allgemeine Pflichtzahl.',
+            ],
+          },
+          {
+            merk: 'Der Swing-Avatar hält das große Bild. Das CRV ist mindestens das Doppelte des Risikos.',
+          },
+        ],
+      },
+      {
+        id: 'tv11.9',
+        title: 'Fallstudien aus freien Videos',
+        blocks: [
+          {
+            p: 'Neun Ideen, wie er sie in freien Videos zeigt. Preise aus Auto-Untertiteln können verrutscht sein. Die Struktur ist das, was du lernen sollst, nicht die einzelne Zahl.',
+          },
+          {
+            table: [
+              ['Idee', 'Struktur', 'Was du mitnimmst'],
+              [
+                'DAX-Short nach starker Struktur',
+                'US-Futures noch im Gleichgewicht, DAX schon tiefer',
+                'Ausstieg an der Volumenzone. CRV im Beispiel über 3:1',
+              ],
+              [
+                'Pullback-Short',
+                'Limit in die Preiszone, Ziel POC der Vorwoche',
+                'Stop nicht über dem Hoch, sondern am Umsatz-Level im Footprint',
+              ],
+              [
+                'Korrelation',
+                'DAX gegen S&P, prozentuale Ausdehnung',
+                'Der tiefere Markt ist der Hinweis, nicht der Beweis allein',
+              ],
+              [
+                'Outside Day',
+                'Vortageshoch überlaufen, Tief getestet, Test gebrochen',
+                'Schnelle Reaktion, keine lange Strecke. Nur in passenden Phasen',
+              ],
+              [
+                'Re-Entry',
+                'Dieselbe Balance-Idee, neues Limit nach dem Stop',
+                'Im Beispiel wurde daraus ein großes CRV, weil der Beweis blieb',
+              ],
+              [
+                'DAX-Swing-Short',
+                'Modell mit etwa 40 % Trefferquote',
+                'Stop aus der Struktur plus Slippage. Teilverkauf ist Psychologie, nicht die schönste Mathematik',
+              ],
+              ['1-Minuten-P', 'Nur im Kontext des Vortags-POC', 'Ziel ist das Gleichgewicht'],
+              [
+                'Gold',
+                'Impuls, Range, zweiter Impuls bricht aus',
+                'Erste Strecke auf die zweite duplizieren',
+              ],
+              [
+                'Breakout nur in den 30 %',
+                'Tempo, Balance, Bruch über ein vordefiniertes Level, VPOC steigt',
+                'Er sagt, das kommt ungefähr einmal am Tag. Nicht in jeder Phase',
+              ],
+            ],
+          },
+          {
+            p: 'Ein Gast in einem Video riskiert 0,3 % mit einem NQ. Das ist **seine** Zahl, nicht Toms feste Regel. Tom selbst nennt Beispiele wie 0,5 % und 0,7 %. Die Größe kommt immer aus Stop-Abstand und Risiko, nicht aus einem Lieblingsprozent.',
+          },
+          {
+            merk: 'Jede Fallstudie hat Stop und Ziel aus der Struktur. Keine ist ein Indikator-Signal.',
+          },
+        ],
+      },
+      {
+        id: 'tv11.10',
+        title: 'Wo sich die Quellen widersprechen',
+        blocks: [
+          {
+            p: 'Diese Zeilen nicht auswendig lernen und nicht ins Quiz nehmen. Sie stehen hier, damit eine Zahl dich nicht später verwirrt.',
+          },
+          {
+            widerspruch:
+              'Startjahr: eine Marketingseite sagt 2003, seine Seite und das englische Interview sagen 2004, plus eine Fonds-Erfahrung 2002/2003. Team: 16 oder 10 Personen. Büro: Zypern oder Deutschland. Awareness-Test: 150 oder 200 Fragen, 20 oder 30 Minuten. PbD-Trefferquote: mal „nicht so hoch“, mal hoch in den P- und B-Setups, mal 80 bis 90 % nur in den rund 30 % Ungleichgewicht. Eine fremde Mentorenseite schreibt PbD als „Push, Balance, Decision“. In seinen Videos sind es die Profilformen P, b und D.',
+          },
+          {
+            p: 'Unabhängig beim Broker verifiziert ist seine eigene Performance in den freien Quellen nicht. Angaben wie „+500 % in vier Jahren“ sind Eigenangaben. Dieses Kapitel ist eine Lernhilfe, keine Anlageberatung. Handel mit Futures kann mehr kosten als das Konto.',
+          },
+          {
+            merk: 'Was sich widerspricht, wird keine Quizfrage. Die Methode bleibt: Profil, Beweis, Risiko.',
+          },
+        ],
+      },
+      {
+        id: 'tv11.11',
+        title: 'Drei Schritte und die belegte Checkliste',
+        blocks: [
+          {
+            p: 'Im Buch folgen auf die Avatare drei Schritte. Danach die Checkliste, deren Punkte er einzeln in Videos sagt.',
+          },
+          {
+            ol: [
+              '**Bewusstseinsanalyse.** Sie zeigt Eigenschaften und die Widerstände, die sie überdecken. Erst dann die Strategie, die zum wirklichen Ich passt, nicht zu einer Version aus dem Streit mit dir selbst.',
+              '**Rhythmus.** Wann bist du klar, welche Märkte liegen dir, wie viele gleichzeitig, wie erholst du dich.',
+              '**Risiko.** Kapital schützen, damit du in der schweren Phase noch handeln kannst. „Du hast immer nur eins im Griff, und das ist dein Risiko.“',
+            ],
+          },
+          {
+            table: [
+              ['Haken', 'Frage'],
+              ['1', 'News und Gap geprüft, Handelstag freigegeben?'],
+              ['2', 'Struktur: Balance oder Trend?'],
+              ['3', 'Wochen- und Cash-Profil: VPOC, Value, Tails?'],
+              ['4', 'Ziel steht, bevor du den Einstieg suchst?'],
+              ['5', 'Setup passt zur Phase: Trend zu PbD, Balance zu Value?'],
+              ['6', 'Stop am Invalidierungspunkt, Größe aus dem Abstand?'],
+              ['7', 'CRV trägt deine Quote? Bei etwa 2:1 reichen rund 35 bis 40 %.'],
+              ['8', 'Journal je Strategie, nicht ein Topf für alles?'],
+            ],
+          },
+          {
+            p: 'Vor großen Entscheidungen sagt er: eine Nacht schlafen, mit der Frau reden, mit einem Freund reden, dann tun, was er für richtig hält. Trading ist für ihn ein Beruf, keine Leidenschaft am Strand.',
+          },
+          {
+            merk: 'Innere Klarheit, eine Strategie mit positivem Erwartungswert, Risiko im Griff. In der Reihenfolge.',
+          },
+        ],
+      },
+    ],
+  },
 ];
 
 const VORWALD_QUIZ = {
@@ -1764,6 +2159,52 @@ const VORWALD_QUIZ = {
       e: 'Blindes Limit, Overtrading nach zwei Stops und eine Order in den dünnen Nachthandel sind die drei klassischen Anfängerfehler. Der Plan gilt für die Cash-Session.',
     },
   ],
+  11: [
+    {
+      id: 'tv11-1',
+      q: 'An welcher Stelle des 13-Punkte-Plans kommen die Setups?',
+      o: [
+        'Bei Punkt 8, nachdem Struktur und Fahrplan stehen',
+        'Bei Punkt 1, noch vor den News',
+        'Ganz am Schluss, nach dem Journal',
+        'Es gibt keinen Plan, das Setup sucht man zuerst',
+      ],
+      e: 'Tom nummeriert die Setups als Punkt 8. Punkt 4 ist die Struktur, Punkt 7 der Tagesfahrplan, Punkt 9 die Eröffnung.',
+    },
+    {
+      id: 'tv11-2',
+      q: 'Was sagt Tom zu Stop-Loss-Hunting als Strategie?',
+      o: [
+        'Er nennt es Quark. Bewegung erklärt er über die Auktion',
+        'Es ist sein Hauptsetup an den Hochs',
+        'Er handelt es nur in Killzones',
+        'Er legt den Stop absichtlich dahin, wo andere gejagt werden',
+      ],
+      e: 'In den freien Videos lehnt er Stop-Hunting ab. Liquidität heißt bei ihm Umsatzzone im Profil, nicht ein Stop-Nest über dem Hoch.',
+    },
+    {
+      id: 'tv11-3',
+      q: 'Welche vier Avatare stehen im Buch von 2024?',
+      o: [
+        'Breakout, Counter, Scalper, Swing beziehungsweise Position',
+        'Nur Scalper, weil er selbst nur skaliert',
+        'Killzone, Silver Bullet, Order Block, SMT',
+        'Nur ein Avatar, den alle kopieren sollen',
+      ],
+      e: 'Das Buch „Die Vier Trader Avatare“ schneidert je eine Strategie auf Breakout, Counter, Scalper und Swing. Der Gral ist die Passung, nicht das Kopieren.',
+    },
+    {
+      id: 'tv11-4',
+      q: 'Was ist ein Fair Value Gap bei Tom?',
+      o: [
+        'Ein schneller Trend ohne Rücksetzer, also Space. Kein alleiniger Entry',
+        'Ein automatischer Einstieg, sobald die Lücke da ist',
+        'Ein Order Block, den man immer in eine Richtung handelt',
+        'Ein Gap, das sich in jedem Fall schließt',
+      ],
+      e: 'Er nutzt den Bereich als Counter-Idee, als Ausstieg oder als neue Range, immer mit Kontext, Ziel und CRV. Stumpf dagegen zu programmieren, lehnt er ab.',
+    },
+  ],
 };
 
 /* Spickzettel. Reine Tom-Begriffe, kurze Sätze zum Nachschlagen auf der Couch. */
@@ -1871,6 +2312,22 @@ const VORWALD_GLOSSAR = [
   {
     term: 'Trader-DNA',
     text: 'Toms Persönlichkeitsprofil. Die Strategie passt sich dem Menschen an. Die Widerstand-Seite sabotiert dich, wenn du sie nicht kennst.',
+  },
+  {
+    term: 'Space',
+    text: 'Single-Print-Zone. Der Markt ist schnell durch, ohne faire Auktion. Tom setzt den Fair Value Gap mit diesem Space gleich, nicht mit einem alleinigen Einstieg.',
+  },
+  {
+    term: 'Breakaway-Gap',
+    text: 'Eine Kurslücke, die nicht geschlossen werden muss. Tom sagt, jedes fünfte oder sechste Gap bleibt offen. Politisch getriebene Lücken schließen eher.',
+  },
+  {
+    term: 'VWAP',
+    text: 'Volumengewichteter Preis des Handelstages. In rund 70 % der Zeit zieht es zurück, in den rund 30 % extremem Trend nicht. Darum braucht der Trade einen Stop.',
+  },
+  {
+    term: 'Trader-Avatar',
+    text: 'Einer von vier Typen im Buch von 2024: Breakout, Counter, Scalper, Swing oder Position. Die Strategie wird auf den Typ geschnitten, nicht umgekehrt.',
   },
 ];
 
@@ -2649,6 +3106,409 @@ const VORWALD_MEGA = [
       'Die Uhrzeit. Nach 18 Uhr ist der dritte Trade wieder erlaubt',
     ],
     e: 'Die Liste ist ein Spiegel, kein Buffet. Zwei Stops sind Toms hartes Aus für diese Idee an diesem Tag. Der nächste schöne Footprint ändert die Serie nicht.',
+  },
+  {
+    id: 'tvm-67',
+    topic: 'avatar',
+    q: 'Was ist im Buch von 2024 der Heilige Gral?',
+    o: [
+      'Eine Strategie mit positivem Erwartungswert, die zur eigenen Persönlichkeit passt',
+      'Eine Methode, die jeder unverändert kopiert',
+      'Ein einzelnes Setup mit über 90 % Trefferquote in jeder Marktphase',
+      'Ein Indikator, der die Zukunft aus der Vergangenheit rechnet',
+    ],
+    e: 'Tom schreibt: Erfolg entsteht, wenn die Strategie zu Charakter und Stil passt. Copy-and-paste halte auf Dauer nicht.',
+  },
+  {
+    id: 'tvm-68',
+    topic: 'avatar',
+    q: 'Welche vier Avatare beschreibt das Buch?',
+    o: [
+      'Breakout, Counter, Scalper und Swing beziehungsweise Position',
+      'Nur den Scalper, weil kurze Trades immer besser sind',
+      'Killzone-Trader, Silver-Bullet-Trader, Order-Block-Trader',
+      'Einen einzigen Typ für alle Schüler',
+    ],
+    e: 'Breakout bleibt im Trend, Counter schwimmt dagegen, der Scalper will sofortiges Feedback, der Swing hält das große Bild.',
+  },
+  {
+    id: 'tvm-69',
+    topic: 'avatar',
+    q: 'Woraus zieht der Breakout-Avatar im Buch seine Ruhe?',
+    o: [
+      'Er handelt mit der klaren Richtung und will Bestätigung, dass der Trend trägt',
+      'Er sucht grundsätzlich die Übertreibung gegen die Masse',
+      'Er braucht jede Minute einen neuen Trade',
+      'Er ignoriert Footprint und Profil',
+    ],
+    e: 'Psychologisch orientiert er sich an etablierter Struktur und bleibt im Trend, solange der hält. Kurze Zweifel gehören dazu, nicht zum Ausstieg.',
+  },
+  {
+    id: 'tvm-70',
+    topic: 'avatar',
+    q: 'Worauf wartet der Counter-Avatar im Buch?',
+    o: [
+      'Darauf, dass die Liquidität am Ende eines Trends nachlässt',
+      'Auf den ersten Tick des Ausbruchs, um mitzugehen',
+      'Auf einen Indikator, der über 70 dreht',
+      'Auf eine feste Punktzahl, immer 15 Punkte Stop',
+    ],
+    e: 'Er sucht Erschöpfung im Footprint und ein hohes CRV. Geduld ist die Disziplin, nicht der schnelle Klick.',
+  },
+  {
+    id: 'tvm-71',
+    topic: 'avatar',
+    q: 'Was braucht der Scalper-Avatar laut Buch vor allem?',
+    o: [
+      'Konzentration, Disziplin und das Orderbuch plus Footprint',
+      'Möglichst viele Indikatoren auf dem 1-Minuten-Chart',
+      'Eine Position über Nacht',
+      'Eine Trefferquote unter 30 % bei CRV 1:1',
+    ],
+    e: 'Kurze Haltedauer und sofortiges Feedback. Ohne Disziplin im Risiko trägt das nicht. Er sagt, die meisten Scalper verlieren an zu vielen Indikatoren.',
+  },
+  {
+    id: 'tvm-72',
+    topic: 'avatar',
+    q: 'Worauf stellt der Swing-Avatar im Buch ab?',
+    o: [
+      'Auf das Gesetz der großen Zahlen und ein hohes CRV, nicht auf die nächste Quote',
+      'Auf jede Kerze im 1-Minuten-Chart',
+      'Auf eine Trefferquote über 80 % bei CRV unter 1',
+      'Darauf, den Trade vom Handy zu führen',
+    ],
+    e: 'Er kombiniert Volumenprofil-Composite und Business-Zonen mit dem großen Bild. Day-Setups schärfen den Einstieg, sie ersetzen die Idee nicht.',
+  },
+  {
+    id: 'tvm-73',
+    topic: 'avatar',
+    q: 'Wie findet der Breakout-Avatar im Buch den Zeitpunkt?',
+    o: [
+      'Footprint und Volumenprofil zeigen Umsätze am Rand der Bewegung',
+      'Er kauft jedes neue Hoch, egal was links daneben liegt',
+      'Er wartet auf einen RSI über 70',
+      'Er legt den Stop immer 15 Punkte weg',
+    ],
+    e: 'Große Umsätze am Rand plus der Kontext aus Market Profile und Volumenprofil. In den Videos kommen Platz nach links, Speed und Location dazu.',
+  },
+  {
+    id: 'tvm-74',
+    topic: 'avatar',
+    q: 'Welche zwei Werkzeuge nennt das Buch für den Scalper ausdrücklich als Beobachtung?',
+    o: [
+      'Orderbuch und Footprint, unter anderem Absorption und Speed',
+      'RSI und MACD als alleinige Signale',
+      'Nur den Tages-Schluss, ohne Buch',
+      'Eine Heatmap, weil Tom nichts anderes nutzt',
+    ],
+    e: 'Er ist kein Freund der Heatmap als Hauptwerkzeug. Footprint und Orderbuch zeigen ihm, ob am geplanten Preis etwas passiert. Eine Anleitung für eigene Scheinorders gibt das Buch nicht.',
+  },
+  {
+    id: 'tvm-75',
+    topic: 'avatar',
+    q: 'Was ist der erste der drei Schritte im Buch, bevor die Strategie sitzt?',
+    o: [
+      'Die Bewusstseinsanalyse: Eigenschaften und die Widerstände dahinter',
+      'Sofort das Setup eines anderen kopieren',
+      'Die Kontogröße verdoppeln',
+      'Den Avatar-Test durch eine feste Trefferquote ersetzen',
+    ],
+    e: 'Erst sehen, was einen überdeckt. Dann Rhythmus und Märkte. Dann das Risiko. Die Strategie soll zum wirklichen Ich passen.',
+  },
+  {
+    id: 'tvm-76',
+    topic: 'avatar',
+    q: 'Welche Fragen stellt der zweite Schritt im Buch?',
+    o: [
+      'Wann bist du klar, welche Märkte, wie viele gleichzeitig, wie erholst du dich',
+      'Welche Killzone ist heute die beste',
+      'Wie viele Indikatoren passen noch auf den Chart',
+      'Wie hoch muss die Trefferquote mindestens sein, egal bei welchem CRV',
+    ],
+    e: 'Der Biorhythmus, die Märkte und die Erholung gehören zur Strategie. Ein Plan, der gegen die eigene Uhr läuft, hält nicht.',
+  },
+  {
+    id: 'tvm-77',
+    topic: 'avatar',
+    q: 'Ein schneller, aggressiver Typ und ein geduldiger Typ. Was sagt Tom im Interview dazu?',
+    o: [
+      'Schnell passt eher zu Orderflow und Breakout, geduldig zu Counter und Swing',
+      'Beide bekommen dasselbe Setup',
+      'Nur der Scalper darf handeln, der Swing nicht',
+      'Der Typ ist egal, wenn der Indikator stimmt',
+    ],
+    e: 'Zuerst wissen, wer du bist. Die Strategie kommt danach. Das steht so auch im Buch.',
+  },
+  {
+    id: 'tvm-78',
+    topic: 'avatar',
+    q: 'Fehlt im Profil die Farbe Blau. Was folgt laut Tom oft?',
+    o: [
+      'Tagebuch und Stops halten nicht. Nach dem fünften oder sechsten Stop wird gezockt',
+      'Blau ist egal, Orange reicht für jedes Journal',
+      'Dann wird die Trefferquote automatisch höher',
+      'Dann darf der Stop auf eine runde Zahl',
+    ],
+    e: 'Blau steht für Struktur. Ein Breakout-Avatar braucht dazu Orange, zielorientiert und in gesundem Maß. Ohne Blau fehlt die Klammer.',
+  },
+  {
+    id: 'tvm-79',
+    topic: 'pbd',
+    q: 'Wann sucht Tom im 13-Punkte-Plan das Setup?',
+    o: [
+      'Bei Punkt 8, nach Struktur und Tagesfahrplan',
+      'Als Erstes, der Kontext kommt danach',
+      'Nur am Sonntagabend',
+      'Nachdem der Trade schon läuft',
+    ],
+    e: 'Punkt 4 ist die Struktur, Punkt 7 der Fahrplan, Punkt 8 die Setups, Punkt 9 die Eröffnung. Das Setup ist nicht der Anfang.',
+  },
+  {
+    id: 'tvm-80',
+    topic: 'pbd',
+    q: 'Ein PbD-Setup bestätigt per Schlusskurs in die Gegenrichtung. Wohin zeigt das nächste Ziel?',
+    o: [
+      'Unter den Start des Impulses',
+      'Immer zurück auf das Hoch des Impulses',
+      'Nirgendwohin, das Setup wird ignoriert',
+      'Auf den nächsten runden Tausender',
+    ],
+    e: 'Schlägt die Fortsetzung fehl, räumt der Markt den Impuls auf. Das Ziel liegt unter dem Start, nicht im Wunsch zurück nach oben.',
+  },
+  {
+    id: 'tvm-81',
+    topic: 'balance',
+    q: 'Der Preis steigt, der VPOC fällt. Was ist das für Tom?',
+    o: [
+      'Ein Warnsignal. Der faire Preis läuft nicht mit',
+      'Ein sicheres Kaufsignal, weil der Preis steigt',
+      'Der Beweis, dass jedes Gap geschlossen wird',
+      'Ein Grund, den Stop zu löschen',
+    ],
+    e: 'Der VPOC ist der faire Preis. Läuft er gegen den Kurs, ist die Bewegung nicht akzeptiert. Nicht blind in Trendrichtung springen.',
+  },
+  {
+    id: 'tvm-82',
+    topic: 'balance',
+    q: 'Was sagt Tom über Gaps?',
+    o: [
+      'Jedes fünfte oder sechste bleibt offen. Es gibt schließbare und Breakaway-Gaps',
+      'Jedes Gap wird geschlossen, das ist eine Regel',
+      'Gaps interessieren nur im Aktien-Swing, nie im Future',
+      'Ein Gap ist immer ein Fair Value Gap und damit ein Entry',
+    ],
+    e: 'Ursache prüfen: Notenbank, Wachstum, Inflation können nachhaltig sein. Politisch getrieben schließt eher. „Alle Gaps schließen“ ist die Falle.',
+  },
+  {
+    id: 'tvm-83',
+    topic: 'balance',
+    q: 'Was macht der Markt mit dem Tages-VWAP?',
+    o: [
+      'In rund 70 % zieht es zurück. In den rund 30 % extremem Trend nicht, darum ein Stop',
+      'Er berührt den VWAP an jedem Tag zuverlässig',
+      'Der VWAP ist ein Oszillator und ersetzt das Profil',
+      'Unter dem VWAP ist long verboten, darüber short verboten, ohne Kontext',
+    ],
+    e: 'Der VWAP ist der volumengewichtete Preis des Tages, kein magischer Knopf. In der Trendphase kommt er nicht zurück.',
+  },
+  {
+    id: 'tvm-84',
+    topic: 'entry',
+    q: 'Was ist ein Fair Value Gap in Toms Worten?',
+    o: [
+      'Schneller Trend ohne Rücksetzer, also Space. Mit Kontext, nie als alleiniger Entry',
+      'Ein Order Block, den man immer in Trendrichtung nimmt',
+      'Eine Lücke, die man programmiert und stumpf dagegen handelt',
+      'Dasselbe wie ein Killzone-Einstieg',
+    ],
+    e: 'Drei Nutzungen: Counter-Idee, Ausstieg oder eine Range, die nichts schnell tut. Ziel, Stop und CRV bleiben Pflicht.',
+  },
+  {
+    id: 'tvm-85',
+    topic: 'entry',
+    q: 'Welche drei Filter nennt er für einen Breakout in den Videos?',
+    o: [
+      'Platz nach links, Speed im Orderbuch, eine Location mit Struktur',
+      'RSI, MACD und ein rundes Hoch',
+      'Killzone, Silver Bullet und ein Order Block',
+      'Nur das neue Hoch, der Rest ist egal',
+    ],
+    e: 'Ohne Space davor und ohne Tempo im Buch scheitert der Bruch oft. Kommt er nicht, ist der Stop sofort fällig.',
+  },
+  {
+    id: 'tvm-86',
+    topic: 'entry',
+    q: 'Was sagt Tom zu Stop-Loss-Hunting?',
+    o: [
+      'Er nennt es Quark',
+      'Es ist die Grundlage seiner Einstiege',
+      'Er handelt es nur vor Nachrichten um 14:30 Uhr',
+      'Er sucht damit die Stops über jedem Hoch',
+    ],
+    e: 'Er begründet Bewegung mit Auktion und Angebot gegen Nachfrage. Liquidität im Profil ist eine Umsatzzone, keine Stop-Jagd.',
+  },
+  {
+    id: 'tvm-87',
+    topic: 'entry',
+    q: 'Um 14:30 Uhr MEZ steht ein US-Termin im Kalender. Was tut er als Daytrader?',
+    o: [
+      'Er markiert die Zeit und hält dann keine offene Position',
+      'Er vergrößert die Position, weil News Bewegung bringen',
+      'Er löscht den Stop für die Zahl',
+      'Er handelt nur in dieser Minute',
+    ],
+    e: 'News gehören an den Anfang des Plans. Eine offene Daytrading-Position in die Zahl zu halten, ist nicht sein Prozess.',
+  },
+  {
+    id: 'tvm-88',
+    topic: 'risk',
+    q: 'Bei einem CRV von etwa 2:1, welche Trefferquote nennt er als ausreichend?',
+    o: [
+      'Rund 35 bis 40 %',
+      'Über 70 %, sonst lohnt es nicht',
+      'Genau 50 %, egal bei welchem CRV',
+      'Unter 20 % bei CRV 1:1',
+    ],
+    e: 'Bei CRV 1:1 braucht man über 50 %. Liegt das CRV unter 1, sind es 60 % und mehr. Die Quote allein macht nicht reich.',
+  },
+  {
+    id: 'tvm-89',
+    topic: 'risk',
+    q: 'Ein Drawdown von 40 %. Wie viel Gewinn braucht es, nur um wieder bei null zu sein?',
+    o: ['Rund 66 %', '40 %', '20 %', '10 %'],
+    e: '20 % Drawdown brauchen etwa 25 % zurück. 40 % brauchen etwa 66 %. Darum will er den Drawdown nicht über 20 % lassen.',
+  },
+  {
+    id: 'tvm-90',
+    topic: 'risk',
+    q: '15 Verluste in Folge bei 0,5 % Risiko. Was rechnet er daraus?',
+    o: [
+      '7,5 % Verlust, verdoppelt 15 %. Den simulierten Drawdown verdoppelt er',
+      '15 % sind schon das Ende, verdoppeln ist unnötig',
+      '0,5 % mal 15 ist egal, weil die Quote stimmt',
+      'Dann auf 2 % pro Trade erhöhen, um aufzuholen',
+    ],
+    e: 'Die Serie ist realistisch. Den theoretischen Drawdown nimmt er doppelt, weil live immer etwas dazukommt.',
+  },
+  {
+    id: 'tvm-91',
+    topic: 'risk',
+    q: 'Der Stop ist doppelt so weit wie geplant, das Risiko in Euro soll gleich bleiben. Was passiert mit der Größe?',
+    o: [
+      'Sie wird halbiert. Die Größe folgt aus dem Stop, nicht umgekehrt',
+      'Sie bleibt, der Stop ist nur eine Zahl',
+      'Sie wird verdoppelt, damit der Trade sich lohnt',
+      'Der Stop wird auf 15 Punkte gekürzt, egal wo die Idee falsch ist',
+    ],
+    e: '„Immer 15 Punkte“ sträubt ihm die Haare. Der Stop kann 7, 31 oder 56 Punkte sein, je nachdem wo die Idee stirbt.',
+  },
+  {
+    id: 'tvm-92',
+    topic: 'risk',
+    q: '0,3 % Risiko mit einem NQ. Wessen Zahl ist das in dem Video?',
+    o: [
+      'Die eines Gasts. Tom selbst nennt Beispiele wie 0,5 % und 0,7 %, keine feste Quote',
+      'Toms einzige erlaubte Größe für jeden Markt',
+      'Die Prop-Regel, die jede Firma gleich vorschreibt',
+      'Ein Prozent, nur anders genannt',
+    ],
+    e: 'Die Größe kommt aus Stop, Tickwert und dem Drawdown, den die Quote verträgt. Ein Lieblingsprozent gibt es bei ihm nicht.',
+  },
+  {
+    id: 'tvm-93',
+    topic: 'praxis',
+    q: 'Gold: Impuls, dann eine Range, dann bricht der zweite Impuls aus. Wie misst er das Ziel?',
+    o: [
+      'Er legt die erste Impulsstrecke auf die zweite',
+      'Er nimmt immer 20 Punkte, egal wie lang der erste Impuls war',
+      'Er zielt auf den Start des ersten Impulses',
+      'Er hat kein Ziel, Gold läuft von allein',
+    ],
+    e: 'So einfach dürfe es sein, sagt er. Gold hat für ihn in Trends mehr Stabilität als die meisten Märkte. Extreme Kerzen können trotzdem erschöpft sein.',
+  },
+  {
+    id: 'tvm-94',
+    topic: 'praxis',
+    q: 'Outside Day, Test des Vortagstiefs, Bruch dieses Tests. Was erwartet er?',
+    o: [
+      'Eine schnelle Reaktion, keine lange Gewinnstrecke, und nur in passenden Phasen',
+      'Einen Swing über mehrere Wochen in jedem Fall',
+      'Dass das Setup in Balance und Trend gleich gut ist',
+      'Einen Einstieg schon vor dem Test, als Limit ohne Beweis',
+    ],
+    e: 'Das ist das Beispiel mit der hohen Trefferquote. Die Strecke ist kurz. Die Phase muss passen, sonst gilt die Quote nicht.',
+  },
+  {
+    id: 'tvm-95',
+    topic: 'praxis',
+    q: '1-Minuten-P auf dem S&P. Wohin geht das Ziel?',
+    o: [
+      'Zum Gleichgewicht des Vortags, und nur wenn der Kontext das trägt',
+      'Möglichst weit, der 1-Minuten-Chart sucht die eigene Story',
+      'Auf den VWAP von vor drei Wochen',
+      'Es gibt kein Ziel, Scalps laufen bis zum Abend',
+    ],
+    e: 'Weiter nur, wenn oberhalb Akzeptanz entsteht. Ohne den Vortags-Kontext ist das P kein Setup.',
+  },
+  {
+    id: 'tvm-96',
+    topic: 'praxis',
+    q: 'Reversal bei Tom: Was ist hoch, was nicht?',
+    o: [
+      'Die mathematische Chance ist hoch, die Trefferquote nicht. Stop hinter dem Volumen, Ziel der nächste Volumenberg',
+      'Die Trefferquote ist die höchste von allen Setups, das CRV ist egal',
+      'Der Stop steht immer über dem absoluten Hoch',
+      'Ein Reversal braucht keinen Stop, weil die Mathematik reicht',
+    ],
+    e: 'Er handelt die Umkehr wegen des CRV, nicht wegen einer schönen Quote. Der Stop liegt an der Liquidität im Profil, nicht am nackten Extrem.',
+  },
+  {
+    id: 'tvm-97',
+    topic: 'pbd',
+    q: 'Eine schmale Eröffnung, die Liquidität bleibt wie an den Vortagen. Was wird wahrscheinlicher?',
+    o: [
+      'Eine spätere Trendbewegung. Das liest er an der Eröffnung, Punkt 9',
+      'Ein sicherer Balance-Tag, nur weil die Spanne klein ist und sonst nichts zählt',
+      'Dass du in der ersten Minute einsteigen musst',
+      'Dass das Gap auf jeden Fall schließt',
+    ],
+    e: 'Punkt 9 prüft Spanne und Liquidität. Passt die Eröffnung nicht zum geplanten Balance-Tag, bleiben die Finger weg.',
+  },
+  {
+    id: 'tvm-98',
+    topic: 'risk',
+    q: 'Wie viele Setups nutzt er nach eigener Aussage?',
+    o: [
+      'Vier oder fünf, nicht fünfzig',
+      'Mindestens fünfzig, sonst fehlt die Statistik',
+      'Genau ein Setup für alle Märkte und alle Typen',
+      'So viele, wie Indikatoren auf den Chart passen',
+    ],
+    e: 'Andere hätten 50. Er gibt Schülern nicht mehr alles auf einmal. Wenige klare Setups, am richtigen Ort.',
+  },
+  {
+    id: 'tvm-99',
+    topic: 'praxis',
+    q: 'Vor einer großen Entscheidung. Was ist seine Regel?',
+    o: [
+      'Eine Nacht schlafen, mit der Frau reden, mit einem Freund reden, dann entscheiden',
+      'Sofort klicken, solange das Gefühl stark ist',
+      'Drei Indikatoren müssen gleichzeitig grün sein',
+      'Die Entscheidung auf den nächsten News-Termin legen und die Position offen lassen',
+    ],
+    e: 'So sagt er es im englischen Interview. Trading ist für ihn ein Beruf am Desk, kein Impuls vom Strand.',
+  },
+  {
+    id: 'tvm-100',
+    topic: 'entry',
+    q: 'Ist Tom ein Freund der Heatmap?',
+    o: [
+      'Nein. Er bevorzugt Footprint und Orderbuch. Große Orders im Gleichgewicht werden oft nicht abgeholt',
+      'Ja, die Heatmap ist sein einziges Werkzeug',
+      'Ja, aber nur zusammen mit einem Order Block als Entry',
+      'Er nutzt sie, um Stop-Hunting sichtbar zu machen',
+    ],
+    e: 'Absorption und Tempo an einem definierten Preis sind ihm mehr wert als eine Karte, die im Gleichgewicht oft nichts holt.',
   },
 ];
 

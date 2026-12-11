@@ -251,6 +251,68 @@
 .vorwald-page .of-table td {
   color: var(--text);
 }
+.vorwald-page details.of-part > summary {
+  list-style: none;
+  cursor: pointer;
+}
+.vorwald-page details.of-part > summary::-webkit-details-marker {
+  display: none;
+}
+.vorwald-page .tv-buch-suche {
+  display: block;
+  margin: 4px 0 10px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 750;
+}
+.vorwald-page .tv-buch-suche input {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 6px;
+  padding: 10px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  background: var(--panel);
+  color: var(--text);
+}
+.vorwald-page .tv-partnav {
+  margin-bottom: 12px;
+}
+.vorwald-page .tv-nicht,
+.vorwald-page .tv-widerspruch {
+  margin: 12px 0 16px;
+  padding: 12px 14px;
+  border-radius: 14px;
+}
+.vorwald-page .tv-nicht {
+  border: 1px solid color-mix(in srgb, var(--red) 48%, var(--line));
+  background: color-mix(in srgb, var(--red) 12%, transparent);
+}
+.vorwald-page .tv-widerspruch {
+  border: 1px solid color-mix(in srgb, var(--yellow) 55%, var(--line));
+  background: color-mix(in srgb, var(--yellow) 14%, transparent);
+}
+.vorwald-page .tv-nicht span,
+.vorwald-page .tv-widerspruch span {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.vorwald-page .tv-nicht span {
+  color: var(--red);
+}
+.vorwald-page .tv-widerspruch span {
+  color: var(--yellow);
+}
+.vorwald-page .tv-nicht ul,
+.vorwald-page .tv-widerspruch ul {
+  margin: 0;
+  padding-left: 18px;
+}
 .vorwald-page .tv-read {
   margin: 0 0 10px;
 }
