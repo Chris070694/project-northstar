@@ -142,7 +142,9 @@ ctx.getTodayTradingState = () => ({
 vm.runInContext('renderTradingBento()', ctx);
 const out = nodes.tradingBento.innerHTML;
 assert.ok(out.includes('bv-hero-trading'), 'Hero fehlt');
-assert.ok(out.includes('1/2'), 'Stops frei falsch');
+assert.ok(out.includes('1<small>/2'), 'Stops heute falsch');
+assert.ok(out.includes('Stop-Budget'), 'Ring-Legende Stop-Budget fehlt');
+assert.ok(!out.includes(' von 2 Trades'), 'Trades doppelt im Hero');
 assert.ok(out.includes('Kontext &lt;b&gt;'), 'Regeltext nicht escaped');
 assert.ok(!out.includes('Kontext <b>'), 'Rohes HTML im Regeltext');
 assert.ok(out.includes('Tom Vorwald') && out.includes('Fabio Valentini'));

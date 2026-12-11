@@ -33,6 +33,12 @@ function parseAnimatableNumber(text) {
   const locale = decimalChar === ',' || groupChar === '.' ? 'de-DE' : 'en-US';
   const grouping = Boolean(groupChar);
 
+  /* Tausendergruppen haben immer drei Ziffern. "7.12.2026" ist ein Datum, keine Zahl —
+     sonst zählt die Animation es zu "7.122.026" hoch. */
+  const intPart = isDecimal ? raw.slice(0, lastIndex) : raw;
+  const groups = intPart.replace(/^-/, '').split(/[.,]/);
+  if (groups.length > 1 && groups.slice(1).some(group => group.length !== 3)) return null;
+
   const value = Number(raw.replace(/[.,]/g, m => (m === decimalChar ? '.' : '')));
   if (!Number.isFinite(value)) return null;
   return { prefix, suffix, value, decimals, locale, grouping };

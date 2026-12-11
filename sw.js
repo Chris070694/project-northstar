@@ -30,7 +30,7 @@ const APP_SHELL = [
   './modules/stats.js?v=2',
   './modules/funded.js?v=1',
   './modules/psychology.js?v=1',
-  './modules/motion.js?v=1',
+  './modules/motion.js?v=2',
   './modules/focus.js?v=5',
   './modules/goals.js',
   './modules/roadmap.js?v=2',

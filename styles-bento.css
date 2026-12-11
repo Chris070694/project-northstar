@@ -199,6 +199,13 @@ body.ds-light .pill-stop {
 .bv-hero-copy {
   grid-area: copy;
   min-width: 0;
+  container-type: inline-size;
+}
+/* Große Zahl passt sich der Spaltenbreite an, damit sie nie in die Ringe läuft. */
+.bv-hero .bv-mega {
+  font-size: 52px;
+  font-size: min(68px, 26cqi);
+  white-space: nowrap;
 }
 .bv-hero-rings {
   grid-area: rings;

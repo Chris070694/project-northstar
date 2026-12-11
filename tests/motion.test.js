@@ -38,7 +38,16 @@ for (const [text, value, decimals, prefix, suffix] of cases) {
 }
 
 /* Was keine Zahl ist, bleibt unangetastet — sonst stünde plötzlich NaN im Cockpit. */
-for (const text of ['–', '', 'Noch keine Daten', '∞', null, undefined]) {
+for (const text of [
+  '–',
+  '',
+  'Noch keine Daten',
+  '∞',
+  null,
+  undefined,
+  '7.12.2026 · Push',
+  '10.12.',
+]) {
   assert.equal(
     run(`parseAnimatableNumber(${JSON.stringify(text ?? null)})`),
     null,

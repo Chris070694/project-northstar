@@ -23,6 +23,11 @@ function bvNum(value, digits = 0) {
   });
 }
 
+/* Geld im selben Format wie die R-Zahlen: Komma statt Punkt. */
+function bvMoney(value) {
+  return bvSigned(value, 2) + ' $';
+}
+
 function bvSigned(value, digits = 2) {
   const v = Number(value) || 0;
   return (v > 0 ? '+' : v < 0 ? '−' : '') + bvNum(Math.abs(v), digits);
@@ -113,9 +118,9 @@ function bvLegend(items) {
           escapeHtml(item.key) +
           '"><i aria-hidden="true"></i><span>' +
           escapeHtml(item.label) +
-          '</span><b>' +
-          escapeHtml(item.value) +
-          '</b></li>',
+          '</span>' +
+          (item.value == null ? '' : '<b>' + escapeHtml(item.value) + '</b>') +
+          '</li>',
       )
       .join('') +
     '</ul>'
@@ -248,7 +253,7 @@ function bvSessionTile(now = new Date()) {
     '<div class="bv-timeline-labels" aria-hidden="true"><span>14:00</span><span>15:30–16:00</span><span>22:00</span></div>' +
     '<div class="bv-sources">' +
     '<button type="button" class="bv-source src-tom" onclick="showPage(\'vorwald\')"><small>Tom Vorwald</small><b>15:30–16:00 nicht handeln, Open Range lesen</b></button>' +
-    '<button type="button" class="bv-source src-fabio" onclick="showPage(\'fabio\')"><small>Fabio Valentini</small><b>IVB bildet sich, kein Bias vor 16:00</b></button>' +
+    '<button type="button" class="bv-source src-fabio" onclick="showPage(\'fabio\')"><small>Fabio Valentini</small><b>IVB abwarten (erste 30 Min.), dann zählt der Bruch</b></button>' +
     '</div></article>'
   );
 }
@@ -326,12 +331,8 @@ function bvTradingHtml() {
     bvSigned(state.todayR) +
     '<small>R</small></b>' +
     '<p class="bv-sub">' +
-    escapeHtml(money(todayPnl)) +
-    ' · ' +
-    state.todayTrades.length +
-    ' von ' +
-    state.maxTrades +
-    ' Trades</p>' +
+    escapeHtml(bvMoney(todayPnl)) +
+    ' heute</p>' +
     '<button class="btn primary bv-cta" type="button" onclick="openTrade()"' +
     (typeof tradingCockpitReady !== 'undefined' && !tradingCockpitReady ? ' disabled' : '') +
     '>Trade-Check starten</button></div>' +
@@ -347,7 +348,8 @@ function bvTradingHtml() {
     '</div>' +
     bvLegend([
       { key: 'win', label: 'Winrate', value: settled.length ? bvNum(winrate * 100) + ' %' : '–' },
-      { key: 'budget', label: 'Stops frei', value: stopsLeft + '/' + state.maxStops },
+      /* Zahl steht in der Kachel "Stops heute" — hier nur die Ringfarbe. */
+      { key: 'budget', label: 'Stop-Budget', value: null },
       {
         key: 'rules',
         label: 'Regeltreue',
@@ -588,9 +590,10 @@ function bvFitnessHtml() {
     ) +
     '</div>' +
     bvLegend([
-      { key: 'move', label: 'Wochenziel', value: thisWeek.length + '/' + goal },
+      /* Zahl steht groß links — hier nur die Ringfarbe. */
+      { key: 'move', label: 'Wochenziel', value: null },
       { key: 'bag', label: 'Tasche gepackt', value: bagTotal ? bagDone + '/' + bagTotal : '–' },
-      { key: 'rhythm', label: '4 Wochen', value: last28 + '/' + rhythmTarget },
+      { key: 'rhythm', label: '4 Wochen', value: last28 + ' von ' + rhythmTarget },
     ]) +
     '<div class="bv-week-strip">' +
     strip +
@@ -626,15 +629,17 @@ function bvFitnessHtml() {
         : '<button class="btn primary bv-cta" type="button" onclick="createDefaultFitnessPlans()">Einrichten</button>') +
     '</div></article>' +
     '<article class="bv-tile bv-stat"><div class="bv-eyebrow">Pause seit</div><b class="bv-big">' +
-    (daysSince === null ? '–' : daysSince) +
+    (daysSince === null ? '–' : daysSince === 0 ? 'Heute' : daysSince) +
     '<small>' +
-    (daysSince === 1 ? ' Tag' : ' Tagen') +
+    (daysSince === null || daysSince === 0 ? '' : daysSince === 1 ? ' Tag' : ' Tagen') +
     '</small></b><p class="bv-sub">' +
     (daysSince === null
       ? 'Noch kein Training'
-      : daysSince <= 2
-        ? 'Gut erholt, weiter so'
-        : 'Zeit fürs Gym') +
+      : daysSince === 0
+        ? 'trainiert. Stark.'
+        : daysSince <= 2
+          ? 'Gut erholt, weiter so'
+          : 'Zeit fürs Gym') +
     '</p></article>' +
     '<article class="bv-tile bv-stat"><div class="bv-eyebrow">Serie</div><b class="bv-big">' +
     weeks +
