@@ -14,7 +14,7 @@
     <link rel="icon" href="favicon-16x16.png" sizes="16x16" type="image/png" />
     <link rel="apple-touch-icon" sizes="180x180" href="icons/chrova-180.png" />
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <link rel="stylesheet" href="styles.css?v=14" />
+    <link rel="stylesheet" href="styles.css?v=15" />
     <link rel="stylesheet" href="styles-funded.css?v=1" />
     <link rel="stylesheet" href="styles-psychology.css?v=1" />
     <link rel="stylesheet" href="styles-orderflow.css?v=3" />
@@ -307,6 +307,39 @@
                   </button>
                 </article>
 
+                <article id="intentioGate" class="card intentio-gate" aria-label="Intentio Tages-Check">
+                  <div class="intentio-gate-head">
+                    <div>
+                      <div class="intentio-kicker">INTENTIO</div>
+                      <h2 id="intentioGateTitle">Handeln wir heute?</h2>
+                    </div>
+                    <span id="intentioGatePill" class="intentio-pill ok">Handelstag</span>
+                  </div>
+                  <p id="intentioGateCopy" class="sub">
+                    Kein Bankfeiertag, kein News-Freitag. VIX und Net Drift selbst setzen.
+                  </p>
+                  <div id="intentioGateChips" class="intentio-chips"></div>
+                  <div class="intentio-toggles">
+                    <button
+                      id="intentioVixToggle"
+                      type="button"
+                      aria-pressed="false"
+                      onclick="toggleIntentioGate('vixLow')"
+                    >
+                      VIX unter 13
+                    </button>
+                    <button
+                      id="intentioDriftToggle"
+                      type="button"
+                      aria-pressed="false"
+                      onclick="toggleIntentioGate('driftFlat')"
+                    >
+                      Net Drift flach
+                    </button>
+                  </div>
+                  <p id="intentioGateLimit" class="sub">Intentio heute: 0/2 Trades.</p>
+                </article>
+
                 <details class="bv-settings">
                   <summary>Cockpit einstellen <small>Konto, Risiko, Limits</small></summary>
                 <form id="tradingSettingsForm" class="card cockpit-settings">
@@ -361,10 +394,21 @@
                         step="1"
                         required
                     /></label>
+                    <label
+                      >Stops pro Tag (Tom)<input
+                        id="tradeMaxStops"
+                        type="number"
+                        min="1"
+                        max="20"
+                        step="1"
+                        required
+                    /></label>
                   </div>
                   <small class="cockpit-contract-hint"
                     >Punktwert je Kontrakt: MNQ 2 $, NQ 20 $, MES 5 $, ES 50 $. Die Positionsgröße
-                    wird auf ganze Kontrakte abgerundet. Nach 2 Stops ist der Tag vorbei.</small
+                    wird auf ganze Kontrakte abgerundet. Toms Tag endet nach den eingestellten
+                    Stops. Intentio bleibt bei 2 Trades: Schluss nach 1 Gewinner oder 2
+                    Verlierern.</small
                   >
                   <button id="saveTradingSettingsBtn" class="btn" type="submit">
                     Cockpit speichern
@@ -1666,10 +1710,19 @@
             </select>
           </div>
           <div>
+            <label>Methode</label
+            ><select id="tMethod">
+              <option value="tom">Tom</option>
+              <option value="fabio">Fabio</option>
+              <option value="intentio">Intentio</option>
+            </select>
+          </div>
+          <div>
             <label>Session</label
             ><select id="tSession">
               <option>US-Cash</option>
               <option>Pre-Market</option>
+              <option>Asia</option>
               <option>Andere</option>
             </select>
           </div>
@@ -1726,6 +1779,8 @@
         </section>
 
         <section class="trade-checklist-section">
+          <p id="tradeTrackNote" class="trade-track-note hide"></p>
+          <div id="tradeTomRules">
           <div class="trade-checklist-head">
             <div>
               <div class="eyebrow">MEINE 5 REGELN</div>
@@ -1780,6 +1835,7 @@
                 ><small>Kein Aufstocken nach einem Gewinn, kein Nachholen nach einem Verlust.</small>
               </div></label
             >
+          </div>
           </div>
         </section>
 
@@ -2509,13 +2565,13 @@
     <script src="modules/core.js?v=12"></script>
     <script src="modules/today.js?v=5"></script>
     <script src="modules/design.js?v=2"></script>
-    <script src="modules/home.js?v=3"></script>
+    <script src="modules/home.js?v=4"></script>
     <script src="modules/news.js?v=1"></script>
     <script src="modules/quotes.js?v=1"></script>
     <script src="modules/focus.js?v=5"></script>
     <script src="modules/goals.js"></script>
     <script src="modules/roadmap.js?v=2"></script>
-    <script src="modules/trading.js?v=6"></script>
+    <script src="modules/trading.js?v=7"></script>
     <script src="modules/stats.js?v=2"></script>
     <script src="modules/funded.js?v=1"></script>
     <script src="modules/psychology.js?v=2"></script>
@@ -2535,7 +2591,7 @@
     <script src="modules/fabio.js?v=1"></script>
     <script src="modules/footprint-data.js?v=1"></script>
     <script src="modules/footprint.js?v=1"></script>
-    <script src="modules/intentios-data.js?v=3"></script>
+    <script src="modules/intentios-data.js?v=4"></script>
     <script src="modules/intentios.js?v=1"></script>
     <script src="modules/vorwald-data.js?v=3"></script>
     <script src="modules/vorwald.js?v=2"></script>
@@ -2546,7 +2602,7 @@
     <script src="modules/calendar.js?v=2"></script>
     <script src="modules/weekly.js?v=3"></script>
     <script src="modules/reminders.js?v=3"></script>
-    <script src="modules/backup.js?v=11"></script>
+    <script src="modules/backup.js?v=12"></script>
     <script src="modules/pwa.js?v=4"></script>
     <script src="modules/bento.js?v=1"></script>
     <script src="app.js"></script>

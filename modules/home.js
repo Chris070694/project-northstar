@@ -179,14 +179,22 @@ function homeTradeResult(trade) {
   return typeof deriveTradeResult === 'function' ? deriveTradeResult(trade.pnl_usd) : 'open';
 }
 
+/* Fabio und Intentio zaehlen nicht in Toms Stop-Sperre. Ohne Methode bleibt
+   ein Trade bei Tom, damit der bisherige Tag nicht ploetzlich offen ist. */
+function homeCountsForTom(trade) {
+  const method = String(trade?.method || '').toLowerCase();
+  return method !== 'fabio' && method !== 'intentio';
+}
+
 function homeTradingDay() {
   const list = homeTodayTrades();
+  const tomTrades = list.filter(homeCountsForTom);
   const settings = typeof tradingSettings !== 'undefined' ? tradingSettings : {};
   const maxStops = Number(settings.max_stops_per_day) || HOME_DEFAULT_MAX_STOPS;
-  const stops = list.filter(trade => homeTradeResult(trade) === 'loss').length;
+  const stops = tomTrades.filter(trade => homeTradeResult(trade) === 'loss').length;
   const pnl = list.reduce((sum, trade) => sum + (Number(trade.pnl_usd) || 0), 0);
   const r = list.reduce((sum, trade) => sum + (Number(trade.r_multiple) || 0), 0);
-  const scored = list.filter(
+  const scored = tomTrades.filter(
     trade => typeof hasTradeChecklist === 'function' && hasTradeChecklist(trade),
   );
   const ruleQuote = scored.length

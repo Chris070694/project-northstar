@@ -7,6 +7,7 @@ const CPRB_BACKUP_TABLES = [
   { name: 'funded_phases' },
   { name: 'funded_payouts' },
   { name: 'trading_settings', conflict: 'user_id' },
+  { name: 'intentio_days', conflict: 'user_id,day,session' },
   { name: 'daily_focus' },
   { name: 'vision_goals' },
   { name: 'recurring_tasks' },
@@ -38,6 +39,7 @@ const CPRB_RESTORE_ORDER = [
   'funded_payouts',
   'trades',
   'trading_settings',
+  'intentio_days',
   'daily_focus',
   'vision_goals',
   'recurring_tasks',
@@ -64,7 +66,14 @@ const CPRB_RESTORE_ORDER = [
 ];
 
 const CPRB_EXPORT_MODULES = {
-  trading: ['trades', 'trading_settings', 'funded_accounts', 'funded_phases', 'funded_payouts'],
+  trading: [
+    'trades',
+    'trading_settings',
+    'intentio_days',
+    'funded_accounts',
+    'funded_phases',
+    'funded_payouts',
+  ],
   fitness: [
     'fitness_plans',
     'fitness_plan_exercises',
