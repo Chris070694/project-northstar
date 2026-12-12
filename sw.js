@@ -1,4 +1,4 @@
-const CACHE = 'cprb-chrova-5';
+const CACHE = 'cprb-chrova-6';
 const APP_SHELL = [
   './',
   './index.html',
@@ -13,7 +13,8 @@ const APP_SHELL = [
   './styles-roadmap.css?v=2',
   './styles-home.css?v=3',
   './styles-bento.css?v=1',
-  './styles-ds.css?v=4',
+  './styles-trader-dna.css?v=1',
+  './styles-ds.css?v=5',
   './app.js',
   './config.js',
   './manifest.webmanifest?v=3',
@@ -22,7 +23,7 @@ const APP_SHELL = [
   './icons/chrova-180.png',
   './icons/chrova-header-128.png',
   './favicon.ico',
-  './modules/core.js?v=12',
+  './modules/core.js?v=13',
   './modules/today.js?v=5',
   './modules/design.js?v=2',
   './modules/home.js?v=4',
@@ -55,6 +56,7 @@ const APP_SHELL = [
   './modules/intentios.js?v=2',
   './modules/vorwald-data.js?v=5',
   './modules/vorwald.js?v=5',
+  './modules/trader-dna.js?v=1',
   './modules/basics-data.js?v=1',
   './modules/basics.js?v=2',
   './modules/learn-reset.js?v=1',

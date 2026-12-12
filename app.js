@@ -57,6 +57,7 @@ async function loadAll() {
     renderIntentios();
     renderVorwald();
     renderBasics();
+    renderTraderDna();
     await renderLibrary();
     renderCalendar();
     renderWeeklyReview();

@@ -106,6 +106,10 @@ body[data-ds-page='vorwald'] {
   --acc-a: #ff7a59;
   --acc-b: #ffb340;
 }
+body[data-ds-page='traderdna'] {
+  --acc-a: #ff7f6a;
+  --acc-b: #3e9b4f;
+}
 body[data-ds-page='calendar'] {
   --acc-a: #ff453a;
   --acc-b: #ff375f;
@@ -968,6 +972,10 @@ body.ds .mobile-more-grid [data-page='intentios'] {
 body.ds .mobile-more-grid [data-page='vorwald'] {
   --acc-a: #ff7a59;
   --acc-b: #ffb340;
+}
+body.ds .mobile-more-grid [data-page='traderdna'] {
+  --acc-a: #ff7f6a;
+  --acc-b: #3e9b4f;
 }
 body.ds .mobile-sheet-backdrop.show .mobile-more-grid button {
   animation: dsTileIn 0.5s var(--ds-ease) backwards;

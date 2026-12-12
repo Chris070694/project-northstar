@@ -30,6 +30,7 @@ for (const page of [
   'footprint',
   'intentios',
   'vorwald',
+  'traderdna',
 ]) {
   assert.match(
     ds,
