@@ -1,4 +1,4 @@
-const CACHE = 'cprb-chrova-6';
+const CACHE = 'cprb-chrova-7';
 const APP_SHELL = [
   './',
   './index.html',
@@ -13,7 +13,7 @@ const APP_SHELL = [
   './styles-roadmap.css?v=2',
   './styles-home.css?v=3',
   './styles-bento.css?v=1',
-  './styles-trader-dna.css?v=1',
+  './styles-trader-dna.css?v=2',
   './styles-ds.css?v=5',
   './app.js',
   './config.js',
@@ -56,7 +56,7 @@ const APP_SHELL = [
   './modules/intentios.js?v=2',
   './modules/vorwald-data.js?v=5',
   './modules/vorwald.js?v=5',
-  './modules/trader-dna.js?v=1',
+  './modules/trader-dna.js?v=2',
   './modules/basics-data.js?v=1',
   './modules/basics.js?v=2',
   './modules/learn-reset.js?v=1',

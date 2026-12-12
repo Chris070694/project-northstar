@@ -1,4 +1,4 @@
-/* Trader DNA — Profil, Avatare, Playbook, Psyche, Replay-Tracker.
+/* Trader DNA — Profil, Avatare, Playbook, Psyche, Replay-Tracker, 50K-Plan.
    Farben über die vorhandenen Tokens, damit Hell und Dunkel mitgehen.
    Die Farbpunkte benennen nur die Farben aus dem Bericht. */
 
@@ -444,6 +444,246 @@
   justify-self: start;
 }
 
+#traderdna .tdna-section,
+#tdna-50k {
+  scroll-margin-top: 72px;
+}
+
+#traderdna .tdna-plan {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  margin: 14px 0;
+}
+
+#traderdna .tdna-phase-card h3 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  letter-spacing: -0.03em;
+}
+#traderdna .tdna-phase-card h4 {
+  margin: 16px 0 8px;
+  font-size: 15px;
+  letter-spacing: -0.02em;
+}
+#traderdna .tdna-phase-card .tdna-caption {
+  margin-top: 0;
+}
+
+#traderdna .tdna-rules,
+#traderdna .tdna-modes,
+#traderdna .tdna-size,
+#traderdna .tdna-checks {
+  display: grid;
+  gap: 8px;
+}
+#traderdna .tdna-rule,
+#traderdna .tdna-mode,
+#traderdna .tdna-size-row {
+  min-width: 0;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--text) 5%, transparent);
+}
+#traderdna .tdna-rule {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 10px;
+  align-items: baseline;
+}
+#traderdna .tdna-rule small,
+#traderdna .tdna-mode small {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+#traderdna .tdna-rule b {
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+#traderdna .tdna-rule p,
+#traderdna .tdna-mode p,
+#traderdna .tdna-slots p,
+#traderdna .tdna-points {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.4;
+}
+#traderdna .tdna-rule p {
+  grid-column: 1 / -1;
+}
+
+#traderdna .tdna-mode {
+  box-shadow: inset 3px 0 0 #ff7f6a;
+}
+#traderdna .tdna-mode.ok {
+  box-shadow: inset 3px 0 0 var(--green);
+}
+#traderdna .tdna-mode.schutz {
+  box-shadow: inset 3px 0 0 var(--yellow);
+}
+#traderdna .tdna-mode.stop {
+  box-shadow: inset 3px 0 0 var(--red);
+}
+#traderdna .tdna-mode b {
+  display: block;
+  margin: 2px 0;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+#traderdna .tdna-points {
+  margin-top: 8px;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+}
+#traderdna .tdna-points li::marker {
+  color: #ff7f6a;
+}
+#traderdna .tdna-phase-link {
+  margin: 12px 0 0;
+}
+#traderdna .tdna-phase-link .btn {
+  min-height: 44px;
+}
+
+#traderdna .tdna-slots {
+  list-style: none;
+  display: grid;
+  gap: 12px;
+  margin: 4px 0 0;
+  padding: 0;
+}
+#traderdna .tdna-slots li {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+#traderdna .tdna-slots li > div {
+  min-width: 0;
+}
+#traderdna .tdna-slots li > b {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-height: 28px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #ff7f6a;
+  color: #1d1d1f;
+  font-size: 12px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+#traderdna .tdna-slots strong {
+  display: block;
+}
+#traderdna .tdna-slots p,
+#traderdna .tdna-slots .tdna-points {
+  margin-top: 4px;
+}
+
+#traderdna .tdna-size-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+  gap: 4px 10px;
+  align-items: center;
+}
+#traderdna .tdna-size-row span:last-child {
+  text-align: right;
+}
+#traderdna .tdna-size-row b,
+#traderdna .tdna-size-row small {
+  display: block;
+}
+#traderdna .tdna-size-row small {
+  color: var(--muted);
+  font-weight: 650;
+  line-height: 1.3;
+}
+#traderdna .tdna-size-row b {
+  font-variant-numeric: tabular-nums;
+}
+
+#traderdna .tdna-checklist {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+#traderdna .tdna-check-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: baseline;
+  margin: 0 0 8px;
+}
+#traderdna .tdna-check-head span,
+#traderdna .tdna-check-done {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  font-weight: 750;
+}
+#traderdna .tdna-check-done {
+  margin: 8px 0 0;
+  color: var(--green);
+}
+#traderdna .tdna-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--text) 5%, transparent);
+  color: var(--text);
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+}
+#traderdna .tdna-check-mark {
+  position: relative;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  border: 1.5px solid color-mix(in srgb, var(--text) 35%, transparent);
+}
+#traderdna .tdna-check.is-on {
+  border-color: color-mix(in srgb, var(--green) 55%, transparent);
+  background: color-mix(in srgb, var(--green) 16%, transparent);
+}
+#traderdna .tdna-check.is-on .tdna-check-mark {
+  border-color: transparent;
+  background: var(--green);
+}
+#traderdna .tdna-check.is-on .tdna-check-mark:after {
+  content: '';
+  position: absolute;
+  left: 7px;
+  top: 3px;
+  width: 5px;
+  height: 10px;
+  border: solid #1d1d1f;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+#traderdna .tdna-check:focus-visible {
+  outline: 2px solid #ff7f6a;
+  outline-offset: 2px;
+}
+
 @media (min-width: 800px) {
   #traderdna .tdna-colors,
   #traderdna .tdna-stats {
@@ -451,6 +691,16 @@
   }
   #traderdna .tdna-fields {
     grid-template-columns: 1fr 1fr;
+  }
+  #traderdna .tdna-rules,
+  #traderdna .tdna-modes,
+  #traderdna .tdna-checks {
+    grid-template-columns: 1fr 1fr;
+  }
+  #traderdna .tdna-slots li {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 10px;
+    align-items: start;
   }
 }
 
@@ -471,9 +721,11 @@
     box-shadow: var(--shadow-soft);
   }
   #traderdna {
-    padding-bottom: 64px;
+    /* Sprungleiste sitzt über der Tab-Leiste, der letzte Abschnitt muss darüber hinaus scrollen. */
+    padding-bottom: calc(168px + env(safe-area-inset-bottom));
   }
-  #traderdna .tdna-section {
+  #traderdna .tdna-section,
+  #tdna-50k {
     scroll-margin-top: calc(96px + env(safe-area-inset-top));
   }
   #traderdna .tdna-section h2 {
@@ -486,8 +738,13 @@ body.ds-light .tdna-jump {
   background: rgba(255, 255, 255, 0.94);
 }
 
+body.ds-light #traderdna .tdna-check.is-on .tdna-check-mark:after {
+  border-color: #fff;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  #traderdna .tdna-jump button {
+  #traderdna .tdna-jump button,
+  #traderdna .tdna-check {
     transition: none;
   }
 }

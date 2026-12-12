@@ -20,9 +20,16 @@ assert.doesNotMatch(quelle, /\b(ICT|SMC|Fabio|Intentio|Valentini)\b/i, 'keine fr
 assert.doesNotMatch(css, /\b(ICT|SMC|Fabio|Intentio|Valentini)\b/i);
 assert.match(quelle, /escapeHtml\s*\(/);
 assert.match(quelle, /chris-trader-dna-replay-v1/);
+assert.match(quelle, /chris-trader-dna-50k-check-v1/);
 assert.doesNotMatch(backup, /chris-trader-dna-replay-v1/);
+assert.doesNotMatch(backup, /chris-trader-dna-50k-check-v1/);
 assert.doesNotMatch(trading, /traderDna|traderdna/);
 assert.doesNotMatch(lernen, /chris-trader-dna-replay-v1/);
+assert.doesNotMatch(lernen, /chris-trader-dna-50k-check-v1/);
+assert.match(css, /\.tdna-plan\b/);
+assert.match(css, /\.tdna-check\b/);
+assert.match(css, /#tdna-50k\b/);
+assert.match(quelle, /Regeltreue > PnL/);
 
 const ver = (text, file) =>
   (text.match(new RegExp(file.replace(/\./g, '\\.') + '\\?v=(\\d+)')) || [])[1];
@@ -48,6 +55,7 @@ assert.match(index, /20\u201330 Trades/);
 
 const speicher = {};
 let speichernKaputt = false;
+let planLesenKaputt = false;
 const elemente = {};
 const element = id => (elemente[id] ||= { innerHTML: '' });
 const context = vm.createContext({
@@ -62,6 +70,7 @@ const context = vm.createContext({
   localStorage: {
     getItem(key) {
       if (speichernKaputt && key === 'chris-trader-dna-replay-v1') throw new Error('kein Speicher');
+      if (planLesenKaputt && key === 'chris-trader-dna-50k-check-v1') throw new Error('kein Plan');
       return Object.prototype.hasOwnProperty.call(speicher, key) ? speicher[key] : null;
     },
     setItem(key, value) {
@@ -125,6 +134,83 @@ assert.match(html, /Tick Grouping 4/);
 assert.match(html, /Wahrscheinlichster Grundtyp/);
 assert.match(html, /Stärkstes Intraday-Handwerk dazu/);
 assert.match(html, /Eher nicht/);
+const planAt = html.indexOf('id="tdna-50k"');
+const trackerAt = html.indexOf('id="tdna-tracker"');
+const quellenAt = html.indexOf('id="tdna-quellen"');
+assert.ok(
+  trackerAt !== -1 && planAt > trackerAt && planAt < quellenAt,
+  '50K-Plan sitzt nach dem Tracker',
+);
+assert.ok(
+  html.indexOf("traderDnaGo('tdna-tracker')") < html.indexOf("traderDnaGo('tdna-50k')"),
+  'Sprungpunkt 50K-Plan',
+);
+[
+  'IQ Capital 50K',
+  'Patrick Nill',
+  'Market Profile',
+  'PbD',
+  '\\$3\\.000',
+  '\\$2\\.000 EOD Trailing',
+  'Core MPL \\$3\\.000',
+  'Intraday darf atmen',
+  '\\$1\\.000 / \\$1\\.300',
+  'Core DLL',
+  'Flex \\$1\\.300',
+  '\u2212\\$350',
+  '2 Trades/Tag',
+  '22:45 Uhr MEZ',
+  '16:45 NY',
+  '22:30 Uhr MEZ flat',
+  'Zwangsclose',
+  'mind\\. 1 Trade alle 8 Tage',
+  '30-%-Consistency-Regel',
+  'DeepCharts-Replay',
+  '20\u201330 blinde Replay-Trades',
+  '2\u20134 MNQ',
+  '\\$150\u2013\\$200 Risiko/Trade',
+  'CPI, FOMC, NFP',
+  '5 Min vor/nach Release',
+  'NQ 30 m',
+  'Naked POCs',
+  'Balance vs\\. Trend',
+  'kein Trade',
+  'Initial Balance',
+  '16:00\u201321:00',
+  'Regeltreue &gt; PnL',
+  'PbD-Struktur',
+  'Toms goldene Regel',
+  'mind\\. 1:2 CRV',
+  'NQ 5 m Footprint',
+  'Absorption',
+  'Candle-POC',
+  'MNQ 5 m',
+  'Stop in Punkten',
+  'Set &amp; Forget',
+  'enger 5m-Footprint',
+  '5 MNQ',
+  '\\$150 Risiko',
+  'normaler 15m-Swing',
+  '3\u20134 MNQ',
+  'breiterer Swing',
+  '2 MNQ',
+  '\\$160 Risiko',
+  '\\$49\\.200',
+  '\\$53\\.000',
+  '\\$100/Trade',
+  '1\u20132 MNQ',
+  '\\$49\\.500',
+  '\\$52\\.000',
+  '\\$50\\.000',
+  '6\u20138 saubere Gewinner',
+  '1:2\u20131:3 CRV',
+  'Lila/Blau-Widerstand',
+  'Kalender gecheckt',
+  'Weekly/Daily Zonen markiert',
+  'Max\\. 2 Trades',
+  '22:30 flat',
+  '0 von 4',
+].forEach(muster => assert.match(html, new RegExp(muster), muster));
 assert.strictEqual(wert('traderDnaList().length'), 1, 'ungültige Einträge fallen raus');
 assert.match(wert('traderDnaTrackerHtml()'), /1 von 20 Trades erfasst/);
 assert.match(wert('traderDnaTrackerHtml()'), /Noch zu wenig Daten/);
@@ -174,11 +260,56 @@ wert('traderDnaClear()');
 assert.strictEqual(wert('traderDnaList().length'), 0);
 assert.deepStrictEqual(JSON.parse(speicher['chris-trader-dna-replay-v1']), []);
 
+const replayLeer = speicher['chris-trader-dna-replay-v1'];
+const planKey = 'chris-trader-dna-50k-check-v1';
+assert.strictEqual(speicher[planKey], undefined, 'Render schreibt die Checkliste nicht');
+wert('traderDnaPlanToggle("nope")');
+assert.strictEqual(speicher[planKey], undefined);
+wert('traderDnaPlanToggle("kalender")');
+assert.strictEqual(speicher['chris-trader-dna-replay-v1'], replayLeer);
+assert.strictEqual(wert('traderDnaList().length'), 0);
+assert.match(wert('traderDnaPlanCheckHtml()'), /is-on[^>]*traderDnaPlanToggle\('kalender'\)/);
+assert.match(wert('traderDnaPlanCheckHtml()'), /1 von 4/);
+wert('traderDnaPlanToggle("zonen")');
+wert('traderDnaPlanToggle("trades")');
+wert('traderDnaPlanToggle("flat")');
+assert.match(wert('traderDnaPlanCheckHtml()'), /Phase 1 für heute sitzt/);
+assert.match(wert('traderDnaPlanCheckHtml()'), /4 von 4/);
+wert('traderDnaPlanToggle("kalender")');
+assert.doesNotMatch(
+  wert('traderDnaPlanCheckHtml()'),
+  /is-on[^>]*traderDnaPlanToggle\('kalender'\)/,
+);
+assert.strictEqual(speicher['chris-trader-dna-replay-v1'], replayLeer);
+
+speicher[planKey] = JSON.stringify({
+  date: '1999-01-01',
+  checks: { kalender: true, zonen: true, trades: true, flat: true },
+});
+assert.match(wert('traderDnaPlanCheckHtml()'), /0 von 4/);
+assert.doesNotMatch(wert('traderDnaPlanCheckHtml()'), /is-on/);
+assert.strictEqual(speicher['chris-trader-dna-replay-v1'], replayLeer);
+
+speicher[planKey] = '{';
+assert.match(wert('traderDnaPlanCheckHtml()'), /0 von 4/);
+assert.doesNotMatch(wert('traderDnaPlanCheckHtml()'), /tdna-warn/);
+
+planLesenKaputt = true;
+assert.match(wert('traderDnaPlanCheckHtml()'), /Speichern ist gerade nicht möglich/);
+planLesenKaputt = false;
+assert.strictEqual(speicher['chris-trader-dna-replay-v1'], replayLeer);
+
 speichernKaputt = true;
 wert('traderDnaSet("avatar","Breakout")');
 wert('traderDnaAdd()');
 assert.match(wert('traderDnaTrackerHtml()'), /kein lokales Speichern/);
 assert.strictEqual(wert('traderDnaList().length'), 1);
 assert.strictEqual(wert('traderDnaList()[0].avatar'), 'Breakout');
+wert('traderDnaPlanToggle("trades")');
+assert.strictEqual(wert('traderDnaList().length'), 1);
+assert.strictEqual(wert('traderDnaList()[0].avatar'), 'Breakout');
+assert.match(wert('traderDnaPlanCheckHtml()'), /is-on/);
+assert.match(wert('traderDnaPlanCheckHtml()'), /Speichern ist gerade nicht möglich/);
+assert.strictEqual(speicher['chris-trader-dna-replay-v1'], replayLeer);
 
 console.log('trader-dna.test.js grün');

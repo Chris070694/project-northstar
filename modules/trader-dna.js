@@ -1,12 +1,22 @@
 /* Trader DNA — persönliches Tom-Vorwald-Profil von Chris.
    Zahlen, Sätze und die Score-Rechnung stammen aus der verifizierten
    Awareness-Analyse (28.08.2026) und dem Replay-Tracker. Keine neuen Fakten.
-   Einträge liegen nur lokal im Browser (nicht im Journal, nicht in Supabase). */
+   Einträge liegen nur lokal im Browser (nicht im Journal, nicht in Supabase).
+   Der 50K-Plan ist der Challenge-Ablauf von IQ Capital nach Tom Vorwald und
+   Patrick Nill. Seine Tages-Checkliste hat einen eigenen lokalen Schlüssel
+   und schreibt den Replay-Tracker nicht an. */
 
 const TDNA_KEY = 'chris-trader-dna-replay-v1';
+const TDNA_PLAN_KEY = 'chris-trader-dna-50k-check-v1';
 const TDNA_MINUS = '\u2212';
 const TDNA_DASH = '\u2013';
 const TDNA_AVATARS = ['Counter', 'Swing', 'Breakout', 'Scalper'];
+const TDNA_PLAN_ITEMS = [
+  ['kalender', 'Kalender gecheckt'],
+  ['zonen', 'Weekly/Daily Zonen markiert'],
+  ['trades', 'Max. 2 Trades'],
+  ['flat', '22:30 flat'],
+];
 
 const TDNA_NAT = { ja: 2, teils: 1, nein: 0 };
 const TDNA_REGEL = { alle: 2, klein: 1, bruch: 0 };
@@ -90,6 +100,7 @@ let traderDnaTrades = [];
 let traderDnaLoaded = false;
 let traderDnaStorageOk = true;
 let traderDnaConfirmClear = false;
+let traderDnaPlanMemory = null;
 let traderDnaForm = {
   avatar: 'Counter',
   stress: '2',
@@ -909,6 +920,402 @@ function traderDnaTrackerHtml() {
   );
 }
 
+function traderDnaToday() {
+  const d = new Date();
+  const p = n => String(n).padStart(2, '0');
+  return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+}
+
+function traderDnaPlanBlank(ok) {
+  return { date: traderDnaToday(), checks: {}, ok: ok !== false };
+}
+
+function traderDnaPlanRead() {
+  let raw = null;
+  try {
+    raw = localStorage.getItem(TDNA_PLAN_KEY);
+  } catch (err) {
+    return traderDnaPlanBlank(false);
+  }
+  if (!raw) return traderDnaPlanBlank(true);
+  let parsed = null;
+  try {
+    parsed = JSON.parse(raw);
+  } catch (err) {
+    return traderDnaPlanBlank(true);
+  }
+  const today = traderDnaToday();
+  if (!parsed || parsed.date !== today || !parsed.checks || typeof parsed.checks !== 'object') {
+    return traderDnaPlanBlank(true);
+  }
+  const checks = {};
+  TDNA_PLAN_ITEMS.forEach(item => {
+    checks[item[0]] = parsed.checks[item[0]] === true;
+  });
+  return { date: today, checks, ok: true };
+}
+
+function traderDnaPlanView() {
+  const today = traderDnaToday();
+  if (traderDnaPlanMemory && traderDnaPlanMemory.date === today) return traderDnaPlanMemory;
+  traderDnaPlanMemory = null;
+  return traderDnaPlanRead();
+}
+
+function traderDnaRules(rows) {
+  return (
+    '<div class="tdna-rules">' +
+    rows
+      .map(
+        row =>
+          '<div class="tdna-rule"><small>' +
+          escapeHtml(row.label) +
+          '</small><b>' +
+          escapeHtml(row.value) +
+          '</b>' +
+          (row.detail ? '<p>' + escapeHtml(row.detail) + '</p>' : '') +
+          '</div>',
+      )
+      .join('') +
+    '</div>'
+  );
+}
+
+function traderDnaPoints(items) {
+  return (
+    '<ul class="tdna-points">' +
+    items.map(item => '<li>' + escapeHtml(item) + '</li>').join('') +
+    '</ul>'
+  );
+}
+
+function traderDnaSlots(slots) {
+  return (
+    '<ol class="tdna-slots">' +
+    slots
+      .map(slot => {
+        const body = slot.points
+          ? traderDnaPoints(slot.points)
+          : '<p>' + escapeHtml(slot.detail) + '</p>';
+        return (
+          '<li><b>' +
+          escapeHtml(slot.when) +
+          '</b><div><strong>' +
+          escapeHtml(slot.title) +
+          '</strong>' +
+          body +
+          '</div></li>'
+        );
+      })
+      .join('') +
+    '</ol>'
+  );
+}
+
+function traderDnaSizeRows(rows) {
+  return (
+    '<div class="tdna-size">' +
+    rows
+      .map(
+        row =>
+          '<div class="tdna-size-row"><span><b>' +
+          escapeHtml(row[0]) +
+          '</b><small>' +
+          escapeHtml(row[1]) +
+          '</small></span><span><b>' +
+          escapeHtml(row[2]) +
+          '</b><small>' +
+          escapeHtml(row[3]) +
+          '</small></span></div>',
+      )
+      .join('') +
+    '</div>'
+  );
+}
+
+function traderDnaModes(modes) {
+  return (
+    '<div class="tdna-modes">' +
+    modes
+      .map(
+        mode =>
+          '<article class="tdna-mode' +
+          (mode.tone ? ' ' + mode.tone : '') +
+          '"><small>' +
+          escapeHtml(mode.kicker) +
+          '</small><b>' +
+          escapeHtml(mode.title) +
+          '</b><p>' +
+          escapeHtml(mode.detail) +
+          '</p></article>',
+      )
+      .join('') +
+    '</div>'
+  );
+}
+
+function traderDnaPhaseCard(kicker, title, inner) {
+  return (
+    '<article class="card tdna-phase-card"><span class="tdna-kicker">' +
+    escapeHtml(kicker) +
+    '</span><h3>' +
+    escapeHtml(title) +
+    '</h3>' +
+    inner +
+    '</article>'
+  );
+}
+
+function traderDnaPlanCheckHtml() {
+  const state = traderDnaPlanView();
+  const done = TDNA_PLAN_ITEMS.filter(item => state.checks[item[0]]).length;
+  const buttons = TDNA_PLAN_ITEMS.map(item => {
+    const on = Boolean(state.checks[item[0]]);
+    return (
+      '<button type="button" class="tdna-check' +
+      (on ? ' is-on' : '') +
+      '" aria-pressed="' +
+      (on ? 'true' : 'false') +
+      '" onclick="traderDnaPlanToggle(\'' +
+      item[0] +
+      '\')"><span class="tdna-check-mark" aria-hidden="true"></span><span>' +
+      escapeHtml(item[1]) +
+      '</span></button>'
+    );
+  }).join('');
+  const warn = state.ok
+    ? ''
+    : '<p class="tdna-warn">Die Checkliste bleibt in dieser Sitzung, Speichern ist gerade nicht möglich.</p>';
+  const fertig =
+    done === TDNA_PLAN_ITEMS.length
+      ? '<p class="tdna-check-done">Phase 1 für heute sitzt.</p>'
+      : '';
+  return (
+    '<div class="tdna-check-head"><b>Heute abhaken</b><span>' +
+    done +
+    ' von ' +
+    TDNA_PLAN_ITEMS.length +
+    '</span></div><div class="tdna-checks">' +
+    buttons +
+    '</div>' +
+    fertig +
+    warn +
+    '<p class="tdna-note">Gilt nur für heute auf diesem Gerät und setzt sich morgen zurück.</p>'
+  );
+}
+
+function traderDnaPaintPlan() {
+  const box = $('#traderDnaPlanCheck');
+  if (!box) return;
+  box.innerHTML = traderDnaPlanCheckHtml();
+}
+
+function traderDnaPlanToggle(id) {
+  if (!TDNA_PLAN_ITEMS.some(item => item[0] === id)) return;
+  const state = traderDnaPlanView();
+  const checks = {};
+  TDNA_PLAN_ITEMS.forEach(item => {
+    checks[item[0]] = Boolean(state.checks[item[0]]);
+  });
+  checks[id] = !checks[id];
+  const next = { date: traderDnaToday(), checks, ok: true };
+  try {
+    localStorage.setItem(TDNA_PLAN_KEY, JSON.stringify({ date: next.date, checks: next.checks }));
+    traderDnaPlanMemory = null;
+  } catch (err) {
+    next.ok = false;
+    traderDnaPlanMemory = next;
+  }
+  traderDnaPaintPlan();
+}
+
+function traderDnaPlanSection() {
+  const dash = TDNA_DASH;
+  const minus = TDNA_MINUS;
+  const geld = (a, b) => '$' + a + dash + '$' + b;
+  return (
+    '<div id="tdna-50k" class="tdna-plan" role="region" aria-label="50K-Plan">' +
+    traderDnaCard(
+      'tdna-50k-regeln',
+      '50K-Plan',
+      'IQ Capital 50K · Challenge-Ablauf (Tom Vorwald / Patrick Nill)',
+      '<p class="tdna-note">Market Profile, PbD, Orderflow und Footprint.</p><h3>50K-Rahmenregeln</h3><p class="tdna-caption">IQ Capital Futures</p>' +
+        traderDnaRules([
+          { label: 'Profit Target', value: '$3.000' },
+          {
+            label: 'Max Drawdown',
+            value: '$2.000 EOD Trailing',
+            detail: 'Bei Core MPL $3.000. Nur am Tagesende geprüft, Intraday darf atmen.',
+          },
+          {
+            label: 'Daily Loss Limit',
+            value: '$1.000 / $1.300',
+            detail: 'Core DLL $1.000, Flex $1.300.',
+          },
+          {
+            label: 'Eigenes Tages-Stopp',
+            value: minus + '$350',
+            detail: 'max. ' + minus + '$350 und max. 2 Trades/Tag.',
+          },
+          {
+            label: 'Kein Overnight',
+            value: '22:45 Uhr MEZ',
+            detail:
+              'Automatischer Zwangsclose um 22:45 Uhr MEZ (16:45 NY) → selbst spätestens 22:30 Uhr MEZ flat.',
+          },
+          {
+            label: 'Inaktivität',
+            value: '8 Tage',
+            detail: 'mind. 1 Trade alle 8 Tage.',
+          },
+          {
+            label: 'Funded-Phase (Core)',
+            value: '30 %',
+            detail: '30-%-Consistency-Regel.',
+          },
+        ]),
+    ) +
+    traderDnaPhaseCard(
+      'Phase 0',
+      'Vor dem Start',
+      '<p class="tdna-caption">DeepCharts-Replay</p>' +
+        traderDnaPoints([
+          'Zuerst 20' +
+            dash +
+            '30 blinde Replay-Trades mit exakter 50K-Größe (2' +
+            dash +
+            '4 MNQ, ' +
+            geld('150', '200') +
+            ' Risiko/Trade) im Trader-DNA-Tracker loggen.',
+          'Erst live starten, wenn Stop, Target und max. 2 Trades/Tag ruhig sitzen.',
+        ]) +
+        '<p class="tdna-phase-link"><button type="button" class="btn" onclick="traderDnaGo(\'tdna-tracker\')">Im Replay-Tracker loggen</button></p>',
+    ) +
+    traderDnaPhaseCard(
+      'Phase 1',
+      'Täglicher Ablauf',
+      '<p class="tdna-caption">Zeiten in MEZ</p>' +
+        traderDnaSlots([
+          {
+            when: 'Vor 15:30',
+            title: '15 Min Vorbereitung, Pflicht',
+            points: [
+              'Wirtschaftskalender checken (CPI, FOMC, NFP → 5 Min vor/nach Release nicht blind rein).',
+              'Weekly-Chart (NQ 30 m) für Richtung & Weekly VAH / VAL / Naked POCs.',
+              'Daily-Chart (NQ 30 m) für Vortags-VAH / VAL / POC & Balance vs. Trend.',
+              '1' +
+                dash +
+                '2 konkrete Preiszonen festlegen (kommt der Kurs nicht hin → kein Trade).',
+            ],
+          },
+          {
+            when: '15:30' + dash + '16:00',
+            title: 'US Open',
+            detail:
+              'Nur beobachten ' +
+              dash +
+              ' erste Hektik rauslassen, Initial Balance und ersten Impuls abwarten.',
+          },
+          {
+            when: '16:00' + dash + '21:00',
+            title: 'Trade-Fenster',
+            detail: 'Ruhig auf dein Setup warten (max. 2 Trades/Tag).',
+          },
+          {
+            when: '22:30',
+            title: 'Spätestens flat',
+            detail:
+              'Alle Positionen manuell schließen + 5 Min Journal-Eintrag in Chrova (Regeltreue > PnL).',
+          },
+        ]) +
+        '<div id="traderDnaPlanCheck" class="tdna-checklist">' +
+        traderDnaPlanCheckHtml() +
+        '</div>',
+    ) +
+    traderDnaPhaseCard(
+      'Phase 2',
+      'Der genaue Trade-Ablauf',
+      '<p class="tdna-caption">Idee → Exit → Beweis → Entry</p>' +
+        traderDnaSteps([
+          {
+            title: 'Idee',
+            detail:
+              'Kurs erreicht die vorgeplante Weekly- oder Daily-Zone und baut eine saubere PbD-Struktur (Impuls → Range/Balance auf 15m/30m).',
+          },
+          {
+            title: 'Exit vor Entry',
+            detail:
+              'Toms goldene Regel: Stop knapp außerhalb der Zone/Range (Idee widerlegt). Take-Profit am gegenüberliegenden Range-Rand, Vortags-POC oder Impuls-Start. Nur handeln ab mind. 1:2 CRV.',
+          },
+          {
+            title: 'Beweis',
+            detail:
+              'NQ 5 m Footprint. Auf Orderflow-Bestätigung warten: Absorption, Candle-POC dreht in Trade-Richtung, Gegenseite läuft sich fest.',
+          },
+          {
+            title: 'Entry',
+            detail:
+              'MNQ 5 m. Kontrakte exakt nach der Stop-Größe berechnen (' +
+              geld('150', '200') +
+              ' ÷ (Stop in Punkten × $2)). Order mit festem Stop & Target setzen und laufen lassen („Set & Forget“).',
+          },
+        ]) +
+        '<h4>Schnelle MNQ-Sizing-Tabelle ($2/Punkt)</h4>' +
+        traderDnaSizeRows([
+          ['15 Punkte Stop', 'enger 5m-Footprint', '5 MNQ', '$150 Risiko'],
+          [
+            '25 Punkte Stop',
+            'normaler 15m-Swing',
+            '3' + dash + '4 MNQ',
+            geld('150', '200') + ' Risiko',
+          ],
+          ['40 Punkte Stop', 'breiterer Swing', '2 MNQ', '$160 Risiko'],
+        ]),
+    ) +
+    traderDnaPhaseCard(
+      'Phase 3',
+      'Challenge-Steuerung',
+      '<p class="tdna-caption">$0 bis +$3.000</p>' +
+        traderDnaModes([
+          {
+            tone: 'ok',
+            kicker: 'Normalmodus',
+            title: '$49.200 ' + dash + ' $53.000',
+            detail:
+              geld('150', '200') + ' Risiko/Trade, max. ' + minus + '$350/Tag, max. 2 Trades/Tag.',
+          },
+          {
+            tone: 'schutz',
+            kicker: 'Schutzmodus',
+            title: 'unter $49.200',
+            detail:
+              'Risiko sofort halbieren auf $100/Trade (1' +
+              dash +
+              '2 MNQ), bis wieder über $49.500.',
+          },
+          {
+            tone: '',
+            kicker: 'Ab +$2.000',
+            title: '$52.000',
+            detail:
+              'EOD-Drawdown-Linie friert bei $50.000 ein. Größe trotzdem nicht erhöhen, ruhig weiter bis $53.000 (netto 6' +
+              dash +
+              '8 saubere Gewinner bei 1:2' +
+              dash +
+              '1:3 CRV).',
+          },
+          {
+            tone: 'stop',
+            kicker: 'Notbremse',
+            title: 'Lila/Blau-Widerstand',
+            detail: 'Bei Ungeduld/Frust (Lila/Blau-Widerstand) Plattform zu und Feierabend.',
+          },
+        ]),
+    ) +
+    '</div>'
+  );
+}
+
 function traderDnaShellHtml() {
   const jump = [
     ['tdna-fazit', 'Fazit'],
@@ -917,6 +1324,7 @@ function traderDnaShellHtml() {
     ['tdna-passung', 'Passung'],
     ['tdna-psyche', 'Psyche'],
     ['tdna-tracker', 'Tracker'],
+    ['tdna-50k', '50K-Plan'],
   ]
     .map(
       item =>
@@ -983,6 +1391,7 @@ function traderDnaShellHtml() {
           '',
         ),
     ) +
+    traderDnaPlanSection() +
     traderDnaCard(
       'tdna-quellen',
       'Quellen',
