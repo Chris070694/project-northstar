@@ -25,7 +25,8 @@
     <link rel="stylesheet" href="styles-roadmap.css?v=2" />
     <link rel="stylesheet" href="styles-home.css?v=3" />
     <link rel="stylesheet" href="styles-bento.css?v=1" />
-    <link rel="stylesheet" href="styles-ds.css?v=4" />
+    <link rel="stylesheet" href="styles-trader-dna.css?v=1" />
+    <link rel="stylesheet" href="styles-ds.css?v=5" />
   </head>
   <body>
     <section id="auth" class="auth">
@@ -72,6 +73,7 @@
         ><button class="nav" data-page="footprint">👣 Footprint</button
         ><button class="nav" data-page="intentios">🎯 Intentios</button
         ><button class="nav" data-page="vorwald">🏆 Vorwald</button
+        ><button class="nav" data-page="traderdna">🧬 Trader DNA</button
         ><button class="nav" data-page="calendar">📅 Kalender</button
         ><button class="nav" data-page="account">⚙ Konto</button>
         <button class="ds-theme-btn" type="button" data-theme-btn onclick="cycleHomeTheme()" aria-label="Darstellung wechseln">Auto</button>
@@ -1023,8 +1025,30 @@
                     und Trader-DNA. Dazu das Riesen-Quiz.
                   </div>
                 </div>
+                <button class="btn" type="button" onclick="showPage('traderdna')">
+                  Trader DNA
+                </button>
               </div>
               <div id="vorwaldRoot" class="of-root"></div>
+            </section>
+
+            <section id="traderdna" class="page">
+              <div class="top">
+                <div>
+                  <div class="eyebrow">Tom Vorwald · 28.08.2026</div>
+                  <h1>Trader DNA</h1>
+                  <div class="sub">
+                    Dein Awareness-Profil vom 28.08.2026, Toms vier Trader-Avatare im Vergleich,
+                    eine begründete Hypothese zu deiner Passung mit NQ/MNQ-Playbook, deine
+                    Psychologie-Fallen mit Schutzregeln und ein Replay-Tracker für deine nächsten
+                    20–30 Trades.
+                  </div>
+                </div>
+                <button class="btn" type="button" onclick="showPage('vorwald')">
+                  Zum Vorwald-Kurs
+                </button>
+              </div>
+              <div id="traderDnaRoot"></div>
             </section>
 
             <section id="library" class="page">
@@ -1550,6 +1574,10 @@
               <div class="icon">🏆</div>
               <b>Vorwald</b><span>PbD-Methode und Trader-Typ</span>
             </div>
+            <div class="module-card" onclick="showPage('traderdna')">
+              <div class="icon">🧬</div>
+              <b>Trader DNA</b><span>Awareness, Avatare, Replay</span>
+            </div>
             <div class="module-card" onclick="showPage('calendar')">
               <div class="icon">📅</div>
               <b>Kalender</b><span>Termine und Routinen</span>
@@ -1614,7 +1642,9 @@
             ><button data-page="intentios">
               <span>🎯</span><b>Intentios</b><small>Whop-Kurs</small></button
             ><button data-page="vorwald">
-              <span>🏆</span><b>Vorwald</b><small>PbD-Methode</small>
+              <span>🏆</span><b>Vorwald</b><small>PbD-Methode</small></button
+            ><button data-page="traderdna">
+              <span>🧬</span><b>Trader DNA</b><small>Profil und Replay</small>
             </button>
           </div>
         </section>
@@ -2575,7 +2605,7 @@
       </div>
     </div>
     <div id="orderflowZoom" onclick="closeOrderflowImage()"><img alt="Chart vergrößert" /></div>
-    <script src="modules/core.js?v=12"></script>
+    <script src="modules/core.js?v=13"></script>
     <script src="modules/today.js?v=5"></script>
     <script src="modules/design.js?v=2"></script>
     <script src="modules/home.js?v=4"></script>
@@ -2608,6 +2638,7 @@
     <script src="modules/intentios.js?v=2"></script>
     <script src="modules/vorwald-data.js?v=5"></script>
     <script src="modules/vorwald.js?v=5"></script>
+    <script src="modules/trader-dna.js?v=1"></script>
     <script src="modules/basics-data.js?v=1"></script>
     <script src="modules/basics.js?v=2"></script>
     <script src="modules/learn-reset.js?v=1"></script>

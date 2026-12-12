@@ -17,6 +17,7 @@ const mobileWissenPages = new Set([
   'footprint',
   'intentios',
   'vorwald',
+  'traderdna',
   'basics',
 ]);
 const MOBILE_SHEETS = {
@@ -78,6 +79,7 @@ function showPage(id) {
   if (typeof motionSwapPage === 'function') motionSwapPage(previous, id, swap);
   else swap();
   updateNavigation(id);
+  if (typeof traderDnaOnPage === 'function') traderDnaOnPage(id);
   closeMobileSheet();
   const url = new URL(location.href);
   id === 'today' ? url.searchParams.delete('page') : url.searchParams.set('page', id);
