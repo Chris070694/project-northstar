@@ -8,6 +8,8 @@ let sb,
   focus = null,
   goals = [];
 const mobilePrimaryPages = new Set(['today', 'trading', 'fitness']);
+/* Unterseiten des Trading-Tabs: der Tab bleibt auf dem Handy markiert. */
+const mobileTradingPages = new Set(['marketprofile']);
 const mobileWissenPages = new Set([
   'library',
   'notes',
@@ -55,9 +57,14 @@ function updateNavigation(id) {
   $$('.nav,.mobile-nav-btn[data-page]').forEach(item =>
     item.classList.toggle('active', item.dataset.page === id),
   );
+  const inTrading = mobileTradingPages.has(id);
+  if (inTrading) $('.mobile-nav-btn[data-page="trading"]')?.classList.add('active');
   const inWissen = mobileWissenPages.has(id);
   $('#mobileWissenButton')?.classList.toggle('active', inWissen);
-  $('#mobileMoreButton')?.classList.toggle('active', !mobilePrimaryPages.has(id) && !inWissen);
+  $('#mobileMoreButton')?.classList.toggle(
+    'active',
+    !mobilePrimaryPages.has(id) && !inWissen && !inTrading,
+  );
 }
 function showPage(id) {
   if (id === 'focus') id = 'tasks';

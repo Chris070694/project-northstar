@@ -1,0 +1,147 @@
+/* Market Profile Lektion. Ergänzt styles-orderflow.css (die Seite trägt auch
+   .orderflow-page) und nutzt die Farbtokens aus styles-ds.css, damit Hell und
+   Dunkel stimmen. Alle Regeln hängen unter .marketprofile-page. */
+
+.marketprofile-page .mp-section h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.marketprofile-page .mp-section > :last-child {
+  margin-bottom: 0;
+}
+.marketprofile-page .mp-section h3 {
+  margin: 0;
+}
+
+/* Profilformen: Skizze links, Text rechts */
+.marketprofile-page .mp-shapes {
+  display: grid;
+  gap: 10px;
+}
+.marketprofile-page .mp-shape {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  padding: 14px;
+  border-radius: 18px;
+  background: var(--ds-soft);
+}
+.marketprofile-page .mp-shape p {
+  margin: 4px 0 0;
+}
+.marketprofile-page .mp-sketch {
+  display: grid;
+  gap: 2px;
+}
+.marketprofile-page .mp-sketch i {
+  height: 7px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--acc-b) 45%, transparent);
+}
+.marketprofile-page .mp-sketch i.mp-poc {
+  background: var(--acc-a);
+}
+
+/* Entscheidungsbaum */
+.marketprofile-page .mp-tree {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+}
+.marketprofile-page .mp-step {
+  width: 100%;
+  padding: 16px;
+  border-radius: 18px;
+  background: var(--ds-soft);
+}
+.marketprofile-page .mp-step p {
+  margin: 10px 0 0;
+}
+.marketprofile-page .mp-stop {
+  background: color-mix(in srgb, var(--red) 12%, transparent);
+}
+.marketprofile-page .mp-choices {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+.marketprofile-page .mp-choice {
+  width: 100%;
+  min-height: 48px;
+  padding: 11px 14px;
+  border: 1px solid var(--ds-line);
+  border-radius: 14px;
+  background: var(--ds-field);
+  color: var(--ds-text);
+  font: inherit;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+}
+.marketprofile-page .mp-choice.picked {
+  border-color: var(--acc-a);
+  background: color-mix(in srgb, var(--acc-a) 16%, transparent);
+  font-weight: 650;
+}
+.marketprofile-page .mp-choice:focus-visible {
+  outline: 2px solid var(--acc-a);
+  outline-offset: 2px;
+}
+.marketprofile-page .mp-step .mp-result {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--acc-b) 14%, transparent);
+}
+
+/* Checkliste: ganze Zeile ist antippbar */
+.marketprofile-page .mp-check {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 48px;
+  margin: 0;
+  padding: 10px 2px;
+  border-bottom: 1px solid var(--ds-line);
+  color: var(--ds-text);
+  font-size: 15.5px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: normal;
+  text-transform: none;
+  cursor: pointer;
+}
+.marketprofile-page .mp-check input {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  min-height: 0;
+  margin: 0;
+}
+.marketprofile-page .mp-check input:checked + span {
+  color: var(--ds-muted);
+}
+.marketprofile-page .mp-check-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+  color: var(--ds-muted);
+  font-size: 14px;
+}
+
+/* Link zur Lektion im Kopf der Trading-Seite */
+#trading .trading-top-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+@media (max-width: 899px) {
+  #trading .trading-top-actions {
+    justify-content: flex-start;
+  }
+}
