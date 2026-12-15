@@ -46,6 +46,10 @@ body[data-ds-page='trading'] {
   --acc-a: #30d158;
   --acc-b: #64d2ff;
 }
+body[data-ds-page='marketprofile'] {
+  --acc-a: #30d158;
+  --acc-b: #64d2ff;
+}
 body[data-ds-page='goals'] {
   --acc-a: #ff375f;
   --acc-b: #ff9f0a;
@@ -274,7 +278,8 @@ body.ds {
 body[data-ds-page='notes'],
 body[data-ds-page='basics'],
 body[data-ds-page='footprint'],
-body[data-ds-page='trading'] {
+body[data-ds-page='trading'],
+body[data-ds-page='marketprofile'] {
   --acc-on: #0b1a10;
 }
 

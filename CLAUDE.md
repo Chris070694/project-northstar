@@ -58,6 +58,7 @@ tests/          Node-Testskripte
 | `focus.js` | Tagesfokus, Daily Tasks, Priorität, wiederkehrende Aufgaben |
 | `goals.js` | Vision-Ziele inkl. Bild-Upload |
 | `trading.js` | Trading-Cockpit, Journal, Regel-Checkliste, Analytics |
+| `market-profile.js` | Market Profile Lektion (Unterseite von Trading), Checkliste im localStorage |
 | `fitness.js` | Trainingspläne, Sessions, satzgenaues Logging, A/B-Vergleich |
 | `notes.js` | Notizen, inkl. Pencil-Handschrift |
 | `diary.js` | Tagebuch: freie Seite pro Tag (Stift, Marker, Text, Bilder), Serie |

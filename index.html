@@ -26,7 +26,8 @@
     <link rel="stylesheet" href="styles-home.css?v=3" />
     <link rel="stylesheet" href="styles-bento.css?v=1" />
     <link rel="stylesheet" href="styles-trader-dna.css?v=2" />
-    <link rel="stylesheet" href="styles-ds.css?v=5" />
+    <link rel="stylesheet" href="styles-market-profile.css?v=1" />
+    <link rel="stylesheet" href="styles-ds.css?v=6" />
   </head>
   <body>
     <section id="auth" class="auth">
@@ -58,6 +59,7 @@
         </div>
         <button class="nav active" data-page="today">◎ Heute</button
         ><button class="nav" data-page="trading">↗ Trading</button
+        ><button class="nav" data-page="marketprofile">📊 Market Profile</button
         ><button class="nav" data-page="goals">🎯 Goals & Vision</button
         ><button class="nav" data-page="tasks">✓ To-dos</button
         ><button class="nav" data-page="weekly">↻ Weekly Review</button
@@ -276,9 +278,14 @@
                     Plan prüfen, Risiko berechnen und Ausführung ehrlich auswerten.
                   </div>
                 </div>
-                <button id="openTradeBtn" class="btn primary" onclick="openTrade()">
-                  + Trade planen
-                </button>
+                <div class="trading-top-actions">
+                  <button class="btn" type="button" onclick="showPage('marketprofile')">
+                    📊 Market Profile Lektion
+                  </button>
+                  <button id="openTradeBtn" class="btn primary" onclick="openTrade()">
+                    + Trade planen
+                  </button>
+                </div>
               </div>
               <div id="tradingSetupNotice" class="task-setup-notice hide">
                 Trading Journal v2 muss noch in Supabase eingerichtet werden.
@@ -959,6 +966,20 @@
               <div id="orderflowRoot" class="of-root"></div>
             </section>
 
+            <section id="marketprofile" class="page orderflow-page marketprofile-page">
+              <div class="top">
+                <div>
+                  <div class="eyebrow">Trading · Lektion</div>
+                  <h1>Market Profile Lektion</h1>
+                  <div class="sub">
+                    Grundlagen, Profilformen, Entscheidungsbaum und deine Checkliste vor dem Trade.
+                  </div>
+                </div>
+                <button class="btn" type="button" onclick="showPage('trading')">← Trading</button>
+              </div>
+              <div id="marketProfileRoot" class="of-root"></div>
+            </section>
+
             <section id="fabio" class="page orderflow-page fabio-page">
               <div class="top">
                 <div>
@@ -1533,6 +1554,10 @@
             <div class="module-card" onclick="showPage('weekly')">
               <div class="icon">↻</div>
               <b>Weekly Review</b><span>Woche analysieren und planen</span>
+            </div>
+            <div class="module-card" onclick="showPage('marketprofile')">
+              <div class="icon">📊</div>
+              <b>Market Profile</b><span>Lektion und Checkliste</span>
             </div>
             <div class="module-card" onclick="showPage('fitness')">
               <div class="icon">💪</div>
@@ -2605,7 +2630,7 @@
       </div>
     </div>
     <div id="orderflowZoom" onclick="closeOrderflowImage()"><img alt="Chart vergrößert" /></div>
-    <script src="modules/core.js?v=13"></script>
+    <script src="modules/core.js?v=14"></script>
     <script src="modules/today.js?v=5"></script>
     <script src="modules/design.js?v=2"></script>
     <script src="modules/home.js?v=4"></script>
@@ -2639,6 +2664,7 @@
     <script src="modules/vorwald-data.js?v=5"></script>
     <script src="modules/vorwald.js?v=5"></script>
     <script src="modules/trader-dna.js?v=2"></script>
+    <script src="modules/market-profile.js?v=1"></script>
     <script src="modules/basics-data.js?v=1"></script>
     <script src="modules/basics.js?v=2"></script>
     <script src="modules/learn-reset.js?v=1"></script>
