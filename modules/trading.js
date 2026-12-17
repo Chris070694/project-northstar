@@ -123,9 +123,15 @@ function intentioFridayHasNews(date = new Date(), events) {
 
 const INTENTIO_GATE_KEY = 'chrova-intentio-gate';
 
+function intentioGateStorageKey() {
+  if (typeof userScopedKey === 'function') return userScopedKey(INTENTIO_GATE_KEY);
+  const id = typeof currentUser !== 'undefined' && currentUser && currentUser.id;
+  return id ? INTENTIO_GATE_KEY + '::' + id : INTENTIO_GATE_KEY;
+}
+
 function intentioGateToggles() {
   try {
-    const raw = JSON.parse(localStorage.getItem(INTENTIO_GATE_KEY) || '{}');
+    const raw = JSON.parse(localStorage.getItem(intentioGateStorageKey()) || '{}');
     if (raw.day !== tradeDateKey()) return { vixLow: false, driftFlat: false };
     return { vixLow: Boolean(raw.vixLow), driftFlat: Boolean(raw.driftFlat) };
   } catch (error) {
@@ -136,7 +142,7 @@ function intentioGateToggles() {
 function saveIntentioGateToggles(toggles) {
   try {
     localStorage.setItem(
-      INTENTIO_GATE_KEY,
+      intentioGateStorageKey(),
       JSON.stringify({
         day: tradeDateKey(),
         vixLow: Boolean(toggles?.vixLow),

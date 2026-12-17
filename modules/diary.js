@@ -42,12 +42,23 @@ let diaryFingerDraws = true;
 const diaryImageCache = new Map();
 const diaryTextBoxes = new WeakMap();
 
-try {
-  const stored = localStorage.getItem('cprb-diary-finger');
-  if (stored !== null) diaryFingerDraws = stored === '1';
-} catch (error) {
-  /* Speicher nicht verfügbar: Standard bleibt "Finger zeichnet". */
+function diaryFingerKey() {
+  if (typeof userScopedKey === 'function') return userScopedKey('cprb-diary-finger');
+  const id = typeof currentUser !== 'undefined' && currentUser && currentUser.id;
+  return id ? 'cprb-diary-finger::' + id : 'cprb-diary-finger';
 }
+
+function diaryLoadFinger() {
+  try {
+    const stored = localStorage.getItem(diaryFingerKey());
+    if (stored !== null) diaryFingerDraws = stored === '1';
+    else if (typeof currentUser !== 'undefined' && currentUser?.id) diaryFingerDraws = true;
+  } catch (error) {
+    /* Speicher nicht verfügbar: Standard bleibt "Finger zeichnet". */
+  }
+}
+
+diaryLoadFinger();
 
 /* ---------- Datum und Serie ---------- */
 
@@ -94,6 +105,7 @@ function isMissingDiarySchema(error) {
 }
 
 async function loadDiary() {
+  diaryLoadFinger();
   const { data, error } = await sb
     .from('diary_pages')
     .select('id,day,drawing_path,image_path,paper_style,updated_at')
@@ -249,7 +261,7 @@ function setDiaryColor(color) {
 function toggleDiaryFinger() {
   diaryFingerDraws = !diaryFingerDraws;
   try {
-    localStorage.setItem('cprb-diary-finger', diaryFingerDraws ? '1' : '0');
+    localStorage.setItem(diaryFingerKey(), diaryFingerDraws ? '1' : '0');
   } catch (error) {
     /* egal */
   }
@@ -568,7 +580,7 @@ function diaryPointerDown(event) {
     /* Wie in GoodNotes: sobald der Pencil benutzt wird, scrollt der Finger. */
     diaryFingerDraws = false;
     try {
-      localStorage.setItem('cprb-diary-finger', '0');
+      localStorage.setItem(diaryFingerKey(), '0');
     } catch (error) {
       /* egal */
     }

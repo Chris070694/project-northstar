@@ -270,7 +270,7 @@ const QUOTES = [
        Vortraegen, nicht aus dem Buch — deshalb hier nur der belegte Satz. */
     t: 'Motivation ist Mist.',
     p: 'David Goggins',
-    w: 'Can\'t Hurt Me',
+    w: "Can't Hurt Me",
   },
   {
     t: 'Der Geist verwandelt jedes Hindernis in einen Antrieb; so wird das, was im Weg steht, zur Förderung des Handelns.',
@@ -1009,9 +1009,7 @@ const QUOTES = [
    Christian sitzt in Oesterreich, es wuerde ihn also nicht treffen — aber ein
    Fehler, der nur woanders auftritt, ist trotzdem ein Fehler. */
 function quoteTagesnummer(datum = new Date()) {
-  return Math.floor(
-    Date.UTC(datum.getFullYear(), datum.getMonth(), datum.getDate()) / 86400000,
-  );
+  return Math.floor(Date.UTC(datum.getFullYear(), datum.getMonth(), datum.getDate()) / 86400000);
 }
 
 /* Der doppelte Modulo faengt negative Tagesnummern ab (Datum vor 1970).
@@ -1024,12 +1022,18 @@ function quoteDesTages(nummer = quoteTagesnummer(), versatz = 0) {
 
 const QUOTE_VERSATZ_KEY = 'northstar-quote-versatz';
 
+function quoteVersatzStorageKey() {
+  if (typeof userScopedKey === 'function') return userScopedKey(QUOTE_VERSATZ_KEY);
+  const id = typeof currentUser !== 'undefined' && currentUser && currentUser.id;
+  return id ? QUOTE_VERSATZ_KEY + '::' + id : QUOTE_VERSATZ_KEY;
+}
+
 /* Der Versatz gilt nur fuer den heutigen Tag. Morgen steht wieder das Zitat des
    Tages da, sonst wuerde ein einmaliges Weitertippen die Reihenfolge dauerhaft
    verschieben. */
 function quoteVersatzLesen(tag = quoteTagesnummer()) {
   try {
-    const roh = JSON.parse(localStorage.getItem(QUOTE_VERSATZ_KEY) || 'null');
+    const roh = JSON.parse(localStorage.getItem(quoteVersatzStorageKey()) || 'null');
     return roh && roh.tag === tag ? Number(roh.versatz) || 0 : 0;
   } catch (error) {
     return 0;
@@ -1038,7 +1042,7 @@ function quoteVersatzLesen(tag = quoteTagesnummer()) {
 
 function quoteVersatzSchreiben(versatz, tag = quoteTagesnummer()) {
   try {
-    localStorage.setItem(QUOTE_VERSATZ_KEY, JSON.stringify({ tag, versatz }));
+    localStorage.setItem(quoteVersatzStorageKey(), JSON.stringify({ tag, versatz }));
   } catch (error) {
     /* Ohne Speicher faengt der naechste Start wieder beim Tageszitat an. */
   }

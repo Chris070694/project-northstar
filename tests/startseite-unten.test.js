@@ -91,7 +91,6 @@ assert.ok(index.slice(lowerEnd, index.indexOf('</section>', lowerEnd)).includes(
 for (const needle of [
   'onclick="naechstesQuote()"',
   'onclick="showPage(\'tasks\')"',
-  'onsubmit="event.preventDefault();addHabit()"',
   'id="hydrationSlot"',
   'id="todayOverview"',
   'id="todayAnchor"',
@@ -99,6 +98,7 @@ for (const needle of [
 ]) {
   pos(needle);
 }
+assert.match(index, /onsubmit="\s*event\.preventDefault\(\);\s*addHabit\(\);\s*"/);
 
 // Die Module rufen die Ringe nach, abgesichert mit typeof
 for (const [file, fn] of [

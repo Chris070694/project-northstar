@@ -157,6 +157,31 @@ button {
   width: min(470px, 100%);
   padding: 42px;
 }
+.authbox .btn.primary {
+  width: 100%;
+  margin-top: 16px;
+}
+.auth-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-top: 8px;
+}
+.auth-link {
+  background: none;
+  border: 0;
+  box-shadow: none;
+  color: var(--cyan);
+  font: inherit;
+  font-weight: 700;
+  padding: 10px 0;
+  cursor: pointer;
+}
+.auth-link:hover {
+  transform: none;
+  text-decoration: underline;
+}
 .authbox:before,
 .card:before {
   content: '';
@@ -4399,8 +4424,7 @@ tbody tr:hover td {
   gap: 10px;
   border-color: rgba(94, 92, 230, 0.45);
   background:
-    linear-gradient(135deg, rgba(94, 92, 230, 0.16), rgba(255, 55, 95, 0.08)),
-    var(--panel);
+    linear-gradient(135deg, rgba(94, 92, 230, 0.16), rgba(255, 55, 95, 0.08)), var(--panel);
 }
 .intentio-gate.is-locked {
   border-color: rgba(255, 55, 95, 0.55);
@@ -4515,9 +4539,7 @@ body.ds-light .method-badge.method-fabio {
   background: rgba(191, 90, 242, 0.2);
 }
 body.ds-light .intentio-gate {
-  background:
-    linear-gradient(135deg, rgba(94, 92, 230, 0.1), rgba(255, 55, 95, 0.06)),
-    #fff;
+  background: linear-gradient(135deg, rgba(94, 92, 230, 0.1), rgba(255, 55, 95, 0.06)), #fff;
 }
 .cockpit-settings > .btn {
   width: 100%;
@@ -5094,6 +5116,31 @@ body.ds-light .intentio-gate {
   color: var(--muted);
   font-size: 10px;
   font-style: normal;
+}
+.account-settings {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.account-settings .btn.primary {
+  margin-top: 12px;
+}
+.invite-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+.invite-row code {
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+.invite-row span {
+  color: var(--muted);
+  flex: 1;
+}
+.invite-row .btn {
+  padding: 6px 10px;
 }
 .backup-status-card {
   border-color: rgba(84, 239, 177, 0.2);
@@ -6563,9 +6610,7 @@ body.ds-light .intentio-gate {
   padding: 14px 16px 16px;
   margin-bottom: 14px;
   border-color: rgba(255, 211, 107, 0.22);
-  background:
-    linear-gradient(180deg, rgba(255, 211, 107, 0.05), transparent 60%),
-    var(--panel);
+  background: linear-gradient(180deg, rgba(255, 211, 107, 0.05), transparent 60%), var(--panel);
 }
 .news-head {
   display: flex;
@@ -6717,11 +6762,11 @@ body.ds-light .intentio-gate {
   margin-bottom: 14px;
   overflow: hidden;
   border-color: rgba(173, 147, 255, 0.2);
-  background:
-    linear-gradient(180deg, rgba(173, 147, 255, 0.05), transparent 70%),
-    var(--panel);
+  background: linear-gradient(180deg, rgba(173, 147, 255, 0.05), transparent 70%), var(--panel);
   cursor: pointer;
-  transition: border-color 0.18s ease, background 0.18s ease;
+  transition:
+    border-color 0.18s ease,
+    background 0.18s ease;
 }
 /* Der senkrechte Strich links statt eines Anführungszeichen-Ornaments: er
    trägt bei jeder Zitatlänge, ein großes " sitzt bei kurzen Sätzen daneben.
@@ -6748,9 +6793,7 @@ body.ds-light .intentio-gate {
 .quote-card:hover,
 .quote-card:focus-visible {
   border-color: rgba(173, 147, 255, 0.36);
-  background:
-    linear-gradient(180deg, rgba(173, 147, 255, 0.08), transparent 70%),
-    var(--panel);
+  background: linear-gradient(180deg, rgba(173, 147, 255, 0.08), transparent 70%), var(--panel);
 }
 .quote-card:focus-visible {
   outline: 2px solid var(--violet);
@@ -6817,9 +6860,7 @@ body.ds-light .intentio-gate {
   padding: 16px 18px 18px;
   margin-bottom: 14px;
   border-color: rgba(84, 239, 177, 0.2);
-  background:
-    linear-gradient(180deg, rgba(84, 239, 177, 0.05), transparent 62%),
-    var(--panel);
+  background: linear-gradient(180deg, rgba(84, 239, 177, 0.05), transparent 62%), var(--panel);
 }
 .fp-head {
   display: flex;
@@ -7070,9 +7111,7 @@ body.ds-light .intentio-gate {
   padding: 16px 18px 16px;
   margin-bottom: 14px;
   border-color: rgba(112, 229, 255, 0.2);
-  background:
-    linear-gradient(180deg, rgba(112, 229, 255, 0.05), transparent 62%),
-    var(--panel);
+  background: linear-gradient(180deg, rgba(112, 229, 255, 0.05), transparent 62%), var(--panel);
 }
 .work-head {
   display: flex;

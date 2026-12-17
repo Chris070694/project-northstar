@@ -8,6 +8,12 @@
    Die alten Karten bleiben alle im DOM und funktionieren wie vorher. */
 
 const BV_FITNESS_GOAL_KEY = 'northstar-fitness-week-goal';
+
+function bvFitnessGoalKey() {
+  if (typeof userScopedKey === 'function') return userScopedKey(BV_FITNESS_GOAL_KEY);
+  const id = typeof currentUser !== 'undefined' && currentUser && currentUser.id;
+  return id ? BV_FITNESS_GOAL_KEY + '::' + id : BV_FITNESS_GOAL_KEY;
+}
 const BV_WEEKDAYS = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
 
 function bvShare(value, total) {
@@ -449,7 +455,7 @@ function renderTradingBento() {
 
 function bvFitnessGoal() {
   try {
-    const v = Number(localStorage.getItem(BV_FITNESS_GOAL_KEY));
+    const v = Number(localStorage.getItem(bvFitnessGoalKey()));
     return v >= 1 && v <= 7 ? v : 3;
   } catch (e) {
     return 3;
@@ -460,7 +466,7 @@ function bvFitnessGoal() {
 function bvCycleFitnessGoal() {
   const next = bvFitnessGoal() >= 6 ? 2 : bvFitnessGoal() + 1;
   try {
-    localStorage.setItem(BV_FITNESS_GOAL_KEY, String(next));
+    localStorage.setItem(bvFitnessGoalKey(), String(next));
   } catch (e) {}
   renderFitnessBento();
 }

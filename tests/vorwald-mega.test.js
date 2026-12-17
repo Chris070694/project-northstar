@@ -291,7 +291,7 @@ verboten.forEach(wort => assert.ok(!neu.includes(wort), `kein ${wort} im neuen T
     'Bootcamp-Zähler bleibt, der Reset fasst ihn nicht an',
   );
 
-  const lokal = JSON.parse(speicher['cprb-orderflow-progress']);
+  const lokal = JSON.parse(speicher['cprb-orderflow-progress::u1']);
   assert.deepStrictEqual(lokal.read, JSON.parse(JSON.stringify(gelesen)));
   assert.deepStrictEqual(lokal.answers, JSON.parse(JSON.stringify(antworten)));
   assert.ok(gespeichert.read['fp1.1'] && gespeichert.read['f1.1'] && gespeichert.read['it1.1']);
