@@ -11,8 +11,28 @@ function loadOptionalModule(src, version = 1) {
   });
 }
 
+let appReady = false;
+
+async function enterApp() {
+  if (typeof authPasswordGate !== 'undefined' && authPasswordGate) {
+    showAuth();
+    showAuthMode('password');
+    return;
+  }
+  showApp();
+  if (appReady) return;
+  appReady = true;
+  await loadAll();
+}
+
 async function loadAll() {
   try {
+    if (typeof loadAccount === 'function') await loadAccount();
+    if (typeof migrateUserLocalStorage === 'function') migrateUserLocalStorage();
+    if (typeof loadMarketProfileChecks === 'function') {
+      loadMarketProfileChecks();
+      if (typeof renderMarketProfile === 'function') renderMarketProfile();
+    }
     await loadFocus();
     await Promise.all([
       loadTrades(),
@@ -57,6 +77,7 @@ async function loadAll() {
     renderIntentios();
     renderVorwald();
     renderBasics();
+    if (typeof loadTraderDnaProfile === 'function') await loadTraderDnaProfile();
     renderTraderDna();
     await renderLibrary();
     renderCalendar();
@@ -74,28 +95,56 @@ async function loadAll() {
 async function boot() {
   try {
     await loadOptionalModule('modules/hydration.js', 3);
-    sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    const landingNeedsPassword = authNeedsNewPassword();
+    sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+      auth: {
+        persistSession: true,
+        autoRefreshToken: true,
+        detectSessionInUrl: true,
+        flowType: 'implicit',
+      },
+    });
+    if (landingNeedsPassword) authPasswordGate = true;
   } catch (err) {
     $('#authMsg').textContent = err.message || 'config.js konnte nicht geladen werden.';
     return;
   }
+  if (authPasswordGate || authNeedsNewPassword()) authPasswordGate = true;
+  let bootSettled = false;
+  sb.auth.onAuthStateChange(async (event, session) => {
+    if (!bootSettled && event === 'INITIAL_SESSION') return;
+    if (event === 'PASSWORD_RECOVERY' || authNeedsNewPassword()) {
+      authPasswordGate = true;
+      if (session?.user) currentUser = session.user;
+      appReady = false;
+      showAuth();
+      showAuthMode('password');
+      return;
+    }
+    if (authPasswordGate) return;
+    if (session?.user) {
+      currentUser = session.user;
+      await enterApp();
+    } else if (event === 'SIGNED_OUT') {
+      currentUser = null;
+      appReady = false;
+      showAuth();
+      showAuthMode('login');
+    }
+  });
   const {
     data: { session },
   } = await sb.auth.getSession();
-  if (session) {
-    currentUser = session.user;
-    showApp();
-    await loadAll();
+  bootSettled = true;
+  if (authPasswordGate) {
+    if (session?.user) currentUser = session.user;
+    showAuth();
+    showAuthMode('password');
+    return;
   }
-  sb.auth.onAuthStateChange(async (_e, s) => {
-    if (s) {
-      currentUser = s.user;
-      showApp();
-      await loadAll();
-    } else {
-      currentUser = null;
-      showAuth();
-    }
-  });
+  if (session?.user) {
+    currentUser = session.user;
+    await enterApp();
+  }
 }
 boot();

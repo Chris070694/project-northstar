@@ -21,13 +21,15 @@ function clampRestSeconds(value) {
 function isMissingRestSecondsColumn(error) {
   const message = `${error?.code || ''} ${error?.message || ''}`;
   return (
-    /rest_seconds/i.test(message) &&
-    /does not exist|schema cache|could not find/i.test(message)
+    /rest_seconds/i.test(message) && /does not exist|schema cache|could not find/i.test(message)
   );
 }
 
 function restSecondsStorageKey(planExerciseId) {
-  return `northstar-rest-${planExerciseId}`;
+  const base = `northstar-rest-${planExerciseId}`;
+  if (typeof userScopedKey === 'function') return userScopedKey(base);
+  const id = typeof currentUser !== 'undefined' && currentUser && currentUser.id;
+  return id ? base + '::' + id : base;
 }
 
 // Quelle der Wahrheit ist die Spalte rest_seconds an fitness_plan_exercises.

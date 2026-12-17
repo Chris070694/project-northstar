@@ -6,6 +6,12 @@
    der anderen Module, damit die Seite auch vor der Migration funktioniert. */
 
 const ORDERFLOW_LOCAL_KEY = 'cprb-orderflow-progress';
+
+function orderflowStorageKey() {
+  if (typeof userScopedKey === 'function') return userScopedKey(ORDERFLOW_LOCAL_KEY);
+  const id = typeof currentUser !== 'undefined' && currentUser && currentUser.id;
+  return id ? ORDERFLOW_LOCAL_KEY + '::' + id : ORDERFLOW_LOCAL_KEY;
+}
 const ORDERFLOW_IMG_DIR = 'assets/orderflow/';
 
 let orderflowProgress = { read: {}, answers: {} };
@@ -25,7 +31,7 @@ function isMissingOrderflowTable(error) {
 
 function orderflowReadLocal() {
   try {
-    const raw = JSON.parse(localStorage.getItem(ORDERFLOW_LOCAL_KEY) || '{}');
+    const raw = JSON.parse(localStorage.getItem(orderflowStorageKey()) || '{}');
     return { read: raw.read || {}, answers: raw.answers || {} };
   } catch (err) {
     return { read: {}, answers: {} };
@@ -34,7 +40,7 @@ function orderflowReadLocal() {
 
 function orderflowWriteLocal() {
   try {
-    localStorage.setItem(ORDERFLOW_LOCAL_KEY, JSON.stringify(orderflowProgress));
+    localStorage.setItem(orderflowStorageKey(), JSON.stringify(orderflowProgress));
   } catch (err) {
     /* Privater Modus o. Ae. — dann gilt der Fortschritt nur fuer diese Sitzung. */
   }

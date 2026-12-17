@@ -216,7 +216,7 @@ Object.entries(quiz).forEach(([teil, liste]) =>
   assert.strictEqual(wert('orderflowRemote'), false);
   assert.strictEqual(wert('orderflowStats().read'), 4, 'lokale Kopie trägt den Stand');
   await context.openOrderflowLesson('3.1');
-  assert.ok(JSON.parse(speicher['cprb-orderflow-progress']).read['3.1']);
+  assert.ok(JSON.parse(speicher['cprb-orderflow-progress::u1']).read['3.1']);
   context.showOrderflowOverview();
   assert.match(element('orderflowRoot').innerHTML, /nur auf diesem Gerät/);
 

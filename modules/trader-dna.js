@@ -1,10 +1,6 @@
-/* Trader DNA — persönliches Tom-Vorwald-Profil von Chris.
-   Zahlen, Sätze und die Score-Rechnung stammen aus der verifizierten
-   Awareness-Analyse (28.08.2026) und dem Replay-Tracker. Keine neuen Fakten.
-   Einträge liegen nur lokal im Browser (nicht im Journal, nicht in Supabase).
-   Der 50K-Plan ist der Challenge-Ablauf von IQ Capital nach Tom Vorwald und
-   Patrick Nill. Seine Tages-Checkliste hat einen eigenen lokalen Schlüssel
-   und schreibt den Replay-Tracker nicht an. */
+/* Trader DNA — Replay-Tracker für jeden Account, persönliche Analyse nur aus
+   der eigenen Zeile in trader_dna_profiles. Die Zahlen der Bewusstseinsanalyse
+   stehen nicht mehr in diesem Skript. */
 
 const TDNA_KEY = 'chris-trader-dna-replay-v1';
 const TDNA_PLAN_KEY = 'chris-trader-dna-50k-check-v1';
@@ -21,80 +17,119 @@ const TDNA_PLAN_ITEMS = [
 const TDNA_NAT = { ja: 2, teils: 1, nein: 0 };
 const TDNA_REGEL = { alle: 2, klein: 1, bruch: 0 };
 
-const TDNA_FARBEN = [
-  {
-    name: 'Koralle',
-    slug: 'koralle',
-    sinn: 'Sein, Inspiration, Bewegung',
-    ausdruck: 47,
-    anteil: '20,4 %',
-    widerstand: -28,
-    umfeld: 19,
-  },
-  {
-    name: 'Grün',
-    slug: 'gruen',
-    sinn: 'Empathie, Teamplayer, Harmonie',
-    ausdruck: 41,
-    anteil: '17,8 %',
-    widerstand: -28,
-    umfeld: 13,
-  },
-  {
-    name: 'Blau',
-    slug: 'blau',
-    sinn: 'Ordnung, Struktur, Disziplin',
-    ausdruck: 29,
-    anteil: '12,6 %',
-    widerstand: -49,
-    umfeld: -20,
-  },
-  {
-    name: 'Türkis',
-    slug: 'tuerkis',
-    sinn: 'Verbundenheit, Einfachheit, globale Verantwortung',
-    ausdruck: 28,
-    anteil: '12,2 %',
-    widerstand: -20,
-    umfeld: 8,
-  },
-  {
-    name: 'Gelb',
-    slug: 'gelb',
-    sinn: 'Innovation, Fortschritt, Analyse',
-    ausdruck: 23,
-    anteil: '10,0 %',
-    widerstand: -18,
-    umfeld: 5,
-  },
-  {
-    name: 'Rot',
-    slug: 'rot',
-    sinn: 'Durchsetzung, Macht, Tempo',
-    ausdruck: 23,
-    anteil: '10,0 %',
-    widerstand: -19,
-    umfeld: 4,
-  },
-  {
-    name: 'Orange',
-    slug: 'orange',
-    sinn: 'Gewinnstreben, Erfolgsorientierung, Zielstrebigkeit',
-    ausdruck: 21,
-    anteil: '9,1 %',
-    widerstand: -16,
-    umfeld: 5,
-  },
-  {
-    name: 'Lila',
-    slug: 'lila',
-    sinn: 'Loyalität, Tradition, Erfahrung',
-    ausdruck: 18,
-    anteil: '7,8 %',
-    widerstand: -52,
-    umfeld: -34,
-  },
-];
+let traderDnaProfileHtml = '';
+let traderDnaPlanHtml = '';
+let traderDnaSourcesHtml = '';
+
+function traderDnaKey(base) {
+  const id = typeof currentUser !== 'undefined' && currentUser && currentUser.id;
+  return id ? base + '::' + id : base;
+}
+
+function traderDnaHasProfile() {
+  return Boolean(traderDnaProfileHtml);
+}
+
+function traderDnaApplyProfile(cards, plan, sources) {
+  traderDnaProfileHtml = String(cards || '');
+  traderDnaPlanHtml = String(plan || '');
+  traderDnaSourcesHtml = String(sources || '');
+}
+
+async function loadTraderDnaProfile() {
+  traderDnaApplyProfile('', '', '');
+  if (typeof sb === 'undefined' || !sb || typeof currentUser === 'undefined' || !currentUser?.id) {
+    return;
+  }
+  try {
+    const { data, error } = await sb
+      .from('trader_dna_profiles')
+      .select('cards_html, plan_html, sources_html')
+      .eq('user_id', currentUser.id)
+      .maybeSingle();
+    if (error || !data) return;
+    traderDnaApplyProfile(data.cards_html, data.plan_html, data.sources_html);
+  } catch (err) {
+    /* Ohne Tabelle bleibt das Profil leer. Der Tracker funktioniert trotzdem. */
+  }
+}
+
+function traderDnaJump(items) {
+  return (
+    '<nav id="tdnaJump" class="tdna-jump" aria-label="Abschnitte der Trader DNA">' +
+    items
+      .map(
+        item =>
+          '<button type="button" onclick="traderDnaGo(\'' +
+          item[0] +
+          '\')">' +
+          escapeHtml(item[1]) +
+          '</button>',
+      )
+      .join('') +
+    '</nav>'
+  );
+}
+
+function traderDnaEmptyHtml() {
+  return traderDnaCard(
+    'tdna-profil',
+    'Dein Profil',
+    'Nur für dich sichtbar',
+    '<p class="tdna-note">Hier liegt noch keine eigene Analyse. Der Replay-Tracker darunter speichert nur deine Einträge, auf diesem Gerät.</p>',
+  );
+}
+
+function traderDnaTrackerCard() {
+  return traderDnaCard(
+    'tdna-tracker',
+    'Replay-DNA-Tracker (20' + TDNA_DASH + '30 Trades)',
+    'Deine Einträge werden nur lokal in deinem Browser gespeichert.',
+    '<p class="tdna-note">Trag nach jedem Replay-Trade ein, welchen Avatar-Stil du gespielt hast, wie gestresst du warst, ob es sich natürlich angefühlt hat und ob du deine Regeln gehalten hast. Die Auswertung zeigt pro Stil den DNA-Score, also wie gut sich der Stil bei dir in der Praxis anfühlt und wie regelkonform du ihn umsetzt.</p><div id="traderDnaTracker">' +
+      traderDnaTrackerHtml() +
+      '</div>' +
+      traderDnaCallout(
+        'So liest du das Ergebnis',
+        'Teste Counter und Swing gezielt, und zum Vergleich auch ein paar Breakout- oder Scalp-Trades. Wenn nach 20' +
+          TDNA_DASH +
+          '30 Trades ein Stil klar den höheren DNA-Score hat und du ihn mit wenig Stress und ohne Regelbrüche spielst, bestätigt das die Hypothese oder widerlegt sie. Wenige Trades sind nur ein Hinweis, kein Beweis.',
+        'info',
+        '',
+      ),
+  );
+}
+
+function traderDnaShellHtml() {
+  if (!traderDnaHasProfile()) {
+    return (
+      traderDnaJump([
+        ['tdna-profil', 'Profil'],
+        ['tdna-tracker', 'Tracker'],
+      ]) +
+      traderDnaEmptyHtml() +
+      traderDnaTrackerCard()
+    );
+  }
+  const plan = traderDnaPlanHtml.replace(
+    '<div id="traderDnaPlanCheck" class="tdna-checklist"></div>',
+    '<div id="traderDnaPlanCheck" class="tdna-checklist">' + traderDnaPlanCheckHtml() + '</div>',
+  );
+  return (
+    traderDnaJump([
+      ['tdna-fazit', 'Fazit'],
+      ['tdna-profil', 'Profil'],
+      ['tdna-avatare', 'Avatare'],
+      ['tdna-passung', 'Passung'],
+      ['tdna-psyche', 'Psyche'],
+      ['tdna-tracker', 'Tracker'],
+      ['tdna-50k', '50K-Plan'],
+    ]) +
+    traderDnaProfileHtml +
+    traderDnaTrackerCard() +
+    plan +
+    traderDnaSourcesHtml
+  );
+}
 
 let traderDnaTrades = [];
 let traderDnaLoaded = false;
@@ -140,7 +175,7 @@ function traderDnaIsTrade(x) {
 function traderDnaEnsureLoaded() {
   if (traderDnaLoaded) return;
   try {
-    const raw = localStorage.getItem(TDNA_KEY);
+    const raw = localStorage.getItem(traderDnaKey(TDNA_KEY));
     if (raw) {
       const parsed = JSON.parse(raw);
       if (Array.isArray(parsed)) traderDnaTrades = parsed.filter(traderDnaIsTrade);
@@ -154,7 +189,7 @@ function traderDnaEnsureLoaded() {
 function traderDnaPersist(next) {
   traderDnaTrades = next;
   try {
-    localStorage.setItem(TDNA_KEY, JSON.stringify(next));
+    localStorage.setItem(traderDnaKey(TDNA_KEY), JSON.stringify(next));
     traderDnaStorageOk = true;
   } catch (err) {
     traderDnaStorageOk = false;
@@ -245,54 +280,6 @@ function traderDnaCallout(lead, body, tone, kicker) {
   );
 }
 
-function traderDnaQuote(text, cite) {
-  return (
-    '<blockquote class="tdna-quote"><p>' +
-    escapeHtml(text) +
-    '</p><cite>' +
-    escapeHtml(cite) +
-    '</cite></blockquote>'
-  );
-}
-
-function traderDnaRows(rows) {
-  return (
-    '<div class="tdna-rows">' +
-    rows
-      .map(
-        row =>
-          '<div class="tdna-row"><small>' +
-          escapeHtml(row.lead) +
-          '</small><b>' +
-          escapeHtml(row.title) +
-          '</b><p>' +
-          escapeHtml(row.detail) +
-          '</p></div>',
-      )
-      .join('') +
-    '</div>'
-  );
-}
-
-function traderDnaSteps(steps) {
-  return (
-    '<ol class="tdna-steps">' +
-    steps
-      .map(
-        (step, i) =>
-          '<li><span>' +
-          (i + 1) +
-          '</span><div><b>' +
-          escapeHtml(step.title) +
-          '</b><p>' +
-          escapeHtml(step.detail) +
-          '</p></div></li>',
-      )
-      .join('') +
-    '</ol>'
-  );
-}
-
 function traderDnaKv(pairs) {
   return (
     '<dl class="tdna-kv">' +
@@ -303,435 +290,6 @@ function traderDnaKv(pairs) {
       )
       .join('') +
     '</dl>'
-  );
-}
-
-function traderDnaChart() {
-  const rows = TDNA_FARBEN.map(f => {
-    const neg = (Math.abs(f.widerstand) / 60) * 100;
-    const pos = (f.ausdruck / 60) * 100;
-    return (
-      '<div class="tdna-meter"><div class="tdna-meter-top"><b><i class="tdna-swatch tdna-swatch-' +
-      f.slug +
-      '" aria-hidden="true"></i>' +
-      escapeHtml(f.name) +
-      '</b><span>Widerstand ' +
-      escapeHtml(traderDnaSign(f.widerstand)) +
-      '</span><span>Ausdruck ' +
-      escapeHtml(String(f.ausdruck)) +
-      '</span></div><div class="tdna-track" aria-hidden="true"><span class="tdna-neg" style="width:' +
-      neg.toFixed(2) +
-      '%"></span><span class="tdna-pos" style="width:' +
-      pos.toFixed(2) +
-      '%"></span></div></div>'
-    );
-  }).join('');
-  return (
-    '<div class="tdna-chart" role="img" aria-label="Ausdruck und Widerstand je Farbe in Punkten">' +
-    '<div class="tdna-chart-legend"><span>Widerstand (links)</span><span>Ausdruck (rechts)</span></div>' +
-    rows +
-    '</div>'
-  );
-}
-
-function traderDnaFarbenCards() {
-  return (
-    '<div class="tdna-colors">' +
-    TDNA_FARBEN.map(
-      (f, i) =>
-        '<article class="tdna-color' +
-        (i === 0 ? ' tdna-emph' : '') +
-        '"><header><b><i class="tdna-swatch tdna-swatch-' +
-        f.slug +
-        '" aria-hidden="true"></i>' +
-        escapeHtml(f.name) +
-        '</b><span>Anteil ' +
-        escapeHtml(f.anteil) +
-        '</span></header><p><span class="tdna-lbl">Bedeutung laut Bericht</span> ' +
-        escapeHtml(f.sinn) +
-        '</p>' +
-        traderDnaKv([
-          ['Ausdruck', String(f.ausdruck)],
-          ['Widerstand', traderDnaSign(f.widerstand)],
-          ['Umfeld', traderDnaSign(f.umfeld)],
-        ]) +
-        '</article>',
-    ).join('') +
-    '</div>'
-  );
-}
-
-function traderDnaProfilHtml() {
-  return (
-    traderDnaChart() +
-    traderDnaFarbenCards() +
-    traderDnaRows([
-      {
-        lead: 'Typ',
-        title: '„Der soziale Seiende“',
-        detail:
-          'So überschreibt der Bericht dein Profil. Koralle und Grün verbinden laut Bericht Spiritualität und Nächstenliebe; was dich besonders auszeichnet, ist deine Selbstreflexion.',
-      },
-      {
-        lead: 'Hauptfarbe',
-        title: 'Koralle · 47 Punkte, 20,4 %',
-        detail:
-          'Stärkster Ausdruck. Korallene Umfelder aktivieren laut Bericht deine gesamte Energie (+19 im Umfeld-Potenzial-Indikator).',
-      },
-      {
-        lead: 'Zweitfarbe',
-        title: 'Grün · 41 Punkte, 17,8 %',
-        detail:
-          'Du liebst Harmonie und Teamgeist. Im grünen Umfeld kannst du dein Potenzial laut Bericht voll leben (+13).',
-      },
-      {
-        lead: 'Widerstand',
-        title: 'Lila · ' + TDNA_MINUS + '52 Widerstand, ' + TDNA_MINUS + '34 Umfeld',
-        detail:
-          'Stärkster Widerstand. „Das haben wir aber schon immer so gemacht“ bringt dich laut Bericht sofort auf die Palme; lilane Umfelder bremsen deinen Fortschritt.',
-      },
-      {
-        lead: 'Widerstand',
-        title: 'Blau · ' + TDNA_MINUS + '49 Widerstand, ' + TDNA_MINUS + '20 Umfeld',
-        detail:
-          'Blaue Umfelder mit vielen Prozessen und Strukturen bremsen dich laut Bericht. Gleichzeitig ist Blau beim Ausdruck mit 29 Punkten deine drittstärkste Farbe, und der Bericht sagt, blaue Menschen schätzen dich für Pflichtbewusstsein und Zuverlässigkeit.',
-      },
-    ]) +
-    traderDnaQuote(
-      'Alles was auf der positiven Seite ist, ist das, wie ihr geprägt seid und was euch ausmacht. Und alles das, was auf der negativen [Seite ist,] ist das, wogegen ihr unterbewusst Ablehnungen erzeugt.',
-      'Tom Vorwald im Video zur Potenzialanalyse',
-    ) +
-    '<p class="tdna-note">Tom nennt im selben Video als gesunden Bereich für den Ausdruck „unter 50, aber über 20“. Deine Werte liegen zwischen 18 (Lila) und 47 (Koralle), keiner darüber.</p>'
-  );
-}
-
-function traderDnaAvatareHtml() {
-  const avatare = [
-    {
-      name: 'Trendfolgender Breakout-Trader',
-      pairs: [
-        [
-          'Charakter laut Tom',
-          'Agierst mit dem Markt und der Masse, suchst Sicherheit und Bestätigung, orientierst dich an etablierten Strukturen',
-        ],
-        [
-          'Stärken',
-          'Bleibt im Trend, nimmt die maximale Bewegung mit, kann sich schon vor dem Breakout positionieren',
-        ],
-        ['Schwächen / Herausforderung', 'Braucht Geduld und muss kurzfristige Zweifel überwinden'],
-        [
-          'Markt & Werkzeuge',
-          'Klare Situationen, in denen Angebot und Nachfrage aus dem Gleichgewicht geraten; Footprint, Market- und Volumenprofile',
-        ],
-        [
-          'Trefferquote vs. CRV',
-          'Buch nennt keine Zahl; laut Toms Videos ist das CRV bei Breakouts oft klein',
-        ],
-      ],
-    },
-    {
-      name: 'Counter-Trader',
-      pairs: [
-        [
-          'Charakter laut Tom',
-          'Schwimmt gern gegen den Strom, unabhängig und eigenwillig, sucht Chancen in Übertreibungen',
-        ],
-        [
-          'Stärken',
-          'Starkes analytisches Denken, Geduld, findet Einstiege, wenn die Liquidität am Ende eines Trends nachlässt',
-        ],
-        [
-          'Schwächen / Herausforderung',
-          'Geduld und mentale Stärke, um den optimalen Einstieg abzuwarten',
-        ],
-        [
-          'Markt & Werkzeuge',
-          'Umkehrformationen, P- und B-Formationen, D-Balance; Footprint zeigt Erschöpfung von Käufern oder Verkäufern',
-        ],
-        [
-          'Trefferquote vs. CRV',
-          'Hohe Chance-Risiko-Verhältnisse; laut Toms Videos meist unter 50 % Trefferquote',
-        ],
-      ],
-    },
-    {
-      name: 'Scalper',
-      pairs: [
-        [
-          'Charakter laut Tom',
-          'Aktiv, risikobewusst, liebt ständige Bewegung und schnelle Entscheidungen, braucht unmittelbares Feedback',
-        ],
-        ['Stärken', 'Hohe Energie, Kontrolle und Genauigkeit, blitzschnelle Entscheidungen'],
-        [
-          'Schwächen / Herausforderung',
-          'Muss diszipliniert bleiben und das Risiko unter Kontrolle halten',
-        ],
-        [
-          'Markt & Werkzeuge',
-          'Sehr kurze Zeitfenster; Orderbuch und Footprint, Absorption, Speed, Spoofing',
-        ],
-        ['Trefferquote vs. CRV', 'Setzt auf hohe Trefferquoten'],
-      ],
-    },
-    {
-      name: 'Positions- bzw. Swing-Trader',
-      pairs: [
-        [
-          'Charakter laut Tom',
-          'Analytisch und strategisch, lässt sich von kurzfristigen Schwankungen nicht beirren, sieht die größere Perspektive',
-        ],
-        [
-          'Stärken',
-          'Innere Ruhe und Resilienz, verbindet Trend- und Counter-Elemente, nutzt Daytrading-Setups für bessere Einstiege',
-        ],
-        [
-          'Schwächen / Herausforderung',
-          'Braucht Geduld und Vertrauen in die Strategie über längere Zeiträume',
-        ],
-        [
-          'Markt & Werkzeuge',
-          'Längerer Horizont plus Makro; Volume-Profile-Composite und Business-Zonen im Market Profiling',
-        ],
-        [
-          'Trefferquote vs. CRV',
-          'Gesetz der großen Zahlen und hohe CRV statt kurzfristiger Trefferquote',
-        ],
-      ],
-    },
-  ];
-  const cards = avatare
-    .map(
-      a =>
-        '<article class="tdna-block"><h3>' +
-        escapeHtml(a.name) +
-        '</h3>' +
-        traderDnaKv(a.pairs) +
-        '</article>',
-    )
-    .join('');
-  return (
-    '<div class="tdna-blocks">' +
-    cards +
-    '</div>' +
-    traderDnaQuote(
-      'Der Schlüssel liegt in der Dualität zwischen einer klaren, erprobten Strategie mit positiven Erwartungswert und einer Strategie, die genau zu „dir“ passt.',
-      'Tom Vorwald, „Die Vier Trader Avatare“',
-    ) +
-    '<h3>Was Tom über Farben und Avatare sagt</h3>' +
-    traderDnaRows([
-      {
-        lead: 'Swing',
-        title: 'Koralle, Grün, Türkis vorne',
-        detail:
-          'Sind Koralle, Grün und Türkis auf der Ausdrucksseite sehr exponiert und das schnelle Umsetzungsstarke weniger, sollte diese Person laut Tom keine schnellen Scalping- oder Breakout-Strategien handeln. Sie will Feedback vom Markt oder aus dem Team und wartet bei einem Setup auf Bestätigung.',
-      },
-      {
-        lead: 'Blau',
-        title: 'Tagebuch und Stops',
-        detail:
-          'Wer kein oder kaum Blau hat oder es unterbewusst ablehnt, wird laut Tom „niemals in der Lage sein, ein vernünftiges Trading Tagebuch zu führen“ und seine Stops einzuhalten; spätestens nach dem fünften, sechsten Stop-Loss fange so jemand an zu zocken.',
-      },
-      {
-        lead: 'Breakout',
-        title: 'Orange, Blau, Rot',
-        detail:
-          'Ein Breakout-Trader muss laut Tom Orange in gesundem Maß, Blau im bewussten Feld und Rot haben. Mit Grün oder Violett (Lila) als stärkster Ausprägung komme er nicht auf den Punkt in die Umsetzung.',
-      },
-      {
-        lead: 'Grün',
-        title: 'Swing im Team',
-        detail:
-          'Grün ist im Trading laut Tom nicht immer zielführend, im Swing-Trading aber gut, wenn man mit anderen Analysten zusammenarbeiten möchte. Zu viel Grün erschwert die Umsetzung ohne Feedback.',
-      },
-    ])
-  );
-}
-
-function traderDnaPassungHtml() {
-  const rows = [
-    {
-      name: 'Swing',
-      tone: 'ja',
-      pro: 'Koralle 47, Grün 41 und Türkis 28 sind deine drei stärksten Ausdrucksfarben, genau die Kombination, die Tom als typisches Swing-Profil zeigt; Rot (Tempo) liegt nur bei 23',
-      con: 'Du lernst und handelst intraday auf NQ/MNQ, also eher Tageskontext als Positionen über Wochen',
-      fit: 'Wahrscheinlichster Grundtyp',
-    },
-    {
-      name: 'Counter',
-      tone: 'ja',
-      pro: 'Geduld, Bestätigung abwarten und hohes CRV passen zum Swing-Profil; dein Widerstand gegen Lila heißt, du ordnest dich nicht der Masse unter',
-      con: 'Counter braucht mentale Stärke beim Abwarten; dein Widerstand gegen Blau kann das Einhalten des Plans erschweren',
-      fit: 'Stärkstes Intraday-Handwerk dazu',
-    },
-    {
-      name: 'Breakout',
-      tone: 'nein',
-      pro: 'Blau ist bei dir im Ausdruck vorhanden (29)',
-      con:
-        'Tom verlangt für Breakout Orange (bei dir 21, vorletzte Stelle) und Blau im bewussten Feld (bei dir ' +
-        TDNA_MINUS +
-        '49 Widerstand); Koralle/Grün/Türkis vorne spricht laut Tom gegen Breakout',
-      fit: 'Eher nicht',
-    },
-    {
-      name: 'Scalper',
-      tone: 'nein',
-      pro: TDNA_DASH,
-      con: 'Tom: Scalper brauchen Kontrolle, Genauigkeit und Struktur; dein Profil will laut Tom eher Bestätigung als Tempo, und schnelle Regeldisziplin ist genau das blaue Feld, gegen das du Widerstand hast',
-      fit: 'Eher nicht',
-    },
-  ];
-  const cards = rows
-    .map(
-      row =>
-        '<article class="tdna-block tdna-fit-' +
-        row.tone +
-        '"><header><h3>' +
-        escapeHtml(row.name) +
-        '</h3><span class="tdna-fit">' +
-        escapeHtml(row.fit) +
-        '</span></header>' +
-        traderDnaKv([
-          ['Was in deinem Profil dafür spricht', row.pro],
-          ['Was dagegen spricht', row.con],
-          ['Passung (Hypothese)', row.fit],
-        ]) +
-        '</article>',
-    )
-    .join('');
-  return (
-    '<p class="tdna-kicker">Replay-Hypothese</p>' +
-    '<div class="tdna-blocks">' +
-    cards +
-    '</div>' +
-    '<p class="tdna-note">Deine Awareness-Analyse nennt selbst keinen Trader-Typ. Die Zuordnung oben stützt sich auf Toms Farbbeispiel aus dem Video und ist trotzdem eine Ableitung, keine Auswertung von TradeTheTraders.</p>' +
-    '<h3>So übersetzt sich das auf dein DeepCharts-Setup</h3>' +
-    traderDnaSteps([
-      {
-        title: '15 Minuten Vorbereitung',
-        detail:
-          'NQ 30m Wochen-Profil: War die Vorwoche Balance oder Trend, steigt, fällt oder stagniert der Wochen-VPOC? NQ 30m Tages-Profil: Vortags-POC, Value Area, Tails und offene Vortags-POCs (POC „Till Interaction“).',
-      },
-      {
-        title: 'Kontext festlegen',
-        detail:
-          'Eröffnet der NQ innerhalb der Vortags-Value-Area, ist eher ein Balance-Tag wahrscheinlich; außerhalb ist ein Trendtag möglich. Balance heißt bei Tom: oben short, unten long, zurück zum fairen Preis.',
-      },
-      {
-        title: 'Idee, Beweis, Risiko',
-        detail:
-          'Idee aus dem Kontext, Beweis erst im NQ 5m Footprint (Tick Grouping 4): Absorption oder Erschöpfung am Level. Stop dorthin, wo die Idee widerlegt ist, an der Volumenstruktur statt an festen Punkten.',
-      },
-      {
-        title: 'Auf Bestätigung warten',
-        detail:
-          'Passt zu deinem Profil: kein Einstieg ohne Bestätigung. Lieber den Pullback abwarten als den Ausbruch jagen; an Trendtagen höchstens ein Pullback in Trendrichtung.',
-      },
-      {
-        title: 'Ausführung im MNQ',
-        detail:
-          'Im MNQ 5m Execution-Chart bzw. Chart DOM die Order mit vorher festgelegtem Stop und Ziel setzen und die Positionsgröße aus dem Stop-Abstand berechnen.',
-      },
-      {
-        title: 'Getrennt journalen',
-        detail:
-          'Tom trackt Strategien getrennt. Trag jeden Replay-Trade unten im Tracker mit seinem Avatar-Stil ein.',
-      },
-    ])
-  );
-}
-
-function traderDnaPsycheHtml() {
-  const fallen = [
-    [
-      'Stop verschieben oder entfernen',
-      'Tom: Wer Blau ablehnt, hält Stops schwer ein; dein Blau-Widerstand liegt bei ' +
-        TDNA_MINUS +
-        '49',
-      'Stop ist eine Order im Markt, sobald du drin bist, und wird nie weiter weggeschoben',
-    ],
-    [
-      'Nach Verlusten zocken oder Verlust zurückholen',
-      'Tom: spätestens nach dem fünften, sechsten Stop fängt jemand mit wenig Blau an zu zocken',
-      'Tageslimit vorher festlegen; nach einem Verlust keine sofortige Gegenposition',
-    ],
-    [
-      'Kein oder unregelmäßiges Tagebuch',
-      'Tom: ohne Blau kein vernünftiges Trading-Tagebuch',
-      'Tracker unten: vier Klicks pro Trade, mehr braucht es nicht',
-    ],
-    [
-      'Regeln fühlen sich wie fremder Zwang an',
-      'Dein Bericht: Regeln und Prozesse bremsen dich und kosten dich Kraft',
-      'So wenige Regeln wie möglich, und du formulierst sie selbst',
-    ],
-    [
-      'Einstieg ohne Bestätigung oder zu früh gegen den Trend',
-      'Tom: Profile wie deins wollen Feedback und Bestätigung',
-      'Kein Trade ohne Beweis im Footprint',
-    ],
-    [
-      'Breakouts oder schnelle Scalps ausprobieren, weil andere es tun',
-      'Tom rät Profilen wie deinem von schnellen Scalping- und Breakout-Strategien ab',
-      'In der Testphase nur die geplanten Stile testen und im Tracker vergleichen',
-    ],
-    [
-      'Gewinne zu früh mitnehmen',
-      'Tom: Eingreifen in den Trade drückt das CRV',
-      'Ziel steht vor dem Einstieg; Ziel erreicht heißt raus, sonst laufen lassen',
-    ],
-  ];
-  const cards = fallen
-    .map(
-      row =>
-        '<article class="tdna-block"><h3>' +
-        escapeHtml(row[0]) +
-        '</h3>' +
-        traderDnaKv([
-          ['Falle', row[0]],
-          ['Woher sie kommt', row[1]],
-          ['Schutzregel', row[2]],
-        ]) +
-        '</article>',
-    )
-    .join('');
-  return (
-    '<div class="tdna-blocks">' +
-    cards +
-    '</div>' +
-    '<h3>Toms harte Schutzregeln</h3>' +
-    traderDnaRows([
-      {
-        lead: '1',
-        title: 'Exit vor Entry',
-        detail:
-          'Erst Stop und Ziel festlegen, dann den Einstieg suchen. Der Stop gehört dorthin, wo die Handelsidee ungültig ist, nicht auf feste Punkte.',
-      },
-      {
-        lead: '2',
-        title: 'Idee + Beweis + Risiko',
-        detail:
-          'Eine Idee aus dem Kontext, ein Beweis durch das Setup und ein vorab definiertes Risiko. Ohne alle drei kein Trade.',
-      },
-      {
-        lead: '3',
-        title: '15 Minuten Vorbereitung',
-        detail:
-          'Wo stehe ich, Vorwoche und Vortag lesen, Levels übertragen, Ziel, Risiko und Setup-Typ festlegen, dann warten.',
-      },
-      {
-        lead: '4',
-        title: 'Neutralität',
-        detail:
-          'Tom beschreibt als Ziel einen Zustand von Gelassenheit und innerer Neutralität. Emotion und Risikomanagement müssen laut seinem Plan zu 100 % sitzen.',
-      },
-      {
-        lead: '5',
-        title: 'Risiko im Griff',
-        detail:
-          '„Du hast immer nur eins im Griff und das ist dein Risiko.“ Positionsgröße aus Stop-Abstand und Risiko berechnen; Tom nennt Beispiele wie 0,5 % statt pauschal 1 %.',
-      },
-    ])
   );
 }
 
@@ -933,7 +491,7 @@ function traderDnaPlanBlank(ok) {
 function traderDnaPlanRead() {
   let raw = null;
   try {
-    raw = localStorage.getItem(TDNA_PLAN_KEY);
+    raw = localStorage.getItem(traderDnaKey(TDNA_PLAN_KEY));
   } catch (err) {
     return traderDnaPlanBlank(false);
   }
@@ -960,110 +518,6 @@ function traderDnaPlanView() {
   if (traderDnaPlanMemory && traderDnaPlanMemory.date === today) return traderDnaPlanMemory;
   traderDnaPlanMemory = null;
   return traderDnaPlanRead();
-}
-
-function traderDnaRules(rows) {
-  return (
-    '<div class="tdna-rules">' +
-    rows
-      .map(
-        row =>
-          '<div class="tdna-rule"><small>' +
-          escapeHtml(row.label) +
-          '</small><b>' +
-          escapeHtml(row.value) +
-          '</b>' +
-          (row.detail ? '<p>' + escapeHtml(row.detail) + '</p>' : '') +
-          '</div>',
-      )
-      .join('') +
-    '</div>'
-  );
-}
-
-function traderDnaPoints(items) {
-  return (
-    '<ul class="tdna-points">' +
-    items.map(item => '<li>' + escapeHtml(item) + '</li>').join('') +
-    '</ul>'
-  );
-}
-
-function traderDnaSlots(slots) {
-  return (
-    '<ol class="tdna-slots">' +
-    slots
-      .map(slot => {
-        const body = slot.points
-          ? traderDnaPoints(slot.points)
-          : '<p>' + escapeHtml(slot.detail) + '</p>';
-        return (
-          '<li><b>' +
-          escapeHtml(slot.when) +
-          '</b><div><strong>' +
-          escapeHtml(slot.title) +
-          '</strong>' +
-          body +
-          '</div></li>'
-        );
-      })
-      .join('') +
-    '</ol>'
-  );
-}
-
-function traderDnaSizeRows(rows) {
-  return (
-    '<div class="tdna-size">' +
-    rows
-      .map(
-        row =>
-          '<div class="tdna-size-row"><span><b>' +
-          escapeHtml(row[0]) +
-          '</b><small>' +
-          escapeHtml(row[1]) +
-          '</small></span><span><b>' +
-          escapeHtml(row[2]) +
-          '</b><small>' +
-          escapeHtml(row[3]) +
-          '</small></span></div>',
-      )
-      .join('') +
-    '</div>'
-  );
-}
-
-function traderDnaModes(modes) {
-  return (
-    '<div class="tdna-modes">' +
-    modes
-      .map(
-        mode =>
-          '<article class="tdna-mode' +
-          (mode.tone ? ' ' + mode.tone : '') +
-          '"><small>' +
-          escapeHtml(mode.kicker) +
-          '</small><b>' +
-          escapeHtml(mode.title) +
-          '</b><p>' +
-          escapeHtml(mode.detail) +
-          '</p></article>',
-      )
-      .join('') +
-    '</div>'
-  );
-}
-
-function traderDnaPhaseCard(kicker, title, inner) {
-  return (
-    '<article class="card tdna-phase-card"><span class="tdna-kicker">' +
-    escapeHtml(kicker) +
-    '</span><h3>' +
-    escapeHtml(title) +
-    '</h3>' +
-    inner +
-    '</article>'
-  );
 }
 
 function traderDnaPlanCheckHtml() {
@@ -1120,285 +574,16 @@ function traderDnaPlanToggle(id) {
   checks[id] = !checks[id];
   const next = { date: traderDnaToday(), checks, ok: true };
   try {
-    localStorage.setItem(TDNA_PLAN_KEY, JSON.stringify({ date: next.date, checks: next.checks }));
+    localStorage.setItem(
+      traderDnaKey(TDNA_PLAN_KEY),
+      JSON.stringify({ date: next.date, checks: next.checks }),
+    );
     traderDnaPlanMemory = null;
   } catch (err) {
     next.ok = false;
     traderDnaPlanMemory = next;
   }
   traderDnaPaintPlan();
-}
-
-function traderDnaPlanSection() {
-  const dash = TDNA_DASH;
-  const minus = TDNA_MINUS;
-  const geld = (a, b) => '$' + a + dash + '$' + b;
-  return (
-    '<div id="tdna-50k" class="tdna-plan" role="region" aria-label="50K-Plan">' +
-    traderDnaCard(
-      'tdna-50k-regeln',
-      '50K-Plan',
-      'IQ Capital 50K · Challenge-Ablauf (Tom Vorwald / Patrick Nill)',
-      '<p class="tdna-note">Market Profile, PbD, Orderflow und Footprint.</p><h3>50K-Rahmenregeln</h3><p class="tdna-caption">IQ Capital Futures</p>' +
-        traderDnaRules([
-          { label: 'Profit Target', value: '$3.000' },
-          {
-            label: 'Max Drawdown',
-            value: '$2.000 EOD Trailing',
-            detail: 'Bei Core MPL $3.000. Nur am Tagesende geprüft, Intraday darf atmen.',
-          },
-          {
-            label: 'Daily Loss Limit',
-            value: '$1.000 / $1.300',
-            detail: 'Core DLL $1.000, Flex $1.300.',
-          },
-          {
-            label: 'Eigenes Tages-Stopp',
-            value: minus + '$350',
-            detail: 'max. ' + minus + '$350 und max. 2 Trades/Tag.',
-          },
-          {
-            label: 'Kein Overnight',
-            value: '22:45 Uhr MEZ',
-            detail:
-              'Automatischer Zwangsclose um 22:45 Uhr MEZ (16:45 NY) → selbst spätestens 22:30 Uhr MEZ flat.',
-          },
-          {
-            label: 'Inaktivität',
-            value: '8 Tage',
-            detail: 'mind. 1 Trade alle 8 Tage.',
-          },
-          {
-            label: 'Funded-Phase (Core)',
-            value: '30 %',
-            detail: '30-%-Consistency-Regel.',
-          },
-        ]),
-    ) +
-    traderDnaPhaseCard(
-      'Phase 0',
-      'Vor dem Start',
-      '<p class="tdna-caption">DeepCharts-Replay</p>' +
-        traderDnaPoints([
-          'Zuerst 20' +
-            dash +
-            '30 blinde Replay-Trades mit exakter 50K-Größe (2' +
-            dash +
-            '4 MNQ, ' +
-            geld('150', '200') +
-            ' Risiko/Trade) im Trader-DNA-Tracker loggen.',
-          'Erst live starten, wenn Stop, Target und max. 2 Trades/Tag ruhig sitzen.',
-        ]) +
-        '<p class="tdna-phase-link"><button type="button" class="btn" onclick="traderDnaGo(\'tdna-tracker\')">Im Replay-Tracker loggen</button></p>',
-    ) +
-    traderDnaPhaseCard(
-      'Phase 1',
-      'Täglicher Ablauf',
-      '<p class="tdna-caption">Zeiten in MEZ</p>' +
-        traderDnaSlots([
-          {
-            when: 'Vor 15:30',
-            title: '15 Min Vorbereitung, Pflicht',
-            points: [
-              'Wirtschaftskalender checken (CPI, FOMC, NFP → 5 Min vor/nach Release nicht blind rein).',
-              'Weekly-Chart (NQ 30 m) für Richtung & Weekly VAH / VAL / Naked POCs.',
-              'Daily-Chart (NQ 30 m) für Vortags-VAH / VAL / POC & Balance vs. Trend.',
-              '1' +
-                dash +
-                '2 konkrete Preiszonen festlegen (kommt der Kurs nicht hin → kein Trade).',
-            ],
-          },
-          {
-            when: '15:30' + dash + '16:00',
-            title: 'US Open',
-            detail:
-              'Nur beobachten ' +
-              dash +
-              ' erste Hektik rauslassen, Initial Balance und ersten Impuls abwarten.',
-          },
-          {
-            when: '16:00' + dash + '21:00',
-            title: 'Trade-Fenster',
-            detail: 'Ruhig auf dein Setup warten (max. 2 Trades/Tag).',
-          },
-          {
-            when: '22:30',
-            title: 'Spätestens flat',
-            detail:
-              'Alle Positionen manuell schließen + 5 Min Journal-Eintrag in Chrova (Regeltreue > PnL).',
-          },
-        ]) +
-        '<div id="traderDnaPlanCheck" class="tdna-checklist">' +
-        traderDnaPlanCheckHtml() +
-        '</div>',
-    ) +
-    traderDnaPhaseCard(
-      'Phase 2',
-      'Der genaue Trade-Ablauf',
-      '<p class="tdna-caption">Idee → Exit → Beweis → Entry</p>' +
-        traderDnaSteps([
-          {
-            title: 'Idee',
-            detail:
-              'Kurs erreicht die vorgeplante Weekly- oder Daily-Zone und baut eine saubere PbD-Struktur (Impuls → Range/Balance auf 15m/30m).',
-          },
-          {
-            title: 'Exit vor Entry',
-            detail:
-              'Toms goldene Regel: Stop knapp außerhalb der Zone/Range (Idee widerlegt). Take-Profit am gegenüberliegenden Range-Rand, Vortags-POC oder Impuls-Start. Nur handeln ab mind. 1:2 CRV.',
-          },
-          {
-            title: 'Beweis',
-            detail:
-              'NQ 5 m Footprint. Auf Orderflow-Bestätigung warten: Absorption, Candle-POC dreht in Trade-Richtung, Gegenseite läuft sich fest.',
-          },
-          {
-            title: 'Entry',
-            detail:
-              'MNQ 5 m. Kontrakte exakt nach der Stop-Größe berechnen (' +
-              geld('150', '200') +
-              ' ÷ (Stop in Punkten × $2)). Order mit festem Stop & Target setzen und laufen lassen („Set & Forget“).',
-          },
-        ]) +
-        '<h4>Schnelle MNQ-Sizing-Tabelle ($2/Punkt)</h4>' +
-        traderDnaSizeRows([
-          ['15 Punkte Stop', 'enger 5m-Footprint', '5 MNQ', '$150 Risiko'],
-          [
-            '25 Punkte Stop',
-            'normaler 15m-Swing',
-            '3' + dash + '4 MNQ',
-            geld('150', '200') + ' Risiko',
-          ],
-          ['40 Punkte Stop', 'breiterer Swing', '2 MNQ', '$160 Risiko'],
-        ]),
-    ) +
-    traderDnaPhaseCard(
-      'Phase 3',
-      'Challenge-Steuerung',
-      '<p class="tdna-caption">$0 bis +$3.000</p>' +
-        traderDnaModes([
-          {
-            tone: 'ok',
-            kicker: 'Normalmodus',
-            title: '$49.200 ' + dash + ' $53.000',
-            detail:
-              geld('150', '200') + ' Risiko/Trade, max. ' + minus + '$350/Tag, max. 2 Trades/Tag.',
-          },
-          {
-            tone: 'schutz',
-            kicker: 'Schutzmodus',
-            title: 'unter $49.200',
-            detail:
-              'Risiko sofort halbieren auf $100/Trade (1' +
-              dash +
-              '2 MNQ), bis wieder über $49.500.',
-          },
-          {
-            tone: '',
-            kicker: 'Ab +$2.000',
-            title: '$52.000',
-            detail:
-              'EOD-Drawdown-Linie friert bei $50.000 ein. Größe trotzdem nicht erhöhen, ruhig weiter bis $53.000 (netto 6' +
-              dash +
-              '8 saubere Gewinner bei 1:2' +
-              dash +
-              '1:3 CRV).',
-          },
-          {
-            tone: 'stop',
-            kicker: 'Notbremse',
-            title: 'Lila/Blau-Widerstand',
-            detail: 'Bei Ungeduld/Frust (Lila/Blau-Widerstand) Plattform zu und Feierabend.',
-          },
-        ]),
-    ) +
-    '</div>'
-  );
-}
-
-function traderDnaShellHtml() {
-  const jump = [
-    ['tdna-fazit', 'Fazit'],
-    ['tdna-profil', 'Profil'],
-    ['tdna-avatare', 'Avatare'],
-    ['tdna-passung', 'Passung'],
-    ['tdna-psyche', 'Psyche'],
-    ['tdna-tracker', 'Tracker'],
-    ['tdna-50k', '50K-Plan'],
-  ]
-    .map(
-      item =>
-        '<button type="button" onclick="traderDnaGo(\'' +
-        item[0] +
-        '\')">' +
-        escapeHtml(item[1]) +
-        '</button>',
-    )
-    .join('');
-  return (
-    '<nav id="tdnaJump" class="tdna-jump" aria-label="Abschnitte der Trader DNA">' +
-    jump +
-    '</nav>' +
-    traderDnaCard(
-      'tdna-fazit',
-      'Kurzfazit',
-      '',
-      traderDnaCallout(
-        'Hypothese für deine Replay-Testphase',
-        'Nach Toms eigenem Farbbeispiel passt dein Profil (Koralle, Grün und Türkis vorne) am ehesten zum ruhigen, geduldigen Swing-Typ, der auf Bestätigung wartet. Für dein Intraday-Setup auf NQ/MNQ heißt das: wenige, gut geplante Trades, die den Tages- und Wochenkontext mitnehmen, und als konkretes Handwerk vor allem Counter-Trades an den Rändern einer Balance. Schnelles Scalping und Ausbrüche jagen passen laut Tom eher nicht zu dir. Ob das stimmt, entscheidet dein Replay-Tracker unten.',
-        '',
-        'Replay-Hypothese',
-      ) +
-        '<p class="tdna-note">Belegt sind die Zahlen aus deiner Awareness-Analyse und das, was Tom im Buch und im Video sagt. Alles, was daraus für dich als Trader folgt, ist eine Ableitung und als solche gekennzeichnet.</p>',
-    ) +
-    traderDnaCard(
-      'tdna-profil',
-      'Dein Awareness-Profil (28.08.2026)',
-      'Punkte und Anteile aus den Diagrammen auf Seite 4 und 7 deiner Bewusstseinsanalyse',
-      traderDnaProfilHtml(),
-    ) +
-    traderDnaCard(
-      'tdna-avatare',
-      'Die 4 Trader-Avatare im Vergleich',
-      'Nach Toms Buch „Die Vier Trader Avatare“ (11/24). Tom betont dort, dass die Avatare nicht in Stein gemeißelt sind und Kombinationen möglich sind.',
-      traderDnaAvatareHtml(),
-    ) +
-    traderDnaCard(
-      'tdna-passung',
-      'Deine Avatar-Passung & NQ/MNQ-Playbook',
-      '',
-      traderDnaPassungHtml(),
-    ) +
-    traderDnaCard(
-      'tdna-psyche',
-      'Deine Psychologie-Fallen & Schutzregeln',
-      '',
-      traderDnaPsycheHtml(),
-    ) +
-    traderDnaCard(
-      'tdna-tracker',
-      'Replay-DNA-Tracker (20' + TDNA_DASH + '30 Trades)',
-      'Deine Einträge werden nur lokal in deinem Browser gespeichert.',
-      '<p class="tdna-note">Trag nach jedem Replay-Trade ein, welchen Avatar-Stil du gespielt hast, wie gestresst du warst, ob es sich natürlich angefühlt hat und ob du deine Regeln gehalten hast. Die Auswertung zeigt pro Stil den DNA-Score, also wie gut sich der Stil bei dir in der Praxis anfühlt und wie regelkonform du ihn umsetzt.</p><div id="traderDnaTracker">' +
-        traderDnaTrackerHtml() +
-        '</div>' +
-        traderDnaCallout(
-          'So liest du das Ergebnis',
-          'Teste Counter und Swing gezielt, und zum Vergleich auch ein paar Breakout- oder Scalp-Trades. Wenn nach 20' +
-            TDNA_DASH +
-            '30 Trades ein Stil klar den höheren DNA-Score hat und du ihn mit wenig Stress und ohne Regelbrüche spielst, bestätigt das die Hypothese oder widerlegt sie. Wenige Trades sind nur ein Hinweis, kein Beweis.',
-          'info',
-          '',
-        ),
-    ) +
-    traderDnaPlanSection() +
-    traderDnaCard(
-      'tdna-quellen',
-      'Quellen',
-      '',
-      '<ul class="tdna-sources"><li>TradeTheTraders „Bewusstseinsanalyse“ für Christian Hofstätter, Analyse vom 28.08.2026 (12 Seiten)</li><li>Tom Vorwald, „Die Vier Trader Avatare“, Ausgabe 11/24</li><li>Tom Vorwald, Video zur Potenzialanalyse und den vier Trader-Avataren (YouTube 86GeA7reEpQ)</li><li>Tom-Vorwald-Recherche-Dossier (frei verfügbare Videos, u. a. Risiko, Prozess, Journal)</li></ul>',
-    )
-  );
 }
 
 function traderDnaPaintTracker() {
@@ -1417,6 +602,7 @@ function renderTraderDna() {
     });
   }
   root.innerHTML = traderDnaShellHtml();
+  traderDnaPaintPlan();
   traderDnaOnPage(traderDnaCurrentPage());
 }
 

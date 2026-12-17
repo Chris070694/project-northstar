@@ -14,7 +14,7 @@
     <link rel="icon" href="favicon-16x16.png" sizes="16x16" type="image/png" />
     <link rel="apple-touch-icon" sizes="180x180" href="icons/chrova-180.png" />
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <link rel="stylesheet" href="styles.css?v=16" />
+    <link rel="stylesheet" href="styles.css?v=17" />
     <link rel="stylesheet" href="styles-funded.css?v=1" />
     <link rel="stylesheet" href="styles-psychology.css?v=1" />
     <link rel="stylesheet" href="styles-orderflow.css?v=3" />
@@ -31,15 +31,54 @@
   </head>
   <body>
     <section id="auth" class="auth">
-      <div class="authbox">
+      <form
+        class="authbox"
+        onsubmit="
+          submitAuth();
+          return false;
+        "
+      >
         <h1>Chrova</h1>
-        <p class="sub">Dein persönliches Operating System.</p>
-        <label>E-Mail</label><input id="email" type="email" /><label>Passwort</label
-        ><input id="password" type="password" /><button class="btn primary" onclick="login()">
-          Anmelden
-        </button>
+        <p id="authLead" class="sub">Dein persönliches Operating System.</p>
+        <label id="authNameLabel" class="hide" for="displayName">Name</label>
+        <input id="displayName" class="hide" type="text" maxlength="40" autocomplete="nickname" />
+        <label id="authEmailLabel" for="email">E-Mail</label>
+        <input id="email" type="email" autocomplete="username" />
+        <label id="authPasswordLabel" for="password">Passwort</label>
+        <input id="password" type="password" autocomplete="current-password" />
+        <label id="authPassword2Label" class="hide" for="password2">Passwort wiederholen</label>
+        <input id="password2" class="hide" type="password" autocomplete="new-password" />
+        <label id="authInviteLabel" class="hide" for="inviteCode">Einladungscode</label>
+        <input id="inviteCode" class="hide" type="text" autocomplete="off" spellcheck="false" />
+        <button id="authSubmit" class="btn primary" type="submit">Anmelden</button>
+        <div class="auth-links">
+          <button
+            id="authSignupLink"
+            class="auth-link"
+            type="button"
+            onclick="showAuthMode('signup')"
+          >
+            Konto erstellen
+          </button>
+          <button
+            id="authForgotLink"
+            class="auth-link"
+            type="button"
+            onclick="showAuthMode('forgot')"
+          >
+            Passwort vergessen
+          </button>
+          <button
+            id="authBackLink"
+            class="auth-link hide"
+            type="button"
+            onclick="showAuthMode('login')"
+          >
+            Zurück zur Anmeldung
+          </button>
+        </div>
         <p id="authMsg" class="sub"></p>
-      </div>
+      </form>
     </section>
     <div id="app" class="app hide">
       <header class="mobile-header">
@@ -47,7 +86,15 @@
           <img class="mobile-brand-logo" src="icons/chrova-header-128.png" alt="Chrova" />
           <div><b>Chrova</b><small>Personal OS</small></div>
         </div>
-        <button class="ds-theme-btn" type="button" data-theme-btn onclick="cycleHomeTheme()" aria-label="Darstellung wechseln">Auto</button>
+        <button
+          class="ds-theme-btn"
+          type="button"
+          data-theme-btn
+          onclick="cycleHomeTheme()"
+          aria-label="Darstellung wechseln"
+        >
+          Auto
+        </button>
         <button class="mobile-trade-btn" onclick="openTrade()" aria-label="Neuen Trade erfassen">
           + Trade
         </button>
@@ -78,7 +125,15 @@
         ><button class="nav" data-page="traderdna">🧬 Trader DNA</button
         ><button class="nav" data-page="calendar">📅 Kalender</button
         ><button class="nav" data-page="account">⚙ Konto</button>
-        <button class="ds-theme-btn" type="button" data-theme-btn onclick="cycleHomeTheme()" aria-label="Darstellung wechseln">Auto</button>
+        <button
+          class="ds-theme-btn"
+          type="button"
+          data-theme-btn
+          onclick="cycleHomeTheme()"
+          aria-label="Darstellung wechseln"
+        >
+          Auto
+        </button>
       </aside>
       <main class="main">
         <div class="layout-shell">
@@ -121,151 +176,171 @@
               <!-- Unterer Teil im Bento-Raster (styles-home.css). Die Reihenfolge im
                    DOM bleibt wie gehabt, das Raster ordnet nur die Optik. -->
               <div id="homeLower" class="home-lower">
-              <!-- Zone 1 — JETZT. Der Wirtschaftskalender steht ganz oben:
+                <!-- Zone 1 — JETZT. Der Wirtschaftskalender steht ganz oben:
                    morgens ist die erste Frage, was heute den Markt bewegt. -->
-              <section id="newsCard" class="card news-card">
-                <div class="news-head">
-                  <div>
-                    <div class="eyebrow">Wichtige News · USD</div>
-                    <h2>Heute am Markt</h2>
+                <section id="newsCard" class="card news-card">
+                  <div class="news-head">
+                    <div>
+                      <div class="eyebrow">Wichtige News · USD</div>
+                      <h2>Heute am Markt</h2>
+                    </div>
+                    <span id="newsStatus" class="news-status">…</span>
                   </div>
-                  <span id="newsStatus" class="news-status">…</span>
-                </div>
-                <div id="newsList" class="news-list"></div>
-              </section>
-              <!-- Ein Satz zum Tag. Die Liste steht fest in quotes.js, deshalb ist
+                  <div id="newsList" class="news-list"></div>
+                </section>
+                <!-- Ein Satz zum Tag. Die Liste steht fest in quotes.js, deshalb ist
                    die Karte auch offline da. Tippen holt das naechste Zitat;
                    morgen steht wieder das des Tages. -->
-              <section
-                id="quoteCard"
-                class="card quote-card"
-                role="button"
-                tabindex="0"
-                title="Tippen für das nächste Zitat"
-                onclick="naechstesQuote()"
-                onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();naechstesQuote()}"
-              >
-                <blockquote id="quoteText" class="quote-text"></blockquote>
-                <div class="quote-by">
-                  <b id="quotePerson"></b><span id="quoteWork" class="quote-work"></span>
-                </div>
-              </section>
+                <section
+                  id="quoteCard"
+                  class="card quote-card"
+                  role="button"
+                  tabindex="0"
+                  title="Tippen für das nächste Zitat"
+                  onclick="naechstesQuote()"
+                  onkeydown="
+                    if (event.key === 'Enter' || event.key === ' ') {
+                      event.preventDefault();
+                      naechstesQuote();
+                    }
+                  "
+                >
+                  <blockquote id="quoteText" class="quote-text"></blockquote>
+                  <div class="quote-by">
+                    <b id="quotePerson"></b><span id="quoteWork" class="quote-work"></span>
+                  </div>
+                </section>
 
-              <!-- Stempeluhr. Steht in der Jetzt-Zone, weil sie zum Tagesanfang
+                <!-- Stempeluhr. Steht in der Jetzt-Zone, weil sie zum Tagesanfang
                    gehoert: an einem Arbeitstag ist der erste Griff der Stempel.
                    Der fertige Tag landet ueber einen Trigger im Kalender. -->
-              <section id="workCard" class="card work-card">
-                <div class="work-head">
-                  <div>
-                    <div class="eyebrow">Arbeitszeit</div>
-                    <h2>Stempeluhr</h2>
+                <section id="workCard" class="card work-card">
+                  <div class="work-head">
+                    <div>
+                      <div class="eyebrow">Arbeitszeit</div>
+                      <h2>Stempeluhr</h2>
+                    </div>
+                    <div
+                      id="homeWorkRing"
+                      class="home-ring-wrap home-work-ring hide"
+                      aria-hidden="true"
+                    ></div>
                   </div>
-                  <div id="homeWorkRing" class="home-ring-wrap home-work-ring hide" aria-hidden="true"></div>
-                </div>
-                <div id="workNotice" class="task-setup-notice hide">
-                  Die Stempeluhr wartet noch auf ihre Supabase-Migration.
-                </div>
-                <div id="workBody" class="work-body"></div>
-              </section>
+                  <div id="workNotice" class="task-setup-notice hide">
+                    Die Stempeluhr wartet noch auf ihre Supabase-Migration.
+                  </div>
+                  <div id="workBody" class="work-body"></div>
+                </section>
 
-              <!-- Zone 2 — HEUTE: alles zum Abhaken, in einer Optik. -->
-              <div class="today-zone">Heute</div>
-              <!-- Ringe wie bei der Watch: Aufgaben, Gewohnheiten, Trinken (home.js).
+                <!-- Zone 2 — HEUTE: alles zum Abhaken, in einer Optik. -->
+                <div class="today-zone">Heute</div>
+                <!-- Ringe wie bei der Watch: Aufgaben, Gewohnheiten, Trinken (home.js).
                    Nur Anzeige; abgehakt wird weiter in den Karten darunter. -->
-              <section id="homeRings" class="bento-tile home-rings-tile" aria-label="Dein Tag in Ringen"></section>
-              <section class="card today-tasks-card">
-                <div class="today-tasks-head">
-                  <button class="task-heading-link" type="button" onclick="showPage('tasks')">
-                    Heutige Aufgaben →</button
-                  ><b id="homeTaskProgress">0/0 erledigt</b>
-                </div>
-                <div id="homeTaskList" class="home-task-list"></div>
-              </section>
-              <section id="habitCard" class="card habit-card">
-                <div class="habit-head">
-                  <div>
-                    <div class="eyebrow">Gewohnheiten</div>
-                    <h2>Jeden Tag</h2>
+                <section
+                  id="homeRings"
+                  class="bento-tile home-rings-tile"
+                  aria-label="Dein Tag in Ringen"
+                ></section>
+                <section class="card today-tasks-card">
+                  <div class="today-tasks-head">
+                    <button class="task-heading-link" type="button" onclick="showPage('tasks')">
+                      Heutige Aufgaben →</button
+                    ><b id="homeTaskProgress">0/0 erledigt</b>
                   </div>
-                  <span id="habitStatus" class="habit-status">–</span>
-                </div>
-                <div id="habitSetupNotice" class="task-setup-notice hide">
-                  Gewohnheiten warten noch auf ihre Supabase-Migration.
-                </div>
-                <div id="habitList" class="habit-list"></div>
-                <form id="habitForm" class="habit-form" onsubmit="event.preventDefault();addHabit()">
-                  <input
-                    id="habitInput"
-                    type="text"
-                    maxlength="80"
-                    placeholder="Neue Gewohnheit, z. B. 📖 Lesen"
-                  />
-                  <button class="btn" type="submit">Hinzufügen</button>
-                </form>
-              </section>
-              <!-- Platz für die Trinkkarte. hydration.js baut sie zur Laufzeit und
+                  <div id="homeTaskList" class="home-task-list"></div>
+                </section>
+                <section id="habitCard" class="card habit-card">
+                  <div class="habit-head">
+                    <div>
+                      <div class="eyebrow">Gewohnheiten</div>
+                      <h2>Jeden Tag</h2>
+                    </div>
+                    <span id="habitStatus" class="habit-status">–</span>
+                  </div>
+                  <div id="habitSetupNotice" class="task-setup-notice hide">
+                    Gewohnheiten warten noch auf ihre Supabase-Migration.
+                  </div>
+                  <div id="habitList" class="habit-list"></div>
+                  <form
+                    id="habitForm"
+                    class="habit-form"
+                    onsubmit="
+                      event.preventDefault();
+                      addHabit();
+                    "
+                  >
+                    <input
+                      id="habitInput"
+                      type="text"
+                      maxlength="80"
+                      placeholder="Neue Gewohnheit, z. B. 📖 Lesen"
+                    />
+                    <button class="btn" type="submit">Hinzufügen</button>
+                  </form>
+                </section>
+                <!-- Platz für die Trinkkarte. hydration.js baut sie zur Laufzeit und
                    hängt sie hier ein — ohne diesen Anker verschwindet sie still.
                    Sie gehört zum Abhaken, deshalb steht sie hier und nicht unten. -->
-              <div id="hydrationSlot"></div>
-              <section id="todayNextSection" class="card today-next-card">
-                <div class="today-card-head">Termine heute</div>
-                <div id="todayNext" class="today-list"></div>
-              </section>
+                <div id="hydrationSlot"></div>
+                <section id="todayNextSection" class="card today-next-card">
+                  <div class="today-card-head">Termine heute</div>
+                  <div id="todayNext" class="today-list"></div>
+                </section>
 
-              <!-- Zone 3 — ÜBERBLICK: alles zum Anschauen. Eingeklappt, weil man es
+                <!-- Zone 3 — ÜBERBLICK: alles zum Anschauen. Eingeklappt, weil man es
                    nicht täglich braucht; toggleTodayOverview merkt sich den Zustand. -->
-              <details id="todayOverview" class="today-overview">
-                <summary class="today-zone today-zone-toggle">
-                  <span>Überblick</span><i aria-hidden="true">▾</i>
-                </summary>
-                <div class="today-overview-body">
-                  <section class="card today-momentum-card">
-                    <div class="today-card-head">Momentum · 14 Tage</div>
-                    <div id="todayMomentum" class="today-momentum"></div>
-                  </section>
-                  <div id="heroGoal" class="card vision-card">
-                    <div class="vision-content">
-                      <span class="pill">DEIN NORDSTERN</span>
-                      <h2>Noch kein Long-Term-Ziel</h2>
-                      <p class="sub">Füge ein Ziel mit Bild hinzu.</p>
+                <details id="todayOverview" class="today-overview">
+                  <summary class="today-zone today-zone-toggle">
+                    <span>Überblick</span><i aria-hidden="true">▾</i>
+                  </summary>
+                  <div class="today-overview-body">
+                    <section class="card today-momentum-card">
+                      <div class="today-card-head">Momentum · 14 Tage</div>
+                      <div id="todayMomentum" class="today-momentum"></div>
+                    </section>
+                    <div id="heroGoal" class="card vision-card">
+                      <div class="vision-content">
+                        <span class="pill">DEIN NORDSTERN</span>
+                        <h2>Noch kein Long-Term-Ziel</h2>
+                        <p class="sub">Füge ein Ziel mit Bild hinzu.</p>
+                      </div>
                     </div>
+                    <section class="card today-stats-card">
+                      <div class="today-card-head">Trading Snapshot</div>
+                      <div class="grid stats">
+                        <div class="card stat">
+                          <div class="label">Netto P&L</div>
+                          <div id="pnl" class="value">$0</div>
+                        </div>
+                        <div class="card stat">
+                          <div class="label">Winrate</div>
+                          <div id="winrate" class="value">0%</div>
+                        </div>
+                        <div class="card stat">
+                          <div class="label">Profit Factor</div>
+                          <div id="profitFactor" class="value">0</div>
+                        </div>
+                        <div class="card stat">
+                          <div class="label">Trades</div>
+                          <div id="tradeCount" class="value">0</div>
+                        </div>
+                      </div>
+                    </section>
+                    <section class="card today-goals-card">
+                      <div class="today-card-head">Dein Weg</div>
+                      <div id="homeGoals" class="grid thirds"></div>
+                    </section>
                   </div>
-                  <section class="card today-stats-card">
-                    <div class="today-card-head">Trading Snapshot</div>
-                    <div class="grid stats">
-                      <div class="card stat">
-                        <div class="label">Netto P&L</div>
-                        <div id="pnl" class="value">$0</div>
-                      </div>
-                      <div class="card stat">
-                        <div class="label">Winrate</div>
-                        <div id="winrate" class="value">0%</div>
-                      </div>
-                      <div class="card stat">
-                        <div class="label">Profit Factor</div>
-                        <div id="profitFactor" class="value">0</div>
-                      </div>
-                      <div class="card stat">
-                        <div class="label">Trades</div>
-                        <div id="tradeCount" class="value">0</div>
-                      </div>
-                    </div>
-                  </section>
-                  <section class="card today-goals-card">
-                    <div class="today-card-head">Dein Weg</div>
-                    <div id="homeGoals" class="grid thirds"></div>
-                  </section>
-                </div>
-              </details>
+                </details>
 
-              <!-- Zone 4 — PRIORITAET. Anker und Jetzt-Karte standen frueher ganz
+                <!-- Zone 4 — PRIORITAET. Anker und Jetzt-Karte standen frueher ganz
                    oben. Christian nutzt sie selten, deshalb sollen sie den Morgen
                    nicht besetzen. Sie bleiben aber sichtbar und nicht eingeklappt:
                    ueber den Anker wird die Tagespriorität gesetzt, und was man
                    zuklappt, benutzt man gar nicht mehr. -->
-              <div class="today-zone">Priorität</div>
-              <div id="todayAnchor" class="card today-anchor"></div>
-              <div id="todayNow" class="card today-now"></div>
+                <div class="today-zone">Priorität</div>
+                <div id="todayAnchor" class="card today-anchor"></div>
+                <div id="todayNow" class="card today-now"></div>
               </div>
             </section>
 
@@ -295,7 +370,11 @@
               </div>
 
               <!-- Bento v2: Hero, Ringe, Stop-Budget, Session-Uhr, Kurve, Regeln (modules/bento.js) -->
-              <section id="tradingBento" class="bv-grid" aria-label="Trading auf einen Blick"></section>
+              <section
+                id="tradingBento"
+                class="bv-grid"
+                aria-label="Trading auf einen Blick"
+              ></section>
 
               <section class="trading-cockpit-grid">
                 <article id="cockpitDayStatus" class="card cockpit-day-status">
@@ -316,7 +395,11 @@
                   </button>
                 </article>
 
-                <article id="intentioGate" class="card intentio-gate" aria-label="Intentio Tages-Check">
+                <article
+                  id="intentioGate"
+                  class="card intentio-gate"
+                  aria-label="Intentio Tages-Check"
+                >
                   <div class="intentio-gate-head">
                     <div>
                       <div class="intentio-kicker">INTENTIO</div>
@@ -351,78 +434,78 @@
 
                 <details class="bv-settings">
                   <summary>Cockpit einstellen <small>Konto, Risiko, Limits</small></summary>
-                <form id="tradingSettingsForm" class="card cockpit-settings">
-                  <div>
-                    <div class="eyebrow">FESTE RISIKO-REGELN</div>
-                    <h2>Cockpit einstellen</h2>
-                    <p class="sub">
-                      Diese Werte werden bei jedem neuen Trade automatisch eingesetzt.
-                    </p>
-                  </div>
-                  <div class="cockpit-settings-grid">
-                    <label
-                      >Kontostand USD<input
-                        id="tradeAccountBalance"
-                        type="number"
-                        min="0"
-                        step=".01"
-                        required
-                    /></label>
-                    <label
-                      >Risiko pro Trade %<input
-                        id="tradeDefaultRisk"
-                        type="number"
-                        min=".01"
-                        max="5"
-                        step=".01"
-                        required
-                    /></label>
-                    <label
-                      >Punktwert in $ (MNQ = 2)<input
-                        id="tradeDefaultContract"
-                        type="number"
-                        min=".000001"
-                        step="any"
-                        required
-                    /></label>
-                    <label
-                      >Tagesverlust-Limit in R<input
-                        id="tradeDailyLossLimit"
-                        type="number"
-                        min=".25"
-                        max="20"
-                        step=".25"
-                        required
-                    /></label>
-                    <label
-                      >Maximale Trades pro Tag<input
-                        id="tradeMaxTrades"
-                        type="number"
-                        min="1"
-                        max="20"
-                        step="1"
-                        required
-                    /></label>
-                    <label
-                      >Stops pro Tag (Tom)<input
-                        id="tradeMaxStops"
-                        type="number"
-                        min="1"
-                        max="20"
-                        step="1"
-                        required
-                    /></label>
-                  </div>
-                  <small class="cockpit-contract-hint"
-                    >Punktwert je Kontrakt: MNQ 2 $, NQ 20 $, MES 5 $, ES 50 $. Die Positionsgröße
-                    wird auf ganze Kontrakte abgerundet. Toms Tag endet nach den eingestellten
-                    Stops. Intentio bleibt bei 2 Trades: Schluss nach 1 Gewinner oder 2
-                    Verlierern.</small
-                  >
-                  <button id="saveTradingSettingsBtn" class="btn" type="submit">
-                    Cockpit speichern
-                  </button>
-                </form>
+                  <form id="tradingSettingsForm" class="card cockpit-settings">
+                    <div>
+                      <div class="eyebrow">FESTE RISIKO-REGELN</div>
+                      <h2>Cockpit einstellen</h2>
+                      <p class="sub">
+                        Diese Werte werden bei jedem neuen Trade automatisch eingesetzt.
+                      </p>
+                    </div>
+                    <div class="cockpit-settings-grid">
+                      <label
+                        >Kontostand USD<input
+                          id="tradeAccountBalance"
+                          type="number"
+                          min="0"
+                          step=".01"
+                          required
+                      /></label>
+                      <label
+                        >Risiko pro Trade %<input
+                          id="tradeDefaultRisk"
+                          type="number"
+                          min=".01"
+                          max="5"
+                          step=".01"
+                          required
+                      /></label>
+                      <label
+                        >Punktwert in $ (MNQ = 2)<input
+                          id="tradeDefaultContract"
+                          type="number"
+                          min=".000001"
+                          step="any"
+                          required
+                      /></label>
+                      <label
+                        >Tagesverlust-Limit in R<input
+                          id="tradeDailyLossLimit"
+                          type="number"
+                          min=".25"
+                          max="20"
+                          step=".25"
+                          required
+                      /></label>
+                      <label
+                        >Maximale Trades pro Tag<input
+                          id="tradeMaxTrades"
+                          type="number"
+                          min="1"
+                          max="20"
+                          step="1"
+                          required
+                      /></label>
+                      <label
+                        >Stops pro Tag (Tom)<input
+                          id="tradeMaxStops"
+                          type="number"
+                          min="1"
+                          max="20"
+                          step="1"
+                          required
+                      /></label>
+                    </div>
+                    <small class="cockpit-contract-hint"
+                      >Punktwert je Kontrakt: MNQ 2 $, NQ 20 $, MES 5 $, ES 50 $. Die Positionsgröße
+                      wird auf ganze Kontrakte abgerundet. Toms Tag endet nach den eingestellten
+                      Stops. Intentio bleibt bei 2 Trades: Schluss nach 1 Gewinner oder 2
+                      Verlierern.</small
+                    >
+                    <button id="saveTradingSettingsBtn" class="btn" type="submit">
+                      Cockpit speichern
+                    </button>
+                  </form>
                 </details>
               </section>
 
@@ -754,7 +837,11 @@
                 Fitness v2 wartet noch auf die Satzprotokoll-Migration in Supabase.
               </div>
               <!-- Bento v2: Hero mit Ringen, Wochenleiste, nächstes Training (modules/bento.js) -->
-              <section id="fitnessBento" class="bv-grid" aria-label="Fitness auf einen Blick"></section>
+              <section
+                id="fitnessBento"
+                class="bv-grid"
+                aria-label="Fitness auf einen Blick"
+              ></section>
               <div class="grid fitness-stats">
                 <div class="card stat">
                   <div class="label">Trainings diese Woche</div>
@@ -789,7 +876,11 @@
                   </div>
                   <div class="gym-bag-head-right">
                     <span id="gymBagStatus" class="gym-bag-status">–</span>
-                    <button class="mini-btn" onclick="uncheckAllGymBagItems()" title="Alle Haken entfernen">
+                    <button
+                      class="mini-btn"
+                      onclick="uncheckAllGymBagItems()"
+                      title="Alle Haken entfernen"
+                    >
                       ↺
                     </button>
                   </div>
@@ -801,7 +892,10 @@
                 <form
                   id="gymBagForm"
                   class="gym-bag-form"
-                  onsubmit="event.preventDefault();addGymBagItem()"
+                  onsubmit="
+                    event.preventDefault();
+                    addGymBagItem();
+                  "
                 >
                   <input
                     id="gymBagInput"
@@ -864,8 +958,7 @@
               </div>
               <div id="diarySetupNotice" class="task-setup-notice hide">
                 Das Tagebuch muss noch mit der Migration
-                <code>supabase/migrations/20261208_diary_v1.sql</code> in Supabase aktiviert
-                werden.
+                <code>supabase/migrations/20261208_diary_v1.sql</code> in Supabase aktiviert werden.
               </div>
               <div class="card diary-streak-card">
                 <div class="diary-streak-number">
@@ -918,9 +1011,9 @@
                 <div>
                   <b>Alle Lern-Ordner zurücksetzen</b>
                   <small
-                    >Löscht Lese- und Quiz-Fortschritt in allen Kursen: Orderflow, Fabio,
-                    Footprint, Intentio, Tom Vorwald und Futures-Basics. Trading-Journal, Körper,
-                    Fokus, Notizen, Bibliothek und Einstellungen bleiben.</small
+                    >Löscht Lese- und Quiz-Fortschritt in allen Kursen: Orderflow, Fabio, Footprint,
+                    Intentio, Tom Vorwald und Futures-Basics. Trading-Journal, Körper, Fokus,
+                    Notizen, Bibliothek und Einstellungen bleiben.</small
                   >
                 </div>
                 <button class="btn danger" type="button" onclick="askResetAllLearnCourses()">
@@ -1014,8 +1107,8 @@
                   <div class="eyebrow">Kurs · Deutsch</div>
                   <h1>Intentios Institution</h1>
                   <div class="sub">
-                    Order- und Optionflow-Modell aus dem Whop-Kurs — zusammengefasst, mit
-                    Checkliste und Quiz.
+                    Order- und Optionflow-Modell aus dem Whop-Kurs — zusammengefasst, mit Checkliste
+                    und Quiz.
                   </div>
                 </div>
               </div>
@@ -1042,8 +1135,8 @@
                   <div class="eyebrow">Kurs · Deutsch</div>
                   <h1>Tom Vorwald</h1>
                   <div class="sub">
-                    Praxis-Handbuch für die Couch: Auction Market Theory, PbD, Profile, Risiko
-                    und Trader-DNA. Dazu das Riesen-Quiz.
+                    Praxis-Handbuch für die Couch: Auction Market Theory, PbD, Profile, Risiko und
+                    Trader-DNA. Dazu das Riesen-Quiz.
                   </div>
                 </div>
                 <button class="btn" type="button" onclick="showPage('traderdna')">
@@ -1056,13 +1149,11 @@
             <section id="traderdna" class="page">
               <div class="top">
                 <div>
-                  <div class="eyebrow">Tom Vorwald · 28.08.2026</div>
+                  <div class="eyebrow">Replay</div>
                   <h1>Trader DNA</h1>
                   <div class="sub">
-                    Dein Awareness-Profil vom 28.08.2026, Toms vier Trader-Avatare im Vergleich,
-                    eine begründete Hypothese zu deiner Passung mit NQ/MNQ-Playbook, deine
-                    Psychologie-Fallen mit Schutzregeln und ein Replay-Tracker für deine nächsten
-                    20–30 Trades. Dazu der 50K-Plan der IQ-Capital-Challenge.
+                    Dein Replay-Tracker. Eine persönliche Analyse erscheint nur in deinem eigenen
+                    Konto.
                   </div>
                 </div>
                 <button class="btn" type="button" onclick="showPage('vorwald')">
@@ -1414,7 +1505,7 @@
               </div>
               <section class="account-grid">
                 <article class="card account-profile-card">
-                  <span class="account-avatar">CP</span>
+                  <span id="accountAvatar" class="account-avatar">?</span>
                   <div>
                     <small>Angemeldet als</small><b id="who"></b><em>Persönliches Chrova-Konto</em>
                   </div>
@@ -1428,6 +1519,45 @@
                 </article>
               </section>
 
+              <section class="account-settings">
+                <article class="card">
+                  <div class="eyebrow">Begrüßung</div>
+                  <h2>Dein Name</h2>
+                  <p class="sub">So heißt du auf der Startseite. Nur du siehst das.</p>
+                  <label for="accountDisplayName">Anzeigename</label>
+                  <input
+                    id="accountDisplayName"
+                    type="text"
+                    maxlength="40"
+                    autocomplete="nickname"
+                  />
+                  <button class="btn primary" type="button" onclick="saveDisplayName()">
+                    Namen speichern
+                  </button>
+                  <p id="accountNameMsg" class="sub"></p>
+                </article>
+                <article id="accountInvites" class="card hide">
+                  <div class="eyebrow">Freunde</div>
+                  <h2>Jemanden einladen</h2>
+                  <p class="sub">
+                    Erzeug einen Code und schick ihn deinem Freund. Er tippt ihn bei „Konto
+                    erstellen“ ein. Jeder Code gilt einmal, 90 Tage.
+                  </p>
+                  <label for="inviteEmail">E-Mail des Freunds, optional</label>
+                  <input
+                    id="inviteEmail"
+                    type="email"
+                    autocomplete="off"
+                    placeholder="leer = jeder mit diesem Code"
+                  />
+                  <button class="btn primary" type="button" onclick="createInvite()">
+                    Code erzeugen
+                  </button>
+                  <p id="inviteMsg" class="sub"></p>
+                  <div id="inviteList"></div>
+                </article>
+              </section>
+
               <section class="backup-layout">
                 <article class="card backup-card backup-create-card">
                   <div class="backup-card-head">
@@ -1435,7 +1565,9 @@
                     <div>
                       <div class="eyebrow">Backup erstellen</div>
                       <h2>Deine Chrova-Sicherung</h2>
-                      <p class="sub">Mit Passwort verschlüsselt und nur von Chrova wieder lesbar.</p>
+                      <p class="sub">
+                        Mit Passwort verschlüsselt und nur von Chrova wieder lesbar.
+                      </p>
                     </div>
                   </div>
                   <label
@@ -1660,8 +1792,7 @@
               <span>🧱</span><b>Basics</b><small>Grundlagen</small></button
             ><button data-page="orderflow">
               <span>📈</span><b>Orderflow</b><small>Bootcamp lernen</small></button
-            ><button data-page="fabio">
-              <span>🧠</span><b>Fabio</b><small>Sein Ordner</small></button
+            ><button data-page="fabio"><span>🧠</span><b>Fabio</b><small>Sein Ordner</small></button
             ><button data-page="footprint">
               <span>👣</span><b>Footprint</b><small>Auktionen üben</small></button
             ><button data-page="intentios">
@@ -1765,7 +1896,8 @@
         <div class="grid form-grid trade-basic-fields">
           <div><label>Datum</label><input id="tDate" type="date" required /></div>
           <div>
-            <label>Konto</label><select id="tFundedPhase"></select>
+            <label>Konto</label
+            ><select id="tFundedPhase"></select>
           </div>
           <div>
             <label>Markt</label><input id="tMarket" required maxlength="20" placeholder="MNQ" />
@@ -1849,61 +1981,77 @@
         <section class="trade-checklist-section">
           <p id="tradeTrackNote" class="trade-track-note hide"></p>
           <div id="tradeTomRules">
-          <div class="trade-checklist-head">
-            <div>
-              <div class="eyebrow">MEINE 5 REGELN</div>
-              <h3>Vor dem Einstieg</h3>
+            <div class="trade-checklist-head">
+              <div>
+                <div class="eyebrow">MEINE 5 REGELN</div>
+                <h3>Vor dem Einstieg</h3>
+              </div>
+              <strong id="tRuleScore">0%</strong>
             </div>
-            <strong id="tRuleScore">0%</strong>
-          </div>
-          <div class="trade-checklist-progress"><span id="tradeChecklistProgress"></span></div>
-          <div class="trade-checklist-grid">
-            <label
-              ><input class="trade-precheck" data-trade-check="context" type="checkbox" /><span
-                >1</span
+            <div class="trade-checklist-progress"><span id="tradeChecklistProgress"></span></div>
+            <div class="trade-checklist-grid">
+              <label
+                ><input class="trade-precheck" data-trade-check="context" type="checkbox" /><span
+                  >1</span
+                >
+                <div>
+                  <b>Kontext, Stop und Ziel stehen</b
+                  ><small
+                    >Balance oder Trend ist klar. Stop sitzt dort, wo die Idee falsch ist, das Ziel
+                    ist vorher fest.</small
+                  >
+                </div></label
               >
-              <div>
-                <b>Kontext, Stop und Ziel stehen</b
-                ><small>Balance oder Trend ist klar. Stop sitzt dort, wo die Idee falsch ist, das Ziel ist vorher fest.</small>
-              </div></label
-            >
-            <label
-              ><input class="trade-precheck" data-trade-check="my_setup" type="checkbox" /><span
-                >2</span
+              <label
+                ><input class="trade-precheck" data-trade-check="my_setup" type="checkbox" /><span
+                  >2</span
+                >
+                <div>
+                  <b>Nur mein Setup</b
+                  ><small
+                    >Counter am Rand der Balance. An Trendtagen höchstens ein Pullback in
+                    Trendrichtung.</small
+                  >
+                </div></label
               >
-              <div>
-                <b>Nur mein Setup</b
-                ><small>Counter am Rand der Balance. An Trendtagen höchstens ein Pullback in Trendrichtung.</small>
-              </div></label
-            >
-            <label
-              ><input class="trade-precheck" data-trade-check="stop_fixed" type="checkbox" /><span
-                >3</span
+              <label
+                ><input class="trade-precheck" data-trade-check="stop_fixed" type="checkbox" /><span
+                  >3</span
+                >
+                <div>
+                  <b>Stop wird nie verschoben</b
+                  ><small
+                    >Er liegt als Order im Markt und wird nicht entfernt, auch nicht auf Einstand
+                    aus Angst.</small
+                  >
+                </div></label
               >
-              <div>
-                <b>Stop wird nie verschoben</b
-                ><small>Er liegt als Order im Markt und wird nicht entfernt, auch nicht auf Einstand aus Angst.</small>
-              </div></label
-            >
-            <label
-              ><input class="trade-precheck" data-trade-check="stops_limit" type="checkbox" /><span
-                >4</span
+              <label
+                ><input
+                  class="trade-precheck"
+                  data-trade-check="stops_limit"
+                  type="checkbox"
+                /><span>4</span>
+                <div>
+                  <b>Unter 2 Stops heute</b
+                  ><small
+                    >Nach 2 Stops ist der Tag vorbei. Keine Gegenposition, um einen Verlust
+                    zurückzuholen.</small
+                  >
+                </div></label
               >
-              <div>
-                <b>Unter 2 Stops heute</b
-                ><small>Nach 2 Stops ist der Tag vorbei. Keine Gegenposition, um einen Verlust zurückzuholen.</small>
-              </div></label
-            >
-            <label
-              ><input class="trade-precheck" data-trade-check="same_size" type="checkbox" /><span
-                >5</span
+              <label
+                ><input class="trade-precheck" data-trade-check="same_size" type="checkbox" /><span
+                  >5</span
+                >
+                <div>
+                  <b>Gleiche Größe wie immer</b
+                  ><small
+                    >Kein Aufstocken nach einem Gewinn, kein Nachholen nach einem Verlust.</small
+                  >
+                </div></label
               >
-              <div>
-                <b>Gleiche Größe wie immer</b
-                ><small>Kein Aufstocken nach einem Gewinn, kein Nachholen nach einem Verlust.</small>
-              </div></label
-            >
-          </div>
+            </div>
           </div>
         </section>
 
@@ -2168,21 +2316,107 @@
         </header>
         <div class="pencil-toolbar diary-toolbar" aria-label="Tagebuch-Werkzeuge">
           <div class="pencil-tool-group">
-            <button class="pencil-tool diary-tool active" data-tool="pen" type="button" onclick="setDiaryTool('pen')">✎ Stift</button
-            ><button class="pencil-tool diary-tool" data-tool="marker" type="button" onclick="setDiaryTool('marker')">🖍 Marker</button
-            ><button class="pencil-tool diary-tool" data-tool="eraser" type="button" onclick="setDiaryTool('eraser')">⌫ Radierer</button
-            ><button class="pencil-tool diary-tool" data-tool="text" type="button" onclick="setDiaryTool('text')">T Text</button
-            ><button class="pencil-tool diary-tool" data-tool="move" type="button" onclick="setDiaryTool('move')">✥ Verschieben</button>
+            <button
+              class="pencil-tool diary-tool active"
+              data-tool="pen"
+              type="button"
+              onclick="setDiaryTool('pen')"
+            >
+              ✎ Stift</button
+            ><button
+              class="pencil-tool diary-tool"
+              data-tool="marker"
+              type="button"
+              onclick="setDiaryTool('marker')"
+            >
+              🖍 Marker</button
+            ><button
+              class="pencil-tool diary-tool"
+              data-tool="eraser"
+              type="button"
+              onclick="setDiaryTool('eraser')"
+            >
+              ⌫ Radierer</button
+            ><button
+              class="pencil-tool diary-tool"
+              data-tool="text"
+              type="button"
+              onclick="setDiaryTool('text')"
+            >
+              T Text</button
+            ><button
+              class="pencil-tool diary-tool"
+              data-tool="move"
+              type="button"
+              onclick="setDiaryTool('move')"
+            >
+              ✥ Verschieben
+            </button>
           </div>
           <div class="pencil-colors">
-            <button class="pencil-color diary-color active" data-color="#162033" style="--pencil-color: #162033" type="button" onclick="setDiaryColor('#162033')" aria-label="Schwarz"></button
-            ><button class="pencil-color diary-color" data-color="#1f5fd1" style="--pencil-color: #1f5fd1" type="button" onclick="setDiaryColor('#1f5fd1')" aria-label="Blau"></button
-            ><button class="pencil-color diary-color" data-color="#d0101e" style="--pencil-color: #d0101e" type="button" onclick="setDiaryColor('#d0101e')" aria-label="Rot"></button
-            ><button class="pencil-color diary-color" data-color="#1c9a4b" style="--pencil-color: #1c9a4b" type="button" onclick="setDiaryColor('#1c9a4b')" aria-label="Grün"></button
-            ><button class="pencil-color diary-color" data-color="#ff8a00" style="--pencil-color: #ff8a00" type="button" onclick="setDiaryColor('#ff8a00')" aria-label="Orange"></button
-            ><button class="pencil-color diary-color" data-color="#ffd21f" style="--pencil-color: #ffd21f" type="button" onclick="setDiaryColor('#ffd21f')" aria-label="Gelb"></button
-            ><button class="pencil-color diary-color" data-color="#8a3ad8" style="--pencil-color: #8a3ad8" type="button" onclick="setDiaryColor('#8a3ad8')" aria-label="Lila"></button
-            ><input id="diaryCustomColor" class="diary-color-input" type="color" value="#162033" aria-label="Eigene Farbe" />
+            <button
+              class="pencil-color diary-color active"
+              data-color="#162033"
+              style="--pencil-color: #162033"
+              type="button"
+              onclick="setDiaryColor('#162033')"
+              aria-label="Schwarz"
+            ></button
+            ><button
+              class="pencil-color diary-color"
+              data-color="#1f5fd1"
+              style="--pencil-color: #1f5fd1"
+              type="button"
+              onclick="setDiaryColor('#1f5fd1')"
+              aria-label="Blau"
+            ></button
+            ><button
+              class="pencil-color diary-color"
+              data-color="#d0101e"
+              style="--pencil-color: #d0101e"
+              type="button"
+              onclick="setDiaryColor('#d0101e')"
+              aria-label="Rot"
+            ></button
+            ><button
+              class="pencil-color diary-color"
+              data-color="#1c9a4b"
+              style="--pencil-color: #1c9a4b"
+              type="button"
+              onclick="setDiaryColor('#1c9a4b')"
+              aria-label="Grün"
+            ></button
+            ><button
+              class="pencil-color diary-color"
+              data-color="#ff8a00"
+              style="--pencil-color: #ff8a00"
+              type="button"
+              onclick="setDiaryColor('#ff8a00')"
+              aria-label="Orange"
+            ></button
+            ><button
+              class="pencil-color diary-color"
+              data-color="#ffd21f"
+              style="--pencil-color: #ffd21f"
+              type="button"
+              onclick="setDiaryColor('#ffd21f')"
+              aria-label="Gelb"
+            ></button
+            ><button
+              class="pencil-color diary-color"
+              data-color="#8a3ad8"
+              style="--pencil-color: #8a3ad8"
+              type="button"
+              onclick="setDiaryColor('#8a3ad8')"
+              aria-label="Lila"
+            ></button
+            ><input
+              id="diaryCustomColor"
+              class="diary-color-input"
+              type="color"
+              value="#162033"
+              aria-label="Eigene Farbe"
+            />
           </div>
           <label class="pencil-size-control"
             >Stärke <span id="diarySizeLabel">4</span
@@ -2199,21 +2433,52 @@
               <option value="blank">Blanko</option>
             </select>
             <button class="pencil-tool" type="button" onclick="extendDiaryPage()">↕ Länger</button
-            ><button id="diaryFingerBtn" class="pencil-tool" type="button" onclick="toggleDiaryFinger()">☝ Finger zeichnet</button>
+            ><button
+              id="diaryFingerBtn"
+              class="pencil-tool"
+              type="button"
+              onclick="toggleDiaryFinger()"
+            >
+              ☝ Finger zeichnet
+            </button>
           </div>
           <div id="diarySelectionTools" class="pencil-tool-group hide">
-            <button class="pencil-tool" type="button" onclick="scaleDiarySelected(0.85)">− Kleiner</button
-            ><button class="pencil-tool" type="button" onclick="scaleDiarySelected(1.18)">+ Größer</button
+            <button class="pencil-tool" type="button" onclick="scaleDiarySelected(0.85)">
+              − Kleiner</button
+            ><button class="pencil-tool" type="button" onclick="scaleDiarySelected(1.18)">
+              + Größer</button
             ><button class="pencil-tool" type="button" onclick="deleteDiarySelected()">🗑</button>
           </div>
           <div class="pencil-history">
-            <button id="diaryUndoBtn" class="btn" type="button" onclick="undoDiary()" aria-label="Rückgängig">↶</button
-            ><button id="diaryRedoBtn" class="btn" type="button" onclick="redoDiary()" aria-label="Wiederholen">↷</button>
+            <button
+              id="diaryUndoBtn"
+              class="btn"
+              type="button"
+              onclick="undoDiary()"
+              aria-label="Rückgängig"
+            >
+              ↶</button
+            ><button
+              id="diaryRedoBtn"
+              class="btn"
+              type="button"
+              onclick="redoDiary()"
+              aria-label="Wiederholen"
+            >
+              ↷
+            </button>
           </div>
         </div>
         <div class="pencil-hint diary-prompt">
           <span>Impuls · kein Muss</span><em id="diaryPrompt"></em
-          ><button class="btn" type="button" onclick="nextDiaryPrompt()" aria-label="Anderer Impuls">↻</button>
+          ><button
+            class="btn"
+            type="button"
+            onclick="nextDiaryPrompt()"
+            aria-label="Anderer Impuls"
+          >
+            ↻
+          </button>
         </div>
         <div id="diaryStage" class="pencil-stage diary-stage">
           <div id="diarySheet" class="diary-sheet">
@@ -2624,22 +2889,25 @@
           <button class="mini-btn" onclick="adjustRestTimer(-15)" title="15 Sekunden weniger">
             −15
           </button>
-          <button class="mini-btn" onclick="adjustRestTimer(30)" title="30 Sekunden mehr">+30</button>
+          <button class="mini-btn" onclick="adjustRestTimer(30)" title="30 Sekunden mehr">
+            +30
+          </button>
           <button class="btn" onclick="stopRestTimer()">Weiter</button>
         </div>
       </div>
     </div>
     <div id="orderflowZoom" onclick="closeOrderflowImage()"><img alt="Chart vergrößert" /></div>
-    <script src="modules/core.js?v=14"></script>
+    <script src="modules/core.js?v=15"></script>
+    <script src="modules/account.js?v=1"></script>
     <script src="modules/today.js?v=5"></script>
     <script src="modules/design.js?v=2"></script>
-    <script src="modules/home.js?v=4"></script>
+    <script src="modules/home.js?v=5"></script>
     <script src="modules/news.js?v=1"></script>
-    <script src="modules/quotes.js?v=1"></script>
+    <script src="modules/quotes.js?v=2"></script>
     <script src="modules/focus.js?v=5"></script>
     <script src="modules/goals.js"></script>
     <script src="modules/roadmap.js?v=2"></script>
-    <script src="modules/trading.js?v=7"></script>
+    <script src="modules/trading.js?v=8"></script>
     <script src="modules/stats.js?v=2"></script>
     <script src="modules/funded.js?v=1"></script>
     <script src="modules/psychology.js?v=2"></script>
@@ -2647,14 +2915,14 @@
     <script src="modules/fitness.js?v=5"></script>
     <script src="modules/fitness-progress.js?v=1"></script>
     <script src="modules/worktime.js?v=2"></script>
-    <script src="modules/resttimer.js?v=2"></script>
+    <script src="modules/resttimer.js?v=3"></script>
     <script src="modules/gymbag.js?v=2"></script>
     <script src="modules/habits.js?v=2"></script>
     <script src="modules/notes.js?v=2"></script>
-    <script src="modules/diary.js?v=4"></script>
+    <script src="modules/diary.js?v=5"></script>
     <script src="modules/academy.js"></script>
     <script src="modules/orderflow-data.js?v=1"></script>
-    <script src="modules/orderflow.js?v=3"></script>
+    <script src="modules/orderflow.js?v=4"></script>
     <script src="modules/fabio-data.js?v=4"></script>
     <script src="modules/fabio.js?v=2"></script>
     <script src="modules/footprint-data.js?v=1"></script>
@@ -2663,8 +2931,8 @@
     <script src="modules/intentios.js?v=2"></script>
     <script src="modules/vorwald-data.js?v=5"></script>
     <script src="modules/vorwald.js?v=5"></script>
-    <script src="modules/trader-dna.js?v=2"></script>
-    <script src="modules/market-profile.js?v=1"></script>
+    <script src="modules/trader-dna.js?v=3"></script>
+    <script src="modules/market-profile.js?v=2"></script>
     <script src="modules/basics-data.js?v=1"></script>
     <script src="modules/basics.js?v=2"></script>
     <script src="modules/learn-reset.js?v=1"></script>
@@ -2673,9 +2941,9 @@
     <script src="modules/calendar.js?v=2"></script>
     <script src="modules/weekly.js?v=3"></script>
     <script src="modules/reminders.js?v=3"></script>
-    <script src="modules/backup.js?v=12"></script>
+    <script src="modules/backup.js?v=13"></script>
     <script src="modules/pwa.js?v=4"></script>
-    <script src="modules/bento.js?v=1"></script>
+    <script src="modules/bento.js?v=2"></script>
     <script src="app.js"></script>
   </body>
 </html>

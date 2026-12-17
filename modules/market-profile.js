@@ -9,6 +9,12 @@
 
 const MARKET_PROFILE_KEY = 'cprb-market-profile-checks';
 
+function marketProfileStorageKey() {
+  if (typeof userScopedKey === 'function') return userScopedKey(MARKET_PROFILE_KEY);
+  const id = typeof currentUser !== 'undefined' && currentUser && currentUser.id;
+  return id ? MARKET_PROFILE_KEY + '::' + id : MARKET_PROFILE_KEY;
+}
+
 /* rows: Balkenlaengen von oben nach unten, poc: Zeilen mit dem meisten Volumen */
 const MARKET_PROFILE_SHAPES = [
   {
@@ -90,7 +96,7 @@ let marketProfileStorageOk = true;
 function loadMarketProfileChecks() {
   marketProfileChecks = {};
   try {
-    const raw = JSON.parse(localStorage.getItem(MARKET_PROFILE_KEY) || '{}');
+    const raw = JSON.parse(localStorage.getItem(marketProfileStorageKey()) || '{}');
     MARKET_PROFILE_CHECKS.forEach(check => {
       if (raw?.[check.id] === true) marketProfileChecks[check.id] = true;
     });
@@ -101,7 +107,7 @@ function loadMarketProfileChecks() {
 
 function saveMarketProfileChecks() {
   try {
-    localStorage.setItem(MARKET_PROFILE_KEY, JSON.stringify(marketProfileChecks));
+    localStorage.setItem(marketProfileStorageKey(), JSON.stringify(marketProfileChecks));
     marketProfileStorageOk = true;
   } catch (error) {
     marketProfileStorageOk = false;

@@ -29,7 +29,10 @@ assert.doesNotMatch(lernen, /chris-trader-dna-50k-check-v1/);
 assert.match(css, /\.tdna-plan\b/);
 assert.match(css, /\.tdna-check\b/);
 assert.match(css, /#tdna-50k\b/);
-assert.match(quelle, /Regeltreue > PnL/);
+assert.match(
+  fs.readFileSync('supabase/migrations/20261217_freunde.sql', 'utf8'),
+  /Regeltreue &gt; PnL/,
+);
 
 const ver = (text, file) =>
   (text.match(new RegExp(file.replace(/\./g, '\\.') + '\\?v=(\\d+)')) || [])[1];
@@ -46,12 +49,14 @@ assert.match(worker, /^const CACHE\s*=\s*'cprb-chrova-\d+';/m);
 assert.match(index, /<section id="traderdna" class="page">/);
 assert.match(index, /data-page="traderdna"/);
 assert.match(index, /id="traderDnaRoot"/);
-assert.match(app, /renderBasics\(\);\s*renderTraderDna\(\)/);
+assert.match(app, /renderBasics\(\);[\s\S]*renderTraderDna\(\)/);
 assert.match(core, /mobileWissenPages\s*=\s*new Set\([^)]*'traderdna'/);
 assert.match(ds, /body\[data-ds-page='traderdna'\]/);
 assert.match(css, /body\.ds-light\s+#traderdna/);
 assert.match(css, /prefers-reduced-motion/);
-assert.match(index, /20\u201330 Trades/);
+assert.match(quelle, /20'\s*\+\s*TDNA_DASH\s*\+\s*'30 Trades/);
+assert.doesNotMatch(quelle, /Hofstätter/);
+assert.doesNotMatch(quelle, /20,4 %/);
 
 const speicher = {};
 let speichernKaputt = false;
@@ -107,6 +112,23 @@ assert.strictEqual(wert('traderDnaSign(19)'), '+19');
 assert.strictEqual(
   wert('traderDnaIsTrade({id:1,avatar:"Nope",stress:1,nat:"ja",regel:"alle",erg:"gewinn"})'),
   false,
+);
+
+const dnaMigration = fs.readFileSync('supabase/migrations/20261217_freunde.sql', 'utf8');
+const dnaTeil = name => {
+  const re = new RegExp('\\$' + name + '\\$\\n([\\s\\S]*?)\\n\\$' + name + '\\$');
+  const fund = dnaMigration.match(re);
+  assert.ok(fund, name + ' fehlt in der Migration');
+  return fund[1];
+};
+wert(
+  'traderDnaApplyProfile(' +
+    JSON.stringify(dnaTeil('dna_cards')) +
+    ',' +
+    JSON.stringify(dnaTeil('dna_plan')) +
+    ',' +
+    JSON.stringify(dnaTeil('dna_sources')) +
+    ')',
 );
 
 speicher['chris-trader-dna-replay-v1'] = JSON.stringify([

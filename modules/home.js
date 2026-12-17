@@ -16,8 +16,12 @@
    - Bewegung (Reveal, Hover-Glanz, Countdown-Puls) nur ohne
      prefers-reduced-motion. */
 
-const HOME_NAME = 'Christian';
 const HOME_THEME_KEY = 'northstar-theme';
+
+function homeDisplayName() {
+  if (typeof accountDisplayName !== 'string') return '';
+  return accountDisplayName.trim();
+}
 const HOME_DEFAULT_MAX_STOPS = 2;
 
 /* Deine 5 Regeln (Vorschlag aus dem Review). Bewusst wenige und selbst
@@ -635,12 +639,15 @@ function renderHomeBento() {
   const phase = homeSessionPhase();
   const day = homeTradingDay();
   const title = $('#todayGreeting');
-  if (title)
-    title.innerHTML =
-      escapeHtml(todayGreeting()) +
-      ',<br><span class="home-title-grad">' +
-      escapeHtml(HOME_NAME) +
-      '.</span>';
+  if (title) {
+    const name = homeDisplayName();
+    title.innerHTML = name
+      ? escapeHtml(todayGreeting()) +
+        ',<br><span class="home-title-grad">' +
+        escapeHtml(name) +
+        '.</span>'
+      : escapeHtml(todayGreeting());
+  }
   const lead = $('#homeLead');
   if (lead) lead.textContent = homeHeroLead(phase, day);
   bento.innerHTML =

@@ -274,7 +274,10 @@ function antworten() {
   assert.strictEqual(antworten().fpTrainer.auktion.r, 4);
   assert.strictEqual(gespeichert.user_id, 'u1');
   assert.ok(!gespeichert.read['f1.1']);
-  assert.strictEqual(JSON.parse(speicher['cprb-orderflow-progress']).read['fp1.1'], '2026-01-04');
+  assert.strictEqual(
+    JSON.parse(speicher['cprb-orderflow-progress::u1']).read['fp1.1'],
+    '2026-01-04',
+  );
 
   confirmQueue = [true];
   await context.askResetLearnCourse('footprint');
@@ -374,7 +377,7 @@ function antworten() {
   assert.strictEqual(wert('vorwaldStats().read'), 0);
   assert.strictEqual(wert('footprintStats().read'), 0);
 
-  const lokal = JSON.parse(speicher['cprb-orderflow-progress']);
+  const lokal = JSON.parse(speicher['cprb-orderflow-progress::u1']);
   assert.deepStrictEqual(lokal.read, JSON.parse(JSON.stringify(gelesen())));
   assert.deepStrictEqual(lokal.answers, JSON.parse(JSON.stringify(antworten())));
   context.sb = {
