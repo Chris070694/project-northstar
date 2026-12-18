@@ -86,6 +86,10 @@ body[data-ds-page='academy'] {
   --acc-a: #bf5af2;
   --acc-b: #5e5ce6;
 }
+body[data-ds-page='lernordner'] {
+  --acc-a: #ffd60a;
+  --acc-b: #64d2ff;
+}
 body[data-ds-page='basics'] {
   --acc-a: #64d2ff;
   --acc-b: #0a84ff;
@@ -953,6 +957,10 @@ body.ds .mobile-more-grid [data-page='notes'] {
 body.ds .mobile-more-grid [data-page='academy'] {
   --acc-a: #bf5af2;
   --acc-b: #5e5ce6;
+}
+body.ds .mobile-more-grid [data-page='lernordner'] {
+  --acc-a: #ffd60a;
+  --acc-b: #64d2ff;
 }
 body.ds .mobile-more-grid [data-page='basics'] {
   --acc-a: #64d2ff;
