@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 510" width="800" height="510" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title>Entscheidungsweg: Kerze geschlossen, äußerste Zeile lesen, eine Seite 0 heißt abgeschlossen, sonst offen</title>
+<rect width="800" height="510" fill="#0c0e14"/>
+<rect x="220" y="15" width="360" height="70" rx="14" fill="#151b29" stroke="#2d374c" stroke-width="2"/>
+<text x="400" y="60" font-size="29" font-weight="750" fill="#f7f9ff" text-anchor="middle">Kerze geschlossen?</text>
+<line x1="590" y1="50" x2="630" y2="50" stroke="#b4bfd2" stroke-width="5" stroke-linecap="round"/>
+<polygon points="636.6,50 615,61.2 615,38.8" fill="#b4bfd2"/>
+<text x="610" y="28" font-size="26" font-weight="650" fill="#b4bfd2" text-anchor="middle">nein</text>
+<rect x="650" y="15" width="135" height="70" rx="14" fill="#151b29" stroke="#b4bfd2" stroke-width="2" stroke-dasharray="7 7"/>
+<text x="717" y="60" font-size="27" font-weight="650" fill="#b4bfd2" text-anchor="middle">warten</text>
+<line x1="400" y1="90" x2="400" y2="128" stroke="#f7f9ff" stroke-width="5" stroke-linecap="round"/>
+<polygon points="400,134.6 388.8,113 411.2,113" fill="#f7f9ff"/>
+<text x="418" y="120" font-size="27" font-weight="650" fill="#f7f9ff" text-anchor="start">ja</text>
+<rect x="160" y="145" width="480" height="70" rx="14" fill="#151b29" stroke="#2d374c" stroke-width="2"/>
+<text x="400" y="190" font-size="29" font-weight="750" fill="#f7f9ff" text-anchor="middle">nur die äußerste Zeile lesen</text>
+<line x1="400" y1="220" x2="400" y2="252" stroke="#f7f9ff" stroke-width="5" stroke-linecap="round"/>
+<polygon points="400,258.6 388.8,237 411.2,237" fill="#f7f9ff"/>
+<rect x="240" y="270" width="320" height="70" rx="14" fill="#151b29" stroke="#2d374c" stroke-width="2"/>
+<text x="400" y="315" font-size="29" font-weight="750" fill="#f7f9ff" text-anchor="middle">Eine Seite 0?</text>
+<polyline points="230,305 170,305 170,365" fill="none" stroke="#ffd36b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="170,371.6 158.8,350 181.2,350" fill="#ffd36b"/>
+<text x="110" y="312" font-size="27" font-weight="650" fill="#ffd36b" text-anchor="start">ja</text>
+<polyline points="570,305 630,305 630,365" fill="none" stroke="#f7f9ff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="630,371.6 618.8,350 641.2,350" fill="#f7f9ff"/>
+<text x="650" y="312" font-size="27" font-weight="650" fill="#f7f9ff" text-anchor="start">nein</text>
+<rect x="20" y="385" width="340" height="105" rx="16" fill="#ffd36b" fill-opacity="0.16" stroke="#ffd36b" stroke-width="3"/>
+<rect x="37.5" y="409.5" width="41" height="55" rx="8" fill="#ff788e" fill-opacity="0.34" stroke="#ffd36b" stroke-width="4"/>
+<text x="58" y="446.8" font-size="28" font-weight="750" fill="#f7f9ff" text-anchor="middle">0</text>
+<rect x="81.5" y="409.5" width="41" height="55" rx="8" fill="#54efb1" fill-opacity="0.15"/>
+<text x="102" y="446.8" font-size="28" font-weight="750" fill="#54efb1" text-anchor="middle">9</text>
+<text x="138" y="447" font-size="27" font-weight="650" fill="#ffd36b" text-anchor="750">abgeschlossen</text>
+<rect x="440" y="385" width="340" height="105" rx="16" fill="#151b29" stroke="#f7f9ff" stroke-width="3" stroke-dasharray="9 8"/>
+<rect x="466.5" y="409.5" width="59" height="55" rx="8" fill="#ff788e" fill-opacity="0.15"/>
+<text x="496" y="446.8" font-size="28" font-weight="750" fill="#ff788e" text-anchor="middle">11</text>
+<rect x="528.5" y="409.5" width="59" height="55" rx="8" fill="#54efb1" fill-opacity="0.15"/>
+<text x="558" y="446.8" font-size="28" font-weight="750" fill="#54efb1" text-anchor="middle">17</text>
+<text x="625" y="447" font-size="32" font-weight="650" fill="#f7f9ff" text-anchor="800">offen</text>
+</svg>

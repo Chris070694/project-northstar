@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 455" width="800" height="455" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title>Zum Hoch hin schrumpfen die Käufe von 72 auf 2, links oben steht eine 0</title>
+<rect width="800" height="455" fill="#0c0e14"/>
+<text x="105" y="40" font-size="26" font-weight="650" fill="#ff788e" text-anchor="middle">Verkäufe</text>
+<text x="400" y="40" font-size="26" font-weight="650" fill="#54efb1" text-anchor="middle">Käufe</text>
+<rect x="51.5" y="59.5" width="107" height="53" rx="8" fill="#ff788e" fill-opacity="0.34" stroke="#ffd36b" stroke-width="4"/>
+<text x="105" y="96.5" font-size="30" font-weight="750" fill="#f7f9ff" text-anchor="middle">0</text>
+<rect x="175" y="64" width="9.7" height="44" rx="6" fill="#54efb1" fill-opacity="0.75"/>
+<text x="199.7" y="96" font-size="30" font-weight="650" fill="#54efb1" text-anchor="800">2</text>
+<rect x="51.5" y="115.5" width="107" height="53" rx="8" fill="#ff788e" fill-opacity="0.15"/>
+<text x="105" y="152.5" font-size="30" font-weight="750" fill="#ff788e" text-anchor="middle">3</text>
+<rect x="175" y="120" width="29.2" height="44" rx="6" fill="#54efb1" fill-opacity="0.75"/>
+<text x="219.2" y="152" font-size="30" font-weight="650" fill="#54efb1" text-anchor="800">6</text>
+<rect x="51.5" y="171.5" width="107" height="53" rx="8" fill="#ff788e" fill-opacity="0.15"/>
+<text x="105" y="208.5" font-size="30" font-weight="750" fill="#ff788e" text-anchor="middle">9</text>
+<rect x="175" y="176" width="72.9" height="44" rx="6" fill="#54efb1" fill-opacity="0.75"/>
+<text x="262.9" y="208" font-size="30" font-weight="650" fill="#54efb1" text-anchor="800">15</text>
+<rect x="51.5" y="227.5" width="107" height="53" rx="8" fill="#ff788e" fill-opacity="0.15"/>
+<text x="105" y="264.5" font-size="30" font-weight="750" fill="#ff788e" text-anchor="middle">21</text>
+<rect x="175" y="232" width="165.3" height="44" rx="6" fill="#54efb1" fill-opacity="0.75"/>
+<text x="355.3" y="264" font-size="30" font-weight="650" fill="#54efb1" text-anchor="800">34</text>
+<rect x="51.5" y="283.5" width="107" height="53" rx="8" fill="#ff788e" fill-opacity="0.15"/>
+<text x="105" y="320.5" font-size="30" font-weight="750" fill="#ff788e" text-anchor="middle">40</text>
+<rect x="175" y="288" width="291.7" height="44" rx="6" fill="#54efb1" fill-opacity="0.75"/>
+<text x="481.7" y="320" font-size="30" font-weight="650" fill="#54efb1" text-anchor="800">60</text>
+<rect x="51.5" y="339.5" width="107" height="53" rx="8" fill="#ff788e" fill-opacity="0.15"/>
+<text x="105" y="376.5" font-size="30" font-weight="750" fill="#ff788e" text-anchor="middle">55</text>
+<rect x="175" y="344" width="350" height="44" rx="6" fill="#54efb1" fill-opacity="0.75"/>
+<text x="540" y="376" font-size="30" font-weight="650" fill="#54efb1" text-anchor="800">72</text>
+<line x1="690" y1="385" x2="690" y2="90" stroke="#b4bfd2" stroke-width="6" stroke-linecap="round"/>
+<polygon points="690,83.4 701.2,105 678.8,105" fill="#b4bfd2"/>
+<text x="605" y="50" font-size="26" font-weight="650" fill="#b4bfd2" text-anchor="start">Preis steigt</text>
+<text x="400" y="432" font-size="27" font-weight="650" fill="#ffd36b" text-anchor="middle">Käufe werden nach oben immer kleiner</text>
+</svg>

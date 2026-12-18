@@ -19,12 +19,24 @@ const serviceWorker = fs.readFileSync('sw.js', 'utf8');
 // Gefakte Umgebung wie in fabio.test.js
 // ---------------------------------------------------------------------------
 const elemente = {};
-const element = id =>
-  (elemente[id] ||= {
-    innerHTML: '',
-    classList: { add() {}, remove() {} },
-    querySelector: () => ({ src: '' }),
-  });
+const element = id => {
+  if (!elemente[id]) {
+    const el = {
+      innerHTML: '',
+      bild: { src: '', alt: '' },
+      offen: false,
+      classList: {
+        add: klasse => {
+          if (klasse === 'open') el.offen = true;
+        },
+        remove() {},
+      },
+      querySelector: sel => (sel === 'img' ? el.bild : { focus() {} }),
+    };
+    elemente[id] = el;
+  }
+  return elemente[id];
+};
 let gespeichert = null;
 const sb = {
   from(tabelle) {
@@ -57,6 +69,7 @@ const context = vm.createContext({
     throw new Error('Unerwarteter Alert: ' + m);
   },
   window: { scrollTo() {} },
+  document: { body: { classList: { add() {}, remove() {} } } },
   localStorage: {
     getItem: k => speicher[k] ?? null,
     setItem: (k, v) => {
@@ -129,6 +142,31 @@ kerzen.forEach(({ l, fp }) => {
   );
   (fp.mark || []).forEach(([z]) => assert.ok(z < fp.rows.length, `${l.id}: Markierung`));
   Object.keys(fp.notes || {}).forEach(z => assert.ok(z < fp.rows.length, `${l.id}: Notiz`));
+});
+
+// Erklär-Grafiken: jede Lektion hat eine oder zwei, jede Datei existiert, wird
+// genutzt und liegt im Offline-Cache. Schrift bleibt am Handy lesbar.
+const grafiken = lektionen.flatMap(l => {
+  const liste = l.blocks.filter(b => b.grafik);
+  assert.ok(liste.length >= 1 && liste.length <= 2, `${l.id}: ein bis zwei Grafiken`);
+  liste.forEach(b => {
+    assert.ok(b.grafik.file.startsWith(l.id.replace('.', '-')), `${b.grafik.file}: Lektion`);
+    assert.ok(b.cap && b.grafik.alt, `${b.grafik.file}: Text unter dem Bild und Alternativtext`);
+  });
+  return liste.map(b => b.grafik);
+});
+assert.deepStrictEqual(
+  fs.readdirSync('assets/footprint').sort(),
+  grafiken.map(g => `${g.file}.svg`).sort(),
+  'jede Grafik genau einmal verwendet',
+);
+grafiken.forEach(g => {
+  const svg = fs.readFileSync(`assets/footprint/${g.file}.svg`, 'utf8');
+  assert.ok(svg.includes(`viewBox="0 0 800 ${g.h}"`), `${g.file}: Höhe stimmt`);
+  [...svg.matchAll(/font-size="(\d+)"/g)].forEach(m =>
+    assert.ok(Number(m[1]) >= 26, `${g.file}: Schrift zu klein`),
+  );
+  assert.ok(serviceWorker.includes(`'./assets/footprint/${g.file}.svg'`), `${g.file}: offline`);
 });
 
 // Die Beispiele in den Lektionen müssen fachlich stimmen
@@ -247,6 +285,18 @@ for (let i = 0; i < 500; i++) {
   assert.strictEqual((lektion.match(/fp-zero/g) || []).length, 2, 'beide Nullen am Rand markiert');
   assert.match(lektion, /21.?506,00/, 'Preis im österreichischen Format');
   assert.strictEqual(wert('orderflowStats().read'), 0, 'Bootcamp-Zähler bleibt unberührt');
+
+  // Grafik antippen öffnet die Vergrößerung, fremde Pfade werden ignoriert
+  assert.match(lektion, /onclick="openFootprintImage\('fp2-1-auktion-stopp'\)"/);
+  assert.match(lektion, /Tippen zum Vergrößern/);
+  context.openFootprintImage('fp2-1-auktion-stopp');
+  const zoom = element('lernordnerZoom');
+  assert.strictEqual(zoom.bild.src, 'assets/footprint/fp2-1-auktion-stopp.svg');
+  assert.ok(zoom.bild.alt.length > 20, 'Alternativtext auch in der Vergrößerung');
+  assert.ok(zoom.offen, 'Vergrößerung ist offen');
+  context.openFootprintImage('../../config');
+  assert.strictEqual(zoom.bild.src, 'assets/footprint/fp2-1-auktion-stopp.svg');
+  assert.match(index, /id="lernordnerZoom"/);
 
   // Letzte Lektion von Teil 2 bietet Quiz und Trainer an
   await context.openFootprintLesson('fp2.6');

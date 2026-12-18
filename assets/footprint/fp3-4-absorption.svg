@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 435" width="800" height="435" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title>Viel Verkaufsdruck trifft auf eine Mauer aus Kauf-Limits, der Preis fällt nicht weiter und dreht oft</title>
+<rect width="800" height="435" fill="#0c0e14"/>
+<text x="95" y="40" font-size="26" font-weight="650" fill="#ff788e" text-anchor="middle">Verkäufe</text>
+<text x="225" y="40" font-size="26" font-weight="650" fill="#54efb1" text-anchor="middle">Käufe</text>
+<rect x="31.5" y="56.5" width="127" height="53" rx="8" fill="#ff788e" fill-opacity="0.15"/>
+<text x="95" y="94.2" font-size="32" font-weight="750" fill="#ff788e" text-anchor="middle">40</text>
+<rect x="161.5" y="56.5" width="127" height="53" rx="8" fill="#54efb1" fill-opacity="0.15"/>
+<text x="225" y="94.2" font-size="32" font-weight="750" fill="#54efb1" text-anchor="middle">52</text>
+<rect x="31.5" y="112.5" width="127" height="53" rx="8" fill="#ff788e" fill-opacity="0.15"/>
+<text x="95" y="150.2" font-size="32" font-weight="750" fill="#ff788e" text-anchor="middle">96</text>
+<rect x="161.5" y="112.5" width="127" height="53" rx="8" fill="#54efb1" fill-opacity="0.15"/>
+<text x="225" y="150.2" font-size="32" font-weight="750" fill="#54efb1" text-anchor="middle">44</text>
+<rect x="31.5" y="168.5" width="127" height="53" rx="8" fill="#ff788e" fill-opacity="0.15"/>
+<text x="95" y="206.2" font-size="32" font-weight="750" fill="#ff788e" text-anchor="middle">180</text>
+<rect x="161.5" y="168.5" width="127" height="53" rx="8" fill="#54efb1" fill-opacity="0.15"/>
+<text x="225" y="206.2" font-size="32" font-weight="750" fill="#54efb1" text-anchor="middle">61</text>
+<rect x="31.5" y="224.5" width="127" height="53" rx="8" fill="#ff788e" fill-opacity="0.34" stroke="#ff788e" stroke-width="4"/>
+<text x="95" y="262.2" font-size="32" font-weight="750" fill="#f7f9ff" text-anchor="middle">420</text>
+<rect x="161.5" y="224.5" width="127" height="53" rx="8" fill="#54efb1" fill-opacity="0.15"/>
+<text x="225" y="262.2" font-size="32" font-weight="750" fill="#54efb1" text-anchor="middle">75</text>
+<rect x="31.5" y="280.5" width="127" height="53" rx="8" fill="#ff788e" fill-opacity="0.34" stroke="#ff788e" stroke-width="4"/>
+<text x="95" y="318.2" font-size="32" font-weight="750" fill="#f7f9ff" text-anchor="middle">610</text>
+<rect x="161.5" y="280.5" width="127" height="53" rx="8" fill="#54efb1" fill-opacity="0.15"/>
+<text x="225" y="318.2" font-size="32" font-weight="750" fill="#54efb1" text-anchor="middle">58</text>
+<rect x="30" y="350" width="740" height="62" rx="10" fill="#5ab0ff" fill-opacity="0.22" stroke="#5ab0ff" stroke-width="3"/>
+<text x="400" y="391" font-size="29" font-weight="750" fill="#5ab0ff" text-anchor="middle">Mauer aus wartenden Kauf-Limits</text>
+<polyline points="350,70 400,170 425,145 490,325" fill="none" stroke="#ff788e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="490,325 515,295 540,328 565,298 590,328" fill="none" stroke="#f7f9ff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="590,328 640,230 665,250 730,120" fill="none" stroke="#54efb1" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="733,114.1 733.3,138.4 713.3,128.4" fill="#54efb1"/>
+<text x="440" y="80" font-size="27" font-weight="650" fill="#ff788e" text-anchor="start">viel Druck</text>
+<text x="545" y="272" font-size="28" font-weight="650" fill="#ffd36b" text-anchor="800">hält</text>
+<text x="500" y="170" font-size="27" font-weight="650" fill="#54efb1" text-anchor="start">dreht oft</text>
+</svg>
