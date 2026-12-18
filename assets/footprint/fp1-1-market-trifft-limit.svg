@@ -1,33 +1,60 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 415" width="800" height="415" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540" width="800" height="540" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
 <title>Aggressive Verkäufer treffen Kauf-Limits und zählen links, aggressive Käufer treffen Verkaufs-Limits und zählen rechts</title>
-<rect width="800" height="415" fill="#0c0e14"/>
-<text x="130" y="40" font-size="27" font-weight="650" fill="#b4bfd2" text-anchor="middle">hat es eilig</text>
-<text x="415" y="40" font-size="27" font-weight="650" fill="#b4bfd2" text-anchor="middle">wartet</text>
-<text x="685" y="40" font-size="27" font-weight="650" fill="#b4bfd2" text-anchor="middle">zählt als</text>
-<rect x="15" y="65" width="230" height="150" rx="16" fill="#ff788e" fill-opacity="0.2" stroke="#ff788e" stroke-width="3"/>
-<text x="130" y="131" font-size="30" font-weight="750" fill="#f7f9ff" text-anchor="middle">Verkäufer</text>
-<text x="130" y="171" font-size="27" font-weight="650" fill="#ff788e" text-anchor="middle">Market-Order</text>
-<line x1="255" y1="140" x2="287" y2="140" stroke="#ff788e" stroke-width="5" stroke-linecap="round"/>
-<polygon points="293.6,140 272,151.2 272,128.8" fill="#ff788e"/>
-<rect x="305" y="65" width="235" height="150" rx="16" fill="#151b29" stroke="#b4bfd2" stroke-width="3" stroke-dasharray="8 8"/>
-<text x="422" y="131" font-size="27" font-weight="750" fill="#f7f9ff" text-anchor="middle">Kauf-Limits</text>
-<text x="422" y="171" font-size="27" font-weight="650" fill="#b4bfd2" text-anchor="middle">im Buch (Bid)</text>
-<line x1="550" y1="140" x2="582" y2="140" stroke="#ff788e" stroke-width="5" stroke-linecap="round"/>
-<polygon points="588.6,140 567,151.2 567,128.8" fill="#ff788e"/>
-<rect x="600" y="65" width="180" height="150" rx="16" fill="#ff788e" fill-opacity="0.34" stroke="#ff788e" stroke-width="3"/>
-<text x="690" y="131" font-size="34" font-weight="800" fill="#f7f9ff" text-anchor="middle">Bid</text>
-<text x="690" y="173" font-size="30" font-weight="750" fill="#f7f9ff" text-anchor="middle">links</text>
-<rect x="15" y="245" width="230" height="150" rx="16" fill="#54efb1" fill-opacity="0.2" stroke="#54efb1" stroke-width="3"/>
-<text x="130" y="311" font-size="30" font-weight="750" fill="#f7f9ff" text-anchor="middle">Käufer</text>
-<text x="130" y="351" font-size="27" font-weight="650" fill="#54efb1" text-anchor="middle">Market-Order</text>
-<line x1="255" y1="320" x2="287" y2="320" stroke="#54efb1" stroke-width="5" stroke-linecap="round"/>
-<polygon points="293.6,320 272,331.2 272,308.8" fill="#54efb1"/>
-<rect x="305" y="245" width="235" height="150" rx="16" fill="#151b29" stroke="#b4bfd2" stroke-width="3" stroke-dasharray="8 8"/>
-<text x="422" y="311" font-size="27" font-weight="750" fill="#f7f9ff" text-anchor="middle">Verkaufs-Limits</text>
-<text x="422" y="351" font-size="27" font-weight="650" fill="#b4bfd2" text-anchor="middle">im Buch (Ask)</text>
-<line x1="550" y1="320" x2="582" y2="320" stroke="#54efb1" stroke-width="5" stroke-linecap="round"/>
-<polygon points="588.6,320 567,331.2 567,308.8" fill="#54efb1"/>
-<rect x="600" y="245" width="180" height="150" rx="16" fill="#54efb1" fill-opacity="0.34" stroke="#54efb1" stroke-width="3"/>
-<text x="690" y="311" font-size="34" font-weight="800" fill="#f7f9ff" text-anchor="middle">Ask</text>
-<text x="690" y="353" font-size="30" font-weight="750" fill="#f7f9ff" text-anchor="middle">rechts</text>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#111521"/>
+    <stop offset="1" stop-color="#090c13"/>
+  </linearGradient>
+  <filter id="glowGold" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB">
+    <feDropShadow dx="0" dy="0" stdDeviation="3.2" flood-color="#ffd36b" flood-opacity="0.65"/>
+  </filter>
+  <filter id="glowBuy" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB">
+    <feDropShadow dx="0" dy="0" stdDeviation="3.2" flood-color="#4ade80" flood-opacity="0.55"/>
+  </filter>
+  <filter id="glowSell" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB">
+    <feDropShadow dx="0" dy="0" stdDeviation="3.2" flood-color="#b084f5" flood-opacity="0.55"/>
+  </filter>
+  <filter id="card" x="-12%" y="-12%" width="124%" height="130%" color-interpolation-filters="sRGB">
+    <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#000000" flood-opacity="0.38"/>
+  </filter>
+</defs>
+<rect width="800" height="540" fill="url(#bg)"/>
+<rect x="8" y="8" width="784" height="524" rx="22" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/>
+<rect x="20" y="16" width="422.6" height="36" rx="18" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/><circle cx="38" cy="34" r="5" fill="#ffd36b"/><text x="52" y="40" font-size="26" font-weight="700" fill="#dbe4f4" text-anchor="start" letter-spacing="0.6">1.1 · MARKET TRIFFT LIMIT</text>
+
+    <text x="115" y="100" font-size="26" font-weight="600" fill="#c5d0e2" text-anchor="middle">hat es eilig</text>
+    <text x="388" y="100" font-size="26" font-weight="600" fill="#c5d0e2" text-anchor="middle">wartet</text>
+    <text x="672" y="100" font-size="26" font-weight="600" fill="#c5d0e2" text-anchor="middle">zählt als</text>
+    
+      <rect x="16" y="118" width="198" height="156" rx="18" fill="rgba(168,121,245,0.2)" stroke="#b084f5" stroke-width="2.5" filter="url(#card)"/>
+      <text x="115" y="186" font-size="30" font-weight="700" fill="#f4f7ff" text-anchor="middle">Verkäufer</text>
+      <text x="115" y="226" font-size="26" font-weight="600" fill="#b084f5" text-anchor="middle">Market-Order</text>
+      <line x1="224" y1="196" x2="247" y2="196" stroke="#b084f5" stroke-width="5" stroke-linecap="round"/><polygon points="262,196 246,204 246,188" fill="#b084f5"/>
+      <rect x="270" y="118" width="236" height="156" rx="18" fill="#161b29" stroke="#c5d0e2" stroke-width="1.5" stroke-dasharray="8 7" filter="url(#card)"/>
+      <text x="388" y="186" font-size="26" font-weight="700" fill="#f4f7ff" text-anchor="middle">Kauf-Limits</text>
+      <text x="388" y="226" font-size="26" font-weight="600" fill="#c5d0e2" text-anchor="middle">im Buch (Bid)</text>
+      <line x1="516" y1="196" x2="539" y2="196" stroke="#b084f5" stroke-width="5" stroke-linecap="round"/><polygon points="554,196 538,204 538,188" fill="#b084f5"/>
+      <rect x="562" y="118" width="220" height="156" rx="18" fill="rgba(168,121,245,0.38)" stroke="#b084f5" stroke-width="2.5" filter="url(#card)"/>
+      <g filter="url(#glowSell)">
+        <text x="672" y="182" font-size="34" font-weight="700" fill="#f4f7ff" text-anchor="middle">Bid</text>
+        <text x="672" y="226" font-size="30" font-weight="700" fill="#f4f7ff" text-anchor="middle">links</text>
+      </g>
+    
+    
+      <rect x="16" y="300" width="198" height="156" rx="18" fill="rgba(74,222,128,0.18)" stroke="#4ade80" stroke-width="2.5" filter="url(#card)"/>
+      <text x="115" y="368" font-size="30" font-weight="700" fill="#f4f7ff" text-anchor="middle">Käufer</text>
+      <text x="115" y="408" font-size="26" font-weight="600" fill="#4ade80" text-anchor="middle">Market-Order</text>
+      <line x1="224" y1="378" x2="247" y2="378" stroke="#4ade80" stroke-width="5" stroke-linecap="round"/><polygon points="262,378 246,386 246,370" fill="#4ade80"/>
+      <rect x="270" y="300" width="236" height="156" rx="18" fill="#161b29" stroke="#c5d0e2" stroke-width="1.5" stroke-dasharray="8 7" filter="url(#card)"/>
+      <text x="388" y="368" font-size="26" font-weight="700" fill="#f4f7ff" text-anchor="middle">Verkaufs-Limits</text>
+      <text x="388" y="408" font-size="26" font-weight="600" fill="#c5d0e2" text-anchor="middle">im Buch (Ask)</text>
+      <line x1="516" y1="378" x2="539" y2="378" stroke="#4ade80" stroke-width="5" stroke-linecap="round"/><polygon points="554,378 538,386 538,370" fill="#4ade80"/>
+      <rect x="562" y="300" width="220" height="156" rx="18" fill="rgba(74,222,128,0.36)" stroke="#4ade80" stroke-width="2.5" filter="url(#card)"/>
+      <g filter="url(#glowBuy)">
+        <text x="672" y="364" font-size="34" font-weight="700" fill="#f4f7ff" text-anchor="middle">Ask</text>
+        <text x="672" y="408" font-size="30" font-weight="700" fill="#f4f7ff" text-anchor="middle">rechts</text>
+      </g>
+    
+  
+<rect x="16" y="482" width="768" height="42" rx="14" fill="rgba(255,255,255,0.035)" stroke="rgba(255,255,255,0.08)" stroke-width="1"/><circle cx="301.2" cy="503" r="7" fill="#4ade80"/><text x="315.2" y="511" font-size="26" font-weight="600" fill="#c5d0e2" text-anchor="start">Kauf</text><circle cx="400.8" cy="503" r="7" fill="#b084f5"/><text x="414.8" y="511" font-size="26" font-weight="600" fill="#c5d0e2" text-anchor="start">Verkauf</text>
 </svg>

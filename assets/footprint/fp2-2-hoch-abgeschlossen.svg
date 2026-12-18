@@ -1,64 +1,56 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 390" width="800" height="390" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
 <title>Ablauf am Hoch in drei Schritten bis zur abgeschlossenen Auktion</title>
-<rect width="800" height="390" fill="#0c0e14"/>
-<rect x="8" y="20" width="256" height="350" rx="14" fill="#151b29" stroke="#2d374c" stroke-width="2"/>
-<circle cx="44" cy="56" r="21" fill="#ffd36b"/>
-<text x="44" y="65.5" font-size="27" font-weight="800" fill="#0c0e14" text-anchor="middle">1</text>
-<text x="76" y="65" font-size="27" font-weight="650" fill="#b4bfd2" text-anchor="start">Kauf</text>
-<rect x="27.5" y="101.5" width="77" height="51" rx="8" fill="#ff788e" fill-opacity="0.15"/>
-<text x="66" y="136.8" font-size="28" font-weight="750" fill="#ff788e" text-anchor="middle">?</text>
-<rect x="107.5" y="101.5" width="77" height="51" rx="8" fill="#54efb1" fill-opacity="0.34" stroke="#54efb1" stroke-width="4"/>
-<text x="146" y="136.8" font-size="28" font-weight="750" fill="#f7f9ff" text-anchor="middle">9</text>
-<rect x="27.5" y="155.5" width="77" height="51" rx="8" fill="#ff788e" fill-opacity="0.15"/>
-<text x="66" y="190.8" font-size="28" font-weight="750" fill="#ff788e" text-anchor="middle">6</text>
-<rect x="107.5" y="155.5" width="77" height="51" rx="8" fill="#54efb1" fill-opacity="0.15"/>
-<text x="146" y="190.8" font-size="28" font-weight="750" fill="#54efb1" text-anchor="middle">31</text>
-<rect x="27.5" y="209.5" width="77" height="51" rx="8" fill="#ff788e" fill-opacity="0.15"/>
-<text x="66" y="244.8" font-size="28" font-weight="750" fill="#ff788e" text-anchor="middle">38</text>
-<rect x="107.5" y="209.5" width="77" height="51" rx="8" fill="#54efb1" fill-opacity="0.15"/>
-<text x="146" y="244.8" font-size="28" font-weight="750" fill="#54efb1" text-anchor="middle">54</text>
-<line x1="225" y1="250" x2="225" y2="118" stroke="#54efb1" stroke-width="8" stroke-linecap="round"/>
-<polygon points="225,111.4 236.2,133 213.8,133" fill="#54efb1"/>
-<text x="136" y="310" font-size="27" font-weight="650" fill="#f7f9ff" text-anchor="middle">Die letzten</text>
-<text x="136" y="346" font-size="27" font-weight="650" fill="#54efb1" text-anchor="middle">Käufe: 9</text>
-<rect x="272" y="20" width="256" height="350" rx="14" fill="#151b29" stroke="#2d374c" stroke-width="2"/>
-<circle cx="308" cy="56" r="21" fill="#ffd36b"/>
-<text x="308" y="65.5" font-size="27" font-weight="800" fill="#0c0e14" text-anchor="middle">2</text>
-<text x="340" y="65" font-size="27" font-weight="650" fill="#b4bfd2" text-anchor="start">Null</text>
-<rect x="291.5" y="101.5" width="77" height="51" rx="8" fill="#ff788e" fill-opacity="0.34" stroke="#ffd36b" stroke-width="4"/>
-<text x="330" y="136.8" font-size="28" font-weight="750" fill="#f7f9ff" text-anchor="middle">0</text>
-<rect x="371.5" y="101.5" width="77" height="51" rx="8" fill="#54efb1" fill-opacity="0.15"/>
-<text x="410" y="136.8" font-size="28" font-weight="750" fill="#54efb1" text-anchor="middle">9</text>
-<rect x="291.5" y="155.5" width="77" height="51" rx="8" fill="#ff788e" fill-opacity="0.15"/>
-<text x="330" y="190.8" font-size="28" font-weight="750" fill="#ff788e" text-anchor="middle">6</text>
-<rect x="371.5" y="155.5" width="77" height="51" rx="8" fill="#54efb1" fill-opacity="0.15"/>
-<text x="410" y="190.8" font-size="28" font-weight="750" fill="#54efb1" text-anchor="middle">31</text>
-<rect x="291.5" y="209.5" width="77" height="51" rx="8" fill="#ff788e" fill-opacity="0.15"/>
-<text x="330" y="244.8" font-size="28" font-weight="750" fill="#ff788e" text-anchor="middle">38</text>
-<rect x="371.5" y="209.5" width="77" height="51" rx="8" fill="#54efb1" fill-opacity="0.15"/>
-<text x="410" y="244.8" font-size="28" font-weight="750" fill="#54efb1" text-anchor="middle">54</text>
-<line x1="479" y1="117" x2="499" y2="137" stroke="#ffd36b" stroke-width="6" stroke-linecap="round"/>
-<line x1="479" y1="137" x2="499" y2="117" stroke="#ffd36b" stroke-width="6" stroke-linecap="round"/>
-<text x="400" y="310" font-size="27" font-weight="650" fill="#f7f9ff" text-anchor="middle">Keiner</text>
-<text x="400" y="346" font-size="27" font-weight="650" fill="#ffd36b" text-anchor="middle">kauft mehr</text>
-<rect x="536" y="20" width="256" height="350" rx="14" fill="#151b29" stroke="#2d374c" stroke-width="2"/>
-<circle cx="572" cy="56" r="21" fill="#ffd36b"/>
-<text x="572" y="65.5" font-size="27" font-weight="800" fill="#0c0e14" text-anchor="middle">3</text>
-<text x="604" y="65" font-size="27" font-weight="650" fill="#b4bfd2" text-anchor="start">Drehung</text>
-<rect x="555.5" y="101.5" width="77" height="51" rx="8" fill="#ff788e" fill-opacity="0.15"/>
-<text x="594" y="136.8" font-size="28" font-weight="750" fill="#ff788e" text-anchor="middle">0</text>
-<rect x="635.5" y="101.5" width="77" height="51" rx="8" fill="#54efb1" fill-opacity="0.15"/>
-<text x="674" y="136.8" font-size="28" font-weight="750" fill="#54efb1" text-anchor="middle">9</text>
-<rect x="555.5" y="155.5" width="77" height="51" rx="8" fill="#ff788e" fill-opacity="0.15"/>
-<text x="594" y="190.8" font-size="28" font-weight="750" fill="#ff788e" text-anchor="middle">6</text>
-<rect x="635.5" y="155.5" width="77" height="51" rx="8" fill="#54efb1" fill-opacity="0.15"/>
-<text x="674" y="190.8" font-size="28" font-weight="750" fill="#54efb1" text-anchor="middle">31</text>
-<rect x="555.5" y="209.5" width="77" height="51" rx="8" fill="#ff788e" fill-opacity="0.15"/>
-<text x="594" y="244.8" font-size="28" font-weight="750" fill="#ff788e" text-anchor="middle">38</text>
-<rect x="635.5" y="209.5" width="77" height="51" rx="8" fill="#54efb1" fill-opacity="0.15"/>
-<text x="674" y="244.8" font-size="28" font-weight="750" fill="#54efb1" text-anchor="middle">54</text>
-<line x1="753" y1="112" x2="753" y2="244" stroke="#ff788e" stroke-width="8" stroke-linecap="round"/>
-<polygon points="753,250.6 741.8,229 764.2,229" fill="#ff788e"/>
-<text x="664" y="310" font-size="27" font-weight="650" fill="#f7f9ff" text-anchor="middle">Preis rutscht</text>
-<text x="664" y="346" font-size="27" font-weight="650" fill="#ff788e" text-anchor="middle">zurück</text>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#111521"/>
+    <stop offset="1" stop-color="#090c13"/>
+  </linearGradient>
+  <filter id="glowGold" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB">
+    <feDropShadow dx="0" dy="0" stdDeviation="3.2" flood-color="#ffd36b" flood-opacity="0.65"/>
+  </filter>
+  <filter id="glowBuy" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB">
+    <feDropShadow dx="0" dy="0" stdDeviation="3.2" flood-color="#4ade80" flood-opacity="0.55"/>
+  </filter>
+  <filter id="glowSell" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB">
+    <feDropShadow dx="0" dy="0" stdDeviation="3.2" flood-color="#b084f5" flood-opacity="0.55"/>
+  </filter>
+  <filter id="card" x="-12%" y="-12%" width="124%" height="130%" color-interpolation-filters="sRGB">
+    <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#000000" flood-opacity="0.38"/>
+  </filter>
+</defs>
+<rect width="800" height="800" fill="url(#bg)"/>
+<rect x="8" y="8" width="784" height="784" rx="22" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/>
+<rect x="20" y="16" width="404.7" height="36" rx="18" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/><circle cx="38" cy="34" r="5" fill="#ffd36b"/><text x="52" y="40" font-size="26" font-weight="700" fill="#dbe4f4" text-anchor="start" letter-spacing="0.6">2.2 · HOCH ABGESCHLOSSEN</text>
+
+    
+    <rect x="20" y="78" width="760" height="188" rx="18" fill="#161b29" stroke="rgba(255,255,255,0.08)" stroke-width="1.5" filter="url(#card)"/>
+    <rect x="44" y="154" width="40" height="36" rx="18" fill="#ffd36b" filter="url(#glowGold)"/><text x="64" y="180" font-size="26" font-weight="700" fill="#1a1408" text-anchor="middle">1</text>
+    <rect x="118" y="100" width="92" height="48" rx="10" fill="rgba(168,121,245,0.18)"/><text x="164" y="134.2" font-size="30" font-weight="700" fill="#b084f5" text-anchor="middle">?</text><rect x="216" y="100" width="92" height="48" rx="10" fill="rgba(74,222,128,0.34)" stroke="#4ade80" stroke-width="3" filter="url(#glowBuy)"/><text x="262" y="134.2" font-size="30" font-weight="700" fill="#fff8ee" text-anchor="middle">9</text><rect x="118" y="154" width="92" height="48" rx="10" fill="rgba(168,121,245,0.18)"/><text x="164" y="188.2" font-size="30" font-weight="700" fill="#b084f5" text-anchor="middle">6</text><rect x="216" y="154" width="92" height="48" rx="10" fill="rgba(74,222,128,0.16)"/><text x="262" y="188.2" font-size="30" font-weight="700" fill="#4ade80" text-anchor="middle">31</text><rect x="118" y="208" width="92" height="48" rx="10" fill="rgba(168,121,245,0.18)"/><text x="164" y="242.2" font-size="30" font-weight="700" fill="#b084f5" text-anchor="middle">38</text><rect x="216" y="208" width="92" height="48" rx="10" fill="rgba(74,222,128,0.16)"/><text x="262" y="242.2" font-size="30" font-weight="700" fill="#4ade80" text-anchor="middle">54</text>
+    <text x="420" y="142" font-size="30" font-weight="700" fill="#f4f7ff" text-anchor="start">Kauf</text>
+    <text x="420" y="186" font-size="28" font-weight="700" fill="#f4f7ff" text-anchor="start">Die letzten</text>
+    <text x="420" y="226" font-size="28" font-weight="700" fill="#4ade80" text-anchor="start">Käufe: 9</text>
+    <line x1="720" y1="236" x2="720" y2="129" stroke="#4ade80" stroke-width="7" stroke-linecap="round"/><polygon points="720,114 728,130 712,130" fill="#4ade80"/>
+  
+    <line x1="400" y1="266" x2="400" y2="285" stroke="#ffd36b" stroke-width="5" stroke-linecap="round"/><polygon points="400,300 392,284 408,284" fill="#ffd36b"/>
+    
+    <rect x="20" y="300" width="760" height="188" rx="18" fill="#161b29" stroke="rgba(255,255,255,0.08)" stroke-width="1.5" filter="url(#card)"/>
+    <rect x="44" y="376" width="40" height="36" rx="18" fill="#ffd36b" filter="url(#glowGold)"/><text x="64" y="402" font-size="26" font-weight="700" fill="#1a1408" text-anchor="middle">2</text>
+    <rect x="118" y="322" width="92" height="48" rx="10" fill="rgba(255,211,107,0.2)" stroke="#ffd36b" stroke-width="3" filter="url(#glowGold)"/><text x="164" y="356.2" font-size="30" font-weight="700" fill="#fff6d0" text-anchor="middle">0</text><rect x="216" y="322" width="92" height="48" rx="10" fill="rgba(74,222,128,0.16)"/><text x="262" y="356.2" font-size="30" font-weight="700" fill="#4ade80" text-anchor="middle">9</text><rect x="118" y="376" width="92" height="48" rx="10" fill="rgba(168,121,245,0.18)"/><text x="164" y="410.2" font-size="30" font-weight="700" fill="#b084f5" text-anchor="middle">6</text><rect x="216" y="376" width="92" height="48" rx="10" fill="rgba(74,222,128,0.16)"/><text x="262" y="410.2" font-size="30" font-weight="700" fill="#4ade80" text-anchor="middle">31</text><rect x="118" y="430" width="92" height="48" rx="10" fill="rgba(168,121,245,0.18)"/><text x="164" y="464.2" font-size="30" font-weight="700" fill="#b084f5" text-anchor="middle">38</text><rect x="216" y="430" width="92" height="48" rx="10" fill="rgba(74,222,128,0.16)"/><text x="262" y="464.2" font-size="30" font-weight="700" fill="#4ade80" text-anchor="middle">54</text>
+    <text x="420" y="364" font-size="30" font-weight="700" fill="#f4f7ff" text-anchor="start">Null</text>
+    <text x="420" y="408" font-size="28" font-weight="700" fill="#f4f7ff" text-anchor="start">Keiner</text>
+    <text x="420" y="448" font-size="28" font-weight="700" fill="#ffd36b" text-anchor="start">kauft mehr</text>
+    
+  
+    <line x1="400" y1="488" x2="400" y2="507" stroke="#ffd36b" stroke-width="5" stroke-linecap="round"/><polygon points="400,522 392,506 408,506" fill="#ffd36b"/>
+    
+    <rect x="20" y="522" width="760" height="188" rx="18" fill="#161b29" stroke="rgba(255,255,255,0.08)" stroke-width="1.5" filter="url(#card)"/>
+    <rect x="44" y="598" width="40" height="36" rx="18" fill="#ffd36b" filter="url(#glowGold)"/><text x="64" y="624" font-size="26" font-weight="700" fill="#1a1408" text-anchor="middle">3</text>
+    <rect x="118" y="544" width="92" height="48" rx="10" fill="rgba(255,211,107,0.2)" stroke="#ffd36b" stroke-width="3" filter="url(#glowGold)"/><text x="164" y="578.2" font-size="30" font-weight="700" fill="#fff6d0" text-anchor="middle">0</text><rect x="216" y="544" width="92" height="48" rx="10" fill="rgba(74,222,128,0.16)"/><text x="262" y="578.2" font-size="30" font-weight="700" fill="#4ade80" text-anchor="middle">9</text><rect x="118" y="598" width="92" height="48" rx="10" fill="rgba(168,121,245,0.18)"/><text x="164" y="632.2" font-size="30" font-weight="700" fill="#b084f5" text-anchor="middle">6</text><rect x="216" y="598" width="92" height="48" rx="10" fill="rgba(74,222,128,0.16)"/><text x="262" y="632.2" font-size="30" font-weight="700" fill="#4ade80" text-anchor="middle">31</text><rect x="118" y="652" width="92" height="48" rx="10" fill="rgba(168,121,245,0.18)"/><text x="164" y="686.2" font-size="30" font-weight="700" fill="#b084f5" text-anchor="middle">38</text><rect x="216" y="652" width="92" height="48" rx="10" fill="rgba(74,222,128,0.16)"/><text x="262" y="686.2" font-size="30" font-weight="700" fill="#4ade80" text-anchor="middle">54</text>
+    <text x="420" y="586" font-size="30" font-weight="700" fill="#f4f7ff" text-anchor="start">Drehung</text>
+    <text x="420" y="630" font-size="28" font-weight="700" fill="#f4f7ff" text-anchor="start">Preis rutscht</text>
+    <text x="420" y="670" font-size="28" font-weight="700" fill="#b084f5" text-anchor="start">zurück</text>
+    <line x1="720" y1="558" x2="720" y2="665" stroke="#a879f5" stroke-width="7" stroke-linecap="round"/><polygon points="720,680 712,664 728,664" fill="#a879f5"/>
+  
+  
+<rect x="16" y="742" width="768" height="42" rx="14" fill="rgba(255,255,255,0.035)" stroke="rgba(255,255,255,0.08)" stroke-width="1"/><circle cx="254.3" cy="763" r="7" fill="#4ade80"/><text x="268.3" y="771" font-size="26" font-weight="600" fill="#c5d0e2" text-anchor="start">Kauf</text><circle cx="353.9" cy="763" r="7" fill="#b084f5"/><text x="367.9" y="771" font-size="26" font-weight="600" fill="#c5d0e2" text-anchor="start">Verkauf</text><circle cx="489.8" cy="763" r="7" fill="#ffd36b"/><text x="503.8" y="771" font-size="26" font-weight="600" fill="#c5d0e2" text-anchor="start">Null</text>
 </svg>

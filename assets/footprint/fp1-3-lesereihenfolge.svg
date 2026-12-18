@@ -1,65 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 475" width="800" height="475" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 710" width="800" height="710" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
 <title>Footprint-Kerze mit den fünf Leseschritten: Ränder, POC, Delta, Ungleichgewichte, Lage des Volumens</title>
-<rect width="800" height="475" fill="#0c0e14"/>
-<rect x="217.6" y="36" width="7.4" height="34" rx="5" fill="#2d374c"/>
-<rect x="194.8" y="82" width="30.2" height="34" rx="5" fill="#2d374c"/>
-<rect x="149.8" y="128" width="75.2" height="34" rx="5" fill="#5ab0ff"/>
-<rect x="91.8" y="174" width="133.2" height="34" rx="5" fill="#5ab0ff"/>
-<rect x="55" y="220" width="170" height="34" rx="5" fill="#ffd36b"/>
-<rect x="95" y="266" width="130" height="34" rx="5" fill="#5ab0ff"/>
-<rect x="160.4" y="312" width="64.6" height="34" rx="5" fill="#2d374c"/>
-<rect x="209.5" y="358" width="15.5" height="34" rx="5" fill="#2d374c"/>
-<rect x="246.5" y="31.5" width="97" height="43" rx="8" fill="#ff788e" fill-opacity="0.34" stroke="#ffd36b" stroke-width="4"/>
-<text x="295" y="62.5" font-size="27" font-weight="750" fill="#f7f9ff" text-anchor="middle">0</text>
-<rect x="346.5" y="31.5" width="97" height="43" rx="8" fill="#54efb1" fill-opacity="0.15"/>
-<text x="395" y="62.5" font-size="27" font-weight="750" fill="#54efb1" text-anchor="middle">9</text>
-<rect x="246.5" y="77.5" width="97" height="43" rx="8" fill="#ff788e" fill-opacity="0.15"/>
-<text x="295" y="108.5" font-size="27" font-weight="750" fill="#ff788e" text-anchor="middle">6</text>
-<rect x="346.5" y="77.5" width="97" height="43" rx="8" fill="#54efb1" fill-opacity="0.15"/>
-<text x="395" y="108.5" font-size="27" font-weight="750" fill="#54efb1" text-anchor="middle">31</text>
-<rect x="246.5" y="123.5" width="97" height="43" rx="8" fill="#ff788e" fill-opacity="0.15"/>
-<text x="295" y="154.4" font-size="27" font-weight="750" fill="#ff788e" text-anchor="middle">38</text>
-<rect x="346.5" y="123.5" width="97" height="43" rx="8" fill="#54efb1" fill-opacity="0.15"/>
-<text x="395" y="154.4" font-size="27" font-weight="750" fill="#54efb1" text-anchor="middle">54</text>
-<rect x="246.5" y="169.5" width="97" height="43" rx="8" fill="#ff788e" fill-opacity="0.15"/>
-<text x="295" y="200.4" font-size="27" font-weight="750" fill="#ff788e" text-anchor="middle">72</text>
-<rect x="346.5" y="169.5" width="97" height="43" rx="8" fill="#54efb1" fill-opacity="0.15"/>
-<text x="395" y="200.4" font-size="27" font-weight="750" fill="#54efb1" text-anchor="middle">91</text>
-<rect x="246.5" y="215.5" width="97" height="43" rx="8" fill="#ff788e" fill-opacity="0.15"/>
-<text x="295" y="246.4" font-size="27" font-weight="750" fill="#ff788e" text-anchor="middle">120</text>
-<rect x="346.5" y="215.5" width="97" height="43" rx="8" fill="#54efb1" fill-opacity="0.15"/>
-<text x="395" y="246.4" font-size="27" font-weight="750" fill="#54efb1" text-anchor="middle">88</text>
-<rect x="246.5" y="261.5" width="97" height="43" rx="8" fill="#ff788e" fill-opacity="0.15"/>
-<text x="295" y="292.4" font-size="27" font-weight="750" fill="#ff788e" text-anchor="middle">95</text>
-<rect x="346.5" y="261.5" width="97" height="43" rx="8" fill="#54efb1" fill-opacity="0.15"/>
-<text x="395" y="292.4" font-size="27" font-weight="750" fill="#54efb1" text-anchor="middle">64</text>
-<rect x="246.5" y="307.5" width="97" height="43" rx="8" fill="#ff788e" fill-opacity="0.15"/>
-<text x="295" y="338.4" font-size="27" font-weight="750" fill="#ff788e" text-anchor="middle">57</text>
-<rect x="346.5" y="307.5" width="97" height="43" rx="8" fill="#54efb1" fill-opacity="0.15"/>
-<text x="395" y="338.4" font-size="27" font-weight="750" fill="#54efb1" text-anchor="middle">22</text>
-<rect x="246.5" y="353.5" width="97" height="43" rx="8" fill="#ff788e" fill-opacity="0.15"/>
-<text x="295" y="384.4" font-size="27" font-weight="750" fill="#ff788e" text-anchor="middle">19</text>
-<rect x="346.5" y="353.5" width="97" height="43" rx="8" fill="#54efb1" fill-opacity="0.34" stroke="#ffd36b" stroke-width="4"/>
-<text x="395" y="384.4" font-size="27" font-weight="750" fill="#f7f9ff" text-anchor="middle">0</text>
-<rect x="243" y="214" width="204" height="46" rx="8" fill="none" stroke="#ffd36b" stroke-width="4"/>
-<circle cx="485" cy="53" r="21" fill="#ffd36b"/>
-<text x="485" y="62.5" font-size="27" font-weight="800" fill="#0c0e14" text-anchor="middle">1</text>
-<text x="518" y="62" font-size="27" font-weight="650" fill="#f7f9ff" text-anchor="start">Hoch: links 0</text>
-<circle cx="485" cy="375" r="21" fill="#ffd36b"/>
-<text x="485" y="384.5" font-size="27" font-weight="800" fill="#0c0e14" text-anchor="middle">1</text>
-<text x="518" y="384" font-size="27" font-weight="650" fill="#f7f9ff" text-anchor="start">Tief: rechts 0</text>
-<circle cx="485" cy="237" r="21" fill="#ffd36b"/>
-<text x="485" y="246.5" font-size="27" font-weight="800" fill="#0c0e14" text-anchor="middle">2</text>
-<text x="518" y="246" font-size="27" font-weight="650" fill="#f7f9ff" text-anchor="start">POC: Summe 208</text>
-<circle cx="485" cy="306" r="21" fill="#ffd36b"/>
-<text x="485" y="315.5" font-size="27" font-weight="800" fill="#0c0e14" text-anchor="middle">4</text>
-<text x="518" y="302" font-size="27" font-weight="650" fill="#f7f9ff" text-anchor="start">Ungleichgewichte?</text>
-<text x="518" y="333" font-size="27" font-weight="650" fill="#b4bfd2" text-anchor="start">hier keine</text>
-<circle cx="270" cy="440" r="21" fill="#ffd36b"/>
-<text x="270" y="449.5" font-size="27" font-weight="800" fill="#0c0e14" text-anchor="middle">3</text>
-<text x="303" y="449" font-size="27" font-weight="650" fill="#ff788e" text-anchor="start">Delta: −48</text>
-<circle cx="45" cy="420" r="21" fill="#ffd36b"/>
-<text x="45" y="429.5" font-size="27" font-weight="800" fill="#0c0e14" text-anchor="middle">5</text>
-<text x="75" y="418" font-size="27" font-weight="650" fill="#5ab0ff" text-anchor="start">Volumen</text>
-<text x="75" y="449" font-size="27" font-weight="650" fill="#5ab0ff" text-anchor="start">im Körper</text>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#111521"/>
+    <stop offset="1" stop-color="#090c13"/>
+  </linearGradient>
+  <filter id="glowGold" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB">
+    <feDropShadow dx="0" dy="0" stdDeviation="3.2" flood-color="#ffd36b" flood-opacity="0.65"/>
+  </filter>
+  <filter id="glowBuy" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB">
+    <feDropShadow dx="0" dy="0" stdDeviation="3.2" flood-color="#4ade80" flood-opacity="0.55"/>
+  </filter>
+  <filter id="glowSell" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB">
+    <feDropShadow dx="0" dy="0" stdDeviation="3.2" flood-color="#b084f5" flood-opacity="0.55"/>
+  </filter>
+  <filter id="card" x="-12%" y="-12%" width="124%" height="130%" color-interpolation-filters="sRGB">
+    <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#000000" flood-opacity="0.38"/>
+  </filter>
+</defs>
+<rect width="800" height="710" fill="url(#bg)"/>
+<rect x="8" y="8" width="784" height="694" rx="22" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/>
+<rect x="20" y="16" width="361.8" height="36" rx="18" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/><circle cx="38" cy="34" r="5" fill="#ffd36b"/><text x="52" y="40" font-size="26" font-weight="700" fill="#dbe4f4" text-anchor="start" letter-spacing="0.6">1.3 · LESEREIHENFOLGE</text>
+
+    <text x="118" y="96" font-size="26" font-weight="700" fill="#5ab0ff" text-anchor="middle">Volumen</text>
+    <rect x="182" y="112" width="14" height="36" rx="6" fill="#6b7a96"/><rect x="169.7" y="162" width="26.3" height="36" rx="6" fill="#6b7a96"/><rect x="130.5" y="212" width="65.5" height="36" rx="6" fill="#5ab0ff"/><rect x="80" y="262" width="116" height="36" rx="6" fill="#5ab0ff"/><rect x="48" y="312" width="148" height="36" rx="6" fill="#ffd36b" filter="url(#glowGold)"/><rect x="82.9" y="362" width="113.1" height="36" rx="6" fill="#5ab0ff"/><rect x="139.8" y="412" width="56.2" height="36" rx="6" fill="#6b7a96"/><rect x="182" y="462" width="14" height="36" rx="6" fill="#6b7a96"/>
+    <text x="250" y="96" font-size="26" font-weight="700" fill="#b084f5" text-anchor="middle">Verkauf</text>
+    <text x="348" y="96" font-size="26" font-weight="700" fill="#4ade80" text-anchor="middle">Kauf</text>
+    <rect x="210" y="108" width="80" height="44" rx="10" fill="rgba(255,211,107,0.2)" stroke="#ffd36b" stroke-width="3" filter="url(#glowGold)"/><text x="250" y="139.5" font-size="28" font-weight="700" fill="#fff6d0" text-anchor="middle">0</text><rect x="308" y="108" width="80" height="44" rx="10" fill="rgba(74,222,128,0.16)"/><text x="348" y="139.5" font-size="28" font-weight="700" fill="#4ade80" text-anchor="middle">9</text><rect x="210" y="170" width="80" height="44" rx="10" fill="rgba(168,121,245,0.18)"/><text x="250" y="201.5" font-size="28" font-weight="700" fill="#b084f5" text-anchor="middle">6</text><rect x="308" y="170" width="80" height="44" rx="10" fill="rgba(74,222,128,0.16)"/><text x="348" y="201.5" font-size="28" font-weight="700" fill="#4ade80" text-anchor="middle">31</text><rect x="210" y="232" width="80" height="44" rx="10" fill="rgba(168,121,245,0.18)"/><text x="250" y="263.5" font-size="28" font-weight="700" fill="#b084f5" text-anchor="middle">38</text><rect x="308" y="232" width="80" height="44" rx="10" fill="rgba(74,222,128,0.16)"/><text x="348" y="263.5" font-size="28" font-weight="700" fill="#4ade80" text-anchor="middle">54</text><rect x="210" y="294" width="80" height="44" rx="10" fill="rgba(168,121,245,0.18)"/><text x="250" y="325.5" font-size="28" font-weight="700" fill="#b084f5" text-anchor="middle">72</text><rect x="308" y="294" width="80" height="44" rx="10" fill="rgba(74,222,128,0.16)"/><text x="348" y="325.5" font-size="28" font-weight="700" fill="#4ade80" text-anchor="middle">91</text><rect x="205" y="352" width="188" height="52" rx="12" fill="rgba(255,211,107,0.08)" stroke="#ffd36b" stroke-width="3" filter="url(#glowGold)"/><rect x="210" y="356" width="80" height="44" rx="10" fill="rgba(168,121,245,0.18)"/><text x="250" y="387.5" font-size="28" font-weight="700" fill="#b084f5" text-anchor="middle">120</text><rect x="308" y="356" width="80" height="44" rx="10" fill="rgba(74,222,128,0.16)"/><text x="348" y="387.5" font-size="28" font-weight="700" fill="#4ade80" text-anchor="middle">88</text><rect x="210" y="418" width="80" height="44" rx="10" fill="rgba(168,121,245,0.18)"/><text x="250" y="449.5" font-size="28" font-weight="700" fill="#b084f5" text-anchor="middle">95</text><rect x="308" y="418" width="80" height="44" rx="10" fill="rgba(74,222,128,0.16)"/><text x="348" y="449.5" font-size="28" font-weight="700" fill="#4ade80" text-anchor="middle">64</text><rect x="210" y="480" width="80" height="44" rx="10" fill="rgba(168,121,245,0.18)"/><text x="250" y="511.5" font-size="28" font-weight="700" fill="#b084f5" text-anchor="middle">57</text><rect x="308" y="480" width="80" height="44" rx="10" fill="rgba(74,222,128,0.16)"/><text x="348" y="511.5" font-size="28" font-weight="700" fill="#4ade80" text-anchor="middle">22</text><rect x="210" y="542" width="80" height="44" rx="10" fill="rgba(168,121,245,0.18)"/><text x="250" y="573.5" font-size="28" font-weight="700" fill="#b084f5" text-anchor="middle">19</text><rect x="308" y="542" width="80" height="44" rx="10" fill="rgba(255,211,107,0.2)" stroke="#ffd36b" stroke-width="3" filter="url(#glowGold)"/><text x="348" y="573.5" font-size="28" font-weight="700" fill="#fff6d0" text-anchor="middle">0</text>
+    <rect x="429.2" y="112" width="51.6" height="36" rx="18" fill="#ffd36b" filter="url(#glowGold)"/><text x="455" y="138" font-size="26" font-weight="700" fill="#1a1408" text-anchor="middle">1a</text>
+    <text x="492" y="138" font-size="28" font-weight="700" fill="#f4f7ff" text-anchor="start">Hoch: links 0</text>
+    <rect x="435" y="312" width="40" height="36" rx="18" fill="#ffd36b" filter="url(#glowGold)"/><text x="455" y="338" font-size="26" font-weight="700" fill="#1a1408" text-anchor="middle">2</text>
+    <text x="492" y="338" font-size="28" font-weight="700" fill="#f4f7ff" text-anchor="start">POC: Summe 208</text>
+    <rect x="435" y="362" width="40" height="36" rx="18" fill="#ffd36b" filter="url(#glowGold)"/><text x="455" y="388" font-size="26" font-weight="700" fill="#1a1408" text-anchor="middle">4</text>
+    <text x="492" y="388" font-size="26" font-weight="700" fill="#f4f7ff" text-anchor="start">Ungleichgewichte?</text>
+    <text x="492" y="438" font-size="26" font-weight="600" fill="#c5d0e2" text-anchor="start">hier keine</text>
+    <rect x="429.2" y="462" width="51.6" height="36" rx="18" fill="#ffd36b" filter="url(#glowGold)"/><text x="455" y="488" font-size="26" font-weight="700" fill="#1a1408" text-anchor="middle">1b</text>
+    <text x="492" y="488" font-size="28" font-weight="700" fill="#f4f7ff" text-anchor="start">Tief: rechts 0</text>
+    <rect x="20" y="530" width="370" height="96" rx="18" fill="#161b29" stroke="rgba(255,255,255,0.08)" stroke-width="1.5" filter="url(#card)"/>
+    <rect x="42" y="560" width="40" height="36" rx="18" fill="#ffd36b" filter="url(#glowGold)"/><text x="62" y="586" font-size="26" font-weight="700" fill="#1a1408" text-anchor="middle">3</text>
+    <text x="100" y="570" font-size="26" font-weight="600" fill="#c5d0e2" text-anchor="start">Delta</text>
+    <text x="100" y="606" font-size="32" font-weight="700" fill="#b084f5" text-anchor="start">−48</text>
+    <rect x="406" y="530" width="374" height="96" rx="18" fill="#161b29" stroke="rgba(255,255,255,0.08)" stroke-width="1.5" filter="url(#card)"/>
+    <rect x="428" y="560" width="40" height="36" rx="18" fill="#ffd36b" filter="url(#glowGold)"/><text x="448" y="586" font-size="26" font-weight="700" fill="#1a1408" text-anchor="middle">5</text>
+    <text x="486" y="570" font-size="26" font-weight="600" fill="#5ab0ff" text-anchor="start">Volumen</text>
+    <text x="486" y="606" font-size="30" font-weight="700" fill="#5ab0ff" text-anchor="start">im Körper</text>
+  
+<rect x="16" y="652" width="768" height="42" rx="14" fill="rgba(255,255,255,0.035)" stroke="rgba(255,255,255,0.08)" stroke-width="1"/><circle cx="89.9" cy="673" r="7" fill="#4ade80"/><text x="103.9" y="681" font-size="26" font-weight="600" fill="#c5d0e2" text-anchor="start">Kauf</text><circle cx="189.5" cy="673" r="7" fill="#b084f5"/><text x="203.5" y="681" font-size="26" font-weight="600" fill="#c5d0e2" text-anchor="start">Verkauf</text><circle cx="325.4" cy="673" r="7" fill="#ffd36b"/><text x="339.4" y="681" font-size="26" font-weight="600" fill="#c5d0e2" text-anchor="start">POC</text><circle cx="422.9" cy="673" r="7" fill="#5ab0ff"/><text x="436.9" y="681" font-size="26" font-weight="600" fill="#c5d0e2" text-anchor="start">Value Area</text><circle cx="598.6" cy="673" r="7" fill="#6b7a96"/><text x="612.6" y="681" font-size="26" font-weight="600" fill="#c5d0e2" text-anchor="start">Volumen</text>
 </svg>

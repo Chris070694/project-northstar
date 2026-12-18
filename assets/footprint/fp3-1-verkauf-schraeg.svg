@@ -1,35 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 408" width="800" height="408" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540" width="800" height="540" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
 <title>Verkaufs-Ungleichgewicht: schräg verglichen 168 ÷ 42 = 4</title>
-<rect width="800" height="408" fill="#0c0e14"/>
-<text x="120" y="40" font-size="27" font-weight="650" fill="#ff788e" text-anchor="middle">Verkäufe</text>
-<text x="260" y="40" font-size="27" font-weight="650" fill="#54efb1" text-anchor="middle">Käufe</text>
-<rect x="51.5" y="59.5" width="137" height="79" rx="8" fill="#ff788e" fill-opacity="0.15"/>
-<text x="120" y="111.6" font-size="36" font-weight="750" fill="#ff788e" text-anchor="middle">24</text>
-<rect x="191.5" y="59.5" width="137" height="79" rx="8" fill="#54efb1" fill-opacity="0.15"/>
-<text x="260" y="111.6" font-size="36" font-weight="750" fill="#54efb1" text-anchor="middle">38</text>
-<rect x="51.5" y="141.5" width="137" height="79" rx="8" fill="#ff788e" fill-opacity="0.15"/>
-<text x="120" y="193.6" font-size="36" font-weight="750" fill="#ff788e" text-anchor="middle">30</text>
-<rect x="191.5" y="141.5" width="137" height="79" rx="8" fill="#54efb1" fill-opacity="0.34" stroke="#ffd36b" stroke-width="4"/>
-<text x="260" y="193.6" font-size="36" font-weight="750" fill="#f7f9ff" text-anchor="middle">42</text>
-<rect x="51.5" y="223.5" width="137" height="79" rx="8" fill="#ff788e" fill-opacity="0.34" stroke="#ffd36b" stroke-width="4"/>
-<text x="120" y="275.6" font-size="36" font-weight="750" fill="#f7f9ff" text-anchor="middle">168</text>
-<rect x="191.5" y="223.5" width="137" height="79" rx="8" fill="#54efb1" fill-opacity="0.15"/>
-<text x="260" y="275.6" font-size="36" font-weight="750" fill="#54efb1" text-anchor="middle">35</text>
-<rect x="51.5" y="305.5" width="137" height="79" rx="8" fill="#ff788e" fill-opacity="0.15"/>
-<text x="120" y="357.6" font-size="36" font-weight="750" fill="#ff788e" text-anchor="middle">36</text>
-<rect x="191.5" y="305.5" width="137" height="79" rx="8" fill="#54efb1" fill-opacity="0.15"/>
-<text x="260" y="357.6" font-size="36" font-weight="750" fill="#54efb1" text-anchor="middle">29</text>
-<line x1="164" y1="237" x2="200" y2="208" stroke="#ffd36b" stroke-width="6" stroke-linecap="round"/>
-<polygon points="205.1,203.9 195.4,226.1 181.3,208.7" fill="#ffd36b"/>
-<text x="375" y="95" font-size="31" font-weight="650" fill="#ffd36b" text-anchor="800">schräg vergleichen</text>
-<polyline points="749,86 757,95 772,75" fill="none" stroke="#ffd36b" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="375" y="150" font-size="40" font-weight="650" fill="#f7f9ff" text-anchor="800">168 ÷ 42 = 4</text>
-<text x="375" y="194" font-size="27" font-weight="650" fill="#f7f9ff" text-anchor="start">400 %, also über 300 %</text>
-<rect x="375" y="220" width="400" height="58" rx="12" fill="#ff788e" fill-opacity="0.2" stroke="#ff788e" stroke-width="3"/>
-<text x="575" y="258" font-size="27" font-weight="750" fill="#ff788e" text-anchor="middle">Verkaufs-Ungleichgewicht</text>
-<line x1="375" y1="305" x2="775" y2="305" stroke="#2d374c" stroke-width="3" stroke-linecap="round"/>
-<text x="375" y="342" font-size="28" font-weight="650" fill="#ff788e" text-anchor="750">waagrecht</text>
-<line x1="540" y1="323" x2="560" y2="343" stroke="#ff788e" stroke-width="6" stroke-linecap="round"/>
-<line x1="540" y1="343" x2="560" y2="323" stroke="#ff788e" stroke-width="6" stroke-linecap="round"/>
-<text x="375" y="378" font-size="27" font-weight="650" fill="#b4bfd2" text-anchor="start">168 gegen 35 zählt nicht</text>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#111521"/>
+    <stop offset="1" stop-color="#090c13"/>
+  </linearGradient>
+  <filter id="glowGold" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB">
+    <feDropShadow dx="0" dy="0" stdDeviation="3.2" flood-color="#ffd36b" flood-opacity="0.65"/>
+  </filter>
+  <filter id="glowBuy" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB">
+    <feDropShadow dx="0" dy="0" stdDeviation="3.2" flood-color="#4ade80" flood-opacity="0.55"/>
+  </filter>
+  <filter id="glowSell" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB">
+    <feDropShadow dx="0" dy="0" stdDeviation="3.2" flood-color="#b084f5" flood-opacity="0.55"/>
+  </filter>
+  <filter id="card" x="-12%" y="-12%" width="124%" height="130%" color-interpolation-filters="sRGB">
+    <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#000000" flood-opacity="0.38"/>
+  </filter>
+</defs>
+<rect width="800" height="540" fill="url(#bg)"/>
+<rect x="8" y="8" width="784" height="524" rx="22" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/>
+<rect x="20" y="16" width="336" height="36" rx="18" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/><circle cx="38" cy="34" r="5" fill="#ffd36b"/><text x="52" y="40" font-size="26" font-weight="700" fill="#dbe4f4" text-anchor="start" letter-spacing="0.6">3.1 · VERKAUF SCHRÄG</text>
+
+    <text x="93" y="104" font-size="26" font-weight="700" fill="#b084f5" text-anchor="middle">Verkäufe</text>
+    <text x="229" y="104" font-size="26" font-weight="700" fill="#4ade80" text-anchor="middle">Käufe</text>
+    <rect x="28" y="118" width="130" height="72" rx="10" fill="rgba(168,121,245,0.18)"/><text x="93" y="165.6" font-size="34" font-weight="700" fill="#b084f5" text-anchor="middle">24</text><rect x="164" y="118" width="130" height="72" rx="10" fill="rgba(74,222,128,0.16)"/><text x="229" y="165.6" font-size="34" font-weight="700" fill="#4ade80" text-anchor="middle">38</text><rect x="28" y="196" width="130" height="72" rx="10" fill="rgba(168,121,245,0.18)"/><text x="93" y="243.6" font-size="34" font-weight="700" fill="#b084f5" text-anchor="middle">30</text><rect x="164" y="196" width="130" height="72" rx="10" fill="rgba(74,222,128,0.34)" stroke="#4ade80" stroke-width="3" filter="url(#glowBuy)"/><text x="229" y="243.6" font-size="34" font-weight="700" fill="#fff8ee" text-anchor="middle">42</text><rect x="28" y="274" width="130" height="72" rx="10" fill="rgba(168,121,245,0.36)" stroke="#b084f5" stroke-width="3" filter="url(#glowSell)"/><text x="93" y="321.6" font-size="34" font-weight="700" fill="#fff8ee" text-anchor="middle">168</text><rect x="164" y="274" width="130" height="72" rx="10" fill="rgba(74,222,128,0.16)"/><text x="229" y="321.6" font-size="34" font-weight="700" fill="#4ade80" text-anchor="middle">35</text><rect x="28" y="352" width="130" height="72" rx="10" fill="rgba(168,121,245,0.18)"/><text x="93" y="399.6" font-size="34" font-weight="700" fill="#b084f5" text-anchor="middle">36</text><rect x="164" y="352" width="130" height="72" rx="10" fill="rgba(74,222,128,0.16)"/><text x="229" y="399.6" font-size="34" font-weight="700" fill="#4ade80" text-anchor="middle">29</text>
+    <line x1="93" y1="310" x2="216" y2="239.5" stroke="#f4f7ff" stroke-width="6" stroke-linecap="round"/><polygon points="229,232 219.1,246.9 211.1,233" fill="#f4f7ff"/>
+    <text x="360" y="150" font-size="28" font-weight="700" fill="#ffd36b" text-anchor="start">schräg vergleichen</text>
+    <text x="360" y="210" font-size="40" font-weight="700" fill="#f4f7ff" text-anchor="start">168 ÷ 42 = 4</text>
+    <text x="360" y="258" font-size="28" font-weight="600" fill="#f4f7ff" text-anchor="start">400 %, also über 300 %</text>
+    <rect x="360" y="280" width="412" height="64" rx="18" fill="rgba(168,121,245,0.16)" stroke="#b084f5" stroke-width="2.5"/>
+    <text x="566" y="322" font-size="28" font-weight="700" fill="#b084f5" text-anchor="middle">Verkaufs-Ungleichgewicht</text>
+    <text x="360" y="400" font-size="28" font-weight="700" fill="#ff6b7a" text-anchor="start">waagrecht</text>
+    <text x="530" y="400" font-size="30" font-weight="700" fill="#ff6b7a" text-anchor="start">✗</text>
+    <text x="360" y="446" font-size="28" font-weight="600" fill="#c5d0e2" text-anchor="start">168 gegen 35 zählt nicht</text>
+  
+<rect x="16" y="482" width="768" height="42" rx="14" fill="rgba(255,255,255,0.035)" stroke="rgba(255,255,255,0.08)" stroke-width="1"/><circle cx="222.1" cy="503" r="7" fill="#4ade80"/><text x="236.1" y="511" font-size="26" font-weight="600" fill="#c5d0e2" text-anchor="start">Kauf</text><circle cx="321.6" cy="503" r="7" fill="#b084f5"/><text x="335.6" y="511" font-size="26" font-weight="600" fill="#c5d0e2" text-anchor="start">Verkauf</text><circle cx="457.6" cy="503" r="7" fill="#ffd36b"/><text x="471.6" y="511" font-size="26" font-weight="600" fill="#c5d0e2" text-anchor="start">Vergleich</text>
 </svg>
