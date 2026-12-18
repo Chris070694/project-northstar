@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 425" width="800" height="425" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title>Der Preis kehrt zum POC im oberen Docht zurück und dreht dort oft</title>
+<rect width="800" height="425" fill="#0c0e14"/>
+<rect x="125" y="96" width="130" height="28" rx="5" fill="#ffd36b"/>
+<line x1="90" y1="60" x2="90" y2="370" stroke="#ff788e" stroke-width="5" stroke-linecap="round"/>
+<rect x="62" y="200" width="56" height="130" rx="6" fill="#ff788e"/>
+<rect x="125" y="64" width="55" height="27" rx="4" fill="#414c63"/>
+<rect x="125" y="128" width="70" height="27" rx="4" fill="#414c63"/>
+<rect x="125" y="160" width="48" height="27" rx="4" fill="#414c63"/>
+<rect x="125" y="192" width="40" height="27" rx="4" fill="#414c63"/>
+<rect x="125" y="224" width="34" height="27" rx="4" fill="#414c63"/>
+<rect x="125" y="256" width="28" height="27" rx="4" fill="#414c63"/>
+<rect x="125" y="288" width="20" height="27" rx="4" fill="#414c63"/>
+<line x1="255" y1="110" x2="780" y2="110" stroke="#ffd36b" stroke-width="3" stroke-linecap="round" stroke-dasharray="10 8"/>
+<text x="268" y="88" font-size="28" font-weight="650" fill="#ffd36b" text-anchor="800">Docht-POC</text>
+<polyline points="118,345 200,385 270,330 300,350 400,230 430,255 540,118" fill="none" stroke="#54efb1" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="540,118 590,220 615,195 720,340" fill="none" stroke="#ff788e" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="723.9,345.3 702.1,334.4 720.3,321.3" fill="#ff788e"/>
+<circle cx="540" cy="114" r="9" fill="#ffd36b"/>
+<text x="530" y="70" font-size="27" font-weight="650" fill="#ffd36b" text-anchor="start">oft Widerstand</text>
+<text x="440" y="395" font-size="27" font-weight="650" fill="#b4bfd2" text-anchor="start">Preis kommt zurück</text>
+</svg>

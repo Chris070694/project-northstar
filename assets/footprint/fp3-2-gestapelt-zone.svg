@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 430" width="800" height="430" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title>Drei Kauf-Ungleichgewichte übereinander bilden eine Kaufzone, die beim Rücklauf oft verteidigt wird</title>
+<rect width="800" height="430" fill="#0c0e14"/>
+<rect x="20" y="110" width="765" height="180" rx="10" fill="#54efb1" fill-opacity="0.14"/>
+<rect x="31.5" y="51.5" width="87" height="57" rx="8" fill="#ff788e" fill-opacity="0.15"/>
+<text x="75" y="90.5" font-size="30" font-weight="750" fill="#ff788e" text-anchor="middle">18</text>
+<rect x="121.5" y="51.5" width="87" height="57" rx="8" fill="#54efb1" fill-opacity="0.15"/>
+<text x="165" y="90.5" font-size="30" font-weight="750" fill="#54efb1" text-anchor="middle">25</text>
+<rect x="31.5" y="111.5" width="87" height="57" rx="8" fill="#ff788e" fill-opacity="0.15"/>
+<text x="75" y="150.5" font-size="30" font-weight="750" fill="#ff788e" text-anchor="middle">22</text>
+<rect x="121.5" y="111.5" width="87" height="57" rx="8" fill="#54efb1" fill-opacity="0.34" stroke="#54efb1" stroke-width="4"/>
+<text x="165" y="150.5" font-size="30" font-weight="750" fill="#f7f9ff" text-anchor="middle">140</text>
+<rect x="31.5" y="171.5" width="87" height="57" rx="8" fill="#ff788e" fill-opacity="0.15"/>
+<text x="75" y="210.5" font-size="30" font-weight="750" fill="#ff788e" text-anchor="middle">30</text>
+<rect x="121.5" y="171.5" width="87" height="57" rx="8" fill="#54efb1" fill-opacity="0.34" stroke="#54efb1" stroke-width="4"/>
+<text x="165" y="210.5" font-size="30" font-weight="750" fill="#f7f9ff" text-anchor="middle">155</text>
+<rect x="31.5" y="231.5" width="87" height="57" rx="8" fill="#ff788e" fill-opacity="0.15"/>
+<text x="75" y="270.5" font-size="30" font-weight="750" fill="#ff788e" text-anchor="middle">35</text>
+<rect x="121.5" y="231.5" width="87" height="57" rx="8" fill="#54efb1" fill-opacity="0.34" stroke="#54efb1" stroke-width="4"/>
+<text x="165" y="270.5" font-size="30" font-weight="750" fill="#f7f9ff" text-anchor="middle">120</text>
+<rect x="31.5" y="291.5" width="87" height="57" rx="8" fill="#ff788e" fill-opacity="0.15"/>
+<text x="75" y="330.5" font-size="30" font-weight="750" fill="#ff788e" text-anchor="middle">28</text>
+<rect x="121.5" y="291.5" width="87" height="57" rx="8" fill="#54efb1" fill-opacity="0.15"/>
+<text x="165" y="330.5" font-size="30" font-weight="750" fill="#54efb1" text-anchor="middle">40</text>
+<rect x="31.5" y="351.5" width="87" height="57" rx="8" fill="#ff788e" fill-opacity="0.15"/>
+<text x="75" y="390.5" font-size="30" font-weight="750" fill="#ff788e" text-anchor="middle">33</text>
+<rect x="121.5" y="351.5" width="87" height="57" rx="8" fill="#54efb1" fill-opacity="0.15"/>
+<text x="165" y="390.5" font-size="30" font-weight="750" fill="#54efb1" text-anchor="middle">29</text>
+<text x="30" y="36" font-size="28" font-weight="650" fill="#54efb1" text-anchor="800">3 übereinander</text>
+<polyline points="250,330 290,180 360,70" fill="none" stroke="#54efb1" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="360,70 400,60 440,130 465,110 530,205" fill="none" stroke="#ff788e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="530,205 580,120 610,145 690,35" fill="none" stroke="#54efb1" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="693.9,29.7 690.2,53.7 672.1,40.5" fill="#54efb1"/>
+<circle cx="530" cy="205" r="9" fill="#ffd36b"/>
+<text x="602" y="215" font-size="30" font-weight="650" fill="#54efb1" text-anchor="800">Kaufzone</text>
+<text x="440" y="330" font-size="27" font-weight="650" fill="#b4bfd2" text-anchor="start">Rücklauf in die Zone,</text>
+<text x="440" y="366" font-size="27" font-weight="650" fill="#ffd36b" text-anchor="start">oft verteidigt</text>
+</svg>

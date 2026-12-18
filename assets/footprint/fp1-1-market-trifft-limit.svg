@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 415" width="800" height="415" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title>Aggressive Verkäufer treffen Kauf-Limits und zählen links, aggressive Käufer treffen Verkaufs-Limits und zählen rechts</title>
+<rect width="800" height="415" fill="#0c0e14"/>
+<text x="130" y="40" font-size="27" font-weight="650" fill="#b4bfd2" text-anchor="middle">hat es eilig</text>
+<text x="415" y="40" font-size="27" font-weight="650" fill="#b4bfd2" text-anchor="middle">wartet</text>
+<text x="685" y="40" font-size="27" font-weight="650" fill="#b4bfd2" text-anchor="middle">zählt als</text>
+<rect x="15" y="65" width="230" height="150" rx="16" fill="#ff788e" fill-opacity="0.2" stroke="#ff788e" stroke-width="3"/>
+<text x="130" y="131" font-size="30" font-weight="750" fill="#f7f9ff" text-anchor="middle">Verkäufer</text>
+<text x="130" y="171" font-size="27" font-weight="650" fill="#ff788e" text-anchor="middle">Market-Order</text>
+<line x1="255" y1="140" x2="287" y2="140" stroke="#ff788e" stroke-width="5" stroke-linecap="round"/>
+<polygon points="293.6,140 272,151.2 272,128.8" fill="#ff788e"/>
+<rect x="305" y="65" width="235" height="150" rx="16" fill="#151b29" stroke="#b4bfd2" stroke-width="3" stroke-dasharray="8 8"/>
+<text x="422" y="131" font-size="27" font-weight="750" fill="#f7f9ff" text-anchor="middle">Kauf-Limits</text>
+<text x="422" y="171" font-size="27" font-weight="650" fill="#b4bfd2" text-anchor="middle">im Buch (Bid)</text>
+<line x1="550" y1="140" x2="582" y2="140" stroke="#ff788e" stroke-width="5" stroke-linecap="round"/>
+<polygon points="588.6,140 567,151.2 567,128.8" fill="#ff788e"/>
+<rect x="600" y="65" width="180" height="150" rx="16" fill="#ff788e" fill-opacity="0.34" stroke="#ff788e" stroke-width="3"/>
+<text x="690" y="131" font-size="34" font-weight="800" fill="#f7f9ff" text-anchor="middle">Bid</text>
+<text x="690" y="173" font-size="30" font-weight="750" fill="#f7f9ff" text-anchor="middle">links</text>
+<rect x="15" y="245" width="230" height="150" rx="16" fill="#54efb1" fill-opacity="0.2" stroke="#54efb1" stroke-width="3"/>
+<text x="130" y="311" font-size="30" font-weight="750" fill="#f7f9ff" text-anchor="middle">Käufer</text>
+<text x="130" y="351" font-size="27" font-weight="650" fill="#54efb1" text-anchor="middle">Market-Order</text>
+<line x1="255" y1="320" x2="287" y2="320" stroke="#54efb1" stroke-width="5" stroke-linecap="round"/>
+<polygon points="293.6,320 272,331.2 272,308.8" fill="#54efb1"/>
+<rect x="305" y="245" width="235" height="150" rx="16" fill="#151b29" stroke="#b4bfd2" stroke-width="3" stroke-dasharray="8 8"/>
+<text x="422" y="311" font-size="27" font-weight="750" fill="#f7f9ff" text-anchor="middle">Verkaufs-Limits</text>
+<text x="422" y="351" font-size="27" font-weight="650" fill="#b4bfd2" text-anchor="middle">im Buch (Ask)</text>
+<line x1="550" y1="320" x2="582" y2="320" stroke="#54efb1" stroke-width="5" stroke-linecap="round"/>
+<polygon points="588.6,320 567,331.2 567,308.8" fill="#54efb1"/>
+<rect x="600" y="245" width="180" height="150" rx="16" fill="#54efb1" fill-opacity="0.34" stroke="#54efb1" stroke-width="3"/>
+<text x="690" y="311" font-size="34" font-weight="800" fill="#f7f9ff" text-anchor="middle">Ask</text>
+<text x="690" y="353" font-size="30" font-weight="750" fill="#f7f9ff" text-anchor="middle">rechts</text>
+</svg>

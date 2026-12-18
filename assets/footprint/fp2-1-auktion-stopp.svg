@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 465" width="800" height="465" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title>Der Markt stoppt am Hoch und am Tief. Der Rand zeigt, ob die Auktion abgeschlossen oder offen ist</title>
+<rect width="800" height="465" fill="#0c0e14"/>
+<text x="235" y="42" font-size="27" font-weight="650" fill="#54efb1" text-anchor="middle">keine Käufer mehr</text>
+<text x="235" y="440" font-size="27" font-weight="650" fill="#ff788e" text-anchor="middle">keine Verkäufer mehr</text>
+<line x1="40" y1="75" x2="430" y2="75" stroke="#b4bfd2" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 9"/>
+<line x1="40" y1="395" x2="430" y2="395" stroke="#b4bfd2" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 9"/>
+<polyline points="45,260 80,200 105,225 170,82" fill="none" stroke="#54efb1" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="170,82 205,180 230,150 310,388" fill="none" stroke="#ff788e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="310,388 345,300 365,325 415,225" fill="none" stroke="#54efb1" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="170" cy="80" r="9" fill="#ffd36b"/>
+<circle cx="310" cy="390" r="9" fill="#ffd36b"/>
+<text x="192" y="112" font-size="27" font-weight="650" fill="#f7f9ff" text-anchor="start">Hoch</text>
+<text x="255" y="372" font-size="27" font-weight="650" fill="#f7f9ff" text-anchor="middle">Tief</text>
+<rect x="470" y="20" width="310" height="200" rx="16" fill="#151b29" stroke="#ffd36b" stroke-width="3"/>
+<rect x="526.5" y="43.5" width="97" height="57" rx="8" fill="#ff788e" fill-opacity="0.34" stroke="#ffd36b" stroke-width="4"/>
+<text x="575" y="83.9" font-size="34" font-weight="750" fill="#f7f9ff" text-anchor="middle">0</text>
+<rect x="626.5" y="43.5" width="97" height="57" rx="8" fill="#54efb1" fill-opacity="0.15"/>
+<text x="675" y="83.9" font-size="34" font-weight="750" fill="#54efb1" text-anchor="middle">9</text>
+<text x="625" y="148" font-size="32" font-weight="800" fill="#ffd36b" text-anchor="middle">abgeschlossen</text>
+<text x="625" y="188" font-size="27" font-weight="650" fill="#b4bfd2" text-anchor="middle">sauber beendet</text>
+<rect x="470" y="245" width="310" height="200" rx="16" fill="#151b29" stroke="#f7f9ff" stroke-width="3" stroke-dasharray="9 8"/>
+<rect x="526.5" y="268.5" width="97" height="57" rx="8" fill="#ff788e" fill-opacity="0.15"/>
+<text x="575" y="308.9" font-size="34" font-weight="750" fill="#ff788e" text-anchor="middle">11</text>
+<rect x="626.5" y="268.5" width="97" height="57" rx="8" fill="#54efb1" fill-opacity="0.15"/>
+<text x="675" y="308.9" font-size="34" font-weight="750" fill="#54efb1" text-anchor="middle">17</text>
+<text x="625" y="373" font-size="32" font-weight="800" fill="#f7f9ff" text-anchor="middle">offen</text>
+<text x="625" y="413" font-size="27" font-weight="650" fill="#b4bfd2" text-anchor="middle">nur unterbrochen</text>
+</svg>

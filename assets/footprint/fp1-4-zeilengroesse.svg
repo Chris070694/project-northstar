@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" width="800" height="480" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title>Bei 1 Tick pro Zeile sieht man die Nullen am Rand, bei 4 Ticks pro Zeile verschwinden sie</title>
+<rect width="800" height="480" fill="#0c0e14"/>
+<text x="190" y="40" font-size="30" font-weight="750" fill="#f7f9ff" text-anchor="middle">1 Tick pro Zeile</text>
+<text x="610" y="40" font-size="30" font-weight="750" fill="#f7f9ff" text-anchor="middle">4 Ticks pro Zeile</text>
+<rect x="81.5" y="63.5" width="107" height="41" rx="8" fill="#ff788e" fill-opacity="0.34" stroke="#ffd36b" stroke-width="4"/>
+<text x="135" y="93.5" font-size="27" font-weight="750" fill="#f7f9ff" text-anchor="middle">0</text>
+<rect x="191.5" y="63.5" width="107" height="41" rx="8" fill="#54efb1" fill-opacity="0.15"/>
+<text x="245" y="93.5" font-size="27" font-weight="750" fill="#54efb1" text-anchor="middle">9</text>
+<rect x="81.5" y="107.5" width="107" height="41" rx="8" fill="#ff788e" fill-opacity="0.15"/>
+<text x="135" y="137.4" font-size="27" font-weight="750" fill="#ff788e" text-anchor="middle">6</text>
+<rect x="191.5" y="107.5" width="107" height="41" rx="8" fill="#54efb1" fill-opacity="0.15"/>
+<text x="245" y="137.4" font-size="27" font-weight="750" fill="#54efb1" text-anchor="middle">31</text>
+<rect x="81.5" y="151.5" width="107" height="41" rx="8" fill="#ff788e" fill-opacity="0.15"/>
+<text x="135" y="181.4" font-size="27" font-weight="750" fill="#ff788e" text-anchor="middle">38</text>
+<rect x="191.5" y="151.5" width="107" height="41" rx="8" fill="#54efb1" fill-opacity="0.15"/>
+<text x="245" y="181.4" font-size="27" font-weight="750" fill="#54efb1" text-anchor="middle">54</text>
+<rect x="81.5" y="195.5" width="107" height="41" rx="8" fill="#ff788e" fill-opacity="0.15"/>
+<text x="135" y="225.4" font-size="27" font-weight="750" fill="#ff788e" text-anchor="middle">72</text>
+<rect x="191.5" y="195.5" width="107" height="41" rx="8" fill="#54efb1" fill-opacity="0.15"/>
+<text x="245" y="225.4" font-size="27" font-weight="750" fill="#54efb1" text-anchor="middle">91</text>
+<rect x="81.5" y="239.5" width="107" height="41" rx="8" fill="#ff788e" fill-opacity="0.15"/>
+<text x="135" y="269.4" font-size="27" font-weight="750" fill="#ff788e" text-anchor="middle">120</text>
+<rect x="191.5" y="239.5" width="107" height="41" rx="8" fill="#54efb1" fill-opacity="0.15"/>
+<text x="245" y="269.4" font-size="27" font-weight="750" fill="#54efb1" text-anchor="middle">88</text>
+<rect x="81.5" y="283.5" width="107" height="41" rx="8" fill="#ff788e" fill-opacity="0.15"/>
+<text x="135" y="313.4" font-size="27" font-weight="750" fill="#ff788e" text-anchor="middle">95</text>
+<rect x="191.5" y="283.5" width="107" height="41" rx="8" fill="#54efb1" fill-opacity="0.15"/>
+<text x="245" y="313.4" font-size="27" font-weight="750" fill="#54efb1" text-anchor="middle">64</text>
+<rect x="81.5" y="327.5" width="107" height="41" rx="8" fill="#ff788e" fill-opacity="0.15"/>
+<text x="135" y="357.4" font-size="27" font-weight="750" fill="#ff788e" text-anchor="middle">57</text>
+<rect x="191.5" y="327.5" width="107" height="41" rx="8" fill="#54efb1" fill-opacity="0.15"/>
+<text x="245" y="357.4" font-size="27" font-weight="750" fill="#54efb1" text-anchor="middle">22</text>
+<rect x="81.5" y="371.5" width="107" height="41" rx="8" fill="#ff788e" fill-opacity="0.15"/>
+<text x="135" y="401.4" font-size="27" font-weight="750" fill="#ff788e" text-anchor="middle">19</text>
+<rect x="191.5" y="371.5" width="107" height="41" rx="8" fill="#54efb1" fill-opacity="0.34" stroke="#ffd36b" stroke-width="4"/>
+<text x="245" y="401.4" font-size="27" font-weight="750" fill="#f7f9ff" text-anchor="middle">0</text>
+<line x1="330" y1="238" x2="465" y2="238" stroke="#b4bfd2" stroke-width="6" stroke-linecap="round"/>
+<polygon points="471.6,238 450,249.2 450,226.8" fill="#b4bfd2"/>
+<rect x="501.5" y="63.5" width="107" height="173" rx="8" fill="#ff788e" fill-opacity="0.15"/>
+<text x="555" y="162.6" font-size="36" font-weight="750" fill="#ff788e" text-anchor="middle">116</text>
+<rect x="611.5" y="63.5" width="107" height="173" rx="8" fill="#54efb1" fill-opacity="0.15"/>
+<text x="665" y="162.6" font-size="36" font-weight="750" fill="#54efb1" text-anchor="middle">185</text>
+<rect x="501.5" y="239.5" width="107" height="173" rx="8" fill="#ff788e" fill-opacity="0.15"/>
+<text x="555" y="338.6" font-size="36" font-weight="750" fill="#ff788e" text-anchor="middle">291</text>
+<rect x="611.5" y="239.5" width="107" height="173" rx="8" fill="#54efb1" fill-opacity="0.15"/>
+<text x="665" y="338.6" font-size="36" font-weight="750" fill="#54efb1" text-anchor="middle">174</text>
+<polyline points="61,448 69,457 84,437" fill="none" stroke="#54efb1" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="96" y="457" font-size="27" font-weight="650" fill="#54efb1" text-anchor="start">Nullen sichtbar</text>
+<line x1="510" y1="438" x2="530" y2="458" stroke="#ff788e" stroke-width="6" stroke-linecap="round"/>
+<line x1="510" y1="458" x2="530" y2="438" stroke="#ff788e" stroke-width="6" stroke-linecap="round"/>
+<text x="546" y="457" font-size="27" font-weight="650" fill="#ff788e" text-anchor="start">Nullen weg</text>
+</svg>

@@ -9,6 +9,7 @@
 
 const FOOTPRINT_TICK = 0.25;
 const FOOTPRINT_IMBALANCE = 3;
+const FOOTPRINT_IMG_DIR = 'assets/footprint/';
 
 let footprintView = { mode: 'overview' };
 let footprintQuiz = null;
@@ -157,14 +158,52 @@ function footprintCandle(spec, opts = {}) {
     <tbody>${body}</tbody></table></div>`;
 }
 
+function footprintGrafikSrc(file) {
+  return /^fp[a-z0-9-]+$/.test(file || '') ? `${FOOTPRINT_IMG_DIR}${file}.svg` : '';
+}
+
+/* Erklär-Grafik mit Bildunterschrift, antippen öffnet sie groß. */
+function footprintGrafik(grafik, cap) {
+  const src = footprintGrafikSrc(grafik.file);
+  if (!src) return '';
+  return `<figure class="fp-figure fp-grafik">
+    <button type="button" class="fp-shot" onclick="openFootprintImage('${grafik.file}')"
+      aria-label="Grafik vergrößern: ${escapeHtml(cap || grafik.alt)}">
+      <img src="${src}" alt="${escapeHtml(grafik.alt)}" width="800" height="${Number(grafik.h)}" loading="lazy" />
+    </button>
+    <figcaption>${cap ? orderflowInline(cap) : ''}<span class="fp-zoom-note">Tippen zum Vergrößern</span></figcaption>
+  </figure>`;
+}
+
+/* Nutzt die Vergrößerung des Lernordners (#lernordnerZoom). Schließen, Escape
+   und Scroll-Sperre kommen aus closeLernordnerImage() in lernordner.js. */
+function openFootprintImage(file) {
+  const src = footprintGrafikSrc(file);
+  const box = $('#lernordnerZoom');
+  const img = box?.querySelector('img');
+  if (!src || !img) return;
+  const block = footprintAllLessons()
+    .flatMap(entry => entry.lesson.blocks)
+    .find(item => item.grafik?.file === file);
+  img.src = src;
+  img.alt = block?.grafik.alt || 'Vergrößerte Grafik';
+  box.classList.add('open');
+  box.scrollTop = 0;
+  box.scrollLeft = 0;
+  document.body?.classList.add('lo-zoom-open');
+  box.querySelector('.lo-zoom-close')?.focus();
+}
+
 function footprintBlocks(blocks) {
   return blocks
     .map(block =>
-      block.fp
-        ? `<figure class="fp-figure">${footprintCandle(block.fp)}${
-            block.cap ? `<figcaption>${orderflowInline(block.cap)}</figcaption>` : ''
-          }</figure>`
-        : orderflowBlocks([block]),
+      block.grafik
+        ? footprintGrafik(block.grafik, block.cap)
+        : block.fp
+          ? `<figure class="fp-figure">${footprintCandle(block.fp)}${
+              block.cap ? `<figcaption>${orderflowInline(block.cap)}</figcaption>` : ''
+            }</figure>`
+          : orderflowBlocks([block]),
     )
     .join('');
 }
