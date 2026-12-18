@@ -58,6 +58,7 @@ async function loadAll() {
     renderVorwald();
     renderBasics();
     renderTraderDna();
+    if (typeof renderLernordner === 'function') renderLernordner();
     await renderLibrary();
     renderCalendar();
     renderWeeklyReview();
