@@ -111,13 +111,17 @@ async function logout() {
   await sb.auth.signOut();
 }
 function showApp() {
+  document.body.classList.add('boot-session');
   $('#auth').classList.add('hide');
   $('#app').classList.remove('hide');
-  $('#who').textContent = currentUser.email;
+  if (currentUser?.email) $('#who').textContent = currentUser.email;
   const requestedPage = new URLSearchParams(location.search).get('page');
   if (requestedPage) showPage(requestedPage);
+  else if (typeof paintAppShell === 'function') paintAppShell();
+  else if (typeof renderToday === 'function') renderToday();
 }
 function showAuth() {
+  document.body.classList.remove('boot-session');
   $('#app').classList.add('hide');
   $('#auth').classList.remove('hide');
 }

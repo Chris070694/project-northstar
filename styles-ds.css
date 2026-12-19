@@ -202,6 +202,20 @@ body.ds:before {
   display: none;
 }
 
+/* Start: gespeicherte Session zeigt die App-Schale im neuen Design.
+   Ohne Session bleibt der Login sichtbar — auch wenn JavaScript ausfällt. */
+body.boot-session #auth {
+  display: none !important;
+}
+body.boot-session #app.hide {
+  display: grid !important;
+}
+@media (max-width: 800px) {
+  body.boot-session #app.hide {
+    display: block !important;
+  }
+}
+
 /* ---------- Schale: Kopf, Tab-Leiste, Seitenleiste ---------- */
 body.ds .mobile-header {
   background: rgba(0, 0, 0, 0.55);

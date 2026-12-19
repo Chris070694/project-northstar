@@ -28,9 +28,64 @@
     <link rel="stylesheet" href="styles-trader-dna.css?v=2" />
     <link rel="stylesheet" href="styles-market-profile.css?v=1" />
     <link rel="stylesheet" href="styles-lernordner.css?v=1" />
-    <link rel="stylesheet" href="styles-ds.css?v=7" />
+    <link rel="stylesheet" href="styles-ds.css?v=8" />
   </head>
-  <body>
+  <body class="ds home-page" data-ds-page="today">
+    <script>
+      /* Sofort Hell/Dunkel und Startzustand setzen, bevor der erste Frame kommt.
+         Ohne dieses Skript blitzt das alte Design bzw. der Login-Screen auf. */
+      (function () {
+        var body = document.body;
+        var root = document.documentElement;
+        var page = 'today';
+        try {
+          var requested = new URLSearchParams(location.search).get('page');
+          if (requested === 'home') requested = 'today';
+          if (requested === 'focus') requested = 'tasks';
+          if (requested) page = requested;
+        } catch (e) {}
+        body.classList.add('ds');
+        body.setAttribute('data-ds-page', page);
+        body.classList.toggle('home-page', page === 'today');
+        var light = false;
+        try {
+          var setting = localStorage.getItem('northstar-theme') || 'auto';
+          light =
+            setting === 'light' ||
+            (setting !== 'dark' &&
+              typeof matchMedia === 'function' &&
+              matchMedia('(prefers-color-scheme: light)').matches);
+        } catch (e) {}
+        body.classList.toggle('ds-light', light);
+        body.classList.toggle('home-light', light && page === 'today');
+        var bg = light ? '#f5f5f7' : '#080b12';
+        root.style.background = bg;
+        root.style.colorScheme = light ? 'light' : 'dark';
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', bg);
+        var stored = false;
+        try {
+          for (var i = 0; i < localStorage.length; i++) {
+            var key = localStorage.key(i) || '';
+            if (key.indexOf('-auth-token') === -1 || key.indexOf('code-verifier') !== -1) continue;
+            var raw = localStorage.getItem(key) || '';
+            if (raw.indexOf('access_token') !== -1 || raw.indexOf('refresh_token') !== -1) {
+              stored = true;
+              break;
+            }
+          }
+        } catch (e) {}
+        if (stored) body.classList.add('boot-session');
+        setTimeout(function () {
+          if (window.__chrovaBootDone) return;
+          body.classList.remove('boot-session');
+          var auth = document.getElementById('auth');
+          var app = document.getElementById('app');
+          if (auth) auth.classList.remove('hide');
+          if (app && typeof currentUser !== 'undefined' && !currentUser) app.classList.add('hide');
+        }, 8000);
+      })();
+    </script>
     <section id="auth" class="auth">
       <div class="authbox">
         <h1>Chrova</h1>
@@ -2674,7 +2729,7 @@
       <p class="lo-zoom-help">Wischen, um die Markierungen zu lesen. ✕ schließt.</p>
       <img alt="" onclick="event.stopPropagation()" />
     </div>
-    <script src="modules/core.js?v=15"></script>
+    <script src="modules/core.js?v=16"></script>
     <script src="modules/today.js?v=5"></script>
     <script src="modules/design.js?v=2"></script>
     <script src="modules/home.js?v=4"></script>
