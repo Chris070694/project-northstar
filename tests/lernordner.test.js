@@ -1,4 +1,4 @@
-/* Lernordner: Kartenübersicht, erste Lektion Patrick Nill, Bilder und Vergrößerung. */
+/* Lernordner: Kartenübersicht, Patrick-Nill- und CVD-Guide, Lesestatus, Bilder und Vergrößerung. */
 const fs = require('fs');
 const vm = require('vm');
 const assert = require('assert');
@@ -26,6 +26,8 @@ for (const datei of [
   );
 }
 assert.match(sw, /'\.\/assets\/lernordner\/patrick-nill\/01-uebersicht\.png'/);
+assert.match(sw, /'\.\/assets\/lernordner\/cvd\/01-delta-cvd\.svg'/);
+assert.match(css, /#lernordnerZoom img\[src\^='assets\/lernordner\/cvd\/'\]/);
 assert.match(index, /<section id="lernordner" class="page orderflow-page lernordner-page"/);
 assert.match(index, /class="nav" data-page="lernordner"/, 'Seitenleiste');
 assert.match(index, /<button data-page="lernordner">/, 'Wissen-Sheet');
@@ -46,6 +48,17 @@ const bilder = [
 for (const name of bilder) {
   assert.ok(fs.existsSync(`assets/lernordner/patrick-nill/${name}`), `${name} liegt im Repo`);
 }
+const cvdBilder = ['00-cover.svg', '01-delta-cvd.svg', '02-muster.svg', '03-long-val.svg'];
+for (const name of cvdBilder) {
+  const pfad = `assets/lernordner/cvd/${name}`;
+  assert.ok(fs.existsSync(pfad), `${name} liegt im Repo`);
+  const svg = fs.readFileSync(pfad, 'utf8');
+  assert.match(svg, /#4ade80/, `${name}: Kauf-Grün`);
+  assert.match(svg, /#b084f5|#a879f5/, `${name}: Verkauf-Lila`);
+  assert.match(svg, /#5ab0ff/, `${name}: CVD/VA-Blau`);
+  assert.match(svg, /#ffd36b/, `${name}: POC/Gold`);
+  assert.doesNotMatch(svg, /#ff69b4|#ff4fa3|#ff2d95/i, `${name}: kein Pink`);
+}
 
 function klasse() {
   const set = new Set();
@@ -59,12 +72,14 @@ function klasse() {
 function element() {
   const img = { src: '', alt: '' };
   const close = { focus() {} };
+  const help = { textContent: '' };
   return {
     innerHTML: '',
     classList: klasse(),
     querySelector(sel) {
       if (sel === 'img') return img;
       if (sel === '.lo-zoom-close') return close;
+      if (sel === '.lo-zoom-help') return help;
       return null;
     },
   };
@@ -72,8 +87,17 @@ function element() {
 
 const elemente = {};
 const listeners = [];
+const speicher = {};
 const context = {
   console,
+  Date,
+  JSON,
+  localStorage: {
+    getItem: key => (key in speicher ? speicher[key] : null),
+    setItem: (key, value) => {
+      speicher[key] = String(value);
+    },
+  },
   escapeHtml: v =>
     String(v ?? '').replace(
       /[&<>"']/g,
@@ -93,16 +117,21 @@ vm.runInContext(quelle, context);
 
 const html = () => elemente.lernordnerRoot.innerHTML;
 const lektionen = vm.runInContext('LERNORDNER_LESSONS', context);
-assert.strictEqual(lektionen.length, 1, 'eine Lektion im Ordner');
+assert.strictEqual(lektionen.length, 2, 'zwei Lektionen im Ordner');
 assert.strictEqual(lektionen[0].id, 'patrick-nill-3-chart');
+assert.strictEqual(lektionen[1].id, 'cvd-einfach-erklaert');
 assert.strictEqual(new Set(lektionen.map(l => l.id)).size, lektionen.length);
 
 assert.match(html(), /Patrick Nills 3-Chart-Setup einfach erklärt/);
 assert.match(html(), /Für Einsteiger · 3 Charts · Beispiel vom 18\.12\.2026/);
 assert.match(html(), /openLernordnerLesson\('patrick-nill-3-chart'\)/);
 assert.match(html(), /assets\/lernordner\/patrick-nill\/01-uebersicht\.png/);
+assert.match(html(), /CVD einfach erklärt/);
+assert.match(html(), /openLernordnerLesson\('cvd-einfach-erklaert'\)/);
+assert.match(html(), /assets\/lernordner\/cvd\/00-cover\.svg/);
+assert.match(html(), /0\/2/);
 assert.match(elemente.lernordnerTeaser.innerHTML, /Einsteiger-Guides/);
-assert.match(elemente.lernordnerTeaser.innerHTML, /1 Lektion/);
+assert.match(elemente.lernordnerTeaser.innerHTML, /0\/2 gelesen/);
 
 context.openLernordnerLesson('gibt-es-nicht');
 assert.match(html(), /lo-grid/, 'unbekannte Lektion bleibt auf der Übersicht');
@@ -178,6 +207,92 @@ assert.strictEqual(
 );
 assert.match(elemente.lernordnerZoom.querySelector('img').alt, /Jede Kerze steht für 15 Minuten/);
 assert.ok(context.document.body.classList.contains('lo-zoom-open'));
+context.showLernordnerOverview();
+assert.match(html(), /1\/2/);
+assert.match(html(), /Gelesen/);
+
+context.openLernordnerLesson('cvd-einfach-erklaert');
+const cvd = html();
+for (const satz of [
+  'CVD einfach erklärt',
+  'Anfänger-Guide · DeepCharts · MNQ / NQ',
+  'Das Markt-Grundprinzip in 30 Sekunden',
+  'Die Ungeduldigen (Market Orders)',
+  'Die Geduldigen (Limit Orders)',
+  'Alltags-Bild — das Tauziehen:',
+  'Delta = Aggressive Käufe (Ask) − Aggressive Verkäufe (Bid)',
+  '300 Buys − 100 Sells = +200',
+  'Und was ist dann CVD (Cumulative Volume Delta)?',
+  'aufaddiert — wie ein laufender Kontostand',
+  'Grafik 01: Vom einzelnen Kerzen-Delta zur CVD-Linie.',
+  'CVD steht bei <b>+500</b>',
+  'Der Preis zeigt dir, <b>wo</b> der Markt ist.',
+  'Bestätigung: der gesunde Trend',
+  'Preis steigt + CVD steigt',
+  'Preis fällt + CVD fällt',
+  'Divergenz und Absorption: die unsichtbare Mauer',
+  'Genau das nennt man <b>Absorption</b>.',
+  'Die 4 wichtigsten CVD-Muster auf einen Blick',
+  'Grafik 02: Die 4 CVD-Muster.',
+  'Gesunder Trend · Bestätigung',
+  'Bullische Absorption · Long am VAL/IBL',
+  'Bärische Absorption · Short am VAH/IBH',
+  'Erschöpfung · Exhaustion',
+  'CVD mit Market Profile und Footprint',
+  'CVD <b>allein</b> ist KEIN Einstiegssignal!',
+  'Wo bin ich? (30m Profile)',
+  'Was sagt CVD?',
+  '5m Footprint abwarten',
+  'Praxis-Beispiel: Long am VAL',
+  'Grafik 03: Long am VAL.',
+  'Die 4 typischen Anfänger-Fehler',
+  'CVD mitten im Niemandsland handeln',
+  'Gegen einen echten Trend-Tag wetten',
+  'Vor Kerzenschluss reinspringen',
+  'Den Session-Reset vergessen',
+  'CVD in DeepCharts richtig einstellen',
+  'Reset auf Session / Daily',
+  'dxFeed 15m',
+  'Die Entscheidungs-Tabelle',
+  'Echte Kaufkraft — Trend gesund',
+  'Limit-Käufer saugen auf',
+  'Käufer-Erschöpfung',
+  'Dein 30-Sekunden-Spickzettel vor dem Klick',
+  'Erst das Level, dann der CVD.',
+  'Gleichlauf = Trend. Gegenteil = Mauer.',
+  'Geduld bis zum Kerzenschluss.',
+  'Ein sauberes Setup reicht.',
+  'Selbstcheck: sitzt das?',
+  'Was misst Delta in einer einzelnen Kerze?',
+  'Worauf stellst du den CVD-Reset in DeepCharts?',
+  'keine Handelsempfehlung.',
+]) {
+  assert.ok(cvd.includes(satz), `CVD fehlt: ${satz}`);
+}
+assert.strictEqual((cvd.match(/<article/g) || []).length, 13, 'dreizehn CVD-Abschnitte');
+for (const name of cvdBilder.filter(item => item !== '00-cover.svg')) {
+  assert.ok(cvd.includes(`assets/lernordner/cvd/${name}`), name);
+  assert.ok(cvd.includes(`openLernordnerImage('assets/lernordner/cvd/${name}')`));
+}
+assert.match(cvd, /<code>VAH<\/code>/);
+assert.match(cvd, /<details class="lo-quiz-item">/);
+assert.match(cvd, /data-label="Preis macht…"/);
+assert.match(css, /\.lernordner-page \.lo-mini > b/);
+assert.match(css, /attr\(data-label\)/);
+assert.match(css, /body\.ds\.ds-light #lernordner\.lernordner-page > \.top \.eyebrow/);
+assert.doesNotMatch(cvd, /<script>/);
+assert.ok(JSON.parse(speicher['cprb-lernordner-progress']).read['cvd-einfach-erklaert']);
+
+context.openLernordnerImage('assets/lernordner/cvd/02-muster.svg');
+assert.ok(elemente.lernordnerZoom.classList.contains('open'));
+assert.strictEqual(
+  elemente.lernordnerZoom.querySelector('img').src,
+  'assets/lernordner/cvd/02-muster.svg',
+);
+assert.match(elemente.lernordnerZoom.querySelector('img').alt, /Die 4 CVD-Muster/);
+context.closeLernordnerImage();
+
+context.openLernordnerImage('assets/lernordner/patrick-nill/02-preis-chart.png');
 context.openLernordnerImage('https://example.test/x.png');
 assert.strictEqual(
   elemente.lernordnerZoom.querySelector('img').src,

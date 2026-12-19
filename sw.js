@@ -1,4 +1,4 @@
-const CACHE = 'cprb-chrova-12';
+const CACHE = 'cprb-chrova-13';
 const APP_SHELL = [
   './',
   './index.html',
@@ -15,7 +15,7 @@ const APP_SHELL = [
   './styles-bento.css?v=1',
   './styles-trader-dna.css?v=2',
   './styles-market-profile.css?v=1',
-  './styles-lernordner.css?v=1',
+  './styles-lernordner.css?v=2',
   './styles-ds.css?v=8',
   './app.js',
   './config.js',
@@ -85,12 +85,16 @@ const APP_SHELL = [
   './modules/vorwald.js?v=5',
   './modules/trader-dna.js?v=2',
   './modules/market-profile.js?v=1',
-  './modules/lernordner-data.js?v=1',
-  './modules/lernordner.js?v=1',
+  './modules/lernordner-data.js?v=2',
+  './modules/lernordner.js?v=2',
   './assets/lernordner/patrick-nill/01-uebersicht.png',
   './assets/lernordner/patrick-nill/02-preis-chart.png',
   './assets/lernordner/patrick-nill/03-daily-profile.png',
   './assets/lernordner/patrick-nill/04-weekly-profile.png',
+  './assets/lernordner/cvd/00-cover.svg',
+  './assets/lernordner/cvd/01-delta-cvd.svg',
+  './assets/lernordner/cvd/02-muster.svg',
+  './assets/lernordner/cvd/03-long-val.svg',
   './modules/basics-data.js?v=1',
   './modules/basics.js?v=2',
   './modules/learn-reset.js?v=1',

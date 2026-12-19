@@ -1,14 +1,43 @@
 /* Lernordner: Kartenübersicht und eine Lektion nach der anderen.
-   Inhalt steht in lernordner-data.js. Diese Datei zeichnet nur. */
+   Inhalt steht in lernordner-data.js. Diese Datei zeichnet nur.
+   Lesestatus liegt lokal unter cprb-lernordner-progress. */
+
+const LERNORDNER_PROGRESS_KEY = 'cprb-lernordner-progress';
 
 let lernordnerView = { mode: 'overview' };
+let lernordnerProgress = { read: {} };
 
 function lernordnerIdOk(id) {
   return /^[a-z0-9-]+$/.test(id);
 }
 
+function lernordnerReadProgress() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(LERNORDNER_PROGRESS_KEY) || '{}');
+    return { read: raw.read && typeof raw.read === 'object' ? raw.read : {} };
+  } catch (err) {
+    return { read: {} };
+  }
+}
+
+function lernordnerWriteProgress() {
+  try {
+    localStorage.setItem(LERNORDNER_PROGRESS_KEY, JSON.stringify(lernordnerProgress));
+  } catch (err) {
+    /* Privater Modus o. Ae. — dann gilt der Stand nur fuer diese Sitzung. */
+  }
+}
+
+function lernordnerMarkRead(id) {
+  if (!lernordnerIdOk(id) || lernordnerProgress.read[id]) return;
+  lernordnerProgress.read[id] = new Date().toISOString().slice(0, 10);
+  lernordnerWriteProgress();
+}
+
 function lernordnerInline(text) {
-  return escapeHtml(text).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+  return escapeHtml(text)
+    .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
+    .replace(/`([^`]+)`/g, '<code>$1</code>');
 }
 
 function lernordnerBildSrc(dir, file) {
@@ -64,6 +93,29 @@ function lernordnerSteps(items) {
     .join('')}</div>`;
 }
 
+function lernordnerCards(items) {
+  return `<div class="lo-cards">${items
+    .map(
+      item => `<div class="lo-mini">
+        ${item.label ? `<span class="lo-mini-label">${lernordnerInline(item.label)}</span>` : ''}
+        <b>${lernordnerInline(item.title)}</b>
+        <p>${lernordnerInline(item.text)}</p>
+      </div>`,
+    )
+    .join('')}</div>`;
+}
+
+function lernordnerQuiz(items) {
+  return `<div class="lo-quiz">${items
+    .map(
+      (item, i) => `<details class="lo-quiz-item">
+        <summary><span class="lo-tag">${i + 1}</span><b>${lernordnerInline(item.q)}</b></summary>
+        <p>${lernordnerInline(item.a)}</p>
+      </details>`,
+    )
+    .join('')}</div>`;
+}
+
 function lernordnerFigure(lesson, img) {
   const src = lernordnerBildSrc(lesson.imgDir, img.file);
   if (!src) return '';
@@ -85,10 +137,19 @@ function lernordnerFigure(lesson, img) {
 function lernordnerTable(table) {
   const head = table.head || [];
   const rows = table.rows || [];
-  return `<div class="of-table-wrap lo-glossary"><table class="of-table">
+  const wrap = head.length > 2 ? 'lo-decision' : 'lo-glossary';
+  return `<div class="of-table-wrap ${wrap}"><table class="of-table">
     <thead><tr>${head.map(cell => `<th scope="col">${lernordnerInline(cell)}</th>`).join('')}</tr></thead>
     <tbody>${rows
-      .map(row => `<tr>${row.map(cell => `<td>${lernordnerInline(cell)}</td>`).join('')}</tr>`)
+      .map(
+        row =>
+          `<tr>${row
+            .map(
+              (cell, i) =>
+                `<td data-label="${escapeHtml(head[i] || '')}">${lernordnerInline(cell)}</td>`,
+            )
+            .join('')}</tr>`,
+      )
       .join('')}</tbody></table></div>`;
 }
 
@@ -99,6 +160,11 @@ function lernordnerBlock(lesson, block) {
   if (block.points) return lernordnerPoints(block.points);
   if (block.keys) return lernordnerKeys(block.keys);
   if (block.steps) return lernordnerSteps(block.steps);
+  if (block.cards) return lernordnerCards(block.cards);
+  if (block.quiz) return lernordnerQuiz(block.quiz);
+  if (block.formula) return `<p class="lo-formula">${lernordnerInline(block.formula)}</p>`;
+  if (block.merk)
+    return `<div class="of-merk"><span>Merksatz</span>${lernordnerInline(block.merk)}</div>`;
   if (block.img) return lernordnerFigure(lesson, block.img);
   if (block.table) return lernordnerTable(block.table);
   return '';
@@ -112,20 +178,31 @@ function lernordnerSection(lesson, section, index) {
   </article>`;
 }
 
+function lernordnerLessons() {
+  return LERNORDNER_LESSONS.filter(lesson => lernordnerIdOk(lesson.id));
+}
+
+function lernordnerReadCount() {
+  return lernordnerLessons().filter(lesson => lernordnerProgress.read[lesson.id]).length;
+}
+
 function renderLernordnerOverview() {
-  const lessons = LERNORDNER_LESSONS.filter(lesson => lernordnerIdOk(lesson.id));
+  const lessons = lernordnerLessons();
   if (!lessons.length) {
     return `<div class="card of-lesson"><p>In diesem Ordner liegt noch keine Lektion.</p></div>`;
   }
+  const read = lernordnerReadCount();
   const cards = lessons
     .map(lesson => {
       const cover = lesson.cover ? lernordnerBildSrc(lesson.imgDir, lesson.cover) : '';
-      return `<button type="button" class="card lo-card" onclick="openLernordnerLesson('${lesson.id}')">
+      const done = Boolean(lernordnerProgress.read[lesson.id]);
+      return `<button type="button" class="card lo-card${done ? ' read' : ''}" onclick="openLernordnerLesson('${lesson.id}')">
         ${cover ? `<img class="lo-cover" src="${cover}" alt="" />` : ''}
+        <span class="lo-status">${done ? 'Gelesen' : 'Neu'}</span>
         <h3>${lernordnerInline(lesson.title)}</h3>
         ${lesson.meta ? `<p class="sub">${lernordnerInline(lesson.meta)}</p>` : ''}
         ${lesson.teaser ? `<p class="lo-teaser">${lernordnerInline(lesson.teaser)}</p>` : ''}
-        <span class="lo-open">Lektion öffnen</span>
+        <span class="lo-open">${done ? 'Nochmal lesen' : 'Lektion öffnen'}</span>
       </button>`;
     })
     .join('');
@@ -133,6 +210,11 @@ function renderLernordnerOverview() {
   return `
     <div class="card of-hero">
       <p class="of-next-lesson"><span>Im Ordner</span>${n} ${n === 1 ? 'Lektion' : 'Lektionen'}</p>
+      <div class="of-hero-stats lo-hero-stats">
+        <div><span>Gelesen</span><b>${read}/${n}</b>${
+          typeof orderflowBar === 'function' ? orderflowBar(read, n) : ''
+        }</div>
+      </div>
       <p>Tippe eine Karte an. Die Guides sind für den Einstieg geschrieben, ohne Vorkenntnisse. Neue Lektionen erscheinen hier als weitere Karten.</p>
     </div>
     <div class="lo-grid">${cards}</div>`;
@@ -144,10 +226,11 @@ function renderLernordnerLesson(id) {
   const sections = (lesson.sections || [])
     .map((section, index) => lernordnerSection(lesson, section, index))
     .join('');
+  const done = Boolean(lernordnerProgress.read[lesson.id]);
   return `
     <div class="of-crumbs">
       <button class="btn" type="button" onclick="showLernordnerOverview()">← Lernordner</button>
-      <span>Lektion</span>
+      <span>${done ? 'Gelesen' : 'Lektion'}</span>
     </div>
     <header class="card lo-lesson-head">
       <h2>${lernordnerInline(lesson.title)}</h2>
@@ -164,16 +247,15 @@ function renderLernordnerLesson(id) {
 function renderLernordnerTeaser() {
   const box = $('#lernordnerTeaser');
   if (!box) return;
-  const lessons = LERNORDNER_LESSONS.filter(lesson => lernordnerIdOk(lesson.id));
+  const lessons = lernordnerLessons();
   const n = lessons.length;
-  const first = lessons[0];
+  const read = lernordnerReadCount();
+  const next = lessons.find(lesson => !lernordnerProgress.read[lesson.id]) || lessons[0];
   box.innerHTML = `<div class="card of-teaser" onclick="showPage('lernordner')">
     <div>
       <div class="eyebrow">Lernordner</div>
       <h3>Einsteiger-Guides</h3>
-      <small>${n} ${n === 1 ? 'Lektion' : 'Lektionen'}${
-        first ? ` · ${escapeHtml(first.title)}` : ''
-      }</small>
+      <small>${read}/${n} gelesen${next ? ` · ${escapeHtml(next.title)}` : ''}</small>
     </div>
     <button class="btn primary" type="button">Öffnen</button>
   </div>`;
@@ -204,6 +286,7 @@ function openLernordnerLesson(id) {
     showLernordnerOverview();
     return;
   }
+  lernordnerMarkRead(id);
   lernordnerView = { mode: 'lesson', id };
   renderLernordner();
   window.scrollTo({ top: 0, left: 0 });
@@ -219,6 +302,14 @@ function openLernordnerImage(src) {
     img.alt = lernordnerBildText(src) || 'Vergrößerte Abbildung';
   }
   box.classList.add('open');
+  box.scrollTop = 0;
+  box.scrollLeft = 0;
+  const help = box.querySelector('.lo-zoom-help');
+  if (help) {
+    help.textContent = src.endsWith('.svg')
+      ? 'Zwei Finger spreizen zum Zoomen. ✕ schließt.'
+      : 'Wischen, um die Markierungen zu lesen. ✕ schließt.';
+  }
   document.body?.classList.add('lo-zoom-open');
   box.querySelector('.lo-zoom-close')?.focus();
 }
@@ -238,4 +329,5 @@ if (typeof document !== 'undefined' && document.addEventListener) {
   });
 }
 
+lernordnerProgress = lernordnerReadProgress();
 renderLernordner();

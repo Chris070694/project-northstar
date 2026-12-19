@@ -154,6 +154,184 @@
   width: 34%;
 }
 
+.lernordner-page .lo-status {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  border: 1px solid var(--line-strong);
+}
+
+.lernordner-page .lo-card.read .lo-status {
+  color: var(--green);
+  border-color: color-mix(in srgb, var(--green) 55%, var(--line-strong));
+}
+
+.lernordner-page .lo-hero-stats {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.lernordner-page .lo-cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin: 0 0 14px;
+}
+
+.lernordner-page .lo-mini {
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--ds-soft, rgba(255, 255, 255, 0.04));
+}
+
+.lernordner-page .lo-mini-label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.lernordner-page .lo-mini > b {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.lernordner-page .lo-mini p b {
+  display: inline;
+  color: var(--text);
+}
+
+.lernordner-page .lo-mini p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.lernordner-page .lo-formula {
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--line-strong);
+  background: var(--ds-soft, rgba(255, 255, 255, 0.04));
+  font-weight: 750;
+  letter-spacing: -0.2px;
+  text-align: center;
+}
+
+.lernordner-page .lo-section code {
+  font-size: 0.92em;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--ds-soft-2, rgba(255, 255, 255, 0.08));
+}
+
+.lernordner-page .lo-decision td:first-child,
+.lernordner-page .lo-decision td:nth-child(2) {
+  font-weight: 700;
+}
+
+@media (max-width: 720px) {
+  .lernordner-page .lo-decision {
+    overflow: visible;
+  }
+
+  .lernordner-page .lo-decision table,
+  .lernordner-page .lo-decision tbody,
+  .lernordner-page .lo-decision tr,
+  .lernordner-page .lo-decision td {
+    display: block;
+    width: 100%;
+  }
+
+  .lernordner-page .lo-decision thead {
+    display: none;
+  }
+
+  .lernordner-page .lo-decision tr {
+    margin: 0 0 10px;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--ds-soft, rgba(255, 255, 255, 0.04));
+  }
+
+  .lernordner-page .lo-decision td {
+    padding: 3px 0;
+    border: 0;
+  }
+
+  .lernordner-page .lo-decision td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 1px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+}
+
+body.ds.ds-light #lernordner.lernordner-page > .top .eyebrow {
+  background: none;
+  -webkit-background-clip: unset;
+  background-clip: unset;
+  color: #7a5b00;
+}
+
+.lernordner-page .lo-quiz {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0 0 8px;
+}
+
+.lernordner-page .lo-quiz-item {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 4px 12px 4px 10px;
+  background: var(--ds-soft, rgba(255, 255, 255, 0.04));
+}
+
+.lernordner-page .lo-quiz-item summary {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.lernordner-page .lo-quiz-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.lernordner-page .lo-quiz-item p {
+  margin: 0 0 12px 44px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.lernordner-page .lo-shot img[src$='.svg'] {
+  background: #0c0e14;
+}
+
+@media (min-width: 720px) {
+  .lernordner-page .lo-cards {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
 .lernordner-page .lo-foot {
   margin: 0;
   font-size: 12.5px;
@@ -185,6 +363,14 @@
   margin: 0 auto;
   border-radius: 12px;
   background: #0c0e14;
+}
+
+/* CVD-Grafiken: ganze Tafel auf einen Blick, Pinch-Zoom bleibt erlaubt. */
+#lernordnerZoom img[src^='assets/lernordner/cvd/'] {
+  width: 100%;
+  max-width: 960px;
+  height: auto;
+  touch-action: pinch-zoom;
 }
 
 .lo-zoom-close {
@@ -223,7 +409,17 @@ body.lo-zoom-open {
     max-width: none;
   }
 
+  #lernordnerZoom img[src^='assets/lernordner/cvd/'] {
+    width: 100%;
+    max-width: none;
+  }
+
   .lernordner-page .lo-cover {
     max-height: 210px;
+  }
+
+  .lernordner-page .lo-decision {
+    margin-left: -4px;
+    margin-right: -4px;
   }
 }
