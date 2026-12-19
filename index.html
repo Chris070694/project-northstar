@@ -14,21 +14,119 @@
     <link rel="icon" href="favicon-16x16.png" sizes="16x16" type="image/png" />
     <link rel="apple-touch-icon" sizes="180x180" href="icons/chrova-180.png" />
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <link rel="stylesheet" href="styles.css?v=16" />
+    <link rel="stylesheet" href="styles.css?v=17" />
     <link rel="stylesheet" href="styles-funded.css?v=1" />
     <link rel="stylesheet" href="styles-psychology.css?v=1" />
     <link rel="stylesheet" href="styles-orderflow.css?v=3" />
     <link rel="stylesheet" href="styles-footprint.css?v=3" />
-    <link rel="stylesheet" href="styles-boost.css?v=1" />
+    <link rel="stylesheet" href="styles-boost.css?v=2" />
     <link rel="stylesheet" href="styles-vorwald.css?v=4" />
     <link rel="stylesheet" href="styles-diary.css?v=1" />
     <link rel="stylesheet" href="styles-roadmap.css?v=2" />
     <link rel="stylesheet" href="styles-home.css?v=3" />
     <link rel="stylesheet" href="styles-bento.css?v=1" />
-    <link rel="stylesheet" href="styles-trader-dna.css?v=2" />
+    <link rel="stylesheet" href="styles-trader-dna.css?v=3" />
     <link rel="stylesheet" href="styles-market-profile.css?v=1" />
-    <link rel="stylesheet" href="styles-lernordner.css?v=2" />
-    <link rel="stylesheet" href="styles-ds.css?v=8" />
+    <link rel="stylesheet" href="styles-lernordner.css?v=3" />
+    <link rel="stylesheet" href="styles-ds.css?v=9" />
+    <script>
+      /* iOS-PWA: env(safe-area-inset-*) ist beim ersten Frame oft 0.
+         Fallback-Minima setzen, bevor Header und Tab-Leiste gezeichnet werden. */
+      (function () {
+        var root = document.documentElement;
+        var ua = navigator.userAgent || '';
+        var ios =
+          /iP(hone|ad|od)/.test(ua) ||
+          (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        var standalone =
+          navigator.standalone === true ||
+          (typeof matchMedia === 'function' && matchMedia('(display-mode: standalone)').matches);
+        if (!ios || !standalone) return;
+
+        function readEnvInsets() {
+          var probe = document.createElement('div');
+          probe.style.cssText =
+            'position:fixed;left:0;top:0;visibility:hidden;pointer-events:none;' +
+            'padding-top:env(safe-area-inset-top,0px);' +
+            'padding-right:env(safe-area-inset-right,0px);' +
+            'padding-bottom:env(safe-area-inset-bottom,0px);' +
+            'padding-left:env(safe-area-inset-left,0px);';
+          root.appendChild(probe);
+          var cs = getComputedStyle(probe);
+          var insets = {
+            top: parseFloat(cs.paddingTop) || 0,
+            right: parseFloat(cs.paddingRight) || 0,
+            bottom: parseFloat(cs.paddingBottom) || 0,
+            left: parseFloat(cs.paddingLeft) || 0,
+          };
+          probe.remove();
+          return insets;
+        }
+
+        function fallbackInsets() {
+          var w = Math.round(Math.min(screen.width, screen.height));
+          var h = Math.round(Math.max(screen.width, screen.height));
+          var portrait = window.innerHeight >= window.innerWidth;
+          var top = 20;
+          var bottom = 0;
+          var side = 0;
+          var key = w + 'x' + h;
+          var tall = {
+            '375x812': 50,
+            '414x896': 48,
+            '390x844': 47,
+            '428x926': 47,
+            '393x852': 59,
+            '430x932': 59,
+            '402x874': 62,
+            '440x956': 62,
+          };
+          if (/iPhone|iPod/.test(ua) && h >= 812 && w >= 375) {
+            top = tall[key] || 59;
+            bottom = 34;
+            side = top;
+          } else if (h >= 1024 && Math.min(w, h) >= 744) {
+            top = 24;
+            bottom = 20;
+            side = 0;
+          }
+          if (!portrait) {
+            return { top: 0, right: side, bottom: bottom ? 21 : 0, left: side };
+          }
+          return { top: top, right: 0, bottom: bottom, left: 0 };
+        }
+
+        function applyMin(insets) {
+          root.style.setProperty('--safe-top-min', insets.top + 'px');
+          root.style.setProperty('--safe-right-min', insets.right + 'px');
+          root.style.setProperty('--safe-bottom-min', insets.bottom + 'px');
+          root.style.setProperty('--safe-left-min', insets.left + 'px');
+        }
+
+        function envReady(insets) {
+          return insets.top > 0 || insets.right > 0 || insets.bottom > 0 || insets.left > 0;
+        }
+
+        function sync() {
+          var env = readEnvInsets();
+          if (envReady(env)) {
+            applyMin({ top: 0, right: 0, bottom: 0, left: 0 });
+            return true;
+          }
+          applyMin(fallbackInsets());
+          return false;
+        }
+
+        if (sync()) return;
+        var frames = 0;
+        (function tick() {
+          if (sync() || ++frames > 90) return;
+          requestAnimationFrame(tick);
+        })();
+        window.addEventListener('resize', sync);
+        window.addEventListener('orientationchange', sync);
+      })();
+    </script>
   </head>
   <body class="ds home-page" data-ds-page="today">
     <script>
