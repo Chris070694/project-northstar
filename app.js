@@ -72,12 +72,39 @@ async function loadAll() {
     alert('Daten konnten nicht geladen werden: ' + err.message);
   }
 }
+/* Neues Home/Bento sofort zeichnen, damit während loadAll() nicht das Roh-HTML steht. */
+function paintAppShell() {
+  if (typeof homeSyncTheme === 'function') homeSyncTheme();
+  const page = $('.page.active')?.id || 'today';
+  if (page === 'today' && typeof renderToday === 'function') {
+    try {
+      renderToday();
+    } catch (err) {
+      console.warn('Startseite konnte noch nicht gezeichnet werden.', err);
+    }
+  }
+  if (typeof renderBento === 'function') {
+    try {
+      renderBento(page === 'today' ? undefined : page);
+    } catch (err) {
+      console.warn('Bento konnte noch nicht gezeichnet werden.', err);
+    }
+  }
+}
+
+function markBootDone() {
+  window.__chrovaBootDone = true;
+}
+
 async function boot() {
+  if (document.body.classList.contains('boot-session')) paintAppShell();
   try {
     await loadOptionalModule('modules/hydration.js', 3);
     sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
   } catch (err) {
     $('#authMsg').textContent = err.message || 'config.js konnte nicht geladen werden.';
+    showAuth();
+    markBootDone();
     return;
   }
   const {
@@ -86,7 +113,11 @@ async function boot() {
   if (session) {
     currentUser = session.user;
     showApp();
+    markBootDone();
     await loadAll();
+  } else {
+    showAuth();
+    markBootDone();
   }
   sb.auth.onAuthStateChange(async (_e, s) => {
     if (s) {
