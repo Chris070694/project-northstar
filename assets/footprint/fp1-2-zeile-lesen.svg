@@ -1,17 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 405" width="800" height="405" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 530" width="800" height="530" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
 <title>Die Zeile 42 x 118: Volumen 160, Delta plus 76</title>
-<rect width="800" height="405" fill="#0c0e14"/>
-<text x="400" y="40" font-size="27" font-weight="650" fill="#b4bfd2" text-anchor="middle">eine Zeile = ein Preis</text>
-<text x="270" y="88" font-size="27" font-weight="650" fill="#ff788e" text-anchor="middle">aggressiv verkauft</text>
-<text x="530" y="88" font-size="27" font-weight="650" fill="#54efb1" text-anchor="middle">aggressiv gekauft</text>
-<rect x="141.5" y="107.5" width="257" height="107" rx="8" fill="#ff788e" fill-opacity="0.15"/>
-<text x="270" y="184.1" font-size="66" font-weight="750" fill="#ff788e" text-anchor="middle">42</text>
-<rect x="401.5" y="107.5" width="257" height="107" rx="8" fill="#54efb1" fill-opacity="0.15"/>
-<text x="530" y="184.1" font-size="66" font-weight="750" fill="#54efb1" text-anchor="middle">118</text>
-<rect x="40" y="250" width="345" height="130" rx="14" fill="#151b29" stroke="#2d374c" stroke-width="2"/>
-<text x="212" y="296" font-size="27" font-weight="650" fill="#b4bfd2" text-anchor="middle">Volumen der Zeile</text>
-<text x="212" y="350" font-size="36" font-weight="800" fill="#f7f9ff" text-anchor="middle">42 + 118 = 160</text>
-<rect x="415" y="250" width="345" height="130" rx="14" fill="#151b29" stroke="#54efb1" stroke-width="2"/>
-<text x="587" y="296" font-size="27" font-weight="650" fill="#b4bfd2" text-anchor="middle">Delta der Zeile</text>
-<text x="587" y="350" font-size="36" font-weight="800" fill="#54efb1" text-anchor="middle">118 − 42 = +76</text>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#111521"/>
+    <stop offset="1" stop-color="#090c13"/>
+  </linearGradient>
+  <filter id="glowGold" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB">
+    <feDropShadow dx="0" dy="0" stdDeviation="3.2" flood-color="#ffd36b" flood-opacity="0.65"/>
+  </filter>
+  <filter id="glowBuy" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB">
+    <feDropShadow dx="0" dy="0" stdDeviation="3.2" flood-color="#4ade80" flood-opacity="0.55"/>
+  </filter>
+  <filter id="glowSell" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB">
+    <feDropShadow dx="0" dy="0" stdDeviation="3.2" flood-color="#b084f5" flood-opacity="0.55"/>
+  </filter>
+  <filter id="card" x="-12%" y="-12%" width="124%" height="130%" color-interpolation-filters="sRGB">
+    <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#000000" flood-opacity="0.38"/>
+  </filter>
+</defs>
+<rect width="800" height="530" fill="url(#bg)"/>
+<rect x="8" y="8" width="784" height="514" rx="22" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/>
+<rect x="20" y="16" width="267.4" height="36" rx="18" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/><circle cx="38" cy="34" r="5" fill="#ffd36b"/><text x="52" y="40" font-size="26" font-weight="700" fill="#dbe4f4" text-anchor="start" letter-spacing="0.6">1.2 · EINE ZEILE</text>
+
+    <text x="400" y="104" font-size="28" font-weight="600" fill="#c5d0e2" text-anchor="middle">eine Zeile = ein Preis</text>
+    <text x="230" y="156" font-size="26" font-weight="700" fill="#b084f5" text-anchor="middle">aggressiv verkauft</text>
+    <text x="570" y="156" font-size="26" font-weight="700" fill="#4ade80" text-anchor="middle">aggressiv gekauft</text>
+    <rect x="80" y="172" width="300" height="120" rx="10" fill="rgba(168,121,245,0.18)"/><text x="230" y="253.8" font-size="64" font-weight="700" fill="#b084f5" text-anchor="middle">42</text>
+    <rect x="420" y="172" width="300" height="120" rx="10" fill="rgba(74,222,128,0.34)" stroke="#4ade80" stroke-width="3" filter="url(#glowBuy)"/><text x="570" y="253.8" font-size="64" font-weight="700" fill="#fff8ee" text-anchor="middle">118</text>
+    <rect x="28" y="324" width="360" height="130" rx="18" fill="#161b29" stroke="rgba(255,255,255,0.08)" stroke-width="1.5" filter="url(#card)"/>
+    <text x="208" y="372" font-size="26" font-weight="600" fill="#c5d0e2" text-anchor="middle">Volumen der Zeile</text>
+    <text x="208" y="422" font-size="32" font-weight="700" fill="#f4f7ff" text-anchor="middle">42 + 118 = 160</text>
+    <rect x="412" y="324" width="360" height="130" rx="18" fill="#161b29" stroke="#4ade80" stroke-width="2" filter="url(#card)"/>
+    <text x="592" y="372" font-size="26" font-weight="600" fill="#c5d0e2" text-anchor="middle">Delta der Zeile</text>
+    <text x="592" y="422" font-size="32" font-weight="700" fill="#4ade80" text-anchor="middle">118 − 42 = +76</text>
+  
+<rect x="16" y="472" width="768" height="42" rx="14" fill="rgba(255,255,255,0.035)" stroke="rgba(255,255,255,0.08)" stroke-width="1"/><circle cx="301.2" cy="493" r="7" fill="#4ade80"/><text x="315.2" y="501" font-size="26" font-weight="600" fill="#c5d0e2" text-anchor="start">Kauf</text><circle cx="400.8" cy="493" r="7" fill="#b084f5"/><text x="414.8" y="501" font-size="26" font-weight="600" fill="#c5d0e2" text-anchor="start">Verkauf</text>
 </svg>

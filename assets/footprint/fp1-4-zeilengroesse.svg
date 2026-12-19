@@ -1,53 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" width="800" height="480" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 640" width="800" height="640" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
 <title>Bei 1 Tick pro Zeile sieht man die Nullen am Rand, bei 4 Ticks pro Zeile verschwinden sie</title>
-<rect width="800" height="480" fill="#0c0e14"/>
-<text x="190" y="40" font-size="30" font-weight="750" fill="#f7f9ff" text-anchor="middle">1 Tick pro Zeile</text>
-<text x="610" y="40" font-size="30" font-weight="750" fill="#f7f9ff" text-anchor="middle">4 Ticks pro Zeile</text>
-<rect x="81.5" y="63.5" width="107" height="41" rx="8" fill="#ff788e" fill-opacity="0.34" stroke="#ffd36b" stroke-width="4"/>
-<text x="135" y="93.5" font-size="27" font-weight="750" fill="#f7f9ff" text-anchor="middle">0</text>
-<rect x="191.5" y="63.5" width="107" height="41" rx="8" fill="#54efb1" fill-opacity="0.15"/>
-<text x="245" y="93.5" font-size="27" font-weight="750" fill="#54efb1" text-anchor="middle">9</text>
-<rect x="81.5" y="107.5" width="107" height="41" rx="8" fill="#ff788e" fill-opacity="0.15"/>
-<text x="135" y="137.4" font-size="27" font-weight="750" fill="#ff788e" text-anchor="middle">6</text>
-<rect x="191.5" y="107.5" width="107" height="41" rx="8" fill="#54efb1" fill-opacity="0.15"/>
-<text x="245" y="137.4" font-size="27" font-weight="750" fill="#54efb1" text-anchor="middle">31</text>
-<rect x="81.5" y="151.5" width="107" height="41" rx="8" fill="#ff788e" fill-opacity="0.15"/>
-<text x="135" y="181.4" font-size="27" font-weight="750" fill="#ff788e" text-anchor="middle">38</text>
-<rect x="191.5" y="151.5" width="107" height="41" rx="8" fill="#54efb1" fill-opacity="0.15"/>
-<text x="245" y="181.4" font-size="27" font-weight="750" fill="#54efb1" text-anchor="middle">54</text>
-<rect x="81.5" y="195.5" width="107" height="41" rx="8" fill="#ff788e" fill-opacity="0.15"/>
-<text x="135" y="225.4" font-size="27" font-weight="750" fill="#ff788e" text-anchor="middle">72</text>
-<rect x="191.5" y="195.5" width="107" height="41" rx="8" fill="#54efb1" fill-opacity="0.15"/>
-<text x="245" y="225.4" font-size="27" font-weight="750" fill="#54efb1" text-anchor="middle">91</text>
-<rect x="81.5" y="239.5" width="107" height="41" rx="8" fill="#ff788e" fill-opacity="0.15"/>
-<text x="135" y="269.4" font-size="27" font-weight="750" fill="#ff788e" text-anchor="middle">120</text>
-<rect x="191.5" y="239.5" width="107" height="41" rx="8" fill="#54efb1" fill-opacity="0.15"/>
-<text x="245" y="269.4" font-size="27" font-weight="750" fill="#54efb1" text-anchor="middle">88</text>
-<rect x="81.5" y="283.5" width="107" height="41" rx="8" fill="#ff788e" fill-opacity="0.15"/>
-<text x="135" y="313.4" font-size="27" font-weight="750" fill="#ff788e" text-anchor="middle">95</text>
-<rect x="191.5" y="283.5" width="107" height="41" rx="8" fill="#54efb1" fill-opacity="0.15"/>
-<text x="245" y="313.4" font-size="27" font-weight="750" fill="#54efb1" text-anchor="middle">64</text>
-<rect x="81.5" y="327.5" width="107" height="41" rx="8" fill="#ff788e" fill-opacity="0.15"/>
-<text x="135" y="357.4" font-size="27" font-weight="750" fill="#ff788e" text-anchor="middle">57</text>
-<rect x="191.5" y="327.5" width="107" height="41" rx="8" fill="#54efb1" fill-opacity="0.15"/>
-<text x="245" y="357.4" font-size="27" font-weight="750" fill="#54efb1" text-anchor="middle">22</text>
-<rect x="81.5" y="371.5" width="107" height="41" rx="8" fill="#ff788e" fill-opacity="0.15"/>
-<text x="135" y="401.4" font-size="27" font-weight="750" fill="#ff788e" text-anchor="middle">19</text>
-<rect x="191.5" y="371.5" width="107" height="41" rx="8" fill="#54efb1" fill-opacity="0.34" stroke="#ffd36b" stroke-width="4"/>
-<text x="245" y="401.4" font-size="27" font-weight="750" fill="#f7f9ff" text-anchor="middle">0</text>
-<line x1="330" y1="238" x2="465" y2="238" stroke="#b4bfd2" stroke-width="6" stroke-linecap="round"/>
-<polygon points="471.6,238 450,249.2 450,226.8" fill="#b4bfd2"/>
-<rect x="501.5" y="63.5" width="107" height="173" rx="8" fill="#ff788e" fill-opacity="0.15"/>
-<text x="555" y="162.6" font-size="36" font-weight="750" fill="#ff788e" text-anchor="middle">116</text>
-<rect x="611.5" y="63.5" width="107" height="173" rx="8" fill="#54efb1" fill-opacity="0.15"/>
-<text x="665" y="162.6" font-size="36" font-weight="750" fill="#54efb1" text-anchor="middle">185</text>
-<rect x="501.5" y="239.5" width="107" height="173" rx="8" fill="#ff788e" fill-opacity="0.15"/>
-<text x="555" y="338.6" font-size="36" font-weight="750" fill="#ff788e" text-anchor="middle">291</text>
-<rect x="611.5" y="239.5" width="107" height="173" rx="8" fill="#54efb1" fill-opacity="0.15"/>
-<text x="665" y="338.6" font-size="36" font-weight="750" fill="#54efb1" text-anchor="middle">174</text>
-<polyline points="61,448 69,457 84,437" fill="none" stroke="#54efb1" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="96" y="457" font-size="27" font-weight="650" fill="#54efb1" text-anchor="start">Nullen sichtbar</text>
-<line x1="510" y1="438" x2="530" y2="458" stroke="#ff788e" stroke-width="6" stroke-linecap="round"/>
-<line x1="510" y1="458" x2="530" y2="438" stroke="#ff788e" stroke-width="6" stroke-linecap="round"/>
-<text x="546" y="457" font-size="27" font-weight="650" fill="#ff788e" text-anchor="start">Nullen weg</text>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#111521"/>
+    <stop offset="1" stop-color="#090c13"/>
+  </linearGradient>
+  <filter id="glowGold" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB">
+    <feDropShadow dx="0" dy="0" stdDeviation="3.2" flood-color="#ffd36b" flood-opacity="0.65"/>
+  </filter>
+  <filter id="glowBuy" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB">
+    <feDropShadow dx="0" dy="0" stdDeviation="3.2" flood-color="#4ade80" flood-opacity="0.55"/>
+  </filter>
+  <filter id="glowSell" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB">
+    <feDropShadow dx="0" dy="0" stdDeviation="3.2" flood-color="#b084f5" flood-opacity="0.55"/>
+  </filter>
+  <filter id="card" x="-12%" y="-12%" width="124%" height="130%" color-interpolation-filters="sRGB">
+    <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#000000" flood-opacity="0.38"/>
+  </filter>
+</defs>
+<rect width="800" height="640" fill="url(#bg)"/>
+<rect x="8" y="8" width="784" height="624" rx="22" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/>
+<rect x="20" y="16" width="310.3" height="36" rx="18" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/><circle cx="38" cy="34" r="5" fill="#ffd36b"/><text x="52" y="40" font-size="26" font-weight="700" fill="#dbe4f4" text-anchor="start" letter-spacing="0.6">1.4 · ZEILENGRÖSSE</text>
+
+    <text x="150" y="108" font-size="30" font-weight="700" fill="#f4f7ff" text-anchor="middle">1 Tick pro Zeile</text>
+    <text x="620" y="108" font-size="30" font-weight="700" fill="#f4f7ff" text-anchor="middle">4 Ticks pro Zeile</text>
+    <text x="92" y="140" font-size="26" font-weight="700" fill="#b084f5" text-anchor="middle">Verkauf</text>
+    <text x="212" y="140" font-size="26" font-weight="700" fill="#4ade80" text-anchor="middle">Kauf</text>
+    <rect x="36" y="150" width="112" height="40" rx="10" fill="rgba(255,211,107,0.2)" stroke="#ffd36b" stroke-width="3" filter="url(#glowGold)"/><text x="92" y="179.5" font-size="28" font-weight="700" fill="#fff6d0" text-anchor="middle">0</text><rect x="152" y="150" width="112" height="40" rx="10" fill="rgba(74,222,128,0.16)"/><text x="208" y="179.5" font-size="28" font-weight="700" fill="#4ade80" text-anchor="middle">9</text><rect x="36" y="194" width="112" height="40" rx="10" fill="rgba(168,121,245,0.18)"/><text x="92" y="223.5" font-size="28" font-weight="700" fill="#b084f5" text-anchor="middle">6</text><rect x="152" y="194" width="112" height="40" rx="10" fill="rgba(74,222,128,0.16)"/><text x="208" y="223.5" font-size="28" font-weight="700" fill="#4ade80" text-anchor="middle">31</text><rect x="36" y="238" width="112" height="40" rx="10" fill="rgba(168,121,245,0.18)"/><text x="92" y="267.5" font-size="28" font-weight="700" fill="#b084f5" text-anchor="middle">38</text><rect x="152" y="238" width="112" height="40" rx="10" fill="rgba(74,222,128,0.16)"/><text x="208" y="267.5" font-size="28" font-weight="700" fill="#4ade80" text-anchor="middle">54</text><rect x="36" y="282" width="112" height="40" rx="10" fill="rgba(168,121,245,0.18)"/><text x="92" y="311.5" font-size="28" font-weight="700" fill="#b084f5" text-anchor="middle">72</text><rect x="152" y="282" width="112" height="40" rx="10" fill="rgba(74,222,128,0.16)"/><text x="208" y="311.5" font-size="28" font-weight="700" fill="#4ade80" text-anchor="middle">91</text><rect x="36" y="326" width="112" height="40" rx="10" fill="rgba(168,121,245,0.18)"/><text x="92" y="355.5" font-size="28" font-weight="700" fill="#b084f5" text-anchor="middle">120</text><rect x="152" y="326" width="112" height="40" rx="10" fill="rgba(74,222,128,0.16)"/><text x="208" y="355.5" font-size="28" font-weight="700" fill="#4ade80" text-anchor="middle">88</text><rect x="36" y="370" width="112" height="40" rx="10" fill="rgba(168,121,245,0.18)"/><text x="92" y="399.5" font-size="28" font-weight="700" fill="#b084f5" text-anchor="middle">95</text><rect x="152" y="370" width="112" height="40" rx="10" fill="rgba(74,222,128,0.16)"/><text x="208" y="399.5" font-size="28" font-weight="700" fill="#4ade80" text-anchor="middle">64</text><rect x="36" y="414" width="112" height="40" rx="10" fill="rgba(168,121,245,0.18)"/><text x="92" y="443.5" font-size="28" font-weight="700" fill="#b084f5" text-anchor="middle">57</text><rect x="152" y="414" width="112" height="40" rx="10" fill="rgba(74,222,128,0.16)"/><text x="208" y="443.5" font-size="28" font-weight="700" fill="#4ade80" text-anchor="middle">22</text><rect x="36" y="458" width="112" height="40" rx="10" fill="rgba(168,121,245,0.18)"/><text x="92" y="487.5" font-size="28" font-weight="700" fill="#b084f5" text-anchor="middle">19</text><rect x="152" y="458" width="112" height="40" rx="10" fill="rgba(255,211,107,0.2)" stroke="#ffd36b" stroke-width="3" filter="url(#glowGold)"/><text x="208" y="487.5" font-size="28" font-weight="700" fill="#fff6d0" text-anchor="middle">0</text>
+    <line x1="300" y1="330" x2="385" y2="330" stroke="#c5d0e2" stroke-width="6" stroke-linecap="round"/><polygon points="400,330 384,338 384,322" fill="#c5d0e2"/>
+    <text x="512" y="140" font-size="26" font-weight="700" fill="#b084f5" text-anchor="middle">Verkauf</text>
+    <text x="680" y="140" font-size="26" font-weight="700" fill="#4ade80" text-anchor="middle">Kauf</text>
+    <rect x="430" y="168" width="164" height="168" rx="10" fill="rgba(168,121,245,0.18)"/><text x="512" y="264.2" font-size="36" font-weight="700" fill="#b084f5" text-anchor="middle">116</text>
+    <rect x="606" y="168" width="164" height="168" rx="10" fill="rgba(74,222,128,0.16)"/><text x="688" y="264.2" font-size="36" font-weight="700" fill="#4ade80" text-anchor="middle">185</text>
+    <rect x="430" y="348" width="164" height="168" rx="10" fill="rgba(168,121,245,0.18)"/><text x="512" y="444.2" font-size="36" font-weight="700" fill="#b084f5" text-anchor="middle">291</text>
+    <rect x="606" y="348" width="164" height="168" rx="10" fill="rgba(74,222,128,0.16)"/><text x="688" y="444.2" font-size="36" font-weight="700" fill="#4ade80" text-anchor="middle">174</text>
+    <text x="36" y="548" font-size="30" font-weight="700" fill="#4ade80" text-anchor="start">✓</text>
+    <text x="72" y="548" font-size="28" font-weight="700" fill="#4ade80" text-anchor="start">Nullen sichtbar</text>
+    <text x="430" y="548" font-size="30" font-weight="700" fill="#ff6b7a" text-anchor="start">✗</text>
+    <text x="466" y="548" font-size="28" font-weight="700" fill="#ff6b7a" text-anchor="start">Nullen weg</text>
+  
+<rect x="16" y="582" width="768" height="42" rx="14" fill="rgba(255,255,255,0.035)" stroke="rgba(255,255,255,0.08)" stroke-width="1"/><circle cx="254.3" cy="603" r="7" fill="#4ade80"/><text x="268.3" y="611" font-size="26" font-weight="600" fill="#c5d0e2" text-anchor="start">Kauf</text><circle cx="353.9" cy="603" r="7" fill="#b084f5"/><text x="367.9" y="611" font-size="26" font-weight="600" fill="#c5d0e2" text-anchor="start">Verkauf</text><circle cx="489.8" cy="603" r="7" fill="#ffd36b"/><text x="503.8" y="611" font-size="26" font-weight="600" fill="#c5d0e2" text-anchor="start">Null</text>
 </svg>

@@ -1,38 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 430" width="800" height="430" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" width="800" height="560" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
 <title>Drei Kauf-Ungleichgewichte übereinander bilden eine Kaufzone, die beim Rücklauf oft verteidigt wird</title>
-<rect width="800" height="430" fill="#0c0e14"/>
-<rect x="20" y="110" width="765" height="180" rx="10" fill="#54efb1" fill-opacity="0.14"/>
-<rect x="31.5" y="51.5" width="87" height="57" rx="8" fill="#ff788e" fill-opacity="0.15"/>
-<text x="75" y="90.5" font-size="30" font-weight="750" fill="#ff788e" text-anchor="middle">18</text>
-<rect x="121.5" y="51.5" width="87" height="57" rx="8" fill="#54efb1" fill-opacity="0.15"/>
-<text x="165" y="90.5" font-size="30" font-weight="750" fill="#54efb1" text-anchor="middle">25</text>
-<rect x="31.5" y="111.5" width="87" height="57" rx="8" fill="#ff788e" fill-opacity="0.15"/>
-<text x="75" y="150.5" font-size="30" font-weight="750" fill="#ff788e" text-anchor="middle">22</text>
-<rect x="121.5" y="111.5" width="87" height="57" rx="8" fill="#54efb1" fill-opacity="0.34" stroke="#54efb1" stroke-width="4"/>
-<text x="165" y="150.5" font-size="30" font-weight="750" fill="#f7f9ff" text-anchor="middle">140</text>
-<rect x="31.5" y="171.5" width="87" height="57" rx="8" fill="#ff788e" fill-opacity="0.15"/>
-<text x="75" y="210.5" font-size="30" font-weight="750" fill="#ff788e" text-anchor="middle">30</text>
-<rect x="121.5" y="171.5" width="87" height="57" rx="8" fill="#54efb1" fill-opacity="0.34" stroke="#54efb1" stroke-width="4"/>
-<text x="165" y="210.5" font-size="30" font-weight="750" fill="#f7f9ff" text-anchor="middle">155</text>
-<rect x="31.5" y="231.5" width="87" height="57" rx="8" fill="#ff788e" fill-opacity="0.15"/>
-<text x="75" y="270.5" font-size="30" font-weight="750" fill="#ff788e" text-anchor="middle">35</text>
-<rect x="121.5" y="231.5" width="87" height="57" rx="8" fill="#54efb1" fill-opacity="0.34" stroke="#54efb1" stroke-width="4"/>
-<text x="165" y="270.5" font-size="30" font-weight="750" fill="#f7f9ff" text-anchor="middle">120</text>
-<rect x="31.5" y="291.5" width="87" height="57" rx="8" fill="#ff788e" fill-opacity="0.15"/>
-<text x="75" y="330.5" font-size="30" font-weight="750" fill="#ff788e" text-anchor="middle">28</text>
-<rect x="121.5" y="291.5" width="87" height="57" rx="8" fill="#54efb1" fill-opacity="0.15"/>
-<text x="165" y="330.5" font-size="30" font-weight="750" fill="#54efb1" text-anchor="middle">40</text>
-<rect x="31.5" y="351.5" width="87" height="57" rx="8" fill="#ff788e" fill-opacity="0.15"/>
-<text x="75" y="390.5" font-size="30" font-weight="750" fill="#ff788e" text-anchor="middle">33</text>
-<rect x="121.5" y="351.5" width="87" height="57" rx="8" fill="#54efb1" fill-opacity="0.15"/>
-<text x="165" y="390.5" font-size="30" font-weight="750" fill="#54efb1" text-anchor="middle">29</text>
-<text x="30" y="36" font-size="28" font-weight="650" fill="#54efb1" text-anchor="800">3 übereinander</text>
-<polyline points="250,330 290,180 360,70" fill="none" stroke="#54efb1" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="360,70 400,60 440,130 465,110 530,205" fill="none" stroke="#ff788e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="530,205 580,120 610,145 690,35" fill="none" stroke="#54efb1" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
-<polygon points="693.9,29.7 690.2,53.7 672.1,40.5" fill="#54efb1"/>
-<circle cx="530" cy="205" r="9" fill="#ffd36b"/>
-<text x="602" y="215" font-size="30" font-weight="650" fill="#54efb1" text-anchor="800">Kaufzone</text>
-<text x="440" y="330" font-size="27" font-weight="650" fill="#b4bfd2" text-anchor="start">Rücklauf in die Zone,</text>
-<text x="440" y="366" font-size="27" font-weight="650" fill="#ffd36b" text-anchor="start">oft verteidigt</text>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#111521"/>
+    <stop offset="1" stop-color="#090c13"/>
+  </linearGradient>
+  <filter id="glowGold" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB">
+    <feDropShadow dx="0" dy="0" stdDeviation="3.2" flood-color="#ffd36b" flood-opacity="0.65"/>
+  </filter>
+  <filter id="glowBuy" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB">
+    <feDropShadow dx="0" dy="0" stdDeviation="3.2" flood-color="#4ade80" flood-opacity="0.55"/>
+  </filter>
+  <filter id="glowSell" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB">
+    <feDropShadow dx="0" dy="0" stdDeviation="3.2" flood-color="#b084f5" flood-opacity="0.55"/>
+  </filter>
+  <filter id="card" x="-12%" y="-12%" width="124%" height="130%" color-interpolation-filters="sRGB">
+    <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#000000" flood-opacity="0.38"/>
+  </filter>
+</defs>
+<rect width="800" height="560" fill="url(#bg)"/>
+<rect x="8" y="8" width="784" height="544" rx="22" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/>
+<rect x="20" y="16" width="258.8" height="36" rx="18" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/><circle cx="38" cy="34" r="5" fill="#ffd36b"/><text x="52" y="40" font-size="26" font-weight="700" fill="#dbe4f4" text-anchor="start" letter-spacing="0.6">3.2 · GESTAPELT</text>
+
+    <text x="28" y="100" font-size="28" font-weight="700" fill="#4ade80" text-anchor="start">3 übereinander</text>
+    <rect x="16" y="168" width="240" height="176" rx="14" fill="rgba(74,222,128,0.1)" stroke="#4ade80" stroke-width="2"/>
+    <rect x="28" y="118" width="96" height="52" rx="10" fill="rgba(168,121,245,0.18)"/><text x="76" y="153.5" font-size="28" font-weight="700" fill="#b084f5" text-anchor="middle">18</text><rect x="128" y="118" width="96" height="52" rx="10" fill="rgba(74,222,128,0.16)"/><text x="176" y="153.5" font-size="28" font-weight="700" fill="#4ade80" text-anchor="middle">25</text><rect x="28" y="174" width="96" height="52" rx="10" fill="rgba(168,121,245,0.18)"/><text x="76" y="209.5" font-size="28" font-weight="700" fill="#b084f5" text-anchor="middle">22</text><rect x="128" y="174" width="96" height="52" rx="10" fill="rgba(74,222,128,0.34)" stroke="#4ade80" stroke-width="3" filter="url(#glowBuy)"/><text x="176" y="209.5" font-size="28" font-weight="700" fill="#fff8ee" text-anchor="middle">140</text><rect x="28" y="230" width="96" height="52" rx="10" fill="rgba(168,121,245,0.18)"/><text x="76" y="265.5" font-size="28" font-weight="700" fill="#b084f5" text-anchor="middle">30</text><rect x="128" y="230" width="96" height="52" rx="10" fill="rgba(74,222,128,0.34)" stroke="#4ade80" stroke-width="3" filter="url(#glowBuy)"/><text x="176" y="265.5" font-size="28" font-weight="700" fill="#fff8ee" text-anchor="middle">155</text><rect x="28" y="286" width="96" height="52" rx="10" fill="rgba(168,121,245,0.18)"/><text x="76" y="321.5" font-size="28" font-weight="700" fill="#b084f5" text-anchor="middle">35</text><rect x="128" y="286" width="96" height="52" rx="10" fill="rgba(74,222,128,0.34)" stroke="#4ade80" stroke-width="3" filter="url(#glowBuy)"/><text x="176" y="321.5" font-size="28" font-weight="700" fill="#fff8ee" text-anchor="middle">120</text><rect x="28" y="342" width="96" height="52" rx="10" fill="rgba(168,121,245,0.18)"/><text x="76" y="377.5" font-size="28" font-weight="700" fill="#b084f5" text-anchor="middle">28</text><rect x="128" y="342" width="96" height="52" rx="10" fill="rgba(74,222,128,0.16)"/><text x="176" y="377.5" font-size="28" font-weight="700" fill="#4ade80" text-anchor="middle">40</text><rect x="28" y="398" width="96" height="52" rx="10" fill="rgba(168,121,245,0.18)"/><text x="76" y="433.5" font-size="28" font-weight="700" fill="#b084f5" text-anchor="middle">33</text><rect x="128" y="398" width="96" height="52" rx="10" fill="rgba(74,222,128,0.16)"/><text x="176" y="433.5" font-size="28" font-weight="700" fill="#4ade80" text-anchor="middle">29</text>
+    <rect x="280" y="90" width="500" height="360" rx="18" fill="#161b29" stroke="rgba(255,255,255,0.08)" stroke-width="1.5" filter="url(#card)"/>
+    <polyline points="320,360 380,240 460,150" fill="none" stroke="#4ade80" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+    <polyline points="460,150 520,130 560,220" fill="none" stroke="#a879f5" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+    <polyline points="560,220 620,160 660,190 729.4,120.6" fill="none" stroke="#4ade80" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><polygon points="740,110 734.3,127 723,115.7" fill="#4ade80"/>
+    <circle cx="560" cy="220" r="8" fill="#ffd36b" filter="url(#glowGold)"/>
+    <text x="520" y="280" font-size="32" font-weight="700" fill="#4ade80" text-anchor="start">Kaufzone</text>
+    <text x="320" y="400" font-size="28" font-weight="600" fill="#c5d0e2" text-anchor="start">Rücklauf in die Zone,</text>
+    <text x="320" y="438" font-size="28" font-weight="700" fill="#ffd36b" text-anchor="start">oft verteidigt</text>
+  
+<rect x="16" y="502" width="768" height="42" rx="14" fill="rgba(255,255,255,0.035)" stroke="rgba(255,255,255,0.08)" stroke-width="1"/><circle cx="301.2" cy="523" r="7" fill="#4ade80"/><text x="315.2" y="531" font-size="26" font-weight="600" fill="#c5d0e2" text-anchor="start">Kauf</text><circle cx="400.8" cy="523" r="7" fill="#b084f5"/><text x="414.8" y="531" font-size="26" font-weight="600" fill="#c5d0e2" text-anchor="start">Verkauf</text>
 </svg>

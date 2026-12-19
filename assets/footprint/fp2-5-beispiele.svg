@@ -1,52 +1,78 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 465" width="800" height="465" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
-<title>Sechs Beispiele für den Rand einer Kerze und ihre Bewertung</title>
-<rect width="800" height="465" fill="#0c0e14"/>
-<rect x="10" y="15" width="385" height="136" rx="16" fill="#151b29" stroke="#ffd36b" stroke-width="3"/>
-<rect x="23.5" y="70.5" width="61" height="57" rx="8" fill="#ff788e" fill-opacity="0.34" stroke="#ffd36b" stroke-width="4"/>
-<text x="54" y="109.8" font-size="31" font-weight="750" fill="#f7f9ff" text-anchor="middle">0</text>
-<rect x="87.5" y="70.5" width="61" height="57" rx="8" fill="#54efb1" fill-opacity="0.15"/>
-<text x="118" y="109.8" font-size="31" font-weight="750" fill="#54efb1" text-anchor="middle">9</text>
-<text x="86" y="53" font-size="27" font-weight="650" fill="#b4bfd2" text-anchor="middle">Hoch</text>
-<text x="166" y="73" font-size="27" font-weight="650" fill="#ffd36b" text-anchor="750">abgeschlossen</text>
-<text x="166" y="115" font-size="27" font-weight="650" fill="#b4bfd2" text-anchor="start">Normalfall</text>
-<rect x="405" y="15" width="385" height="136" rx="16" fill="#151b29" stroke="#ffd36b" stroke-width="3"/>
-<rect x="418.5" y="70.5" width="61" height="57" rx="8" fill="#ff788e" fill-opacity="0.15"/>
-<text x="449" y="109.8" font-size="31" font-weight="750" fill="#ff788e" text-anchor="middle">19</text>
-<rect x="482.5" y="70.5" width="61" height="57" rx="8" fill="#54efb1" fill-opacity="0.34" stroke="#ffd36b" stroke-width="4"/>
-<text x="513" y="109.8" font-size="31" font-weight="750" fill="#f7f9ff" text-anchor="middle">0</text>
-<text x="481" y="53" font-size="27" font-weight="650" fill="#b4bfd2" text-anchor="middle">Tief</text>
-<text x="561" y="73" font-size="27" font-weight="650" fill="#ffd36b" text-anchor="750">abgeschlossen</text>
-<text x="561" y="115" font-size="27" font-weight="650" fill="#b4bfd2" text-anchor="start">Normalfall</text>
-<rect x="10" y="165" width="385" height="136" rx="16" fill="#151b29" stroke="#f7f9ff" stroke-width="3" stroke-dasharray="9 8"/>
-<rect x="23.5" y="220.5" width="61" height="57" rx="8" fill="#ff788e" fill-opacity="0.15"/>
-<text x="54" y="259.9" font-size="31" font-weight="750" fill="#ff788e" text-anchor="middle">11</text>
-<rect x="87.5" y="220.5" width="61" height="57" rx="8" fill="#54efb1" fill-opacity="0.15"/>
-<text x="118" y="259.9" font-size="31" font-weight="750" fill="#54efb1" text-anchor="middle">17</text>
-<text x="86" y="203" font-size="27" font-weight="650" fill="#b4bfd2" text-anchor="middle">Hoch</text>
-<text x="166" y="223" font-size="27" font-weight="650" fill="#f7f9ff" text-anchor="750">offen</text>
-<text x="166" y="265" font-size="27" font-weight="650" fill="#b4bfd2" text-anchor="start">zwei Zahlen</text>
-<rect x="405" y="165" width="385" height="136" rx="16" fill="#151b29" stroke="#f7f9ff" stroke-width="3" stroke-dasharray="9 8"/>
-<rect x="418.5" y="220.5" width="61" height="57" rx="8" fill="#ff788e" fill-opacity="0.15"/>
-<text x="449" y="259.9" font-size="31" font-weight="750" fill="#ff788e" text-anchor="middle">27</text>
-<rect x="482.5" y="220.5" width="61" height="57" rx="8" fill="#54efb1" fill-opacity="0.15"/>
-<text x="513" y="259.9" font-size="31" font-weight="750" fill="#54efb1" text-anchor="middle">18</text>
-<text x="481" y="203" font-size="27" font-weight="650" fill="#b4bfd2" text-anchor="middle">Tief</text>
-<text x="561" y="223" font-size="27" font-weight="650" fill="#f7f9ff" text-anchor="750">offen</text>
-<text x="561" y="265" font-size="27" font-weight="650" fill="#b4bfd2" text-anchor="start">zwei Zahlen</text>
-<rect x="10" y="315" width="385" height="136" rx="16" fill="#151b29" stroke="#f7f9ff" stroke-width="3" stroke-dasharray="9 8"/>
-<rect x="23.5" y="370.5" width="61" height="57" rx="8" fill="#ff788e" fill-opacity="0.15"/>
-<text x="54" y="409.9" font-size="31" font-weight="750" fill="#ff788e" text-anchor="middle">1</text>
-<rect x="87.5" y="370.5" width="61" height="57" rx="8" fill="#54efb1" fill-opacity="0.15"/>
-<text x="118" y="409.9" font-size="31" font-weight="750" fill="#54efb1" text-anchor="middle">15</text>
-<text x="86" y="353" font-size="27" font-weight="650" fill="#b4bfd2" text-anchor="middle">Hoch</text>
-<text x="166" y="373" font-size="27" font-weight="650" fill="#f7f9ff" text-anchor="750">offen</text>
-<text x="166" y="415" font-size="27" font-weight="650" fill="#b4bfd2" text-anchor="start">1 ist keine 0</text>
-<rect x="405" y="315" width="385" height="136" rx="16" fill="#151b29" stroke="#ffd36b" stroke-width="3"/>
-<rect x="418.5" y="370.5" width="61" height="57" rx="8" fill="#ff788e" fill-opacity="0.15"/>
-<text x="449" y="409.9" font-size="31" font-weight="750" fill="#ff788e" text-anchor="middle">6</text>
-<rect x="482.5" y="370.5" width="61" height="57" rx="8" fill="#54efb1" fill-opacity="0.34" stroke="#ffd36b" stroke-width="4"/>
-<text x="513" y="409.9" font-size="31" font-weight="750" fill="#f7f9ff" text-anchor="middle">0</text>
-<text x="481" y="353" font-size="27" font-weight="650" fill="#b4bfd2" text-anchor="middle">Hoch</text>
-<text x="561" y="373" font-size="27" font-weight="650" fill="#ffd36b" text-anchor="750">abgeschlossen</text>
-<text x="561" y="415" font-size="27" font-weight="650" fill="#b4bfd2" text-anchor="start">selten</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 820" width="800" height="820" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title>Sechs Beispiele für den Rand einer Kerze und ihre Bewertung, Sonderfälle extra</title>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#111521"/>
+    <stop offset="1" stop-color="#090c13"/>
+  </linearGradient>
+  <filter id="glowGold" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB">
+    <feDropShadow dx="0" dy="0" stdDeviation="3.2" flood-color="#ffd36b" flood-opacity="0.65"/>
+  </filter>
+  <filter id="glowBuy" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB">
+    <feDropShadow dx="0" dy="0" stdDeviation="3.2" flood-color="#4ade80" flood-opacity="0.55"/>
+  </filter>
+  <filter id="glowSell" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB">
+    <feDropShadow dx="0" dy="0" stdDeviation="3.2" flood-color="#b084f5" flood-opacity="0.55"/>
+  </filter>
+  <filter id="card" x="-12%" y="-12%" width="124%" height="130%" color-interpolation-filters="sRGB">
+    <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#000000" flood-opacity="0.38"/>
+  </filter>
+</defs>
+<rect width="800" height="820" fill="url(#bg)"/>
+<rect x="8" y="8" width="784" height="804" rx="22" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/>
+<rect x="20" y="16" width="258.8" height="36" rx="18" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/><circle cx="38" cy="34" r="5" fill="#ffd36b"/><text x="52" y="40" font-size="26" font-weight="700" fill="#dbe4f4" text-anchor="start" letter-spacing="0.6">2.5 · BEISPIELE</text>
+
+    <text x="28" y="100" font-size="28" font-weight="700" fill="#c5d0e2" text-anchor="start">Normalfälle</text>
+    
+    <rect x="20" y="116" width="372" height="168" rx="18" fill="#161b29" stroke="#ffd36b" stroke-width="2.5" filter="url(#card)"/>
+    <text x="40" y="156" font-size="28" font-weight="700" fill="#c5d0e2" text-anchor="start">Hoch</text>
+    <text x="372" y="156" font-size="26" font-weight="700" fill="#ffd36b" text-anchor="end">abgeschlossen</text>
+    <rect x="40" y="168" width="84" height="62" rx="10" fill="rgba(255,211,107,0.2)" stroke="#ffd36b" stroke-width="3" filter="url(#glowGold)"/><text x="82" y="209.9" font-size="32" font-weight="700" fill="#fff6d0" text-anchor="middle">0</text>
+    <rect x="132" y="168" width="84" height="62" rx="10" fill="rgba(74,222,128,0.16)"/><text x="174" y="209.9" font-size="32" font-weight="700" fill="#4ade80" text-anchor="middle">9</text>
+    <text x="40" y="266" font-size="26" font-weight="600" fill="#c5d0e2" text-anchor="start">Normalfall</text>
+  
+    
+    <rect x="408" y="116" width="372" height="168" rx="18" fill="#161b29" stroke="#ffd36b" stroke-width="2.5" filter="url(#card)"/>
+    <text x="428" y="156" font-size="28" font-weight="700" fill="#c5d0e2" text-anchor="start">Tief</text>
+    <text x="760" y="156" font-size="26" font-weight="700" fill="#ffd36b" text-anchor="end">abgeschlossen</text>
+    <rect x="428" y="168" width="84" height="62" rx="10" fill="rgba(168,121,245,0.18)"/><text x="470" y="209.9" font-size="32" font-weight="700" fill="#b084f5" text-anchor="middle">19</text>
+    <rect x="520" y="168" width="84" height="62" rx="10" fill="rgba(255,211,107,0.2)" stroke="#ffd36b" stroke-width="3" filter="url(#glowGold)"/><text x="562" y="209.9" font-size="32" font-weight="700" fill="#fff6d0" text-anchor="middle">0</text>
+    <text x="428" y="266" font-size="26" font-weight="600" fill="#c5d0e2" text-anchor="start">Normalfall</text>
+  
+    
+    <rect x="20" y="300" width="372" height="168" rx="18" fill="#161b29" stroke="rgba(244,247,255,0.5)" stroke-width="2.5" stroke-dasharray="8 7" filter="url(#card)"/>
+    <text x="40" y="340" font-size="28" font-weight="700" fill="#c5d0e2" text-anchor="start">Hoch</text>
+    <text x="372" y="340" font-size="26" font-weight="700" fill="#f4f7ff" text-anchor="end">offen</text>
+    <rect x="40" y="352" width="84" height="62" rx="10" fill="rgba(168,121,245,0.18)"/><text x="82" y="393.9" font-size="32" font-weight="700" fill="#b084f5" text-anchor="middle">11</text>
+    <rect x="132" y="352" width="84" height="62" rx="10" fill="rgba(74,222,128,0.16)"/><text x="174" y="393.9" font-size="32" font-weight="700" fill="#4ade80" text-anchor="middle">17</text>
+    <text x="40" y="450" font-size="26" font-weight="600" fill="#c5d0e2" text-anchor="start">zwei Zahlen</text>
+  
+    
+    <rect x="408" y="300" width="372" height="168" rx="18" fill="#161b29" stroke="rgba(244,247,255,0.5)" stroke-width="2.5" stroke-dasharray="8 7" filter="url(#card)"/>
+    <text x="428" y="340" font-size="28" font-weight="700" fill="#c5d0e2" text-anchor="start">Tief</text>
+    <text x="760" y="340" font-size="26" font-weight="700" fill="#f4f7ff" text-anchor="end">offen</text>
+    <rect x="428" y="352" width="84" height="62" rx="10" fill="rgba(168,121,245,0.18)"/><text x="470" y="393.9" font-size="32" font-weight="700" fill="#b084f5" text-anchor="middle">27</text>
+    <rect x="520" y="352" width="84" height="62" rx="10" fill="rgba(74,222,128,0.16)"/><text x="562" y="393.9" font-size="32" font-weight="700" fill="#4ade80" text-anchor="middle">18</text>
+    <text x="428" y="450" font-size="26" font-weight="600" fill="#c5d0e2" text-anchor="start">zwei Zahlen</text>
+  
+    <rect x="16" y="488" width="768" height="250" rx="18" fill="rgba(255,211,107,0.06)" stroke="#ffd36b" stroke-width="2" filter="url(#card)"/>
+    <text x="40" y="528" font-size="28" font-weight="700" fill="#ffd36b" text-anchor="start">Sonderfälle</text>
+    
+    <rect x="28" y="548" width="372" height="168" rx="18" fill="#161b29" stroke="rgba(244,247,255,0.5)" stroke-width="2.5" stroke-dasharray="8 7" filter="url(#card)"/>
+    <text x="48" y="588" font-size="28" font-weight="700" fill="#c5d0e2" text-anchor="start">Hoch</text>
+    <text x="380" y="588" font-size="26" font-weight="700" fill="#f4f7ff" text-anchor="end">offen</text>
+    <rect x="48" y="600" width="84" height="62" rx="10" fill="rgba(168,121,245,0.18)"/><text x="90" y="641.9" font-size="32" font-weight="700" fill="#b084f5" text-anchor="middle">1</text>
+    <rect x="140" y="600" width="84" height="62" rx="10" fill="rgba(74,222,128,0.16)"/><text x="182" y="641.9" font-size="32" font-weight="700" fill="#4ade80" text-anchor="middle">15</text>
+    <text x="48" y="698" font-size="26" font-weight="600" fill="#c5d0e2" text-anchor="start">1 ist keine 0</text>
+  
+    
+    <rect x="412" y="548" width="372" height="168" rx="18" fill="#161b29" stroke="#ffd36b" stroke-width="2.5" filter="url(#card)"/>
+    <text x="432" y="588" font-size="28" font-weight="700" fill="#c5d0e2" text-anchor="start">Hoch</text>
+    <text x="764" y="588" font-size="26" font-weight="700" fill="#ffd36b" text-anchor="end">abgeschlossen</text>
+    <rect x="432" y="600" width="84" height="62" rx="10" fill="rgba(168,121,245,0.18)"/><text x="474" y="641.9" font-size="32" font-weight="700" fill="#b084f5" text-anchor="middle">6</text>
+    <rect x="524" y="600" width="84" height="62" rx="10" fill="rgba(255,211,107,0.2)" stroke="#ffd36b" stroke-width="3" filter="url(#glowGold)"/><text x="566" y="641.9" font-size="32" font-weight="700" fill="#fff6d0" text-anchor="middle">0</text>
+    <text x="432" y="698" font-size="26" font-weight="600" fill="#c5d0e2" text-anchor="start">selten</text>
+  
+  
+<rect x="16" y="762" width="768" height="42" rx="14" fill="rgba(255,255,255,0.035)" stroke="rgba(255,255,255,0.08)" stroke-width="1"/><circle cx="254.3" cy="783" r="7" fill="#4ade80"/><text x="268.3" y="791" font-size="26" font-weight="600" fill="#c5d0e2" text-anchor="start">Kauf</text><circle cx="353.9" cy="783" r="7" fill="#b084f5"/><text x="367.9" y="791" font-size="26" font-weight="600" fill="#c5d0e2" text-anchor="start">Verkauf</text><circle cx="489.8" cy="783" r="7" fill="#ffd36b"/><text x="503.8" y="791" font-size="26" font-weight="600" fill="#c5d0e2" text-anchor="start">Null</text>
 </svg>

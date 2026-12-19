@@ -1,22 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 465" width="800" height="465" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
-<title>Eine offene Auktion am Session-Hoch dient als mögliches Ziel für einen Long-Trade</title>
-<rect width="800" height="465" fill="#0c0e14"/>
-<line x1="170" y1="110" x2="780" y2="110" stroke="#f7f9ff" stroke-width="3" stroke-linecap="round" stroke-dasharray="10 9"/>
-<polyline points="30,300 90,200 115,225 170,112" fill="none" stroke="#54efb1" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="170,112 235,250 260,225 350,350" fill="none" stroke="#ff788e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="350,350 390,320" fill="none" stroke="#54efb1" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="390,320 450,240 480,265 610,118" fill="none" stroke="#54efb1" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
-<polygon points="614.4,113.1 608.5,136.6 591.7,121.8" fill="#54efb1"/>
-<circle cx="170" cy="110" r="9" fill="#f7f9ff"/>
-<rect x="91.5" y="43.5" width="77" height="47" rx="8" fill="#ff788e" fill-opacity="0.15"/>
-<text x="130" y="77.2" font-size="29" font-weight="750" fill="#ff788e" text-anchor="middle">11</text>
-<rect x="171.5" y="43.5" width="77" height="47" rx="8" fill="#54efb1" fill-opacity="0.15"/>
-<text x="210" y="77.2" font-size="29" font-weight="750" fill="#54efb1" text-anchor="middle">17</text>
-<text x="270" y="78" font-size="27" font-weight="650" fill="#f7f9ff" text-anchor="start">Session-Hoch: offen</text>
-<circle cx="390" cy="320" r="9" fill="#f7f9ff"/>
-<text x="415" y="345" font-size="27" font-weight="650" fill="#f7f9ff" text-anchor="start">Einstieg nach Modell</text>
-<line x1="360" y1="400" x2="780" y2="400" stroke="#ff788e" stroke-width="4" stroke-linecap="round"/>
-<text x="415" y="440" font-size="27" font-weight="650" fill="#ff788e" text-anchor="start">Stop</text>
-<text x="640" y="155" font-size="34" font-weight="650" fill="#ffd36b" text-anchor="800">Ziel</text>
-<circle cx="615" cy="110" r="9" fill="#ffd36b"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 640" width="800" height="640" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title>Eine offene Auktion am Session-Hoch dient als mögliches Ziel, mit Einstieg und Stop</title>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#111521"/>
+    <stop offset="1" stop-color="#090c13"/>
+  </linearGradient>
+  <filter id="glowGold" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB">
+    <feDropShadow dx="0" dy="0" stdDeviation="3.2" flood-color="#ffd36b" flood-opacity="0.65"/>
+  </filter>
+  <filter id="glowBuy" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB">
+    <feDropShadow dx="0" dy="0" stdDeviation="3.2" flood-color="#4ade80" flood-opacity="0.55"/>
+  </filter>
+  <filter id="glowSell" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB">
+    <feDropShadow dx="0" dy="0" stdDeviation="3.2" flood-color="#b084f5" flood-opacity="0.55"/>
+  </filter>
+  <filter id="card" x="-12%" y="-12%" width="124%" height="130%" color-interpolation-filters="sRGB">
+    <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#000000" flood-opacity="0.38"/>
+  </filter>
+</defs>
+<rect width="800" height="640" fill="url(#bg)"/>
+<rect x="8" y="8" width="784" height="624" rx="22" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/>
+<rect x="20" y="16" width="327.5" height="36" rx="18" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/><circle cx="38" cy="34" r="5" fill="#ffd36b"/><text x="52" y="40" font-size="26" font-weight="700" fill="#dbe4f4" text-anchor="start" letter-spacing="0.6">2.6 · OFFEN ALS ZIEL</text>
+
+    <line x1="36" y1="168" x2="760" y2="168" stroke="#ffd36b" stroke-width="3" stroke-linecap="round" stroke-dasharray="10 8"/>
+    <rect x="36" y="96" width="72" height="52" rx="10" fill="rgba(168,121,245,0.18)"/><text x="72" y="131.5" font-size="28" font-weight="700" fill="#b084f5" text-anchor="middle">11</text>
+    <rect x="114" y="96" width="72" height="52" rx="10" fill="rgba(74,222,128,0.16)"/><text x="150" y="131.5" font-size="28" font-weight="700" fill="#4ade80" text-anchor="middle">17</text>
+    <text x="204" y="86" font-size="26" font-weight="700" fill="#f4f7ff" text-anchor="start">Session-Hoch: offen</text>
+    <polyline points="48,360 120,260 200,168" fill="none" stroke="#4ade80" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+    <polyline points="200,168 280,300 360,400" fill="none" stroke="#a879f5" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+    <polyline points="360,400 480,280 600,210 715.5,179.8" fill="none" stroke="#4ade80" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><polygon points="730,176 716.5,187.8 712.5,172.3" fill="#4ade80"/>
+    <line x1="360" y1="168" x2="360" y2="478" stroke="#c5d0e2" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/>
+    <circle cx="200" cy="168" r="7" fill="#ffd36b"/>
+    <circle cx="360" cy="168" r="9" fill="#ffd36b" filter="url(#glowGold)"/>
+    <circle cx="360" cy="400" r="11" fill="#f4f7ff" stroke="#ffd36b" stroke-width="4"/>
+    <circle cx="360" cy="478" r="9" fill="#ff6b7a"/>
+    <line x1="320" y1="478" x2="400" y2="478" stroke="#ff6b7a" stroke-width="4" stroke-linecap="round" stroke-dasharray="0"/>
+    <text x="390" y="146" font-size="28" font-weight="700" fill="#ffd36b" text-anchor="start">Ziel</text>
+    <rect x="390" y="376" width="168" height="46" rx="18" fill="rgba(255,255,255,0.06)" stroke="#ffd36b" stroke-width="2"/>
+    <text x="474" y="407" font-size="28" font-weight="700" fill="#f4f7ff" text-anchor="middle">Einstieg</text>
+    <rect x="390" y="454" width="250" height="46" rx="18" fill="rgba(255,107,122,0.12)" stroke="#ff6b7a" stroke-width="2"/>
+    <text x="515" y="485" font-size="28" font-weight="700" fill="#ff6b7a" text-anchor="middle">Stop</text>
+    <text x="400" y="540" font-size="26" font-weight="700" fill="#ff6b7a" text-anchor="start">knapp hinter der Struktur</text>
+  
+<rect x="16" y="582" width="768" height="42" rx="14" fill="rgba(255,255,255,0.035)" stroke="rgba(255,255,255,0.08)" stroke-width="1"/><circle cx="202.7" cy="603" r="7" fill="#4ade80"/><text x="216.7" y="611" font-size="26" font-weight="600" fill="#c5d0e2" text-anchor="start">Kauf</text><circle cx="302.3" cy="603" r="7" fill="#b084f5"/><text x="316.3" y="611" font-size="26" font-weight="600" fill="#c5d0e2" text-anchor="start">Verkauf</text><circle cx="438.2" cy="603" r="7" fill="#ffd36b"/><text x="452.2" y="611" font-size="26" font-weight="600" fill="#c5d0e2" text-anchor="start">POC</text><circle cx="535.7" cy="603" r="7" fill="#ff6b7a"/><text x="549.7" y="611" font-size="26" font-weight="600" fill="#c5d0e2" text-anchor="start">Stop</text>
 </svg>

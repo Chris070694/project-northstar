@@ -213,8 +213,12 @@
   font-size: 12px;
   color: var(--cyan);
 }
+/* Ganze Grafik auf einen Blick, auch am 390-px-Handy. Pinch-Zoom bleibt erlaubt. */
 #lernordnerZoom img[src^='assets/footprint/'] {
-  width: min(1200px, 100%);
+  width: 100%;
+  max-width: 960px;
+  height: auto;
+  touch-action: pinch-zoom;
 }
 
 /* Trainer */
@@ -289,11 +293,5 @@
   }
   .footprint-page .fp-candle .fp-note {
     min-width: 110px;
-  }
-  /* Die Schrift in den Grafiken ist groß, darum reicht weniger Breite als bei
-     den Screenshots im Lernordner: weniger Wischen. */
-  #lernordnerZoom img[src^='assets/footprint/'] {
-    width: 820px;
-    max-width: none;
   }
 }

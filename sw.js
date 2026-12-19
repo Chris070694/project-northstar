@@ -1,4 +1,4 @@
-const CACHE = 'cprb-chrova-10';
+const CACHE = 'cprb-chrova-11';
 const APP_SHELL = [
   './',
   './index.html',
@@ -6,7 +6,7 @@ const APP_SHELL = [
   './styles-funded.css?v=1',
   './styles-psychology.css?v=1',
   './styles-orderflow.css?v=3',
-  './styles-footprint.css?v=2',
+  './styles-footprint.css?v=3',
   './styles-boost.css?v=1',
   './styles-vorwald.css?v=4',
   './styles-diary.css?v=1',

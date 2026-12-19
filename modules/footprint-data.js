@@ -37,7 +37,7 @@ const FOOTPRINT_PARTS = [
           {
             grafik: {
               file: 'fp1-1-kerze-zerlegt',
-              h: 460,
+              h: 660,
               alt: 'Links eine normale Kerze mit vier Preisen, rechts dieselbe Kerze als Footprint mit acht Preisstufen',
             },
             cap: 'Dieselbe Kerze zweimal: links mit vier Preisen, rechts aufgeschnitten in 8 Preisstufen.',
@@ -48,7 +48,7 @@ const FOOTPRINT_PARTS = [
           {
             grafik: {
               file: 'fp1-1-market-trifft-limit',
-              h: 415,
+              h: 540,
               alt: 'Aggressive Verkäufer treffen Kauf-Limits und zählen links, aggressive Käufer treffen Verkaufs-Limits und zählen rechts',
             },
             cap: 'Gezählt wird immer, wer es eilig hat: Verkäufer links, Käufer rechts.',
@@ -111,7 +111,7 @@ const FOOTPRINT_PARTS = [
           {
             grafik: {
               file: 'fp1-2-zeile-lesen',
-              h: 405,
+              h: 530,
               alt: 'Die Zeile 42 x 118: Volumen 160, Delta plus 76',
             },
             cap: 'Zusammenzählen ergibt das Volumen, Käufe minus Verkäufe ergibt das Delta.',
@@ -166,7 +166,7 @@ const FOOTPRINT_PARTS = [
           {
             grafik: {
               file: 'fp1-3-lesereihenfolge',
-              h: 475,
+              h: 710,
               alt: 'Footprint-Kerze mit den fünf Leseschritten: Ränder, POC, Delta, Ungleichgewichte, Lage des Volumens',
             },
             cap: 'Die fünf Leseschritte an derselben Kerze. Gelb umrahmt: Nullen am Rand und POC.',
@@ -211,7 +211,7 @@ const FOOTPRINT_PARTS = [
           {
             grafik: {
               file: 'fp1-4-zeilengroesse',
-              h: 480,
+              h: 640,
               alt: 'Bei 1 Tick pro Zeile sieht man die Nullen am Rand, bei 4 Ticks pro Zeile verschwinden sie',
             },
             cap: 'Dieselbe Kerze mit zwei Einstellungen: Bei 4 Ticks pro Zeile sind die Nullen verschwunden.',
@@ -248,7 +248,7 @@ const FOOTPRINT_PARTS = [
           {
             grafik: {
               file: 'fp2-1-auktion-stopp',
-              h: 465,
+              h: 600,
               alt: 'Der Markt stoppt am Hoch und am Tief. Der Rand zeigt, ob die Auktion abgeschlossen oder offen ist',
             },
             cap: 'Am Hoch und am Tief stoppt die Auktion. Der Rand zeigt, ob sie fertig ist oder nur unterbrochen wurde.',
@@ -326,7 +326,7 @@ const FOOTPRINT_PARTS = [
           {
             grafik: {
               file: 'fp2-2-hoch-abgeschlossen',
-              h: 390,
+              h: 800,
               alt: 'Ablauf am Hoch in drei Schritten bis zur abgeschlossenen Auktion',
             },
             cap: 'Das Hoch in drei Schritten: letzte Käufe, links bleibt eine 0, der Preis rutscht zurück.',
@@ -371,7 +371,7 @@ const FOOTPRINT_PARTS = [
           {
             grafik: {
               file: 'fp2-3-tief-abgeschlossen',
-              h: 390,
+              h: 800,
               alt: 'Ablauf am Tief in drei Schritten bis zur abgeschlossenen Auktion',
             },
             cap: 'Das Tief in drei Schritten: letzte Verkäufe, rechts bleibt eine 0, der Preis steigt wieder.',
@@ -414,7 +414,7 @@ const FOOTPRINT_PARTS = [
           {
             grafik: {
               file: 'fp2-4-offene-rechnung',
-              h: 465,
+              h: 580,
               alt: 'Der Preis dreht an einem offenen Hoch, fällt und kommt später oft zu diesem Preis zurück',
             },
             cap: 'Ein offenes Hoch zieht den Preis oft noch einmal an. Oft heißt nicht immer.',
@@ -443,7 +443,7 @@ const FOOTPRINT_PARTS = [
           {
             grafik: {
               file: 'fp2-5-entscheidung',
-              h: 510,
+              h: 710,
               alt: 'Entscheidungsweg: Kerze geschlossen, äußerste Zeile lesen, eine Seite 0 heißt abgeschlossen, sonst offen',
             },
             cap: 'Die Regel als Weg: Kerzenschluss abwarten, äußerste Zeile lesen, nach der 0 schauen.',
@@ -473,7 +473,7 @@ const FOOTPRINT_PARTS = [
           {
             grafik: {
               file: 'fp2-5-beispiele',
-              h: 465,
+              h: 820,
               alt: 'Sechs Beispiele für den Rand einer Kerze und ihre Bewertung',
             },
             cap: 'Alle Fälle aus der Tabelle auf einen Blick. Gelb = abgeschlossen, gestrichelt = offen.',
@@ -522,7 +522,7 @@ const FOOTPRINT_PARTS = [
           {
             grafik: {
               file: 'fp2-6-offen-als-ziel',
-              h: 465,
+              h: 640,
               alt: 'Eine offene Auktion am Session-Hoch dient als mögliches Ziel für einen Long-Trade',
             },
             cap: 'Offen am Session-Hoch: Die Linie ist ein mögliches Ziel. Der Einstieg kommt aus deinem Modell.',
@@ -530,7 +530,7 @@ const FOOTPRINT_PARTS = [
           {
             grafik: {
               file: 'fp2-6-bestaetigung-vah',
-              h: 450,
+              h: 620,
               alt: 'Der Preis erreicht die Value Area High, die Auktion ist dort abgeschlossen und der Preis dreht Richtung POC',
             },
             cap: 'Abgeschlossen an der VAH: Das bestätigt die Idee, dass der Preis in die Value Area zurückdreht.',
@@ -593,7 +593,7 @@ const FOOTPRINT_PARTS = [
           {
             grafik: {
               file: 'fp3-1-kauf-schraeg',
-              h: 408,
+              h: 540,
               alt: 'Kauf-Ungleichgewicht: schräg verglichen 180 ÷ 45 = 4',
             },
             cap: 'Kauf: rechte Zahl gegen die linke Zahl eine Zeile darunter.',
@@ -601,7 +601,7 @@ const FOOTPRINT_PARTS = [
           {
             grafik: {
               file: 'fp3-1-verkauf-schraeg',
-              h: 408,
+              h: 540,
               alt: 'Verkaufs-Ungleichgewicht: schräg verglichen 168 ÷ 42 = 4',
             },
             cap: 'Verkauf: linke Zahl gegen die rechte Zahl eine Zeile darüber.',
@@ -644,7 +644,7 @@ const FOOTPRINT_PARTS = [
           {
             grafik: {
               file: 'fp3-2-gestapelt-zone',
-              h: 430,
+              h: 560,
               alt: 'Drei Kauf-Ungleichgewichte übereinander bilden eine Kaufzone, die beim Rücklauf oft verteidigt wird',
             },
             cap: 'Aus drei Ungleichgewichten übereinander wird eine Zone, die du nach rechts verlängerst.',
@@ -658,7 +658,7 @@ const FOOTPRINT_PARTS = [
           {
             grafik: {
               file: 'fp3-2-zone-haelt-oder-bricht',
-              h: 430,
+              h: 560,
               alt: 'Links verteidigen Käufer die Kaufzone, rechts fällt der Preis durch und Käufer sind gefangen',
             },
             cap: 'Links hält die Zone, rechts fällt der Preis durch und die Käufer sitzen fest.',
@@ -681,7 +681,7 @@ const FOOTPRINT_PARTS = [
           {
             grafik: {
               file: 'fp3-3-kerze-gegen-delta',
-              h: 470,
+              h: 560,
               alt: 'Divergenz: grüne Kerze mit negativem Delta und rote Kerze mit positivem Delta',
             },
             cap: 'Kerze und Delta zeigen in verschiedene Richtungen: Jemand hält still dagegen.',
@@ -705,7 +705,7 @@ const FOOTPRINT_PARTS = [
           {
             grafik: {
               file: 'fp3-3-schwaecheres-tief',
-              h: 450,
+              h: 580,
               alt: 'Der Preis macht ein tieferes Tief, das negative Delta ist aber schwächer als beim ersten Tief',
             },
             cap: 'Der Preis fällt tiefer, der Verkaufsdruck wird aber kleiner.',
@@ -743,7 +743,7 @@ const FOOTPRINT_PARTS = [
           {
             grafik: {
               file: 'fp3-4-absorption',
-              h: 435,
+              h: 590,
               alt: 'Viel Verkaufsdruck trifft auf eine Mauer aus Kauf-Limits, der Preis fällt nicht weiter und dreht oft',
             },
             cap: 'Absorption am Tief: Die Verkäufe prallen an wartenden Kauf-Limits ab.',
@@ -782,7 +782,7 @@ const FOOTPRINT_PARTS = [
           {
             grafik: {
               file: 'fp3-5-erschoepfung',
-              h: 455,
+              h: 600,
               alt: 'Zum Hoch hin schrumpfen die Käufe von 72 auf 2, links oben steht eine 0',
             },
             cap: 'Erschöpfung am Hoch: Die Balken der Käufer werden nach oben immer kürzer.',
@@ -819,7 +819,7 @@ const FOOTPRINT_PARTS = [
           {
             grafik: {
               file: 'fp3-6-poc-lage',
-              h: 460,
+              h: 760,
               alt: 'Drei Kerzen mit POC in der Mitte, im oberen Docht und im unteren Docht',
             },
             cap: 'Gelb ist der POC der Kerze: in der Mitte, im oberen Docht oder im unteren Docht.',
@@ -830,7 +830,7 @@ const FOOTPRINT_PARTS = [
           {
             grafik: {
               file: 'fp3-6-docht-poc-rueckkehr',
-              h: 425,
+              h: 580,
               alt: 'Der Preis kehrt zum POC im oberen Docht zurück und dreht dort oft',
             },
             cap: 'Der Docht-POC als Linie nach rechts: Beim Wiedersehen dreht der Preis dort oft.',
@@ -865,7 +865,7 @@ const FOOTPRINT_PARTS = [
           {
             grafik: {
               file: 'fp4-1-ablauf',
-              h: 495,
+              h: 910,
               alt: 'Ablauf in vier Schritten: Level, Kerzenschluss, Rand, Zusatz-Muster, dann offen oder abgeschlossen',
             },
             cap: 'Der Ablauf als Spickzettel: vier Schritte, zwei mögliche Ergebnisse.',
@@ -889,7 +889,7 @@ const FOOTPRINT_PARTS = [
           {
             grafik: {
               file: 'fp4-2-uebungsplan',
-              h: 515,
+              h: 640,
               alt: 'Übungsplan: täglich Trainer, nach der Session Screenshots, am Samstag die Woche auswerten',
             },
             cap: 'Dein Übungsplan für die Woche.',

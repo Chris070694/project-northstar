@@ -1,22 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 425" width="800" height="425" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 580" width="800" height="580" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
 <title>Der Preis kehrt zum POC im oberen Docht zurück und dreht dort oft</title>
-<rect width="800" height="425" fill="#0c0e14"/>
-<rect x="125" y="96" width="130" height="28" rx="5" fill="#ffd36b"/>
-<line x1="90" y1="60" x2="90" y2="370" stroke="#ff788e" stroke-width="5" stroke-linecap="round"/>
-<rect x="62" y="200" width="56" height="130" rx="6" fill="#ff788e"/>
-<rect x="125" y="64" width="55" height="27" rx="4" fill="#414c63"/>
-<rect x="125" y="128" width="70" height="27" rx="4" fill="#414c63"/>
-<rect x="125" y="160" width="48" height="27" rx="4" fill="#414c63"/>
-<rect x="125" y="192" width="40" height="27" rx="4" fill="#414c63"/>
-<rect x="125" y="224" width="34" height="27" rx="4" fill="#414c63"/>
-<rect x="125" y="256" width="28" height="27" rx="4" fill="#414c63"/>
-<rect x="125" y="288" width="20" height="27" rx="4" fill="#414c63"/>
-<line x1="255" y1="110" x2="780" y2="110" stroke="#ffd36b" stroke-width="3" stroke-linecap="round" stroke-dasharray="10 8"/>
-<text x="268" y="88" font-size="28" font-weight="650" fill="#ffd36b" text-anchor="800">Docht-POC</text>
-<polyline points="118,345 200,385 270,330 300,350 400,230 430,255 540,118" fill="none" stroke="#54efb1" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="540,118 590,220 615,195 720,340" fill="none" stroke="#ff788e" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
-<polygon points="723.9,345.3 702.1,334.4 720.3,321.3" fill="#ff788e"/>
-<circle cx="540" cy="114" r="9" fill="#ffd36b"/>
-<text x="530" y="70" font-size="27" font-weight="650" fill="#ffd36b" text-anchor="start">oft Widerstand</text>
-<text x="440" y="395" font-size="27" font-weight="650" fill="#b4bfd2" text-anchor="start">Preis kommt zurück</text>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#111521"/>
+    <stop offset="1" stop-color="#090c13"/>
+  </linearGradient>
+  <filter id="glowGold" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB">
+    <feDropShadow dx="0" dy="0" stdDeviation="3.2" flood-color="#ffd36b" flood-opacity="0.65"/>
+  </filter>
+  <filter id="glowBuy" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB">
+    <feDropShadow dx="0" dy="0" stdDeviation="3.2" flood-color="#4ade80" flood-opacity="0.55"/>
+  </filter>
+  <filter id="glowSell" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB">
+    <feDropShadow dx="0" dy="0" stdDeviation="3.2" flood-color="#b084f5" flood-opacity="0.55"/>
+  </filter>
+  <filter id="card" x="-12%" y="-12%" width="124%" height="130%" color-interpolation-filters="sRGB">
+    <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#000000" flood-opacity="0.38"/>
+  </filter>
+</defs>
+<rect width="800" height="580" fill="url(#bg)"/>
+<rect x="8" y="8" width="784" height="564" rx="22" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/>
+<rect x="20" y="16" width="255.7" height="36" rx="18" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/><circle cx="38" cy="34" r="5" fill="#ffd36b"/><text x="52" y="40" font-size="26" font-weight="700" fill="#dbe4f4" text-anchor="start" letter-spacing="0.6">3.6 · DOCHT-POC</text>
+
+    <rect x="40" y="100" width="69.2" height="32" rx="6" fill="#6b7a96"/><rect x="40" y="148" width="150" height="32" rx="6" fill="#ffd36b" filter="url(#glowGold)"/><rect x="40" y="196" width="92.3" height="32" rx="6" fill="#6b7a96"/><rect x="40" y="244" width="55.4" height="32" rx="6" fill="#6b7a96"/><rect x="40" y="292" width="41.5" height="32" rx="6" fill="#6b7a96"/><rect x="40" y="340" width="32.3" height="32" rx="6" fill="#6b7a96"/><rect x="40" y="388" width="23.1" height="32" rx="6" fill="#6b7a96"/>
+    <line x1="250" y1="100" x2="250" y2="430" stroke="#a879f5" stroke-width="6" stroke-linecap="round"/><rect x="221" y="250" width="58" height="110" rx="8" fill="#a879f5"/>
+    <line x1="210" y1="164" x2="760" y2="164" stroke="#ffd36b" stroke-width="3" stroke-linecap="round" stroke-dasharray="9 8"/>
+    <text x="300" y="140" font-size="28" font-weight="700" fill="#ffd36b" text-anchor="start">Docht-POC</text>
+    <text x="500" y="140" font-size="28" font-weight="700" fill="#ffd36b" text-anchor="start">oft Widerstand</text>
+    <polyline points="280,400 360,430 430,340 500,250 588.6,173.8" fill="none" stroke="#4ade80" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><polygon points="600,164 593.1,180.5 582.7,168.4" fill="#4ade80"/>
+    <polyline points="600,164 660,260 700,230 753.7,346.4" fill="none" stroke="#a879f5" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><polygon points="760,360 746,348.8 760.6,342.1" fill="#a879f5"/>
+    <circle cx="600" cy="164" r="9" fill="#ffd36b" filter="url(#glowGold)"/>
+    <text x="430" y="500" font-size="26" font-weight="600" fill="#c5d0e2" text-anchor="start">Preis kommt zurück</text>
+  
+<rect x="16" y="522" width="768" height="42" rx="14" fill="rgba(255,255,255,0.035)" stroke="rgba(255,255,255,0.08)" stroke-width="1"/><circle cx="177.8" cy="543" r="7" fill="#4ade80"/><text x="191.8" y="551" font-size="26" font-weight="600" fill="#c5d0e2" text-anchor="start">Kauf</text><circle cx="277.3" cy="543" r="7" fill="#b084f5"/><text x="291.3" y="551" font-size="26" font-weight="600" fill="#c5d0e2" text-anchor="start">Verkauf</text><circle cx="413.3" cy="543" r="7" fill="#ffd36b"/><text x="427.3" y="551" font-size="26" font-weight="600" fill="#c5d0e2" text-anchor="start">POC</text><circle cx="510.8" cy="543" r="7" fill="#6b7a96"/><text x="524.8" y="551" font-size="26" font-weight="600" fill="#c5d0e2" text-anchor="start">Volumen</text>
 </svg>
