@@ -1,7 +1,7 @@
 /* Lernordner: Einsteiger-Guides zum Nachlesen.
    Eine neue Lektion ist ein weiteres Objekt in LERNORDNER_LESSONS.
    Bilder liegen unter assets/lernordner/<ordner>/ und werden über imgDir geholt.
-   Block-Arten: p, ul, points, keys, steps, img, table. */
+   Block-Arten: p, ul, points, keys, steps, img, table, merk, cards, formula, quiz. */
 
 const LERNORDNER_LESSONS = [
   {
@@ -233,5 +233,370 @@ const LERNORDNER_LESSONS = [
       },
     ],
     foot: 'Bilder: Christians DeepCharts-Screenshot vom 18.12.2026, mit Markierungen versehen. Nur zur Erklärung, keine Handelsempfehlung.',
+  },
+  {
+    id: 'cvd-einfach-erklaert',
+    title: 'CVD einfach erklärt',
+    meta: 'Anfänger-Guide · DeepCharts · MNQ / NQ',
+    teaser: 'Wie du siehst, wer wirklich drückt — und wann große Spieler heimlich dagegenhalten.',
+    imgDir: 'assets/lernordner/cvd/',
+    cover: '00-cover.svg',
+    sections: [
+      {
+        title: 'Das Markt-Grundprinzip in 30 Sekunden',
+        blocks: [
+          {
+            p: 'An der Börse gibt es im Kern immer nur zwei Sorten von Marktteilnehmern. Wenn du diesen einen Unterschied kennst, verstehst du 90 % von Orderflow:',
+          },
+          {
+            cards: [
+              {
+                label: 'Aggressive Seite',
+                title: 'Die Ungeduldigen (Market Orders)',
+                text: 'Sie wollen **sofort** rein oder raus — egal, ob sie dafür einen Tick mehr zahlen. Sie kaufen am Ask oder verkaufen am Bid und **schieben den Preis** aktiv nach oben oder unten.',
+              },
+              {
+                label: 'Passive Seite',
+                title: 'Die Geduldigen (Limit Orders)',
+                text: 'Sie legen ihren Wunschpreis vorher ins Orderbuch und warten einfach ab. Sie jagen den Preis nicht — sie stehen wie eine **unsichtbare Mauer** da und saugen die ungeduldigen Orders auf.',
+              },
+            ],
+          },
+          {
+            merk: '**Alltags-Bild — das Tauziehen:** Stell dir jede Kerze als kleines Tauziehen vor. Rechts ziehen die ungeduldigen Käufer, links die ungeduldigen Verkäufer. **Delta** zeigt dir einfach, wer in dieser einzelnen Kerze stärker am Seil gezogen hat.',
+          },
+        ],
+      },
+      {
+        title: 'Was ist Delta in einer einzelnen Kerze?',
+        blocks: [
+          {
+            formula: 'Delta = Aggressive Käufe (Ask) − Aggressive Verkäufe (Bid)',
+          },
+          {
+            p: 'Drücken in einer 5m-Kerze Käufer **300 Kontrakte** per Market Order rein und Verkäufer nur **100**, liegt das Delta bei **+200** (Käufer waren ungeduldiger). Bei mehr Verkäufen wird Delta einfach negativ (z. B. **−100**).',
+          },
+          {
+            formula: '300 Buys − 100 Sells = +200',
+          },
+        ],
+      },
+      {
+        title: 'Und was ist dann CVD (Cumulative Volume Delta)?',
+        blocks: [
+          {
+            p: '„Cumulative“ heißt schlicht **aufaddiert — wie ein laufender Kontostand** über die gesamte Session. Jede neue Kerze zahlt ihr Delta einfach auf den bisherigen Stand ein (oder zieht es ab). So siehst du den gesamten Druck des Tages als klare Linie:',
+          },
+          {
+            img: {
+              file: '01-delta-cvd.svg',
+              w: 800,
+              h: 920,
+              cap: 'Grafik 01: Vom einzelnen Kerzen-Delta zur CVD-Linie. Vier Kerzen mit +200, +150, −100 und +250 ergeben den Kontostand +500.',
+            },
+          },
+          {
+            ul: [
+              'Kerze 1: Delta **+200** → CVD startet bei **+200**.',
+              'Kerze 2: Delta **+150** → CVD steigt auf **+350**.',
+              'Kerze 3: Delta **−100** → CVD fällt auf **+250**.',
+              'Kerze 4: Delta **+250** → CVD steht bei **+500**.',
+            ],
+          },
+          {
+            merk: 'Der Preis zeigt dir, **wo** der Markt ist. CVD zeigt dir, **wie viel Kraft** die ungeduldigen Käufer oder Verkäufer dafür verbraucht haben.',
+          },
+        ],
+      },
+      {
+        title: 'Bestätigung: der gesunde Trend',
+        blocks: [
+          {
+            p: 'Das Herzstück von CVD — hier erkennst du, ob ein Trend echt ist oder ob jemand heimlich bremst. Im Normalfall laufen Preis und CVD zusammen.',
+          },
+          {
+            cards: [
+              {
+                label: 'Gleichlauf nach oben',
+                title: 'Preis steigt + CVD steigt',
+                text: 'Ungeduldige Käufer drücken rein und der Preis wandert willig mit nach oben. Der Aufwärtstrend ist gesund und von echter Nachfrage getragen — **nicht dagegen stellen**.',
+              },
+              {
+                label: 'Gleichlauf nach unten',
+                title: 'Preis fällt + CVD fällt',
+                text: 'Aggressive Verkäufer dominieren und der Preis rutscht sauber mit nach unten. Echter Verkaufsdruck — ein intakter Abwärtstrend, dem man **nicht blind ins Messer greift**.',
+              },
+            ],
+          },
+        ],
+      },
+      {
+        title: 'Divergenz und Absorption: die unsichtbare Mauer',
+        blocks: [
+          {
+            p: 'Jetzt wird es richtig spannend: Stell dir vor, die **CVD-Linie stürzt stark ab** — hunderte Trader verkaufen panisch per Market Order. Aber der **Preis geht einfach NICHT tiefer**!',
+          },
+          {
+            p: '**Was passiert da?** Genau an diesem Level steht ein großer Spieler mit riesigen **Limit-Kauforders** — wie ein Türsteher oder eine massive Wand — und saugt jeden einzelnen Verkauf still auf. Sobald den Verkäufern die Puste ausgeht, fehlt plötzlich der Verkaufsdruck, und der Preis schnellt nach oben. Genau das nennt man **Absorption**.',
+          },
+        ],
+      },
+      {
+        title: 'Die 4 wichtigsten CVD-Muster auf einen Blick',
+        blocks: [
+          {
+            img: {
+              file: '02-muster.svg',
+              w: 800,
+              h: 1680,
+              cap: 'Grafik 02: Die 4 CVD-Muster. Preis durchgezogen, CVD gestrichelt. Tippen und zoomen, dann die Markierungen lesen.',
+            },
+          },
+          {
+            keys: [
+              {
+                tag: 'A',
+                title: 'Gesunder Trend · Bestätigung',
+                text: '**Preis + CVD ziehen gemeinsam hoch.** Gesunder Aufwärtstrend — mit dem Strom schwimmen, nicht dagegen shorten.',
+              },
+              {
+                tag: 'B',
+                title: 'Bullische Absorption · Long am VAL/IBL',
+                text: '**Verkäufer rennen gegen eine Kauf-Wand.** Riesiger Verkaufsdruck, aber Preis hält — starkes Indiz für Long.',
+              },
+              {
+                tag: 'C',
+                title: 'Bärische Absorption · Short am VAH/IBH',
+                text: '**Käufer rennen gegen eine Verkaufs-Wand.** Alle kaufen aggressiv, Preis kommt nicht weiter — starkes Indiz für Short.',
+              },
+              {
+                tag: 'D',
+                title: 'Erschöpfung · Exhaustion',
+                text: '**Preis läuft noch, aber niemand kauft mehr hinterher.** Die Puste geht aus — kein Long mehr hinterherjagen, Umkehr prüfen.',
+              },
+            ],
+          },
+        ],
+      },
+      {
+        title: 'CVD mit Market Profile und Footprint',
+        blocks: [
+          {
+            merk: 'CVD **allein** ist KEIN Einstiegssignal! Mitten in einer Range sagt CVD fast nichts. Richtig stark wird CVD erst dort, wo die Großen aktiv werden — an deinen **wichtigen Levels** (`VAH`, `VAL`, `POC`, `IBH`, `IBL`).',
+          },
+          {
+            p: 'Warum CVD erst an deinen echten Levels zum Gamechanger wird — und wie dein Ablauf aussieht.',
+          },
+          {
+            steps: [
+              {
+                title: 'Wo bin ich? (30m Profile)',
+                text: 'Warte geduldig, bis der Preis ein echtes Level erreicht — zum Beispiel `VAL` oder `IBL` (für Long) bzw. `VAH` oder `IBH` (für Short).',
+              },
+              {
+                title: 'Was sagt CVD?',
+                text: 'Prüfe am Level: Siehst du eine **Divergenz / Absorption** (CVD stürzt ab, Preis hält) oder Bestätigung, dass der Markt einfach durchbricht?',
+              },
+              {
+                title: '5m Footprint abwarten',
+                text: 'Nicht raten! Erst wenn die **5m-Kerze sauber geschlossen** hat und der Footprint die Absorption bestätigt, gehst du in den Trade.',
+              },
+            ],
+          },
+        ],
+      },
+      {
+        title: 'Praxis-Beispiel: Long am VAL',
+        blocks: [
+          {
+            p: 'So sieht das Zusammenspiel aus Level, CVD-Absorption und 5m-Einstieg aus — wie in einem ruhigen Replay.',
+          },
+          {
+            img: {
+              file: '03-long-val.svg',
+              w: 800,
+              h: 1180,
+              cap: 'Grafik 03: Long am VAL. 1 Level erreicht, 2 Absorption im CVD, 3 Einstieg nach 5m-Kerzenschluss, 4 Ziel POC / VAH.',
+            },
+          },
+          {
+            points: [
+              {
+                n: '1',
+                title: 'Level erreicht:',
+                text: 'Der Preis kommt an das VAL. Ohne dieses Level wäre die spätere Divergenz nur Rauschen.',
+              },
+              {
+                n: '2',
+                title: 'Absorption im CVD:',
+                text: 'CVD fällt tiefer, der Preis hält das VAL. Limit-Käufer saugen die aggressiven Verkäufe auf.',
+              },
+              {
+                n: '3',
+                title: '5m-Kerzenschluss:',
+                text: 'Erst wenn die Kerze fertig ist und der Footprint die Absorption bestätigt, ist der Long-Einstieg da.',
+              },
+              {
+                n: '4',
+                title: 'Ziel POC / VAH:',
+                text: 'Danach dreht CVD mit nach oben. Ziel 1 ist der POC, Ziel 2 das VAH.',
+              },
+            ],
+          },
+        ],
+      },
+      {
+        title: 'Die 4 typischen Anfänger-Fehler',
+        blocks: [
+          {
+            cards: [
+              {
+                label: 'Fehler 1',
+                title: 'CVD mitten im Niemandsland handeln',
+                text: 'Ohne echtes Level erzeugt jede kleine Divergenz nur Fehlsignale. **Besser:** Nur an `VAH`, `VAL`, `POC`, `IBH` oder `IBL` handeln.',
+              },
+              {
+                label: 'Fehler 2',
+                title: 'Gegen einen echten Trend-Tag wetten',
+                text: 'Ziehen Preis UND CVD gemeinsam weg, niemals dagegenstellen. **Besser:** Bestätigung respektieren und mit dem Trend denken.',
+              },
+              {
+                label: 'Fehler 3',
+                title: 'Vor Kerzenschluss reinspringen',
+                text: 'Während die 5m-Kerze noch läuft, schwankt CVD extrem hin und her. **Besser:** Immer warten, bis die 5m-Kerze fertig geschlossen hat.',
+              },
+              {
+                label: 'Fehler 4',
+                title: 'Den Session-Reset vergessen',
+                text: 'Ohne täglichen Reset verzerren alte Vortageswerte deinen Blick. **Besser:** In DeepCharts den Reset fest auf **Session / Daily** stellen.',
+              },
+            ],
+          },
+        ],
+      },
+      {
+        title: 'CVD in DeepCharts richtig einstellen',
+        blocks: [
+          {
+            keys: [
+              {
+                tag: 'Linie',
+                title: 'Darstellung am Chart',
+                text: 'Lege den CVD als **Linie** (am ruhigsten für den Start) oder als **CVD-Kerzen** direkt als eigenes Panel unter deinen 5m-Footprint.',
+              },
+              {
+                tag: 'Reset',
+                title: 'Reset auf Session / Daily',
+                text: 'Ganz wichtig: Stelle den Reset auf **Session / Daily**. So startet dein Kontostand jeden Handelstag sauber bei Null.',
+              },
+              {
+                tag: 'Replay',
+                title: 'Perfekt für dein Replay',
+                text: 'Mit `dxFeed 15m` im Replay funktioniert CVD genauso — ideal, um am Wochenende in Ruhe 20–30 Reaktionen am `VAL` / `VAH` zu üben.',
+              },
+            ],
+          },
+        ],
+      },
+      {
+        title: 'Die Entscheidungs-Tabelle',
+        blocks: [
+          {
+            p: '1 Blick = 1 klare Antwort.',
+          },
+          {
+            table: {
+              head: ['Preis macht…', 'CVD macht…', 'Was passiert wirklich?', 'Deine Aktion'],
+              rows: [
+                [
+                  'Steigt (HH)',
+                  'Steigt mit (HH)',
+                  'Echte Kaufkraft — Trend gesund',
+                  'Mit dem Trend (nicht shorten)',
+                ],
+                [
+                  'Fällt (LL)',
+                  'Fällt mit (LL)',
+                  'Echter Verkaufsdruck — Trend gesund',
+                  'Mit dem Trend (nicht blind Long)',
+                ],
+                [
+                  'Hält Tief / VAL',
+                  'Stürzt stark ab',
+                  '**Limit-Käufer saugen auf** (Absorption)',
+                  'Auf 5m-Kerzenschluss für **Long** achten',
+                ],
+                [
+                  'Hält Hoch / VAH',
+                  'Steigt stark an',
+                  '**Limit-Verkäufer saugen auf** (Absorption)',
+                  'Auf 5m-Kerzenschluss für **Short** achten',
+                ],
+                [
+                  'Neues Hoch (HH)',
+                  'Tieferes Hoch (LH)',
+                  '**Käufer-Erschöpfung** (Puste geht aus)',
+                  'Kein Long hinterherjagen, Umkehr prüfen',
+                ],
+              ],
+            },
+          },
+        ],
+      },
+      {
+        title: 'Dein 30-Sekunden-Spickzettel vor dem Klick',
+        blocks: [
+          {
+            steps: [
+              {
+                title: 'Erst das Level, dann der CVD.',
+                text: 'Kein echtes Level (`VAH`, `VAL`, `POC`, `IB`) in der Nähe? Dann Hände stillhalten — CVD allein reicht nicht.',
+              },
+              {
+                title: 'Gleichlauf = Trend. Gegenteil = Mauer.',
+                text: 'Gehen Preis und CVD zusammen, lass den Zug fahren. Prallen sie auseinander, steht jemand Großes im Weg.',
+              },
+              {
+                title: 'Geduld bis zum Kerzenschluss.',
+                text: 'Der 5m-Footprint und die fertige Kerze geben dir das Go — nicht das nervöse Zucken mitten in der Kerze.',
+              },
+              {
+                title: 'Ein sauberes Setup reicht.',
+                text: 'Du musst nicht jeden Move erwischen. Eine einzige glasklare Absorption am Key-Level pro Session ist Gold wert.',
+              },
+            ],
+          },
+        ],
+      },
+      {
+        title: 'Selbstcheck: sitzt das?',
+        blocks: [
+          {
+            p: 'Tipp die Frage an, wenn du deine Antwort im Kopf hast. Vier kurze Checks, dann bist du durch.',
+          },
+          {
+            quiz: [
+              {
+                q: 'Was misst Delta in einer einzelnen Kerze?',
+                a: 'Aggressive Käufe am Ask minus aggressive Verkäufe am Bid. Positiv = Käufer waren ungeduldiger.',
+              },
+              {
+                q: 'CVD stürzt ab, der Preis hält aber das VAL. Was ist das?',
+                a: 'Bullische Absorption: Limit-Käufer saugen die Market-Sells auf. Long erst nach 5m-Kerzenschluss prüfen.',
+              },
+              {
+                q: 'Preis und CVD machen beide ein neues Hoch. Shortest du?',
+                a: 'Nein. Das ist Bestätigung — gesunder Trend. Nicht dagegenstellen.',
+              },
+              {
+                q: 'Worauf stellst du den CVD-Reset in DeepCharts?',
+                a: 'Auf Session / Daily. Sonst verzerren alte Vortageswerte den Kontostand.',
+              },
+            ],
+          },
+        ],
+      },
+    ],
+    foot: 'Nur zur Erklärung, keine Handelsempfehlung. Übe die Muster zuerst im Replay, bevor du echtes Risiko nimmst.',
   },
 ];

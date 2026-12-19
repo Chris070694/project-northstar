@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>CVD einfach erklärt: Preis und CVD-Linie im DeepCharts-Look</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#111521"/>
+      <stop offset="1" stop-color="#090c13"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="420" fill="url(#bg)"/>
+  <rect x="8" y="8" width="784" height="404" rx="22" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/>
+  <rect x="28" y="28" width="268" height="36" rx="18" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+  <circle cx="48" cy="46" r="5" fill="#ffd36b"/>
+  <text x="64" y="52" font-size="22" font-weight="700" fill="#dbe4f4" letter-spacing="0.6">ORDERFLOW · CVD</text>
+  <text x="36" y="118" font-size="42" font-weight="800" fill="#f4f7ff">CVD einfach erklärt</text>
+  <text x="36" y="156" font-size="22" font-weight="600" fill="#c5d0e2">Wer drückt wirklich — und wann hält jemand dagegen?</text>
+
+  <line x1="48" y1="214" x2="752" y2="214" stroke="#5ab0ff" stroke-width="2" stroke-dasharray="8 7" opacity="0.85"/>
+  <text x="752" y="236" text-anchor="end" font-size="18" font-weight="700" fill="#5ab0ff">VAL</text>
+  <polyline points="56,248 140,232 210,268 290,214 370,226 450,188 530,204 610,176 740,168" fill="none" stroke="#f4f7ff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="56,338 140,318 210,352 290,372 370,348 450,312 530,328 610,292 752,268" fill="none" stroke="#5ab0ff" stroke-width="5" stroke-dasharray="10 8" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="290" cy="214" r="8" fill="#ffd36b"/>
+  <circle cx="290" cy="372" r="8" fill="#b084f5"/>
+  <text x="56" y="196" font-size="18" font-weight="700" fill="#f4f7ff">PREIS</text>
+  <text x="56" y="318" font-size="18" font-weight="700" fill="#5ab0ff">CVD</text>
+  <circle cx="56" cy="392" r="7" fill="#4ade80"/>
+  <text x="70" y="398" font-size="18" font-weight="600" fill="#c5d0e2">Kauf</text>
+  <circle cx="148" cy="392" r="7" fill="#b084f5"/>
+  <text x="162" y="398" font-size="18" font-weight="600" fill="#c5d0e2">Verkauf</text>
+  <circle cx="268" cy="392" r="7" fill="#5ab0ff"/>
+  <text x="282" y="398" font-size="18" font-weight="600" fill="#c5d0e2">CVD / VA</text>
+  <circle cx="392" cy="392" r="7" fill="#ffd36b"/>
+  <text x="406" y="398" font-size="18" font-weight="600" fill="#c5d0e2">POC / Level</text>
+</svg>
