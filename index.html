@@ -14,7 +14,7 @@
     <link rel="icon" href="favicon-16x16.png" sizes="16x16" type="image/png" />
     <link rel="apple-touch-icon" sizes="180x180" href="icons/chrova-180.png" />
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <link rel="stylesheet" href="styles.css?v=17" />
+    <link rel="stylesheet" href="styles.css?v=18" />
     <link rel="stylesheet" href="styles-funded.css?v=1" />
     <link rel="stylesheet" href="styles-psychology.css?v=1" />
     <link rel="stylesheet" href="styles-orderflow.css?v=3" />
@@ -27,8 +27,8 @@
     <link rel="stylesheet" href="styles-bento.css?v=1" />
     <link rel="stylesheet" href="styles-trader-dna.css?v=3" />
     <link rel="stylesheet" href="styles-market-profile.css?v=1" />
-    <link rel="stylesheet" href="styles-lernordner.css?v=3" />
-    <link rel="stylesheet" href="styles-ds.css?v=9" />
+    <link rel="stylesheet" href="styles-lernordner.css?v=4" />
+    <link rel="stylesheet" href="styles-ds.css?v=10" />
     <script>
       /* iOS-PWA: env(safe-area-inset-*) ist beim ersten Frame oft 0.
          Fallback-Minima setzen, bevor Header und Tab-Leiste gezeichnet werden. */
@@ -1248,10 +1248,10 @@
             <section id="library" class="page">
               <div class="top library-page-top">
                 <div>
-                  <div class="eyebrow">Dein digitales Bücherregal</div>
+                  <div class="eyebrow">Wissen · PDF-Bibliothek</div>
                   <h1>Bibliothek</h1>
                   <div class="sub">
-                    Private PDFs lesen – mit Cover, Suche und gespeichertem Fortschritt.
+                    Trading-Guides wie Bücher lesen – unterwegs, mit gemerkter Seite.
                   </div>
                 </div>
                 <button
@@ -1263,6 +1263,19 @@
                   + Buch hinzufügen
                 </button>
               </div>
+              <section id="libraryShelf" class="library-shelf">
+                <div class="library-shelf-head">
+                  <div>
+                    <div class="eyebrow">PDF-Bibliothek</div>
+                    <h2>Trading-Guides zum Nachlesen</h2>
+                    <p class="sub">
+                      Fünf Bücher für unterwegs. Tippe ein Cover an, blättere Seite für Seite und
+                      lies später genau dort weiter.
+                    </p>
+                  </div>
+                </div>
+                <div id="libraryShelfGrid" class="library-shelf-grid"></div>
+              </section>
               <div id="librarySetupNotice" class="task-setup-notice hide">
                 Die Bibliotheks-Datenbank und der private PDF-Speicher müssen noch in Supabase
                 eingerichtet werden.
@@ -1308,6 +1321,11 @@
                   aria-label="Kategorie filtern"
                 >
                   <option value="">Alle Kategorien</option>
+                  <option>Masterguide</option>
+                  <option>Setup &amp; Strategie</option>
+                  <option>Orderflow</option>
+                  <option>Grundlagen</option>
+                  <option>Trade Stories</option>
                   <option>Trading</option>
                   <option>Finanzen</option>
                   <option>Mindset</option>
@@ -1317,14 +1335,19 @@
                   <option>Andere</option>
                 </select>
               </div>
+              <div class="library-uploads-head">
+                <div class="eyebrow">Eigene Uploads</div>
+                <h2>Meine PDFs</h2>
+              </div>
               <div id="libraryGrid" class="library-grid"></div>
               <section class="card library-private-note">
-                <span>🔒</span>
+                <span>📚</span>
                 <div>
-                  <b>Deine PDFs bleiben privat</b>
+                  <b>Guides liegen in Chrova, eigene PDFs bleiben privat</b>
                   <p>
-                    Die Dateien liegen in einem geschützten Supabase-Bucket und werden nur über
-                    zeitlich begrenzte Links geöffnet.
+                    Die fünf Trading-Bücher sind fest in der App. Zusätzliche Uploads liegen in
+                    einem geschützten Supabase-Bucket und öffnen sich nur über zeitlich begrenzte
+                    Links.
                   </p>
                 </div>
               </section>
@@ -1742,7 +1765,7 @@
             </div>
             <div class="module-card" onclick="showPage('library')">
               <div class="icon">📖</div>
-              <b>Bibliothek</b><span>PDFs lesen und fortsetzen</span>
+              <b>Bibliothek</b><span>PDF-Guides lesen und fortsetzen</span>
             </div>
             <div class="module-card" onclick="showPage('academy')">
               <div class="icon">📚</div>
@@ -1828,7 +1851,7 @@
           </div>
           <div class="mobile-more-grid">
             <button data-page="library">
-              <span>📖</span><b>Bibliothek</b><small>PDFs & Fortschritt</small></button
+              <span>📖</span><b>Bibliothek</b><small>PDF-Guides lesen</small></button
             ><button data-page="notes">
               <span>📝</span><b>Notizen</b><small>Gedanken sammeln</small></button
             ><button data-page="academy">
@@ -2623,7 +2646,17 @@
           ←
         </button>
         <div><b id="libraryReaderTitle">Buch</b><small id="libraryReaderAuthor"></small></div>
-        <button id="libraryOpenOriginalBtn" class="btn" type="button">Original öffnen</button>
+        <div class="library-reader-original">
+          <a
+            id="libraryOpenOriginalBtn"
+            class="btn"
+            href="#"
+            target="_blank"
+            rel="noopener"
+            >Original-PDF öffnen</a
+          >
+          <a id="librarySaveOriginalBtn" class="btn" href="#" download>Speichern</a>
+        </div>
       </header>
       <div class="library-reader-toolbar">
         <button
@@ -2633,9 +2666,10 @@
           onclick="changeLibraryPage(-1)"
           aria-label="Vorherige Seite"
         >
-          ←
+          Zurück
         </button>
         <label class="library-page-control"
+          ><span id="libraryPageLabel">Seite 1 / 1</span
           ><input
             id="libraryPageInput"
             type="number"
@@ -2652,7 +2686,7 @@
           onclick="changeLibraryPage(1)"
           aria-label="Nächste Seite"
         >
-          →
+          Weiter
         </button>
         <span class="library-reader-divider"></span>
         <button
@@ -2663,10 +2697,19 @@
         >
           −
         </button>
-        <b id="libraryZoomLabel">100%</b>
+        <button
+          id="libraryZoomLabel"
+          class="btn"
+          type="button"
+          onclick="fitLibraryWidth()"
+          aria-label="Auf Seitenbreite"
+        >
+          100%
+        </button>
         <button class="btn" type="button" onclick="changeLibraryZoom(0.15)" aria-label="Vergrößern">
           +
         </button>
+        <button class="btn library-fit-btn" type="button" onclick="fitLibraryWidth()">Fit</button>
       </div>
       <main id="libraryReaderStage" class="library-reader-stage">
         <div id="libraryReaderLoading" class="library-reader-loading">
@@ -2676,7 +2719,7 @@
       </main>
       <footer class="library-reader-footer">
         <div><span id="libraryReaderProgressBar"></span></div>
-        <small id="libraryReaderProgressText">0% gelesen</small>
+        <small id="libraryReaderProgressText">Seite 1 / 1</small>
       </footer>
     </div>
 
@@ -2863,18 +2906,18 @@
     <script src="modules/trader-dna.js?v=2"></script>
     <script src="modules/market-profile.js?v=1"></script>
     <script src="modules/lernordner-data.js?v=2"></script>
-    <script src="modules/lernordner.js?v=2"></script>
+    <script src="modules/lernordner.js?v=3"></script>
     <script src="modules/basics-data.js?v=1"></script>
     <script src="modules/basics.js?v=2"></script>
     <script src="modules/learn-reset.js?v=1"></script>
     <script src="modules/boost.js?v=3"></script>
-    <script src="modules/library.js"></script>
+    <script src="modules/library.js?v=1"></script>
     <script src="modules/calendar.js?v=2"></script>
     <script src="modules/weekly.js?v=3"></script>
     <script src="modules/reminders.js?v=3"></script>
     <script src="modules/backup.js?v=12"></script>
     <script src="modules/pwa.js?v=4"></script>
-    <script src="modules/bento.js?v=1"></script>
+    <script src="modules/bento.js?v=2"></script>
     <script src="app.js"></script>
   </body>
 </html>

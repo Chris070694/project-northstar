@@ -634,10 +634,38 @@ body.ds .library-search input:not([type='checkbox']) {
   box-shadow: none;
 }
 body.ds-light .library-continue,
-body.ds-light .library-book-card {
+body.ds-light .library-book-card,
+body.ds-light .library-shelf-card {
   background: #fff;
   border-color: var(--ds-line);
   color: var(--ds-text);
+}
+body.ds-light .library-shelf-copy h3,
+body.ds-light .library-book-copy h3 {
+  color: var(--ds-text);
+}
+body.ds-light .library-reader {
+  color: #1d1d1f;
+  background: #eceef2;
+}
+body.ds-light .library-reader-header,
+body.ds-light .library-reader-toolbar,
+body.ds-light .library-reader-footer {
+  color: #1d1d1f;
+  background: rgba(255, 255, 255, 0.94);
+  border-color: var(--ds-line);
+}
+body.ds-light .library-reader-close {
+  color: #1d1d1f;
+  background: #f5f5f7;
+  border-color: var(--ds-line);
+}
+body.ds-light .library-reader-stage {
+  background: #e4e7ee;
+}
+body.ds-light .library-reader-loading {
+  color: #5c6370;
+  background: rgba(228, 231, 238, 0.88);
 }
 
 /* ---- Konto: Sicherungs-Auswahl ---- */
