@@ -217,6 +217,14 @@ function renderLernordnerOverview() {
       </div>
       <p>Tippe eine Karte an. Die Guides sind für den Einstieg geschrieben, ohne Vorkenntnisse. Neue Lektionen erscheinen hier als weitere Karten.</p>
     </div>
+    <button type="button" class="card of-teaser lo-library-teaser" onclick="showPage('library')">
+      <div>
+        <div class="eyebrow">PDF-Bibliothek</div>
+        <h3>Trading-Guides wie Bücher lesen</h3>
+        <small>5 PDFs · Masterguide, Vorwald, CVD, Market Profile, Trade Story</small>
+      </div>
+      <span class="btn primary">Zur Bibliothek</span>
+    </button>
     <div class="lo-grid">${cards}</div>`;
 }
 

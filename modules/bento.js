@@ -813,13 +813,20 @@ const BV_PAGE_HEROES = {
     });
   },
   library() {
-    if (typeof libraryBooks === 'undefined' || !libraryBooks.length) return '';
-    const book = libraryBooks
+    const books =
+      typeof libraryAllBooks === 'function'
+        ? libraryAllBooks()
+        : typeof libraryBooks === 'undefined'
+          ? []
+          : libraryBooks;
+    if (!books.length) return '';
+    const book = books
       .slice()
       .sort((a, b) =>
         String(b.last_opened_at || '').localeCompare(String(a.last_opened_at || '')),
       )[0];
-    const share = bvShare(book.current_page, book.page_count);
+    const total = book.total_pages || book.page_count;
+    const share = bvShare(book.current_page, total);
     return bvMiniHero({
       eyebrow: 'Gerade am Lesen',
       big: book.title || 'Buch',
@@ -828,7 +835,7 @@ const BV_PAGE_HEROES = {
         'Seite ' +
         (book.current_page || 0) +
         ' von ' +
-        (book.page_count || '?'),
+        (total || '?'),
       ring: { share, key: 'library', center: bvNum(share * 100) + '<small>%</small>' },
       cls: 'bv-mini-title',
     });

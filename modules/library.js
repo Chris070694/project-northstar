@@ -1,3 +1,7 @@
+/* PDF-Bibliothek: eingebaute Trading-Guides plus private Uploads.
+   Lesen läuft über PDF.js auf Canvas — kein iframe, damit iOS-PWAs
+   alle Seiten zeigen. Fortschritt der Guides liegt lokal. */
+
 let libraryBooks = [];
 let libraryReady = true;
 let activeLibraryBook = null;
@@ -9,11 +13,84 @@ let libraryReaderZoom = 1;
 let libraryRenderVersion = 0;
 let libraryOpenVersion = 0;
 let libraryResizeTimer = null;
+let libraryTouchStart = null;
+let pdfJsAssetBase = '';
 
 const LIBRARY_BUCKET = 'northstar-library';
+const LIBRARY_PROGRESS_KEY = 'cprb-library-progress';
 const PDFJS_VERSION = '5.7.284';
-const PDFJS_BASE = `https://cdn.jsdelivr.net/npm/pdfjs-dist@${PDFJS_VERSION}`;
+const PDFJS_CDN = `https://cdn.jsdelivr.net/npm/pdfjs-dist@${PDFJS_VERSION}`;
+const PDFJS_LOCAL = './assets/pdfjs';
 let pdfJsPromise = null;
+
+const LIBRARY_BUILTIN_BOOKS = [
+  {
+    id: 'builtin-orderflow-masterguide',
+    builtin: true,
+    title: 'Orderflow & Market Profile Masterguide',
+    subtitle: '51 HeKo/Ryan-Rossi-Videos + Market Profile + dein MNQ-Playbook',
+    author: 'Christian',
+    category: 'Masterguide',
+    description: '10 Seiten · 51 HeKo/Ryan-Rossi-Videos + Market Profile + dein MNQ-Playbook',
+    file: 'assets/pdfs/Chris_Orderflow_Masterguide_A4.pdf',
+    file_name: 'Chris_Orderflow_Masterguide_A4.pdf',
+    total_pages: 10,
+    tone: 'gold',
+  },
+  {
+    id: 'builtin-tom-vorwald-pbd',
+    builtin: true,
+    title: 'Tom Vorwalds P-b-D-Konzept',
+    subtitle: 'D-, P-, b- & B-Profile, Vortages-TPO vs. Daily VP, 5-Schritte-Workflow',
+    author: 'Tom Vorwald',
+    category: 'Setup & Strategie',
+    description:
+      '6 Seiten · D-, P-, b- & B-Profile, Vortages-TPO vs. Daily VP, 5-Schritte-Workflow',
+    file: 'assets/pdfs/Tom_Vorwald_PbD_Konzept_A4.pdf',
+    file_name: 'Tom_Vorwald_PbD_Konzept_A4.pdf',
+    total_pages: 6,
+    tone: 'teal',
+  },
+  {
+    id: 'builtin-cvd-anfaenger',
+    builtin: true,
+    title: 'CVD einfach erklärt',
+    subtitle: 'Delta, 4 CVD-Muster, DeepCharts-Setup & Spickzettel',
+    author: 'Chrova',
+    category: 'Orderflow',
+    description: '4 Seiten · Delta, 4 CVD-Muster, DeepCharts-Setup & Spickzettel',
+    file: 'assets/pdfs/Chrova_CVD_Anfaenger_Guide_A4.pdf',
+    file_name: 'Chrova_CVD_Anfaenger_Guide_A4.pdf',
+    total_pages: 4,
+    tone: 'cyan',
+  },
+  {
+    id: 'builtin-market-profile-null',
+    builtin: true,
+    title: 'Market Profile von null weg',
+    subtitle: 'TPO, Value Area, Initial Balance, 6 Tagestypen & 4-Wochen-Plan',
+    author: 'Chrova',
+    category: 'Grundlagen',
+    description: '12 Seiten · TPO, Value Area, Initial Balance, 6 Tagestypen & 4-Wochen-Plan',
+    file: 'assets/pdfs/Market_Profile_von_Null_weg_A4.pdf',
+    file_name: 'Market_Profile_von_Null_weg_A4.pdf',
+    total_pages: 12,
+    tone: 'violet',
+  },
+  {
+    id: 'builtin-trade-story-mnq',
+    builtin: true,
+    title: 'Trade Story · 02.12.2026 Long MNQ',
+    subtitle: 'IBL/VAL Long bis POC/VAH — Replay-Dokumentation',
+    author: 'Christian',
+    category: 'Trade Stories',
+    description: '2 Seiten · IBL/VAL Long bis POC/VAH — Replay-Dokumentation',
+    file: 'assets/pdfs/Trade_Story_2026-12-02_Long_MNQ.pdf',
+    file_name: 'Trade_Story_2026-12-02_Long_MNQ.pdf',
+    total_pages: 2,
+    tone: 'amber',
+  },
+];
 
 function isMissingLibrarySchema(error) {
   const message =
@@ -36,12 +113,79 @@ function libraryProgress(book) {
   return Math.min(100, Math.max(0, Math.round(((Number(book.current_page) || 1) / total) * 100)));
 }
 
+function libraryReadLocalProgress() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(LIBRARY_PROGRESS_KEY) || '{}');
+    return raw && typeof raw === 'object' ? raw : {};
+  } catch (_error) {
+    return {};
+  }
+}
+
+function libraryWriteLocalProgress(store) {
+  try {
+    localStorage.setItem(LIBRARY_PROGRESS_KEY, JSON.stringify(store));
+  } catch (_error) {
+    /* Privater Modus: Fortschritt gilt nur für diese Sitzung. */
+  }
+}
+
+function libraryBuiltinBooks() {
+  const store = libraryReadLocalProgress();
+  return LIBRARY_BUILTIN_BOOKS.map(book => {
+    const saved = store[book.id] || {};
+    const total = Math.max(1, Number(saved.total_pages) || book.total_pages || 1);
+    const page = Math.min(total, Math.max(1, Number(saved.current_page) || 1));
+    return {
+      ...book,
+      current_page: page,
+      total_pages: total,
+      last_opened_at: saved.last_opened_at || '',
+    };
+  });
+}
+
+function libraryAllBooks() {
+  return [...libraryBuiltinBooks(), ...libraryBooks];
+}
+
+function libraryFindBook(id) {
+  return libraryAllBooks().find(item => item.id === id) || null;
+}
+
+function libraryMatchesFilter(book, query, category) {
+  const haystack =
+    `${book.title} ${book.subtitle || ''} ${book.author || ''} ${book.category || ''}`.toLowerCase();
+  return (!category || book.category === category) && haystack.includes(query);
+}
+
+function libraryPdfJsOptions(extra = {}) {
+  const local = (pdfJsAssetBase || PDFJS_LOCAL) === PDFJS_LOCAL;
+  return {
+    cMapUrl: `${PDFJS_CDN}/cmaps/`,
+    cMapPacked: true,
+    standardFontDataUrl: local ? `${PDFJS_LOCAL}/standard_fonts/` : `${PDFJS_CDN}/standard_fonts/`,
+    wasmUrl: local ? `${PDFJS_LOCAL}/wasm/` : `${PDFJS_CDN}/wasm/`,
+    ...extra,
+  };
+}
+
 async function getPdfJs() {
   if (!pdfJsPromise) {
-    pdfJsPromise = import(`${PDFJS_BASE}/build/pdf.min.mjs`).then(pdfjs => {
-      pdfjs.GlobalWorkerOptions.workerSrc = `${PDFJS_BASE}/build/pdf.worker.min.mjs`;
-      return pdfjs;
-    });
+    pdfJsPromise = (async () => {
+      try {
+        const pdfjs = await import(`${PDFJS_LOCAL}/pdf.min.mjs`);
+        pdfjs.GlobalWorkerOptions.workerSrc = `${PDFJS_LOCAL}/pdf.worker.min.mjs`;
+        pdfJsAssetBase = PDFJS_LOCAL;
+        return pdfjs;
+      } catch (error) {
+        console.warn('Lokales PDF.js nicht geladen, CDN-Fallback.', error);
+        const pdfjs = await import(`${PDFJS_CDN}/build/pdf.min.mjs`);
+        pdfjs.GlobalWorkerOptions.workerSrc = `${PDFJS_CDN}/build/pdf.worker.min.mjs`;
+        pdfJsAssetBase = PDFJS_CDN;
+        return pdfjs;
+      }
+    })();
   }
   return pdfJsPromise;
 }
@@ -108,13 +252,7 @@ $('#bookPdf')?.addEventListener('change', event => {
 async function inspectLibraryPdf(file) {
   const pdfjs = await getPdfJs();
   const bytes = new Uint8Array(await file.arrayBuffer());
-  const pdf = await pdfjs.getDocument({
-    data: bytes,
-    cMapUrl: `${PDFJS_BASE}/cmaps/`,
-    cMapPacked: true,
-    standardFontDataUrl: `${PDFJS_BASE}/standard_fonts/`,
-    wasmUrl: `${PDFJS_BASE}/wasm/`,
-  }).promise;
+  const pdf = await pdfjs.getDocument(libraryPdfJsOptions({ data: bytes })).promise;
   let coverBlob = null;
   try {
     const page = await pdf.getPage(1);
@@ -252,7 +390,8 @@ $('#libraryBookForm')?.addEventListener('submit', async event => {
 
 async function deleteLibraryBook(id) {
   const book = libraryBooks.find(item => item.id === id);
-  if (!book || !confirm(`„${book.title}“ wirklich aus deiner Bibliothek löschen?`)) return;
+  if (!book || book.builtin) return;
+  if (!confirm(`„${book.title}“ wirklich aus deiner Bibliothek löschen?`)) return;
   if (activeLibraryBook?.id === id) await closeLibraryReader();
   const paths = [book.pdf_path, book.cover_path].filter(Boolean);
   if (paths.length) {
@@ -265,60 +404,30 @@ async function deleteLibraryBook(id) {
   await renderLibrary();
 }
 
-async function renderLibrary() {
-  const version = ++libraryRenderVersion;
-  const grid = $('#libraryGrid');
-  if (!grid) return;
-  $('#librarySetupNotice').classList.toggle('hide', libraryReady);
-  $('#openLibraryUploadBtn').disabled = !libraryReady;
-  $('#libraryCount').textContent = String(libraryBooks.length);
-  $('#libraryReadingCount').textContent = String(
-    libraryBooks.filter(book => Number(book.current_page) > 1 && libraryProgress(book) < 100)
-      .length,
-  );
-  $('#libraryFinishedCount').textContent = String(
-    libraryBooks.filter(book => libraryProgress(book) >= 100).length,
-  );
+function libraryShelfCard(book) {
+  const page = Number(book.current_page) || 1;
+  const total = Number(book.total_pages) || 1;
+  const started = page > 1 || Boolean(book.last_opened_at);
+  return `<article class="library-shelf-card" data-tone="${escapeHtml(book.tone || 'gold')}">
+      <button class="library-shelf-cover" type="button" onclick="openLibraryBook('${book.id}')" aria-label="${escapeHtml(book.title)} öffnen">
+        <span class="library-shelf-kicker">${escapeHtml(book.category || 'Guide')}</span>
+        <b>${escapeHtml(book.title)}</b>
+        <small>${total} Seiten</small>
+        <em>Seite ${page} / ${total}</em>
+      </button>
+      <div class="library-shelf-copy">
+        <span class="pill">${escapeHtml(book.category || 'Guide')}</span>
+        <h3>${escapeHtml(book.title)}</h3>
+        <p>${escapeHtml(book.subtitle || book.description || '')}</p>
+        <small>${total} Seiten · Seite ${page} / ${total}</small>
+        <button class="btn primary" type="button" onclick="openLibraryBook('${book.id}')">${started ? 'Weiterlesen' : 'Lesen'}</button>
+      </div>
+    </article>`;
+}
 
-  if (!libraryReady) {
-    $('#libraryContinue').classList.add('hide');
-    grid.innerHTML =
-      '<div class="empty">Nach der Supabase-Einrichtung kannst du hier deine PDFs hochladen.</div>';
-    return;
-  }
-
-  const query = ($('#librarySearch')?.value || '').trim().toLowerCase();
-  const category = $('#libraryCategoryFilter')?.value || '';
-  const filtered = libraryBooks.filter(
-    book =>
-      (!category || book.category === category) &&
-      `${book.title} ${book.author || ''} ${book.category || ''}`.toLowerCase().includes(query),
-  );
-  const covers = await librarySignedUrlMap(filtered.map(book => book.cover_path));
-  if (version !== libraryRenderVersion) return;
-
-  const latest = libraryBooks.find(book => book.last_opened_at) || null;
-  const continueCard = $('#libraryContinue');
-  if (latest) {
-    const latestCover = latest.cover_path
-      ? covers.get(latest.cover_path) || (await librarySignedUrl(latest.cover_path))
-      : '';
-    continueCard.classList.remove('hide');
-    $('#libraryContinueCover').innerHTML = latestCover
-      ? `<img src="${escapeHtml(latestCover)}" alt="">`
-      : '<span>📖</span>';
-    $('#libraryContinueTitle').textContent = latest.title;
-    $('#libraryContinueMeta').textContent =
-      `Seite ${latest.current_page || 1} von ${latest.total_pages || 1} · ${libraryProgress(latest)}%`;
-    $('#libraryContinueBtn').onclick = () => openLibraryBook(latest.id);
-  } else continueCard.classList.add('hide');
-
-  grid.innerHTML = filtered.length
-    ? filtered
-        .map(book => {
-          const cover = book.cover_path ? covers.get(book.cover_path) : '';
-          const progress = libraryProgress(book);
-          return `<article class="library-book-card">
+function libraryUploadCard(book, cover) {
+  const progress = libraryProgress(book);
+  return `<article class="library-book-card">
       <button class="library-book-cover" type="button" onclick="openLibraryBook('${book.id}')" aria-label="${escapeHtml(book.title)} öffnen">
         ${cover ? `<img src="${escapeHtml(cover)}" alt="Cover von ${escapeHtml(book.title)}">` : `<span>📖<small>${escapeHtml(book.category || 'Buch')}</small></span>`}
         ${progress > 1 ? `<em>${progress}%</em>` : ''}
@@ -332,13 +441,94 @@ async function renderLibrary() {
         <div class="library-book-actions"><button class="btn primary" type="button" onclick="openLibraryBook('${book.id}')">${progress > 1 ? 'Weiterlesen' : 'Lesen'}</button><button class="btn danger" type="button" onclick="deleteLibraryBook('${book.id}')" aria-label="Buch löschen">✕</button></div>
       </div>
     </article>`;
-        })
+}
+
+async function renderLibrary() {
+  const version = ++libraryRenderVersion;
+  const grid = $('#libraryGrid');
+  if (!grid) return;
+  const builtins = libraryBuiltinBooks();
+  const allBooks = [...builtins, ...libraryBooks];
+  $('#librarySetupNotice').classList.toggle('hide', libraryReady);
+  $('#openLibraryUploadBtn').disabled = !libraryReady;
+  $('#libraryCount').textContent = String(allBooks.length);
+  $('#libraryReadingCount').textContent = String(
+    allBooks.filter(book => Number(book.current_page) > 1 && libraryProgress(book) < 100).length,
+  );
+  $('#libraryFinishedCount').textContent = String(
+    allBooks.filter(book => libraryProgress(book) >= 100).length,
+  );
+
+  const query = ($('#librarySearch')?.value || '').trim().toLowerCase();
+  const category = $('#libraryCategoryFilter')?.value || '';
+  const shelf = builtins.filter(book => libraryMatchesFilter(book, query, category));
+  const shelfGrid = $('#libraryShelfGrid');
+  const shelfSection = $('#libraryShelf');
+  if (shelfGrid) {
+    shelfGrid.innerHTML = shelf.length
+      ? shelf.map(libraryShelfCard).join('')
+      : '<div class="empty">Keine Guides in dieser Auswahl.</div>';
+  }
+  if (shelfSection)
+    shelfSection.classList.toggle('hide', Boolean(query || category) && !shelf.length);
+
+  const latest = allBooks
+    .filter(book => book.last_opened_at)
+    .sort((a, b) => String(b.last_opened_at).localeCompare(String(a.last_opened_at)))[0];
+  const continueCard = $('#libraryContinue');
+  if (latest) {
+    continueCard.classList.remove('hide');
+    if (latest.builtin) {
+      $('#libraryContinueCover').innerHTML =
+        `<span>${escapeHtml((latest.category || 'PDF').slice(0, 2))}</span>`;
+    } else {
+      const latestCover = latest.cover_path ? await librarySignedUrl(latest.cover_path) : '';
+      if (version !== libraryRenderVersion) return;
+      $('#libraryContinueCover').innerHTML = latestCover
+        ? `<img src="${escapeHtml(latestCover)}" alt="">`
+        : '<span>📖</span>';
+    }
+    $('#libraryContinueTitle').textContent = latest.title;
+    $('#libraryContinueMeta').textContent =
+      `Seite ${latest.current_page || 1} / ${latest.total_pages || 1}`;
+    $('#libraryContinueBtn').onclick = () => openLibraryBook(latest.id);
+  } else continueCard.classList.add('hide');
+
+  if (!libraryReady) {
+    grid.innerHTML =
+      '<div class="empty">Eigene PDFs kannst du hochladen, sobald die Bibliothek in Supabase eingerichtet ist. Die Trading-Guides oben sind schon lesbar.</div>';
+    return;
+  }
+
+  const filtered = libraryBooks.filter(book => libraryMatchesFilter(book, query, category));
+  const covers = await librarySignedUrlMap(filtered.map(book => book.cover_path));
+  if (version !== libraryRenderVersion) return;
+
+  grid.innerHTML = filtered.length
+    ? filtered
+        .map(book => libraryUploadCard(book, book.cover_path ? covers.get(book.cover_path) : ''))
         .join('')
-    : '<div class="empty">Keine Bücher gefunden. Lade deine erste PDF hoch.</div>';
+    : libraryBooks.length
+      ? '<div class="empty">Keine eigenen Bücher in dieser Auswahl.</div>'
+      : '<div class="empty">Noch keine eigenen PDFs. Die Trading-Guides oben kannst du sofort lesen.</div>';
+}
+
+function librarySetOriginalLinks(url, fileName) {
+  const openBtn = $('#libraryOpenOriginalBtn');
+  const saveBtn = $('#librarySaveOriginalBtn');
+  if (openBtn) {
+    openBtn.href = url || '#';
+    openBtn.setAttribute('aria-disabled', url ? 'false' : 'true');
+  }
+  if (saveBtn) {
+    saveBtn.href = url || '#';
+    if (fileName) saveBtn.setAttribute('download', fileName);
+    else saveBtn.removeAttribute('download');
+  }
 }
 
 async function openLibraryBook(id) {
-  const book = libraryBooks.find(item => item.id === id);
+  const book = libraryFindBook(id);
   if (!book) return;
   const openVersion = ++libraryOpenVersion;
   const reader = $('#libraryReader');
@@ -346,7 +536,7 @@ async function openLibraryBook(id) {
   reader.setAttribute('aria-hidden', 'false');
   document.body.classList.add('reader-open');
   $('#libraryReaderTitle').textContent = book.title;
-  $('#libraryReaderAuthor').textContent = book.author || book.category || '';
+  $('#libraryReaderAuthor').textContent = book.subtitle || book.author || book.category || '';
   $('#libraryReaderLoading').classList.remove('hide');
   $('#libraryReaderCanvas').classList.add('hide');
   activeLibraryBook = book;
@@ -357,15 +547,11 @@ async function openLibraryBook(id) {
   libraryReaderZoom = 1;
   updateLibraryZoomLabel();
   try {
-    activeLibraryPdfUrl = await librarySignedUrl(book.pdf_path, 21600);
+    activeLibraryPdfUrl = book.builtin ? book.file : await librarySignedUrl(book.pdf_path, 21600);
+    librarySetOriginalLinks(activeLibraryPdfUrl, book.file_name || `${book.title}.pdf`);
     const pdfjs = await getPdfJs();
-    const loadedPdf = await pdfjs.getDocument({
-      url: activeLibraryPdfUrl,
-      cMapUrl: `${PDFJS_BASE}/cmaps/`,
-      cMapPacked: true,
-      standardFontDataUrl: `${PDFJS_BASE}/standard_fonts/`,
-      wasmUrl: `${PDFJS_BASE}/wasm/`,
-    }).promise;
+    const loadedPdf = await pdfjs.getDocument(libraryPdfJsOptions({ url: activeLibraryPdfUrl }))
+      .promise;
     if (openVersion !== libraryOpenVersion || !activeLibraryBook || activeLibraryBook.id !== id) {
       await loadedPdf.destroy();
       return;
@@ -373,8 +559,6 @@ async function openLibraryBook(id) {
     activeLibraryPdf = loadedPdf;
     activeLibraryBook.total_pages = activeLibraryPdf.numPages;
     libraryReaderPage = Math.min(libraryReaderPage, activeLibraryPdf.numPages);
-    $('#libraryOpenOriginalBtn').onclick = () =>
-      window.open(activeLibraryPdfUrl, '_blank', 'noopener');
     await renderLibraryReaderPage();
   } catch (error) {
     if (openVersion !== libraryOpenVersion) return;
@@ -420,11 +604,15 @@ async function renderLibraryReaderPage() {
   $('#libraryReaderLoading').classList.add('hide');
   $('#libraryPageInput').value = String(libraryReaderPage);
   $('#libraryPageTotal').textContent = `/ ${activeLibraryPdf.numPages}`;
+  const pageLabel = $('#libraryPageLabel');
+  if (pageLabel)
+    pageLabel.textContent = `Seite ${libraryReaderPage} / ${activeLibraryPdf.numPages}`;
   $('#libraryPrevPage').disabled = libraryReaderPage <= 1;
   $('#libraryNextPage').disabled = libraryReaderPage >= activeLibraryPdf.numPages;
   const progress = Math.round((libraryReaderPage / activeLibraryPdf.numPages) * 100);
   $('#libraryReaderProgressBar').style.width = `${progress}%`;
-  $('#libraryReaderProgressText').textContent = `${progress}% gelesen`;
+  $('#libraryReaderProgressText').textContent =
+    `Seite ${libraryReaderPage} / ${activeLibraryPdf.numPages}`;
   activeLibraryBook.current_page = libraryReaderPage;
   activeLibraryBook.total_pages = activeLibraryPdf.numPages;
   activeLibraryBook.last_opened_at = new Date().toISOString();
@@ -433,6 +621,16 @@ async function renderLibraryReaderPage() {
 
 async function saveLibraryProgress() {
   if (!activeLibraryBook) return;
+  if (activeLibraryBook.builtin) {
+    const store = libraryReadLocalProgress();
+    store[activeLibraryBook.id] = {
+      current_page: activeLibraryBook.current_page,
+      total_pages: activeLibraryBook.total_pages,
+      last_opened_at: activeLibraryBook.last_opened_at,
+    };
+    libraryWriteLocalProgress(store);
+    return;
+  }
   const { error } = await sb
     .from('library_books')
     .update({
@@ -474,6 +672,12 @@ async function changeLibraryZoom(delta) {
   await renderLibraryReaderPage();
 }
 
+async function fitLibraryWidth() {
+  libraryReaderZoom = 1;
+  updateLibraryZoomLabel();
+  await renderLibraryReaderPage();
+}
+
 async function closeLibraryReader() {
   if (!activeLibraryBook) return;
   ++libraryOpenVersion;
@@ -489,10 +693,29 @@ async function closeLibraryReader() {
   activeLibraryRenderTask = null;
   activeLibraryBook = null;
   activeLibraryPdfUrl = '';
+  librarySetOriginalLinks('', '');
   $('#libraryReader').classList.remove('open');
   $('#libraryReader').setAttribute('aria-hidden', 'true');
   document.body.classList.remove('reader-open');
   await renderLibrary();
+}
+
+function libraryOnTouchStart(event) {
+  const touch = event.changedTouches?.[0];
+  if (!touch) return;
+  libraryTouchStart = { x: touch.clientX, y: touch.clientY };
+}
+
+function libraryOnTouchEnd(event) {
+  if (!libraryTouchStart || !activeLibraryPdf) return;
+  const touch = event.changedTouches?.[0];
+  if (!touch) return;
+  const dx = touch.clientX - libraryTouchStart.x;
+  const dy = touch.clientY - libraryTouchStart.y;
+  libraryTouchStart = null;
+  if (libraryReaderZoom > 1.05) return;
+  if (Math.abs(dx) < 56 || Math.abs(dx) < Math.abs(dy) * 1.15) return;
+  changeLibraryPage(dx < 0 ? 1 : -1);
 }
 
 window.addEventListener('resize', () => {
@@ -507,3 +730,6 @@ document.addEventListener('keydown', event => {
   if (event.key === 'ArrowRight') changeLibraryPage(1);
   if (event.key === 'Escape') closeLibraryReader();
 });
+
+$('#libraryReaderStage')?.addEventListener('touchstart', libraryOnTouchStart, { passive: true });
+$('#libraryReaderStage')?.addEventListener('touchend', libraryOnTouchEnd, { passive: true });

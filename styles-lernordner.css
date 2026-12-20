@@ -6,6 +6,13 @@
   max-width: 920px;
 }
 
+.lernordner-page button.lo-library-teaser {
+  width: 100%;
+  margin: 0 0 14px;
+  text-align: left;
+  color: inherit;
+}
+
 .lernordner-page .lo-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
