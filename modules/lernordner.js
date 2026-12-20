@@ -225,6 +225,14 @@ function renderLernordnerOverview() {
       </div>
       <span class="btn primary">Zur Bibliothek</span>
     </button>
+    <button type="button" class="card of-teaser lo-library-teaser" onclick="showPage('megaquiz')">
+      <div>
+        <div class="eyebrow">Active Recall</div>
+        <h3>Freitext Mega-Quiz</h3>
+        <small>45 Fragen · erst selbst schreiben, dann die Musterlösung</small>
+      </div>
+      <span class="btn primary">Quiz starten</span>
+    </button>
     <div class="lo-grid">${cards}</div>`;
 }
 

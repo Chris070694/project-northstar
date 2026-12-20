@@ -1,4 +1,4 @@
-const CACHE = 'cprb-chrova-15';
+const CACHE = 'cprb-chrova-16';
 const APP_SHELL = [
   './',
   './index.html',
@@ -16,7 +16,8 @@ const APP_SHELL = [
   './styles-trader-dna.css?v=3',
   './styles-market-profile.css?v=1',
   './styles-lernordner.css?v=4',
-  './styles-ds.css?v=10',
+  './styles-megaquiz.css?v=6',
+  './styles-ds.css?v=11',
   './app.js',
   './config.js',
   './manifest.webmanifest?v=3',
@@ -25,7 +26,7 @@ const APP_SHELL = [
   './icons/chrova-180.png',
   './icons/chrova-header-128.png',
   './favicon.ico',
-  './modules/core.js?v=16',
+  './modules/core.js?v=17',
   './modules/today.js?v=5',
   './modules/design.js?v=2',
   './modules/home.js?v=4',
@@ -86,7 +87,9 @@ const APP_SHELL = [
   './modules/trader-dna.js?v=2',
   './modules/market-profile.js?v=1',
   './modules/lernordner-data.js?v=2',
-  './modules/lernordner.js?v=3',
+  './modules/lernordner.js?v=4',
+  './modules/megaquiz-data.js?v=1',
+  './modules/megaquiz.js?v=5',
   './assets/lernordner/patrick-nill/01-uebersicht.png',
   './assets/lernordner/patrick-nill/02-preis-chart.png',
   './assets/lernordner/patrick-nill/03-daily-profile.png',
