@@ -380,6 +380,14 @@ body.ds.ds-light #lernordner.lernordner-page > .top .eyebrow {
   touch-action: pinch-zoom;
 }
 
+/* Hochformat-DOM: auf dem Handy die ganze Leiter sehen, nicht nur die linke Ecke. */
+#lernordnerZoom img[src$='vorwald-monitor-3-dom.png'] {
+  width: min(720px, 100%);
+  max-width: 100%;
+  height: auto;
+  touch-action: pinch-zoom;
+}
+
 .lo-zoom-close {
   position: fixed;
   top: calc(12px + var(--safe-top));
@@ -417,6 +425,11 @@ body.lo-zoom-open {
   }
 
   #lernordnerZoom img[src^='assets/lernordner/cvd/'] {
+    width: 100%;
+    max-width: none;
+  }
+
+  #lernordnerZoom img[src$='vorwald-monitor-3-dom.png'] {
     width: 100%;
     max-width: none;
   }

@@ -235,6 +235,308 @@ const LERNORDNER_LESSONS = [
     foot: 'Bilder: Christians DeepCharts-Screenshot vom 18.12.2026, mit Markierungen versehen. Nur zur Erklärung, keine Handelsempfehlung.',
   },
   {
+    id: 'tom-vorwald-3-monitor',
+    title: 'Tom Vorwald 3-Monitor-Setup Guide',
+    meta: 'Für Einsteiger · 3 Monitore · DeepCharts-Layout vom 20.12.2026',
+    teaser:
+      'Drei Bildschirme, eine Blickreihenfolge: erst der Kontext, dann der Footprint-Beweis, dann das DOM.',
+    imgDir: 'assets/lernordner/vorwald/',
+    cover: 'vorwald-monitor-1-kontext.png',
+    sections: [
+      {
+        title: 'Überblick — Die 3-Monitor-Blickreihenfolge (Top-Down)',
+        blocks: [
+          {
+            p: 'Tom Vorwald schaut nicht auf einen Chart, sondern auf drei Monitore gleichzeitig. Das funktioniert wie eine Ampel von oben nach unten: Zuerst klärst du, **wo** du im Markt stehst. Dann prüfst du, ob der Orderflow das Setup **beweist**. Erst danach kommt die Ausführung. Die drei Bilder in diesem Guide sind Christians echtes DeepCharts-Layout, jeweils sauber auf einen Monitor zugeschnitten.',
+          },
+          {
+            points: [
+              {
+                n: '1',
+                title: 'Monitor 1 · Kontext & Zonen:',
+                text: 'Wo bin ich im Markt? Welcher Tagestyp (D / P / b)? Wo liegen Vortages-TPO und Daily VP?',
+              },
+              {
+                n: '2',
+                title: 'Monitor 2 · 5m-Footprint — der Beweis:',
+                text: 'Bestätigt der Orderflow an der Zone Absorption + Kerzenschluss + Folgekerze?',
+              },
+              {
+                n: '3',
+                title: 'Monitor 3 · DOM — Ausführung & Orderbuch:',
+                text: 'Einstieg, Liquidität und Order-Steuerung. Gedacht für Live- bzw. Echtzeit-Level-2.',
+              },
+            ],
+          },
+          {
+            merk: 'Nie mit Monitor 3 anfangen. Ohne Zone von Monitor 1 und ohne Beweis von Monitor 2 ist das DOM nur ein teures Klickfeld.',
+          },
+          {
+            p: 'Beim Lesen gehst du genau in dieser Reihenfolge. Tipp auf ein Bild, um es zu vergrößern — auf dem Handy wischst du dann durch die Details.',
+          },
+        ],
+      },
+      {
+        title: 'Monitor 1 — Die 4er-Kontext-Zentrale',
+        blocks: [
+          {
+            img: {
+              file: 'vorwald-monitor-1-kontext.png',
+              w: 1920,
+              h: 1032,
+              cap: 'Monitor 1: Christians DeepCharts-Vierer vom 20.12.2026. Oben links 30 Minuten mit VWAP und Volumenprofil, oben rechts 5 Minuten mit CVD, unten links Daily Volume Profiles, unten rechts Market Profile / TPO mit Vortages-Levels.',
+            },
+          },
+          {
+            p: 'Dieser Monitor beantwortet nur eine Frage: **Wo bin ich?** Du handelst hier noch nicht. Du liest Struktur, Tagestyp und die Kanten, an denen später Monitor 2 überhaupt erst interessant wird. Gehandelt wird der Nasdaq-100-Future `NQ-202703`.',
+          },
+          {
+            keys: [
+              {
+                tag: 'OL',
+                title: 'Oben links · 30 Minute + VWAP + Volume Profile + Volumen',
+                text: 'Das ist dein 30-Minuten-Szenario. Die Kerzen zeigen die Struktur, die gelbe Linie ist der **VWAP**, rechts liegt das Volume Profile, unten das Volumen. **Tipp:** Morgens kurz auf `Daily` umschalten, Toms große Tages-Kanten lesen, dann zurück auf `30m`.',
+              },
+              {
+                tag: 'OR',
+                title: 'Oben rechts · 5 Minute + VWAP + VP + CVD',
+                text: 'Der 5-Minuten-Execution-Chart. Die Kerzen zeigen, was gerade passiert. Darunter läuft die **CVD-Linie** als Divergenz- und Aggressions-Filter: Ziehen Preis und CVD zusammen, ist der Druck echt. Laufen sie auseinander, hält jemand dagegen.',
+              },
+              {
+                tag: 'UL',
+                title: 'Unten links · 30 Minute · Daily Volume Profiles',
+                text: 'Mehrere Tages-Volumenprofile nebeneinander, jeweils mit `VAH`, `POC`, `VAL` und `VWAP`. So siehst du sofort Balance gegen Imbalance — die Formen **P**, **b** und **D** — und wo hohes Volumen liegt.',
+              },
+              {
+                tag: 'UR',
+                title: 'Unten rechts · 30 Minute · Market Profile / TPO',
+                text: 'Mehrere Tage TPO-Profile nebeneinander, dazu die Vortages-Levels `POC -1`, `VAH -1`, `VAL -1` und `VWAP -1`. Unverzichtbar, um **Vortages-TPO-Highs** und **Poor Highs** als Magneten zu erkennen, bevor du blind gegen sie handelst.',
+              },
+            ],
+          },
+          {
+            ul: [
+              '**D-Profil:** Der Tag ist ausgeglichen, viel Handel in der Mitte. Eher Range-Denken, nicht jedem Ausbruch hinterherlaufen.',
+              '**P-Profil:** Viel Volumen oben, dünner Stiel unten. Käufer haben den Tag nach oben getragen.',
+              '**b-Profil:** Viel Volumen unten, dünner Stiel oben. Verkäufer haben den Tag nach unten gedrückt.',
+              '**Poor High / Poor Low:** Ein Tageshoch oder -tief ohne saubere Ablehnung. Der Markt kommt oft zurück, um diese Stelle „fertig“ zu machen.',
+            ],
+          },
+          {
+            merk: 'Monitor 1 liefert die Zone. Ohne Zone gibt es auf Monitor 2 nichts zu beweisen.',
+          },
+        ],
+      },
+      {
+        title: 'Monitor 2 — Der Vollbild 5-Minuten-Footprint',
+        blocks: [
+          {
+            img: {
+              file: 'vorwald-monitor-2-footprint.png',
+              w: 1920,
+              h: 1020,
+              cap: 'Monitor 2: Vollbild-5-Minuten-Footprint. Links Bid, rechts Ask, gelbe Box = POC der Kerze. Rechts das Tages-Volume-Profile, unten die Delta-Leiste mit ΣV, ΔV und Δ Dly.',
+            },
+          },
+          {
+            p: 'Wenn Monitor 1 eine Zone zeigt, kommst du hierher. Der Footprint schneidet jede 5-Minuten-Kerze in Preiszeilen und zeigt, **wer** auf jeder Stufe aggressiv gehandelt hat. Das ist der Beweis — oder die Absage.',
+          },
+          {
+            keys: [
+              {
+                tag: 'Bid',
+                title: 'Links = Bid · Lila / Verkäufe',
+                text: 'Hier stehen die aggressiven Verkäufe. Sie treffen wartende Kauf-Limits. Große lila Zahlen im Docht heißen: Unten wurde viel verkauft.',
+              },
+              {
+                tag: 'Ask',
+                title: 'Rechts = Ask · Grün / Käufe',
+                text: 'Hier stehen die aggressiven Käufe. Sie treffen wartende Verkauf-Limits. Große grüne Zahlen im Docht heißen: Oben wurde viel gekauft.',
+              },
+              {
+                tag: 'POC',
+                title: 'Gelbe Box = POC der Kerze',
+                text: 'Die Preiszeile mit dem meisten Volumen in dieser Kerze. Liegt der POC im Docht, wurde dort viel gehandelt und der Preis oft abgelehnt.',
+              },
+              {
+                tag: 'VP',
+                title: 'Rechtes Volume Profile',
+                text: 'Die Tages-Volumenverteilung als liegende Balken. Der gelbe Balken ist der Tages-POC. Dicke Stellen bremsen, dünne Stellen lässt der Preis oft schnell hinter sich.',
+              },
+            ],
+          },
+          {
+            p: 'Unten läuft die Delta-Leiste. Drei Zeilen, drei Fragen:',
+          },
+          {
+            ul: [
+              '**`ΣV` = Gesamtvolumen pro Kerze.** Wie viel wurde in diesen 5 Minuten überhaupt umgesetzt?',
+              '**`ΔV` = Kerzen-Delta.** Wer war in dieser Kerze ungeduldiger — Käufer (positiv) oder Verkäufer (negativ)?',
+              '**`Δ Dly` = Tages-Delta.** Der laufende Kontostand des Tages. So siehst du, ob der Druck nur eine Kerze oder die ganze Session trägt.',
+            ],
+          },
+          {
+            merk: 'Absorption im Docht allein ist erst die **Bremse**. Immer **Kerzenschluss + Gegendruck-Folgekerze** abwarten, bevor du klickst.',
+          },
+          {
+            steps: [
+              {
+                title: 'Zone von Monitor 1 erreicht',
+                text: 'Preis steht an VAH, VAL, POC, VWAP oder einem Vortages-TPO-Level. Ohne diese Zone ist der Footprint nur Rauschen.',
+              },
+              {
+                title: 'Absorption im Docht lesen',
+                text: 'Viel aggressives Volumen, aber der Preis kommt nicht weiter. Das ist die Bremse — noch kein Einstieg.',
+              },
+              {
+                title: 'Kerzenschluss abwarten',
+                text: 'Während die 5m-Kerze läuft, springen die Zahlen. Erst die fertige Kerze zählt.',
+              },
+              {
+                title: 'Folgekerze mit Gegendruck',
+                text: 'Die nächste Kerze muss in die Gegenrichtung drücken. Erst dann ist der Beweis da.',
+              },
+            ],
+          },
+        ],
+      },
+      {
+        title: 'Monitor 3 — Das DeepCharts DOM (Hochformat / iPad)',
+        blocks: [
+          {
+            img: {
+              file: 'vorwald-monitor-3-dom.png',
+              w: 1446,
+              h: 1964,
+              cap: 'Monitor 3: DeepCharts-DOM für NQ-202703 im Hochformat. Price in der Mitte, Bid und Ask daneben, rechts das VP. Unten Buy, Cancel, Flat und Sell. Die Bid/Ask-Spalten sind im 15-Minuten-Feed leer.',
+            },
+          },
+          {
+            p: 'Das DOM (Depth of Market) ist das Orderbuch plus die Order-Tasten. Im Hochformat liegt es auf dem dritten Monitor bzw. dem iPad. Hier führst du aus — aber erst, wenn Monitor 1 die Zone und Monitor 2 den Beweis geliefert haben.',
+          },
+          {
+            keys: [
+              {
+                tag: 'Price',
+                title: 'Price — die Leiter in der Mitte',
+                text: 'Jede Zeile ist ein Tick. Der aktuelle Kurs ist grün hinterlegt, im Bild `28153,25`. Darüber liegt der Ask-Bereich, darunter der Bid-Bereich.',
+              },
+              {
+                tag: 'Bid',
+                title: 'Bid / B — wartende Käufe',
+                text: 'Links neben dem Preis. Hier siehst du später, wie viele Kontrakte zum Kauf im Buch liegen. Die Spalte **B** ist die Klickfläche für Bid-Orders.',
+              },
+              {
+                tag: 'Ask',
+                title: 'Ask / S — wartende Verkäufe',
+                text: 'Rechts neben dem Preis. Hier siehst du später die Verkaufs-Liquidität. Die Spalte **S** ist die Klickfläche für Ask-Orders.',
+              },
+              {
+                tag: 'VP',
+                title: 'VP — Volumenprofil im DOM',
+                text: 'Ganz rechts. Die Zahlen zeigen, wie viel auf diesem Preis schon gehandelt wurde. Im aktuellen Screenshot ist das die einzige Spalte mit echten Werten.',
+              },
+              {
+                tag: 'Qty',
+                title: 'Qty — Kontraktzahl',
+                text: 'Oben und unten einstellbar. Im Bild steht `1`. Für den Anfang bleibt es bei einem Kontrakt.',
+              },
+              {
+                tag: 'Ord',
+                title: 'Buy / Sell / Cancel / Flat',
+                text: '**Buy** kauft, **Sell** verkauft, **Cancel** nimmt offene Orders raus, **Flat** schließt die Position. **Cancel · Flat All** räumt Orders und Position auf einmal ab.',
+              },
+            ],
+          },
+          {
+            merk: 'Dein Feed steht auf **`dxFeed 15m delayed`**. Deshalb bleiben Bid und Ask im DOM leer, und nur **VP** rechts zeigt Zahlen. Das ist **kein Setup-Fehler**. Der 15-Minuten-verzögerte Feed liefert kein Live-Level-2-Orderbuch. Sobald du später Echtzeit-L2 nutzt, ist Monitor 3 sofort einsatzbereit.',
+          },
+          {
+            ul: [
+              'Oben siehst du **Broker: SIM** und **Account: SIM 1** — Übungskonto, kein Echtgeld.',
+              '**Daily P/L** steht bei `0,00 $`, solange keine Position offen ist.',
+              '**OCO**, Server/Client und die Zahnrad-Taste sind Order-Hilfen für später. Im Replay und mit Delayed-Feed brauchst du sie noch nicht.',
+            ],
+          },
+        ],
+      },
+      {
+        title: 'Kompakte 30-Sekunden-Checkliste für das 3-Monitor-Setup',
+        blocks: [
+          {
+            p: 'Ein Blick, eine Entscheidung. Wenn ein Punkt fehlt, gibt es keinen Trade.',
+          },
+          {
+            steps: [
+              {
+                title: 'Monitor 1: Wo bin ich?',
+                text: 'Tagestyp D / P / b lesen. Zone finden: Daily VP, VWAP, Vortages-TPO (`POC -1`, `VAH -1`, `VAL -1`). Poor Highs und Vortages-Hochs als Magneten ernst nehmen.',
+              },
+              {
+                title: 'Monitor 2: Gibt es den Beweis?',
+                text: 'An der Zone Absorption im 5m-Footprint sehen. Kerzenschluss abwarten. Gegendruck-Folgekerze abwarten. CVD auf Monitor 1 gegenprüfen.',
+              },
+              {
+                title: 'Monitor 3: Erst ausführen, wenn L2 live ist',
+                text: 'Mit `dxFeed 15m delayed` bleibt das Buch leer — dann übst du den Ablauf, ohne DOM-Liquidität zu erfinden. Mit Echtzeit-L2 prüfst du Bid/Ask und setzt Qty, SL und TP.',
+              },
+              {
+                title: 'Erste 30 Trades: strikt SL oder TP',
+                text: 'Kein Break-even. Der Stop bleibt, wo die Idee falsch ist. Das Ziel bleibt, wo du es vor dem Einstieg hingelegt hast. Erst nach 30 sauberen Trades auswerten.',
+              },
+            ],
+          },
+          {
+            merk: 'Erste 30 Trades: **nur SL oder TP**. Kein Break-even, kein Nachziehen aus Angst, kein „mal schauen“.',
+          },
+        ],
+      },
+      {
+        title: 'Mini-Spickzettel: die drei Monitore auf einen Blick',
+        blocks: [
+          {
+            table: {
+              head: ['Monitor', 'Frage', 'Du schaust auf'],
+              rows: [
+                [
+                  '1 · Kontext',
+                  'Wo bin ich?',
+                  '30m-Struktur, Daily-Kanten, CVD, Daily VP, TPO und Vortages-Levels.',
+                ],
+                [
+                  '2 · Footprint',
+                  'Gibt es den Beweis?',
+                  'Bid links, Ask rechts, POC-Box, Tages-VP, ΣV / ΔV / Δ Dly, Kerzenschluss.',
+                ],
+                [
+                  '3 · DOM',
+                  'Wie führe ich aus?',
+                  'Price, Bid/Ask, VP, Qty, Buy/Sell/Cancel/Flat — Live-L2, sobald der Feed es hergibt.',
+                ],
+                [
+                  'D / P / b',
+                  'Welcher Tagestyp?',
+                  'D = Balance, P = Volumen oben, b = Volumen unten.',
+                ],
+                [
+                  'Poor High',
+                  'Warum Magnet?',
+                  'Ein Hoch ohne saubere Ablehnung. Der Markt kommt oft zurück.',
+                ],
+                [
+                  'dxFeed 15m',
+                  'Warum ist das DOM leer?',
+                  'Verzögerter Feed ohne Live-Level-2. VP kann trotzdem Volumen zeigen.',
+                ],
+              ],
+            },
+          },
+        ],
+      },
+    ],
+    foot: 'Bilder: Christians DeepCharts-Screenshot vom 20.12.2026, auf die drei Monitore aufgeteilt. Nur zur Erklärung, keine Handelsempfehlung.',
+  },
+  {
     id: 'cvd-einfach-erklaert',
     title: 'CVD einfach erklärt',
     meta: 'Anfänger-Guide · DeepCharts · MNQ / NQ',
