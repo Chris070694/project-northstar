@@ -1,4 +1,4 @@
-/* Lernordner: Kartenübersicht, Patrick-Nill- und CVD-Guide, Lesestatus, Bilder und Vergrößerung. */
+/* Lernordner: Kartenübersicht, Patrick-Nill-, Vorwald- und CVD-Guide, Lesestatus, Bilder und Vergrößerung. */
 const fs = require('fs');
 const vm = require('vm');
 const assert = require('assert');
@@ -27,6 +27,10 @@ for (const datei of [
 }
 assert.match(sw, /'\.\/assets\/lernordner\/patrick-nill\/01-uebersicht\.png'/);
 assert.match(sw, /'\.\/assets\/lernordner\/cvd\/01-delta-cvd\.svg'/);
+assert.match(sw, /'\.\/assets\/lernordner\/vorwald\/vorwald-monitor-1-kontext\.png'/);
+assert.match(sw, /'\.\/assets\/lernordner\/vorwald\/vorwald-monitor-2-footprint\.png'/);
+assert.match(sw, /'\.\/assets\/lernordner\/vorwald\/vorwald-monitor-3-dom\.png'/);
+assert.match(sw, /^const CACHE\s*=\s*'cprb-chrova-17';/m);
 assert.match(css, /#lernordnerZoom img\[src\^='assets\/lernordner\/cvd\/'\]/);
 assert.match(index, /<section id="lernordner" class="page orderflow-page lernordner-page"/);
 assert.match(index, /class="nav" data-page="lernordner"/, 'Seitenleiste');
@@ -38,6 +42,7 @@ assert.match(app, /renderLernordner\(\)/);
 assert.ok(ds.includes("body[data-ds-page='lernordner']"), 'Akzentfarbe');
 assert.match(css, /#lernordnerZoom\.open/);
 assert.match(css, /max-width:\s*800px[\s\S]*#lernordnerZoom img[\s\S]*width:\s*1480px/);
+assert.match(css, /#lernordnerZoom img\[src\$='vorwald-monitor-3-dom\.png'\]/);
 
 const bilder = [
   '01-uebersicht.png',
@@ -47,6 +52,16 @@ const bilder = [
 ];
 for (const name of bilder) {
   assert.ok(fs.existsSync(`assets/lernordner/patrick-nill/${name}`), `${name} liegt im Repo`);
+}
+const vorwaldBilder = [
+  'vorwald-monitor-1-kontext.png',
+  'vorwald-monitor-2-footprint.png',
+  'vorwald-monitor-3-dom.png',
+];
+for (const name of vorwaldBilder) {
+  const pfad = `assets/lernordner/vorwald/${name}`;
+  assert.ok(fs.existsSync(pfad), `${name} liegt im Repo`);
+  assert.ok(fs.statSync(pfad).size > 20000, `${name} ist zu klein`);
 }
 const cvdBilder = ['00-cover.svg', '01-delta-cvd.svg', '02-muster.svg', '03-long-val.svg'];
 for (const name of cvdBilder) {
@@ -117,21 +132,25 @@ vm.runInContext(quelle, context);
 
 const html = () => elemente.lernordnerRoot.innerHTML;
 const lektionen = vm.runInContext('LERNORDNER_LESSONS', context);
-assert.strictEqual(lektionen.length, 2, 'zwei Lektionen im Ordner');
+assert.strictEqual(lektionen.length, 3, 'drei Lektionen im Ordner');
 assert.strictEqual(lektionen[0].id, 'patrick-nill-3-chart');
-assert.strictEqual(lektionen[1].id, 'cvd-einfach-erklaert');
+assert.strictEqual(lektionen[1].id, 'tom-vorwald-3-monitor');
+assert.strictEqual(lektionen[2].id, 'cvd-einfach-erklaert');
 assert.strictEqual(new Set(lektionen.map(l => l.id)).size, lektionen.length);
 
 assert.match(html(), /Patrick Nills 3-Chart-Setup einfach erklärt/);
 assert.match(html(), /Für Einsteiger · 3 Charts · Beispiel vom 18\.12\.2026/);
 assert.match(html(), /openLernordnerLesson\('patrick-nill-3-chart'\)/);
 assert.match(html(), /assets\/lernordner\/patrick-nill\/01-uebersicht\.png/);
+assert.match(html(), /Tom Vorwald 3-Monitor-Setup Guide/);
+assert.match(html(), /openLernordnerLesson\('tom-vorwald-3-monitor'\)/);
+assert.match(html(), /assets\/lernordner\/vorwald\/vorwald-monitor-1-kontext\.png/);
 assert.match(html(), /CVD einfach erklärt/);
 assert.match(html(), /openLernordnerLesson\('cvd-einfach-erklaert'\)/);
 assert.match(html(), /assets\/lernordner\/cvd\/00-cover\.svg/);
-assert.match(html(), /0\/2/);
+assert.match(html(), /0\/3/);
 assert.match(elemente.lernordnerTeaser.innerHTML, /Einsteiger-Guides/);
-assert.match(elemente.lernordnerTeaser.innerHTML, /0\/2 gelesen/);
+assert.match(elemente.lernordnerTeaser.innerHTML, /0\/3 gelesen/);
 
 context.openLernordnerLesson('gibt-es-nicht');
 assert.match(html(), /lo-grid/, 'unbekannte Lektion bleibt auf der Übersicht');
@@ -208,8 +227,71 @@ assert.strictEqual(
 assert.match(elemente.lernordnerZoom.querySelector('img').alt, /Jede Kerze steht für 15 Minuten/);
 assert.ok(context.document.body.classList.contains('lo-zoom-open'));
 context.showLernordnerOverview();
-assert.match(html(), /1\/2/);
+assert.match(html(), /1\/3/);
 assert.match(html(), /Gelesen/);
+
+context.openLernordnerLesson('tom-vorwald-3-monitor');
+const vorwald = html();
+for (const satz of [
+  'Tom Vorwald 3-Monitor-Setup Guide',
+  'Für Einsteiger · 3 Monitore · DeepCharts-Layout vom 20.12.2026',
+  'Überblick — Die 3-Monitor-Blickreihenfolge (Top-Down)',
+  'Monitor 1 · Kontext &amp; Zonen:',
+  'Welcher Tagestyp (D / P / b)?',
+  'Monitor 2 · 5m-Footprint — der Beweis:',
+  'Absorption + Kerzenschluss + Folgekerze',
+  'Monitor 3 · DOM — Ausführung &amp; Orderbuch:',
+  'Monitor 1 — Die 4er-Kontext-Zentrale',
+  'Oben links · 30 Minute + VWAP + Volume Profile + Volumen',
+  'Morgens kurz auf <code>Daily</code> umschalten',
+  'Oben rechts · 5 Minute + VWAP + VP + CVD',
+  'CVD-Linie',
+  'Unten links · 30 Minute · Daily Volume Profiles',
+  'Unten rechts · 30 Minute · Market Profile / TPO',
+  'POC -1',
+  'Poor Highs',
+  'Monitor 2 — Der Vollbild 5-Minuten-Footprint',
+  'Links = Bid · Lila / Verkäufe',
+  'Rechts = Ask · Grün / Käufe',
+  'Gelbe Box = POC der Kerze',
+  'Rechtes Volume Profile',
+  '<code>ΣV</code> = Gesamtvolumen pro Kerze.',
+  '<code>ΔV</code> = Kerzen-Delta.',
+  '<code>Δ Dly</code> = Tages-Delta.',
+  'Absorption im Docht allein ist erst die <b>Bremse</b>',
+  'Kerzenschluss + Gegendruck-Folgekerze',
+  'Monitor 3 — Das DeepCharts DOM (Hochformat / iPad)',
+  'Price — die Leiter in der Mitte',
+  'Buy / Sell / Cancel / Flat',
+  'dxFeed 15m delayed',
+  'kein Setup-Fehler',
+  'kein Live-Level-2-Orderbuch',
+  'Kompakte 30-Sekunden-Checkliste für das 3-Monitor-Setup',
+  'Erste 30 Trades: strikt SL oder TP',
+  'Kein Break-even',
+  'Mini-Spickzettel: die drei Monitore auf einen Blick',
+  'keine Handelsempfehlung.',
+]) {
+  assert.ok(vorwald.includes(satz), `Vorwald fehlt: ${satz}`);
+}
+assert.strictEqual((vorwald.match(/<article/g) || []).length, 6, 'sechs Vorwald-Abschnitte');
+for (const name of vorwaldBilder) {
+  assert.ok(vorwald.includes(`assets/lernordner/vorwald/${name}`), name);
+  assert.ok(vorwald.includes(`openLernordnerImage('assets/lernordner/vorwald/${name}')`));
+}
+assert.doesNotMatch(vorwald, /<script>/);
+assert.ok(JSON.parse(speicher['cprb-lernordner-progress']).read['tom-vorwald-3-monitor']);
+
+context.openLernordnerImage('assets/lernordner/vorwald/vorwald-monitor-2-footprint.png');
+assert.ok(elemente.lernordnerZoom.classList.contains('open'));
+assert.strictEqual(
+  elemente.lernordnerZoom.querySelector('img').src,
+  'assets/lernordner/vorwald/vorwald-monitor-2-footprint.png',
+);
+assert.match(elemente.lernordnerZoom.querySelector('img').alt, /Vollbild-5-Minuten-Footprint/);
+context.closeLernordnerImage();
+context.showLernordnerOverview();
+assert.match(html(), /2\/3/);
 
 context.openLernordnerLesson('cvd-einfach-erklaert');
 const cvd = html();

@@ -30,7 +30,7 @@ for (const datei of [
   );
 }
 
-assert.match(sw, /^const CACHE\s*=\s*'cprb-chrova-16';/m);
+assert.match(sw, /^const CACHE\s*=\s*'cprb-chrova-17';/m);
 assert.match(index, /<section id="megaquiz" class="page orderflow-page megaquiz-page"/);
 assert.match(index, /Freitext Mega-Quiz/);
 assert.match(index, /class="nav" data-page="megaquiz"/, 'Seitenleiste');

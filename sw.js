@@ -1,4 +1,4 @@
-const CACHE = 'cprb-chrova-16';
+const CACHE = 'cprb-chrova-17';
 const APP_SHELL = [
   './',
   './index.html',
@@ -15,7 +15,7 @@ const APP_SHELL = [
   './styles-bento.css?v=1',
   './styles-trader-dna.css?v=3',
   './styles-market-profile.css?v=1',
-  './styles-lernordner.css?v=4',
+  './styles-lernordner.css?v=5',
   './styles-megaquiz.css?v=6',
   './styles-ds.css?v=11',
   './app.js',
@@ -86,7 +86,7 @@ const APP_SHELL = [
   './modules/vorwald.js?v=5',
   './modules/trader-dna.js?v=2',
   './modules/market-profile.js?v=1',
-  './modules/lernordner-data.js?v=2',
+  './modules/lernordner-data.js?v=3',
   './modules/lernordner.js?v=4',
   './modules/megaquiz-data.js?v=1',
   './modules/megaquiz.js?v=5',
@@ -98,6 +98,9 @@ const APP_SHELL = [
   './assets/lernordner/cvd/01-delta-cvd.svg',
   './assets/lernordner/cvd/02-muster.svg',
   './assets/lernordner/cvd/03-long-val.svg',
+  './assets/lernordner/vorwald/vorwald-monitor-1-kontext.png',
+  './assets/lernordner/vorwald/vorwald-monitor-2-footprint.png',
+  './assets/lernordner/vorwald/vorwald-monitor-3-dom.png',
   './modules/basics-data.js?v=1',
   './modules/basics.js?v=2',
   './modules/learn-reset.js?v=1',
