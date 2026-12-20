@@ -15,6 +15,7 @@ const mobileWissenPages = new Set([
   'notes',
   'academy',
   'lernordner',
+  'megaquiz',
   'orderflow',
   'fabio',
   'footprint',

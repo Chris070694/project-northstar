@@ -25,6 +25,7 @@ for (const page of [
   'notes',
   'academy',
   'lernordner',
+  'megaquiz',
   'basics',
   'orderflow',
   'fabio',

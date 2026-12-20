@@ -28,7 +28,8 @@
     <link rel="stylesheet" href="styles-trader-dna.css?v=3" />
     <link rel="stylesheet" href="styles-market-profile.css?v=1" />
     <link rel="stylesheet" href="styles-lernordner.css?v=4" />
-    <link rel="stylesheet" href="styles-ds.css?v=10" />
+    <link rel="stylesheet" href="styles-megaquiz.css?v=6" />
+    <link rel="stylesheet" href="styles-ds.css?v=11" />
     <script>
       /* iOS-PWA: env(safe-area-inset-*) ist beim ersten Frame oft 0.
          Fallback-Minima setzen, bevor Header und Tab-Leiste gezeichnet werden. */
@@ -224,7 +225,8 @@
         ><button class="nav" data-page="library">📖 Bibliothek</button
         ><button class="nav" data-page="academy">📚 Academy</button
         ><button class="nav" data-page="lernordner">📂 Lernordner</button
-        ><button class="nav" data-page="basics">🧱 Basics</button
+        ><button class="nav" data-page="megaquiz">✍️ Mega-Quiz</button
+        ><button class="nav" data-page="basics">🧱 Basics</button>
         ><button class="nav" data-page="orderflow">📈 Orderflow</button
         ><button class="nav" data-page="fabio">🧠 Fabio</button
         ><button class="nav" data-page="footprint">👣 Footprint</button
@@ -1085,6 +1087,7 @@
                   Alle zurücksetzen
                 </button>
               </div>
+              <div id="megaquizTeaser"></div>
               <div id="lernordnerTeaser"></div>
               <div id="basicsTeaser"></div>
               <div id="orderflowTeaser"></div>
@@ -1124,6 +1127,20 @@
                 </div>
               </div>
               <div id="lernordnerRoot" class="of-root"></div>
+            </section>
+
+            <section id="megaquiz" class="page orderflow-page megaquiz-page">
+              <div class="top">
+                <div>
+                  <div class="eyebrow">Wissen · Active Recall</div>
+                  <h1>Freitext Mega-Quiz</h1>
+                  <div class="sub">
+                    45 Fragen aus Market Profile, Vorwald, Orderflow, CVD, Setups und deinen
+                    MNQ-Regeln. Erst selbst schreiben, dann die Musterlösung.
+                  </div>
+                </div>
+              </div>
+              <div id="megaquizRoot" class="of-root"></div>
             </section>
 
             <section id="orderflow" class="page orderflow-page">
@@ -1775,6 +1792,10 @@
               <div class="icon">📂</div>
               <b>Lernordner</b><span>Einsteiger-Guides</span>
             </div>
+            <div class="module-card" onclick="showPage('megaquiz')">
+              <div class="icon">✍️</div>
+              <b>Mega-Quiz</b><span>Freitext Active Recall</span>
+            </div>
             <div class="module-card" onclick="showPage('orderflow')">
               <div class="icon">📈</div>
               <b>Orderflow</b><span>Bootcamp lesen und üben</span>
@@ -1858,6 +1879,8 @@
               <span>📚</span><b>Academy</b><small>Trading lernen</small></button
             ><button data-page="lernordner">
               <span>📂</span><b>Lernordner</b><small>Einsteiger-Guides</small></button
+            ><button data-page="megaquiz">
+              <span>✍️</span><b>Mega-Quiz</b><small>Freitext Active Recall</small></button
             ><button data-page="basics">
               <span>🧱</span><b>Basics</b><small>Grundlagen</small></button
             ><button data-page="orderflow">
@@ -2870,7 +2893,7 @@
       <p class="lo-zoom-help">Wischen, um die Markierungen zu lesen. ✕ schließt.</p>
       <img alt="" onclick="event.stopPropagation()" />
     </div>
-    <script src="modules/core.js?v=16"></script>
+    <script src="modules/core.js?v=17"></script>
     <script src="modules/today.js?v=5"></script>
     <script src="modules/design.js?v=2"></script>
     <script src="modules/home.js?v=4"></script>
@@ -2906,7 +2929,9 @@
     <script src="modules/trader-dna.js?v=2"></script>
     <script src="modules/market-profile.js?v=1"></script>
     <script src="modules/lernordner-data.js?v=2"></script>
-    <script src="modules/lernordner.js?v=3"></script>
+    <script src="modules/lernordner.js?v=4"></script>
+    <script src="modules/megaquiz-data.js?v=1"></script>
+    <script src="modules/megaquiz.js?v=5"></script>
     <script src="modules/basics-data.js?v=1"></script>
     <script src="modules/basics.js?v=2"></script>
     <script src="modules/learn-reset.js?v=1"></script>

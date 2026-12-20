@@ -59,6 +59,7 @@ async function loadAll() {
     renderBasics();
     renderTraderDna();
     if (typeof renderLernordner === 'function') renderLernordner();
+    if (typeof renderMegaquiz === 'function') renderMegaquiz();
     await renderLibrary();
     renderCalendar();
     renderWeeklyReview();

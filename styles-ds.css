@@ -90,6 +90,10 @@ body[data-ds-page='lernordner'] {
   --acc-a: #ffd60a;
   --acc-b: #64d2ff;
 }
+body[data-ds-page='megaquiz'] {
+  --acc-a: #64d2ff;
+  --acc-b: #bf5af2;
+}
 body[data-ds-page='basics'] {
   --acc-a: #64d2ff;
   --acc-b: #0a84ff;
@@ -1003,6 +1007,10 @@ body.ds .mobile-more-grid [data-page='academy'] {
 body.ds .mobile-more-grid [data-page='lernordner'] {
   --acc-a: #ffd60a;
   --acc-b: #64d2ff;
+}
+body.ds .mobile-more-grid [data-page='megaquiz'] {
+  --acc-a: #64d2ff;
+  --acc-b: #bf5af2;
 }
 body.ds .mobile-more-grid [data-page='basics'] {
   --acc-a: #64d2ff;
