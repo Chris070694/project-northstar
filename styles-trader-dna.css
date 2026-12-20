@@ -712,7 +712,7 @@
     top: auto;
     left: 10px;
     right: 10px;
-    bottom: calc(86px + env(safe-area-inset-bottom));
+    bottom: calc(86px + var(--safe-bottom));
     z-index: 240;
     margin: 0;
     padding: 8px;
@@ -722,11 +722,11 @@
   }
   #traderdna {
     /* Sprungleiste sitzt über der Tab-Leiste, der letzte Abschnitt muss darüber hinaus scrollen. */
-    padding-bottom: calc(168px + env(safe-area-inset-bottom));
+    padding-bottom: calc(168px + var(--safe-bottom));
   }
   #traderdna .tdna-section,
   #tdna-50k {
-    scroll-margin-top: calc(96px + env(safe-area-inset-top));
+    scroll-margin-top: calc(96px + var(--safe-top));
   }
   #traderdna .tdna-section h2 {
     font-size: 20px;
