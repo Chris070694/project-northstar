@@ -41,9 +41,10 @@ async function loadWorkTime() {
      Alles zu laden waere nach einem Jahr sinnlos viel. */
   const seit = new Date();
   seit.setDate(seit.getDate() - 45);
-  const { data, error } = await sb
-    .from('work_entries')
-    .select('*')
+  const workQuery = sb.from('work_entries').select('*');
+  const { data, error } = await (
+    typeof chrovaOwnRows === 'function' ? chrovaOwnRows(workQuery) : workQuery
+  )
     .gte('work_date', workDayKey(seit))
     .order('stamped_at', { ascending: true });
 
@@ -58,7 +59,10 @@ async function loadWorkTime() {
 
   /* Sollzeiten sind Beiwerk: fehlen sie, laeuft die Stempeluhr weiter, nur ohne
      Gleitzeitkonto. Ein Fehler hier darf die Uhr nicht mitreissen. */
-  const ziele = await sb.from('work_targets').select('*');
+  const targetQuery = sb.from('work_targets').select('*');
+  const ziele = await (typeof chrovaOwnRows === 'function'
+    ? chrovaOwnRows(targetQuery)
+    : targetQuery);
   workTargets = {};
   if (!ziele.error) {
     for (const ziel of ziele.data || []) workTargets[Number(ziel.weekday)] = ziel;
@@ -72,7 +76,9 @@ async function loadWorkTime() {
 /* Aus dem Datumstext den Wochentag, ohne Umweg ueber new Date('2026-09-03'):
    das waere Mitternacht UTC und westlich von Greenwich der Vortag. */
 function workWeekday(tag) {
-  const teile = String(tag || '').split('-').map(Number);
+  const teile = String(tag || '')
+    .split('-')
+    .map(Number);
   if (teile.length !== 3 || teile.some(Number.isNaN)) return null;
   return new Date(teile[0], teile[1] - 1, teile[2]).getDay();
 }
@@ -192,7 +198,15 @@ function formatWorkTimeOfDay(datum) {
   return new Intl.DateTimeFormat('de-AT', { hour: '2-digit', minute: '2-digit' }).format(datum);
 }
 
-const WORK_WEEKDAY_NAMES = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
+const WORK_WEEKDAY_NAMES = [
+  'Sonntag',
+  'Montag',
+  'Dienstag',
+  'Mittwoch',
+  'Donnerstag',
+  'Freitag',
+  'Samstag',
+];
 
 /* ---------------------------------------------------------------------------
    Rechnen
@@ -300,7 +314,9 @@ async function stampWork(kind, tag = workDayKey()) {
   if (zustand === 'fertig') return;
   if (kind !== 'work_start' && zustand === 'leer') return;
 
-  const zeilen = [{ user_id: currentUser.id, work_date: tag, kind, stamped_at: new Date().toISOString() }];
+  const zeilen = [
+    { user_id: currentUser.id, work_date: tag, kind, stamped_at: new Date().toISOString() },
+  ];
   /* Feierabend aus der Pause heraus: das Pausenende gehoert mit gestempelt,
      sonst laeuft die Pause in der Auswertung bis zum Arbeitsende weiter. */
   if (kind === 'work_end' && zustand === 'pause') {
@@ -322,7 +338,9 @@ function stampWorkNext() {
 }
 
 function workParseClock(text) {
-  const treffer = String(text || '').trim().match(/^(\d{1,2})[:.]?(\d{2})$/);
+  const treffer = String(text || '')
+    .trim()
+    .match(/^(\d{1,2})[:.]?(\d{2})$/);
   if (!treffer) return null;
   const stunde = Number(treffer[1]);
   const minute = Number(treffer[2]);
@@ -393,8 +411,18 @@ async function addWorkBreak(tag = workDayKey()) {
   }
 
   const zeilen = [
-    { user_id: currentUser.id, work_date: tag, kind: 'break_start', stamped_at: new Date(vonZeit).toISOString() },
-    { user_id: currentUser.id, work_date: tag, kind: 'break_end', stamped_at: new Date(bisZeit).toISOString() },
+    {
+      user_id: currentUser.id,
+      work_date: tag,
+      kind: 'break_start',
+      stamped_at: new Date(vonZeit).toISOString(),
+    },
+    {
+      user_id: currentUser.id,
+      work_date: tag,
+      kind: 'break_end',
+      stamped_at: new Date(bisZeit).toISOString(),
+    },
   ];
   const { data, error } = await sb.from('work_entries').insert(zeilen).select();
   if (error) return alert('Die Pause konnte nicht gespeichert werden: ' + error.message);
@@ -537,7 +565,13 @@ function renderWorkTime() {
   const naechster = workNextKind(zustand);
   const hauptText = zustand === 'fertig' ? 'Feierabend gestempelt' : WORK_LABELS[naechster];
   const hauptKlasse =
-    zustand === 'leer' ? 'start' : zustand === 'pause' ? 'weiter' : zustand === 'fertig' ? 'fertig' : 'pause';
+    zustand === 'leer'
+      ? 'start'
+      : zustand === 'pause'
+        ? 'weiter'
+        : zustand === 'fertig'
+          ? 'fertig'
+          : 'pause';
 
   const knopf =
     zustand === 'fertig'

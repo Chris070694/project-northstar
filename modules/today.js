@@ -281,7 +281,11 @@ function restoreTodayOverview() {
   const overview = $('#todayOverview');
   if (!overview) return;
   try {
-    overview.open = localStorage.getItem(TODAY_OVERVIEW_KEY) === 'offen';
+    const stored =
+      typeof chrovaReadStorage === 'function'
+        ? chrovaReadStorage(TODAY_OVERVIEW_KEY)
+        : localStorage.getItem(TODAY_OVERVIEW_KEY);
+    overview.open = stored === 'offen';
   } catch (error) {
     overview.open = false;
   }
@@ -289,7 +293,9 @@ function restoreTodayOverview() {
   overview.dataset.merkt = '1';
   overview.addEventListener('toggle', () => {
     try {
-      localStorage.setItem(TODAY_OVERVIEW_KEY, overview.open ? 'offen' : 'zu');
+      const value = overview.open ? 'offen' : 'zu';
+      if (typeof chrovaWriteStorage === 'function') chrovaWriteStorage(TODAY_OVERVIEW_KEY, value);
+      else localStorage.setItem(TODAY_OVERVIEW_KEY, value);
     } catch (error) {
       /* Ohne Speicher klappt der Ueberblick trotzdem -- er merkt es sich nur nicht. */
     }

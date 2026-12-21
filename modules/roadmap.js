@@ -85,7 +85,10 @@ function isMissingRoadmapSchema(error) {
 }
 
 async function loadRoadmap() {
-  const { data, error } = await sb.from('trader_roadmap').select('state').maybeSingle();
+  const roadmapQuery = sb.from('trader_roadmap').select('state');
+  const { data, error } = await (
+    typeof chrovaOwnRows === 'function' ? chrovaOwnRows(roadmapQuery) : roadmapQuery
+  ).maybeSingle();
   if (error) {
     if (!isMissingRoadmapSchema(error)) throw error;
     roadmapReady = false;

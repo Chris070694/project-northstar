@@ -167,6 +167,57 @@ button {
   width: min(470px, 100%);
   padding: 42px;
 }
+.auth-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 18px 0 8px;
+}
+.auth-switch button {
+  background: rgba(6, 10, 17, 0.55);
+  color: var(--muted, #9aa6bd);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 8px;
+  font-weight: 700;
+}
+.auth-switch button.active {
+  color: var(--text);
+  border-color: rgba(112, 229, 255, 0.55);
+  background: rgba(112, 229, 255, 0.08);
+}
+.authbox .btn.primary {
+  margin-top: 8px;
+}
+.account-auth-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.invite-admin {
+  margin: 18px 0;
+  padding: 22px;
+}
+.invite-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.invite-row b {
+  letter-spacing: 0.08em;
+}
+.invite-row small {
+  display: block;
+  color: var(--muted, #9aa6bd);
+}
+.invite-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
 .authbox:before,
 .card:before {
   content: '';

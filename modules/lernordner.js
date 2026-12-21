@@ -13,7 +13,11 @@ function lernordnerIdOk(id) {
 
 function lernordnerReadProgress() {
   try {
-    const raw = JSON.parse(localStorage.getItem(LERNORDNER_PROGRESS_KEY) || '{}');
+    const raw = JSON.parse(
+      (typeof chrovaReadStorage === 'function'
+        ? chrovaReadStorage(LERNORDNER_PROGRESS_KEY)
+        : localStorage.getItem(LERNORDNER_PROGRESS_KEY)) || '{}',
+    );
     return { read: raw.read && typeof raw.read === 'object' ? raw.read : {} };
   } catch (err) {
     return { read: {} };
@@ -22,7 +26,10 @@ function lernordnerReadProgress() {
 
 function lernordnerWriteProgress() {
   try {
-    localStorage.setItem(LERNORDNER_PROGRESS_KEY, JSON.stringify(lernordnerProgress));
+    const payload = JSON.stringify(lernordnerProgress);
+    if (typeof chrovaWriteStorage === 'function')
+      chrovaWriteStorage(LERNORDNER_PROGRESS_KEY, payload);
+    else localStorage.setItem(LERNORDNER_PROGRESS_KEY, payload);
   } catch (err) {
     /* Privater Modus o. Ae. — dann gilt der Stand nur fuer diese Sitzung. */
   }

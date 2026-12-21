@@ -17,6 +17,11 @@
      prefers-reduced-motion. */
 
 const HOME_NAME = 'Christian';
+
+function homeDisplayName() {
+  if (typeof accountDisplayName === 'function') return accountDisplayName();
+  return HOME_NAME;
+}
 const HOME_THEME_KEY = 'northstar-theme';
 const HOME_DEFAULT_MAX_STOPS = 2;
 
@@ -635,12 +640,15 @@ function renderHomeBento() {
   const phase = homeSessionPhase();
   const day = homeTradingDay();
   const title = $('#todayGreeting');
-  if (title)
-    title.innerHTML =
-      escapeHtml(todayGreeting()) +
-      ',<br><span class="home-title-grad">' +
-      escapeHtml(HOME_NAME) +
-      '.</span>';
+  if (title) {
+    const name = homeDisplayName();
+    title.innerHTML = name
+      ? escapeHtml(todayGreeting()) +
+        ',<br><span class="home-title-grad">' +
+        escapeHtml(name) +
+        '.</span>'
+      : escapeHtml(todayGreeting());
+  }
   const lead = $('#homeLead');
   if (lead) lead.textContent = homeHeroLead(phase, day);
   bento.innerHTML =
@@ -936,6 +944,9 @@ function renderHomeLower() {
 
 function homeThemeSetting() {
   try {
+    if (typeof chrovaReadStorage === 'function' && currentUser && currentUser.id) {
+      return chrovaReadStorage(HOME_THEME_KEY) || 'auto';
+    }
     return localStorage.getItem(HOME_THEME_KEY) || 'auto';
   } catch (error) {
     return 'auto';
@@ -972,6 +983,8 @@ function cycleHomeTheme() {
   const order = ['auto', 'light', 'dark'];
   const next = order[(order.indexOf(homeThemeSetting()) + 1) % order.length];
   try {
+    if (typeof chrovaWriteStorage === 'function' && currentUser && currentUser.id)
+      chrovaWriteStorage(HOME_THEME_KEY, next);
     localStorage.setItem(HOME_THEME_KEY, next);
   } catch (error) {
     /* Ohne Speicher (privates Fenster) bleibt es bei Auto -- kein Absturz. */

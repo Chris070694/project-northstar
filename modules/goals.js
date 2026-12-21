@@ -14,10 +14,10 @@ function isMissingGoalImageSchema(error) {
 }
 
 async function loadGoals() {
-  const { data, error } = await sb
-    .from('vision_goals')
-    .select('*')
-    .order('created_at', { ascending: false });
+  const goalsQuery = sb.from('vision_goals').select('*');
+  const { data, error } = await (
+    typeof chrovaOwnRows === 'function' ? chrovaOwnRows(goalsQuery) : goalsQuery
+  ).order('created_at', { ascending: false });
   if (error) throw error;
   goals = data || [];
 }

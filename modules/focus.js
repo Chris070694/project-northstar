@@ -57,27 +57,36 @@ async function loadFocus() {
   const d = focusDateKey();
   const [taskResult, priorityResult, persistentResult, recurringResult, skipResult] =
     await Promise.all([
-      sb
-        .from('daily_tasks')
-        .select('*')
+      (typeof chrovaOwnRows === 'function'
+        ? chrovaOwnRows(sb.from('daily_tasks').select('*'))
+        : sb.from('daily_tasks').select('*')
+      )
         .eq('task_date', d)
         .order('position', { ascending: true })
         .order('created_at', { ascending: true }),
-      sb.from('daily_tasks').select('is_priority').limit(1),
-      sb
-        .from('daily_tasks')
-        .select('*')
+      (typeof chrovaOwnRows === 'function'
+        ? chrovaOwnRows(sb.from('daily_tasks').select('is_priority'))
+        : sb.from('daily_tasks').select('is_priority')
+      ).limit(1),
+      (typeof chrovaOwnRows === 'function'
+        ? chrovaOwnRows(sb.from('daily_tasks').select('*'))
+        : sb.from('daily_tasks').select('*')
+      )
         .eq('keep_until_done', true)
         .eq('is_completed', false)
         .lt('task_date', d)
         .order('created_at', { ascending: true }),
-      sb
-        .from('recurring_tasks')
-        .select('*')
+      (typeof chrovaOwnRows === 'function'
+        ? chrovaOwnRows(sb.from('recurring_tasks').select('*'))
+        : sb.from('recurring_tasks').select('*')
+      )
         .eq('is_active', true)
         .order('position', { ascending: true })
         .order('created_at', { ascending: true }),
-      sb.from('recurring_task_skips').select('recurring_task_id').eq('skip_date', d),
+      (typeof chrovaOwnRows === 'function'
+        ? chrovaOwnRows(sb.from('recurring_task_skips').select('recurring_task_id'))
+        : sb.from('recurring_task_skips').select('recurring_task_id')
+      ).eq('skip_date', d),
     ]);
   focus = null;
 

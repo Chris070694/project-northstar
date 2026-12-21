@@ -42,11 +42,28 @@ let diaryFingerDraws = true;
 const diaryImageCache = new Map();
 const diaryTextBoxes = new WeakMap();
 
-try {
-  const stored = localStorage.getItem('cprb-diary-finger');
-  if (stored !== null) diaryFingerDraws = stored === '1';
-} catch (error) {
-  /* Speicher nicht verfügbar: Standard bleibt "Finger zeichnet". */
+function diaryLoadFinger() {
+  diaryFingerDraws = true;
+  try {
+    const stored =
+      typeof chrovaReadStorage === 'function'
+        ? chrovaReadStorage('cprb-diary-finger')
+        : localStorage.getItem('cprb-diary-finger');
+    if (stored !== null) diaryFingerDraws = stored === '1';
+  } catch (error) {
+    /* Speicher nicht verfügbar: Standard bleibt "Finger zeichnet". */
+  }
+}
+diaryLoadFinger();
+
+function diaryStoreFinger(value) {
+  const stored = value ? '1' : '0';
+  try {
+    if (typeof chrovaWriteStorage === 'function') chrovaWriteStorage('cprb-diary-finger', stored);
+    else localStorage.setItem('cprb-diary-finger', stored);
+  } catch (error) {
+    /* egal */
+  }
 }
 
 /* ---------- Datum und Serie ---------- */
@@ -94,10 +111,12 @@ function isMissingDiarySchema(error) {
 }
 
 async function loadDiary() {
-  const { data, error } = await sb
+  const diaryQuery = sb
     .from('diary_pages')
-    .select('id,day,drawing_path,image_path,paper_style,updated_at')
-    .order('day', { ascending: false });
+    .select('id,day,drawing_path,image_path,paper_style,updated_at');
+  const { data, error } = await (
+    typeof chrovaOwnRows === 'function' ? chrovaOwnRows(diaryQuery) : diaryQuery
+  ).order('day', { ascending: false });
   if (error) {
     if (!isMissingDiarySchema(error)) throw error;
     diaryReady = false;
@@ -248,11 +267,7 @@ function setDiaryColor(color) {
 
 function toggleDiaryFinger() {
   diaryFingerDraws = !diaryFingerDraws;
-  try {
-    localStorage.setItem('cprb-diary-finger', diaryFingerDraws ? '1' : '0');
-  } catch (error) {
-    /* egal */
-  }
+  diaryStoreFinger(diaryFingerDraws);
   updateDiaryToolbar();
 }
 
@@ -567,11 +582,7 @@ function diaryPointerDown(event) {
   if (event.pointerType === 'pen' && diaryFingerDraws) {
     /* Wie in GoodNotes: sobald der Pencil benutzt wird, scrollt der Finger. */
     diaryFingerDraws = false;
-    try {
-      localStorage.setItem('cprb-diary-finger', '0');
-    } catch (error) {
-      /* egal */
-    }
+    diaryStoreFinger(false);
     updateDiaryToolbar();
   }
   const drawTool = ['pen', 'marker', 'eraser'].includes(diaryTool);

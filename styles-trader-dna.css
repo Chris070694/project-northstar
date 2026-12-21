@@ -748,3 +748,20 @@ body.ds-light #traderdna .tdna-check.is-on .tdna-check-mark:after {
     transition: none;
   }
 }
+
+.tdna-colors {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 12px 0;
+}
+.tdna-color-row {
+  display: grid;
+  grid-template-columns: 1fr 96px;
+  gap: 12px;
+  align-items: center;
+}
+.tdna-color-row small {
+  display: block;
+  color: var(--muted, #9aa6bd);
+}

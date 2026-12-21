@@ -49,7 +49,11 @@ function megaquizQuestion(id) {
 
 function megaquizReadProgress() {
   try {
-    const raw = JSON.parse(localStorage.getItem(MEGAQUIZ_PROGRESS_KEY) || '{}');
+    const raw = JSON.parse(
+      (typeof chrovaReadStorage === 'function'
+        ? chrovaReadStorage(MEGAQUIZ_PROGRESS_KEY)
+        : localStorage.getItem(MEGAQUIZ_PROGRESS_KEY)) || '{}',
+    );
     return {
       ratings: raw.ratings && typeof raw.ratings === 'object' ? raw.ratings : {},
       drafts: raw.drafts && typeof raw.drafts === 'object' ? raw.drafts : {},
@@ -64,7 +68,10 @@ function megaquizReadProgress() {
 
 function megaquizWriteProgress() {
   try {
-    localStorage.setItem(MEGAQUIZ_PROGRESS_KEY, JSON.stringify(megaquizProgress));
+    const payload = JSON.stringify(megaquizProgress);
+    if (typeof chrovaWriteStorage === 'function')
+      chrovaWriteStorage(MEGAQUIZ_PROGRESS_KEY, payload);
+    else localStorage.setItem(MEGAQUIZ_PROGRESS_KEY, payload);
   } catch (err) {
     /* Privater Modus o. Ae. — dann gilt der Stand nur fuer diese Sitzung. */
   }

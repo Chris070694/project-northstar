@@ -115,7 +115,11 @@ function libraryProgress(book) {
 
 function libraryReadLocalProgress() {
   try {
-    const raw = JSON.parse(localStorage.getItem(LIBRARY_PROGRESS_KEY) || '{}');
+    const raw = JSON.parse(
+      (typeof chrovaReadStorage === 'function'
+        ? chrovaReadStorage(LIBRARY_PROGRESS_KEY)
+        : localStorage.getItem(LIBRARY_PROGRESS_KEY)) || '{}',
+    );
     return raw && typeof raw === 'object' ? raw : {};
   } catch (_error) {
     return {};
@@ -124,7 +128,9 @@ function libraryReadLocalProgress() {
 
 function libraryWriteLocalProgress(store) {
   try {
-    localStorage.setItem(LIBRARY_PROGRESS_KEY, JSON.stringify(store));
+    const payload = JSON.stringify(store);
+    if (typeof chrovaWriteStorage === 'function') chrovaWriteStorage(LIBRARY_PROGRESS_KEY, payload);
+    else localStorage.setItem(LIBRARY_PROGRESS_KEY, payload);
   } catch (_error) {
     /* Privater Modus: Fortschritt gilt nur für diese Sitzung. */
   }
@@ -191,9 +197,10 @@ async function getPdfJs() {
 }
 
 async function loadLibrary() {
-  const result = await sb
-    .from('library_books')
-    .select('*')
+  const libraryQuery = sb.from('library_books').select('*');
+  const result = await (
+    typeof chrovaOwnRows === 'function' ? chrovaOwnRows(libraryQuery) : libraryQuery
+  )
     .order('last_opened_at', { ascending: false, nullsFirst: false })
     .order('created_at', { ascending: false });
   if (result.error) {

@@ -445,9 +445,18 @@ function isMissingFundedSchema(error) {
 async function loadFunded() {
   fundedReady = true;
   const results = await Promise.all([
-    sb.from('funded_accounts').select('*').order('position', { ascending: true }),
-    sb.from('funded_phases').select('*').order('started_on', { ascending: false }),
-    sb.from('funded_payouts').select('*').order('payout_date', { ascending: false }),
+    (typeof chrovaOwnRows === 'function'
+      ? chrovaOwnRows(sb.from('funded_accounts').select('*'))
+      : sb.from('funded_accounts').select('*')
+    ).order('position', { ascending: true }),
+    (typeof chrovaOwnRows === 'function'
+      ? chrovaOwnRows(sb.from('funded_phases').select('*'))
+      : sb.from('funded_phases').select('*')
+    ).order('started_on', { ascending: false }),
+    (typeof chrovaOwnRows === 'function'
+      ? chrovaOwnRows(sb.from('funded_payouts').select('*'))
+      : sb.from('funded_payouts').select('*')
+    ).order('payout_date', { ascending: false }),
   ]);
   /* Ohne ausgeführte Migration bleibt der Rest der App unberührt: leere Listen, ein Hinweis
      auf der Karte, kein Fehler nach oben. */

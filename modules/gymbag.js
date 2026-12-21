@@ -57,9 +57,10 @@ async function resetStaleGymBagItems() {
 }
 
 async function loadGymBag() {
-  const { data, error } = await sb
-    .from('gym_bag_items')
-    .select('*')
+  const bagQuery = sb.from('gym_bag_items').select('*');
+  const { data, error } = await (
+    typeof chrovaOwnRows === 'function' ? chrovaOwnRows(bagQuery) : bagQuery
+  )
     .order('sort_order', { ascending: true })
     .order('created_at', { ascending: true });
   if (error) {

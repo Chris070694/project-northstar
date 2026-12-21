@@ -125,7 +125,11 @@ const INTENTIO_GATE_KEY = 'chrova-intentio-gate';
 
 function intentioGateToggles() {
   try {
-    const raw = JSON.parse(localStorage.getItem(INTENTIO_GATE_KEY) || '{}');
+    const raw = JSON.parse(
+      (typeof chrovaReadStorage === 'function'
+        ? chrovaReadStorage(INTENTIO_GATE_KEY)
+        : localStorage.getItem(INTENTIO_GATE_KEY)) || '{}',
+    );
     if (raw.day !== tradeDateKey()) return { vixLow: false, driftFlat: false };
     return { vixLow: Boolean(raw.vixLow), driftFlat: Boolean(raw.driftFlat) };
   } catch (error) {
@@ -135,14 +139,13 @@ function intentioGateToggles() {
 
 function saveIntentioGateToggles(toggles) {
   try {
-    localStorage.setItem(
-      INTENTIO_GATE_KEY,
-      JSON.stringify({
-        day: tradeDateKey(),
-        vixLow: Boolean(toggles?.vixLow),
-        driftFlat: Boolean(toggles?.driftFlat),
-      }),
-    );
+    const payload = JSON.stringify({
+      day: tradeDateKey(),
+      vixLow: Boolean(toggles?.vixLow),
+      driftFlat: Boolean(toggles?.driftFlat),
+    });
+    if (typeof chrovaWriteStorage === 'function') chrovaWriteStorage(INTENTIO_GATE_KEY, payload);
+    else localStorage.setItem(INTENTIO_GATE_KEY, payload);
   } catch (error) {
     /* ohne Speicher gilt der Toggle nur bis zum naechsten Render */
   }
@@ -222,7 +225,10 @@ function isMissingTradingCockpitSchema(error) {
 
 async function loadTrades() {
   const [tradeResult, schemaResult, cockpitResult, settingsResult] = await Promise.all([
-    sb.from('trades').select('*').order('trade_date', { ascending: false }),
+    (typeof chrovaOwnRows === 'function'
+      ? chrovaOwnRows(sb.from('trades').select('*'))
+      : sb.from('trades').select('*')
+    ).order('trade_date', { ascending: false }),
     sb
       .from('trades')
       .select(
@@ -235,7 +241,10 @@ async function loadTrades() {
         'id,pre_trade_checklist,rule_score,rule_breaks,account_balance_snapshot,risk_percent,contract_value,position_size,emotion_after,execution_score',
       )
       .limit(1),
-    sb.from('trading_settings').select('*').maybeSingle(),
+    (typeof chrovaOwnRows === 'function'
+      ? chrovaOwnRows(sb.from('trading_settings').select('*'))
+      : sb.from('trading_settings').select('*')
+    ).maybeSingle(),
   ]);
   if (tradeResult.error) throw tradeResult.error;
   trades = tradeResult.data || [];

@@ -21,8 +21,7 @@ function clampRestSeconds(value) {
 function isMissingRestSecondsColumn(error) {
   const message = `${error?.code || ''} ${error?.message || ''}`;
   return (
-    /rest_seconds/i.test(message) &&
-    /does not exist|schema cache|could not find/i.test(message)
+    /rest_seconds/i.test(message) && /does not exist|schema cache|could not find/i.test(message)
   );
 }
 
@@ -39,7 +38,12 @@ function restSecondsForExercise(planExerciseId) {
       ? fitnessPlanExercises.find(item => item.id === planExerciseId)
       : null;
   if (exercise && Number(exercise.rest_seconds) > 0) return clampRestSeconds(exercise.rest_seconds);
-  const stored = Number(localStorage.getItem(restSecondsStorageKey(planExerciseId)));
+  const restKey = restSecondsStorageKey(planExerciseId);
+  const stored = Number(
+    typeof chrovaReadStorage === 'function'
+      ? chrovaReadStorage(restKey)
+      : localStorage.getItem(restKey),
+  );
   if (stored > 0) return clampRestSeconds(stored);
   return REST_TIMER_DEFAULT_SECONDS;
 }
@@ -47,7 +51,9 @@ function restSecondsForExercise(planExerciseId) {
 async function rememberRestSeconds(planExerciseId, seconds) {
   if (!planExerciseId) return;
   const value = clampRestSeconds(seconds);
-  localStorage.setItem(restSecondsStorageKey(planExerciseId), String(value));
+  const restKey = restSecondsStorageKey(planExerciseId);
+  if (typeof chrovaWriteStorage === 'function') chrovaWriteStorage(restKey, String(value));
+  else localStorage.setItem(restKey, String(value));
   const exercise =
     typeof fitnessPlanExercises !== 'undefined'
       ? fitnessPlanExercises.find(item => item.id === planExerciseId)

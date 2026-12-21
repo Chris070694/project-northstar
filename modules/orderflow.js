@@ -25,7 +25,11 @@ function isMissingOrderflowTable(error) {
 
 function orderflowReadLocal() {
   try {
-    const raw = JSON.parse(localStorage.getItem(ORDERFLOW_LOCAL_KEY) || '{}');
+    const raw = JSON.parse(
+      (typeof chrovaReadStorage === 'function'
+        ? chrovaReadStorage(ORDERFLOW_LOCAL_KEY)
+        : localStorage.getItem(ORDERFLOW_LOCAL_KEY)) || '{}',
+    );
     return { read: raw.read || {}, answers: raw.answers || {} };
   } catch (err) {
     return { read: {}, answers: {} };
@@ -34,7 +38,9 @@ function orderflowReadLocal() {
 
 function orderflowWriteLocal() {
   try {
-    localStorage.setItem(ORDERFLOW_LOCAL_KEY, JSON.stringify(orderflowProgress));
+    const payload = JSON.stringify(orderflowProgress);
+    if (typeof chrovaWriteStorage === 'function') chrovaWriteStorage(ORDERFLOW_LOCAL_KEY, payload);
+    else localStorage.setItem(ORDERFLOW_LOCAL_KEY, payload);
   } catch (err) {
     /* Privater Modus o. Ae. — dann gilt der Fortschritt nur fuer diese Sitzung. */
   }

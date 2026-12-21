@@ -140,7 +140,10 @@ function traderDnaIsTrade(x) {
 function traderDnaEnsureLoaded() {
   if (traderDnaLoaded) return;
   try {
-    const raw = localStorage.getItem(TDNA_KEY);
+    const raw =
+      typeof chrovaReadStorage === 'function'
+        ? chrovaReadStorage(TDNA_KEY)
+        : localStorage.getItem(TDNA_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
       if (Array.isArray(parsed)) traderDnaTrades = parsed.filter(traderDnaIsTrade);
@@ -154,7 +157,9 @@ function traderDnaEnsureLoaded() {
 function traderDnaPersist(next) {
   traderDnaTrades = next;
   try {
-    localStorage.setItem(TDNA_KEY, JSON.stringify(next));
+    const payload = JSON.stringify(next);
+    if (typeof chrovaWriteStorage === 'function') chrovaWriteStorage(TDNA_KEY, payload);
+    else localStorage.setItem(TDNA_KEY, payload);
     traderDnaStorageOk = true;
   } catch (err) {
     traderDnaStorageOk = false;
@@ -933,7 +938,10 @@ function traderDnaPlanBlank(ok) {
 function traderDnaPlanRead() {
   let raw = null;
   try {
-    raw = localStorage.getItem(TDNA_PLAN_KEY);
+    raw =
+      typeof chrovaReadStorage === 'function'
+        ? chrovaReadStorage(TDNA_PLAN_KEY)
+        : localStorage.getItem(TDNA_PLAN_KEY);
   } catch (err) {
     return traderDnaPlanBlank(false);
   }
@@ -1120,7 +1128,9 @@ function traderDnaPlanToggle(id) {
   checks[id] = !checks[id];
   const next = { date: traderDnaToday(), checks, ok: true };
   try {
-    localStorage.setItem(TDNA_PLAN_KEY, JSON.stringify({ date: next.date, checks: next.checks }));
+    const payload = JSON.stringify({ date: next.date, checks: next.checks });
+    if (typeof chrovaWriteStorage === 'function') chrovaWriteStorage(TDNA_PLAN_KEY, payload);
+    else localStorage.setItem(TDNA_PLAN_KEY, payload);
     traderDnaPlanMemory = null;
   } catch (err) {
     next.ok = false;
@@ -1407,6 +1417,87 @@ function traderDnaPaintTracker() {
   box.innerHTML = traderDnaTrackerHtml();
 }
 
+const TDNA_COLORS_KEY = 'chrova-trader-dna-colors-v1';
+
+/* Ohne Profil (Tests, Chris vor der Migration) bleibt die persönliche Auswertung.
+   Neue Konten sehen ein leeres, eigenes Profil statt Koralle/Grün von Chris. */
+function traderDnaIsPersonal() {
+  if (typeof currentProfile === 'undefined' || !currentProfile) return true;
+  return Boolean(currentProfile.is_admin || currentProfile.legacy);
+}
+
+function traderDnaReadColors() {
+  try {
+    const raw =
+      typeof chrovaReadStorage === 'function'
+        ? chrovaReadStorage(TDNA_COLORS_KEY)
+        : localStorage.getItem(TDNA_COLORS_KEY);
+    const parsed = JSON.parse(raw || '{}');
+    return parsed && typeof parsed === 'object' ? parsed : {};
+  } catch (err) {
+    return {};
+  }
+}
+
+function traderDnaSaveColors() {
+  const next = {};
+  TDNA_FARBEN.forEach(farbe => {
+    const input = document.getElementById('tdnaColor_' + farbe.slug);
+    const value = Number(input && input.value);
+    if (input && input.value !== '' && Number.isFinite(value)) next[farbe.slug] = value;
+  });
+  const payload = JSON.stringify(next);
+  try {
+    if (typeof chrovaWriteStorage === 'function') chrovaWriteStorage(TDNA_COLORS_KEY, payload);
+    else localStorage.setItem(TDNA_COLORS_KEY, payload);
+  } catch (err) {
+    /* ohne Speicher bleibt die Eingabe in der Sitzung */
+  }
+  renderTraderDna();
+}
+
+function traderDnaNeutralHtml() {
+  const colors = traderDnaReadColors();
+  const rows = TDNA_FARBEN.map(farbe => {
+    const value = colors[farbe.slug];
+    const shown = value === undefined || value === null || value === '' ? '' : String(value);
+    return (
+      '<label class="tdna-color-row"><span>' +
+      escapeHtml(farbe.name) +
+      '<small>' +
+      escapeHtml(farbe.sinn) +
+      '</small></span><input id="tdnaColor_' +
+      farbe.slug +
+      '" type="number" inputmode="numeric" min="0" max="100" value="' +
+      escapeHtml(shown) +
+      '" placeholder="—"></label>'
+    );
+  }).join('');
+  return (
+    traderDnaCard(
+      'tdna-neutral',
+      'Dein Trader-DNA-Profil',
+      'Startet leer. Lernmodule, Guides und das Mega-Quiz bleiben offen.',
+      '<p class="tdna-note">Hier liegt kein fremdes Farbprofil. Wenn du eine Bewusstseinsanalyse hast, trag deine Ausdruckswerte ein. Sonst sammelst du unten im Replay-Tracker deine eigenen Trades, bei null.</p><div class="tdna-colors">' +
+        rows +
+        '</div><div class="tdna-actions"><button type="button" class="btn primary" onclick="traderDnaSaveColors()">Werte speichern</button></div>',
+    ) +
+    traderDnaCard(
+      'tdna-avatare',
+      'Die 4 Trader-Avatare im Vergleich',
+      'Nach Toms Buch „Die Vier Trader Avatare“ (11/24). Tom betont dort, dass die Avatare nicht in Stein gemeißelt sind.',
+      traderDnaAvatareHtml(),
+    ) +
+    traderDnaCard(
+      'tdna-tracker',
+      'Replay-DNA-Tracker (20' + TDNA_DASH + '30 Trades)',
+      'Deine Einträge werden nur lokal in deinem Browser gespeichert.',
+      '<div id="traderDnaTracker">' + traderDnaTrackerHtml() + '</div>',
+    ) +
+    traderDnaPlanSection()
+  );
+}
+
 function renderTraderDna() {
   traderDnaEnsureLoaded();
   const root = $('#traderDnaRoot');
@@ -1416,7 +1507,7 @@ function renderTraderDna() {
       if (!root.contains(bar)) bar.remove();
     });
   }
-  root.innerHTML = traderDnaShellHtml();
+  root.innerHTML = traderDnaIsPersonal() ? traderDnaShellHtml() : traderDnaNeutralHtml();
   traderDnaOnPage(traderDnaCurrentPage());
 }
 

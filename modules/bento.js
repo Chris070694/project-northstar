@@ -449,7 +449,11 @@ function renderTradingBento() {
 
 function bvFitnessGoal() {
   try {
-    const v = Number(localStorage.getItem(BV_FITNESS_GOAL_KEY));
+    const v = Number(
+      typeof chrovaReadStorage === 'function'
+        ? chrovaReadStorage(BV_FITNESS_GOAL_KEY)
+        : localStorage.getItem(BV_FITNESS_GOAL_KEY),
+    );
     return v >= 1 && v <= 7 ? v : 3;
   } catch (e) {
     return 3;
@@ -460,7 +464,9 @@ function bvFitnessGoal() {
 function bvCycleFitnessGoal() {
   const next = bvFitnessGoal() >= 6 ? 2 : bvFitnessGoal() + 1;
   try {
-    localStorage.setItem(BV_FITNESS_GOAL_KEY, String(next));
+    if (typeof chrovaWriteStorage === 'function')
+      chrovaWriteStorage(BV_FITNESS_GOAL_KEY, String(next));
+    else localStorage.setItem(BV_FITNESS_GOAL_KEY, String(next));
   } catch (e) {}
   renderFitnessBento();
 }
