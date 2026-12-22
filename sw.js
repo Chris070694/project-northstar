@@ -1,4 +1,4 @@
-const CACHE = 'cprb-chrova-22';
+const CACHE = 'cprb-chrova-23';
 const APP_SHELL = [
   './',
   './index.html',
@@ -22,7 +22,7 @@ const APP_SHELL = [
   './styles-risktools.css?v=1',
   './styles-insights.css?v=1',
   './styles-ds.css?v=12',
-  './app.js?v=6',
+  './app.js?v=7',
   './modules/account.js?v=3',
   './config.js',
   './manifest.webmanifest?v=3',
@@ -31,13 +31,13 @@ const APP_SHELL = [
   './icons/chrova-180.png',
   './icons/chrova-header-128.png',
   './favicon.ico',
-  './modules/core.js?v=22',
-  './modules/prefs.js?v=3',
+  './modules/core.js?v=23',
+  './modules/prefs.js?v=4',
   './modules/learnpath.js?v=1',
   './modules/homelayout.js?v=2',
   './modules/today.js?v=9',
   './modules/design.js?v=2',
-  './modules/home.js?v=7',
+  './modules/home.js?v=8',
   './modules/news.js?v=1',
   './modules/quotes.js?v=2',
   './modules/trading.js?v=10',
