@@ -41,7 +41,7 @@ async function registerWithInvite() {
   if (checkError) {
     if (typeof isMissingSchemaError === 'function' && isMissingSchemaError(checkError)) {
       setAuthMessage(
-        'Einladungen sind noch nicht eingerichtet. Chris muss die Migration ausführen.',
+        'Einladungen sind noch nicht eingerichtet. Der Admin muss die Migration ausführen.',
       );
       return;
     }
