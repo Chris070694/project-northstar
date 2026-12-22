@@ -171,6 +171,8 @@ function openMobileSheet(name) {
   );
   $(entry.sheet)?.classList.add('show');
   $(entry.button)?.setAttribute('aria-expanded', 'true');
+  const scroller = $(`${entry.sheet} .mobile-sheet-scroll`);
+  if (scroller) scroller.scrollTop = 0;
   document.body.classList.add('sheet-open');
 }
 /* Alte Namen bleiben gültig, damit vorhandene Aufrufe weiter funktionieren. */

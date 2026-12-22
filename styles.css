@@ -2420,9 +2420,11 @@ tbody tr:hover td {
   animation: modalFade 0.2s ease;
 }
 .mobile-sheet {
+  display: flex;
+  flex-direction: column;
   width: min(100%, 620px);
-  max-height: min(82vh, 760px);
-  overflow: auto;
+  max-height: min(82vh, 760px, calc(100dvh - var(--safe-top) - 12px));
+  overflow: hidden;
   padding: 10px 18px 20px;
   border: 1px solid var(--line);
   border-radius: 24px;
@@ -2441,17 +2443,21 @@ tbody tr:hover td {
   }
 }
 .mobile-sheet-handle {
+  flex: 0 0 auto;
   width: 44px;
   height: 4px;
   margin: 1px auto 17px;
   border-radius: 99px;
   background: rgba(255, 255, 255, 0.2);
+  touch-action: none;
 }
 .mobile-sheet-title {
   display: flex;
+  flex: 0 0 auto;
   align-items: flex-start;
   justify-content: space-between;
   gap: 14px;
+  touch-action: none;
 }
 .mobile-sheet-title h2 {
   margin: 2px 0 0;
@@ -2461,6 +2467,17 @@ tbody tr:hover td {
   grid-template-columns: 1fr 1fr;
   gap: 10px;
   margin-top: 18px;
+}
+.mobile-sheet-scroll,
+.mobile-sheet > .mobile-more-grid,
+.mobile-sheet > .install-steps {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
 }
 .mobile-more-grid button {
   min-height: 100px;
@@ -2525,6 +2542,7 @@ tbody tr:hover td {
   line-height: 1.45;
 }
 .install-done-btn {
+  flex: 0 0 auto;
   width: 100%;
 }
 
@@ -2660,7 +2678,7 @@ tbody tr:hover td {
   }
   .mobile-sheet {
     width: 100%;
-    max-height: 86dvh;
+    max-height: min(86dvh, calc(100dvh - var(--safe-top) - 10px));
     padding: 9px 14px calc(18px + var(--safe-bottom));
     border-radius: 24px 24px 0 0;
     border-bottom: 0;
@@ -6038,7 +6056,7 @@ body.ds-light .intentio-gate {
   transition: background 0.3s ease;
 }
 .mobile-sheet {
-  touch-action: none;
+  touch-action: manipulation;
 }
 .mobile-sheet.dragging {
   transition: none;

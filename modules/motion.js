@@ -107,43 +107,123 @@ function updateHeaderOnScroll() {
 
 /* ---------------- Sheets folgen dem Finger ---------------- */
 
+function sheetScrollNode(sheet) {
+  return (
+    sheet.querySelector('.mobile-sheet-scroll') ||
+    sheet.querySelector('.mobile-more-grid') ||
+    sheet.querySelector('.install-steps')
+  );
+}
+
+function closeDraggedSheet(sheet) {
+  const backdrop = sheet.closest('.mobile-sheet-backdrop');
+  if (backdrop?.id === 'installGuide' && typeof closeInstallGuide === 'function') {
+    closeInstallGuide();
+    return;
+  }
+  if (typeof closeMobileSheet === 'function') closeMobileSheet();
+}
+
 function attachSheetDrag(sheet) {
   if (!sheet || sheet.dataset.dragReady) return;
   sheet.dataset.dragReady = '1';
   let startY = null;
+  let startX = null;
   let offset = 0;
+  let tracking = false;
+  let dragging = false;
+  let startedOnChrome = false;
+  let scroller = null;
+  let suppressClick = false;
 
-  sheet.addEventListener('pointerdown', event => {
-    if (event.target.closest('button, a, input, textarea, select')) return;
-    startY = event.clientY;
+  const reset = () => {
+    startY = null;
+    startX = null;
     offset = 0;
-    sheet.classList.add('dragging');
-    sheet.setPointerCapture?.(event.pointerId);
-  });
+    tracking = false;
+    dragging = false;
+    startedOnChrome = false;
+    scroller = null;
+    sheet.classList.remove('dragging');
+    sheet.style.transform = '';
+  };
 
-  sheet.addEventListener('pointermove', event => {
-    if (startY === null) return;
-    const delta = event.clientY - startY;
-    /* Nach unten eins zu eins, nach oben gedämpft — das Gummiband. */
-    offset = delta > 0 ? delta : delta / 4;
-    sheet.style.transform = `translateY(${offset}px)`;
-  });
+  sheet.addEventListener(
+    'pointerdown',
+    event => {
+      if (event.pointerType === 'mouse' && event.button !== 0) return;
+      /* Schließen-Knopf und Formularfelder bleiben normale Klicks. */
+      if (event.target.closest('a, input, textarea, select, .mobile-sheet-title .btn')) return;
+      startedOnChrome = Boolean(event.target.closest('.mobile-sheet-handle, .mobile-sheet-title'));
+      scroller = sheetScrollNode(sheet);
+      startY = event.clientY;
+      startX = event.clientX;
+      offset = 0;
+      tracking = true;
+      dragging = false;
+    },
+    { passive: true },
+  );
+
+  sheet.addEventListener(
+    'pointermove',
+    event => {
+      if (!tracking || startY === null) return;
+      const deltaY = event.clientY - startY;
+      const deltaX = event.clientX - startX;
+
+      if (!dragging) {
+        if (Math.abs(deltaY) < 8 && Math.abs(deltaX) < 8) return;
+        /* Waagerecht: die Kacheln sollen normal bleiben. */
+        if (Math.abs(deltaX) > Math.abs(deltaY)) {
+          tracking = false;
+          return;
+        }
+        /* Nach oben nur am Griff/Titel — sonst scrollen die Kacheln. */
+        if (deltaY < 0 && !startedOnChrome) {
+          tracking = false;
+          return;
+        }
+        const atTop = !scroller || scroller.scrollTop <= 0;
+        /* Ziehen am Griff/Titel immer, auf den Kacheln nur ganz oben. */
+        if (!startedOnChrome && !atTop) {
+          tracking = false;
+          return;
+        }
+        dragging = true;
+        sheet.classList.add('dragging');
+        sheet.setPointerCapture?.(event.pointerId);
+      }
+
+      /* Nach unten eins zu eins, nach oben gedämpft — das Gummiband. */
+      offset = deltaY > 0 ? deltaY : deltaY / 4;
+      sheet.style.transform = `translateY(${offset}px)`;
+      event.preventDefault();
+    },
+    { passive: false },
+  );
 
   const finish = event => {
-    if (startY === null) return;
-    startY = null;
-    sheet.classList.remove('dragging');
-    if (event) sheet.releasePointerCapture?.(event.pointerId);
-    if (offset > sheet.offsetHeight * 0.3) {
-      sheet.style.transform = '';
-      closeMobileSheet();
-    } else {
-      sheet.style.transform = '';
-    }
+    if (startY === null && !tracking && !dragging) return;
+    const shouldClose = dragging && offset > sheet.offsetHeight * 0.3;
+    if (dragging && Math.abs(offset) > 8) suppressClick = true;
+    if (event && dragging) sheet.releasePointerCapture?.(event.pointerId);
+    reset();
+    if (shouldClose) closeDraggedSheet(sheet);
   };
 
   sheet.addEventListener('pointerup', finish);
   sheet.addEventListener('pointercancel', finish);
+  sheet.addEventListener(
+    'click',
+    event => {
+      if (!suppressClick) return;
+      suppressClick = false;
+      event.preventDefault();
+      event.stopPropagation();
+    },
+    true,
+  );
 }
 
 function setupSheetDrag() {
