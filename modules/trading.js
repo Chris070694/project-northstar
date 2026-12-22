@@ -1080,4 +1080,6 @@ function renderTrading() {
       .join('') || '<tr><td colspan="9" class="empty">Noch keine Trades.</td></tr>';
   /* Bento v2 (bento.js): Hero, Ringe und Kacheln aus denselben Daten. */
   if (typeof renderTradingBento === 'function') renderTradingBento();
+  /* Rechner, Checkliste und Tilt-Bremse (risktools.js) lesen Trades und Cockpit-Werte. */
+  if (typeof renderRiskTools === 'function') renderRiskTools();
 }

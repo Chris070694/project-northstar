@@ -16,6 +16,7 @@ async function loadAll() {
     await loadFocus();
     await Promise.all([
       loadTrades(),
+      loadRiskTools(),
       loadFunded(),
       loadGoals(),
       loadRoadmap(),

@@ -27,6 +27,15 @@ const HOME_MODULES = [
     selector: '#newsCard',
   },
   {
+    id: 'risk',
+    label: 'Risiko und Checkliste',
+    hint: 'Positionsgröße und Pre-Trade-Check kompakt',
+    area: 'trading',
+    selector: '#riskHomeCard',
+    /* Nur auf Wunsch: taucht auf keiner Startseite ungefragt auf. */
+    optIn: true,
+  },
+  {
     id: 'quote',
     label: 'Satz zum Tag',
     hint: 'Ein Zitat zum Nachdenken',
@@ -103,6 +112,7 @@ const HOME_DEFAULT_ORDER = [
   'bento',
   'learn',
   'news',
+  'risk',
   'quote',
   'work',
   'rings',
@@ -161,6 +171,7 @@ function homeLayoutTemplate(level, areas) {
   const hidden = HOME_MODULE_IDS.filter(id => {
     const mod = homeModuleById(id);
     if (!homeModuleAreaOn(mod) && mod.area) return true;
+    if (mod.optIn) return true;
     return !on.has(id);
   });
   return {
@@ -183,6 +194,11 @@ function homeLayoutNormalize(raw) {
   const hidden = (Array.isArray(raw.hidden) ? raw.hidden : []).filter(id =>
     HOME_MODULE_IDS.includes(id),
   );
+  /* Gespeicherte Startseite aus der Zeit vor einem Wunsch-Modul: es bleibt aus. */
+  const known = Array.isArray(raw.order) ? raw.order : [];
+  HOME_MODULES.forEach(mod => {
+    if (mod.optIn && !known.includes(mod.id)) hidden.push(mod.id);
+  });
   return {
     order,
     hidden: [...new Set(hidden)],
@@ -373,6 +389,7 @@ function homeLayoutRestoreDom() {
 
   const sequence = [
     '#newsCard',
+    '#riskHomeCard',
     '#quoteCard',
     '#workCard',
     '.today-zone',
