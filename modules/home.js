@@ -651,16 +651,20 @@ function renderHomeBento() {
   }
   const lead = $('#homeLead');
   if (lead) lead.textContent = homeHeroLead(phase, day);
+  const tradingOn = typeof chrovaAreaOn !== 'function' || chrovaAreaOn('trading');
+  const focusOn = typeof chrovaAreaOn !== 'function' || chrovaAreaOn('focus');
+  const tomOn =
+    tradingOn && (typeof learnPathPageUnlocked !== 'function' || learnPathPageUnlocked('vorwald'));
+  const fabioOn =
+    tradingOn && (typeof learnPathPageUnlocked !== 'function' || learnPathPageUnlocked('fabio'));
   bento.innerHTML =
-    homeSessionTile(phase, day) +
-    homeStopsTile(day) +
-    homePnlTile(day) +
-    homeTrackTile('tom') +
-    homeTrackTile('fabio') +
-    homeGateTile(day, phase) +
-    homeStreakTile() +
-    homeEventTile() +
-    homeAcademyTile();
+    (tradingOn ? homeSessionTile(phase, day) + homeStopsTile(day) + homePnlTile(day) : '') +
+    (tomOn ? homeTrackTile('tom') : '') +
+    (fabioOn ? homeTrackTile('fabio') : '') +
+    (tradingOn ? homeGateTile(day, phase) : '') +
+    (focusOn ? homeStreakTile() : '') +
+    (focusOn ? homeEventTile() : '') +
+    (tradingOn ? homeAcademyTile() : '');
   homeBindTiles(bento);
   homeReveal();
   homeStartTimer();

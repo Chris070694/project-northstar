@@ -69,11 +69,14 @@ function todayNowState(now = new Date()) {
     return { kind: 'evening', trades, training };
   }
 
-  if (hour >= TODAY_TRADING_WINDOW.start && hour < TODAY_TRADING_WINDOW.end) {
+  const tradingOn = typeof chrovaAreaOn !== 'function' || chrovaAreaOn('trading');
+  const bodyOn = typeof chrovaAreaOn !== 'function' || chrovaAreaOn('body');
+
+  if (tradingOn && hour >= TODAY_TRADING_WINDOW.start && hour < TODAY_TRADING_WINDOW.end) {
     return { kind: 'trading', trades, state: getTodayTradingState() };
   }
 
-  if (!training && (fitnessPlans || []).length) {
+  if (bodyOn && !training && (fitnessPlans || []).length) {
     return { kind: 'workout-ready' };
   }
 
@@ -266,9 +269,11 @@ function renderTodayMomentum() {
   const trainingDays = new Set(
     (fitnessSessions || []).map(session => session.session_date).filter(Boolean),
   );
+  const tradingOn = typeof chrovaAreaOn !== 'function' || chrovaAreaOn('trading');
+  const bodyOn = typeof chrovaAreaOn !== 'function' || chrovaAreaOn('body');
   box.innerHTML =
-    todayMomentumRow('Journal', tradeDays, 'cyan') +
-    todayMomentumRow('Training', trainingDays, 'green');
+    (tradingOn ? todayMomentumRow('Journal', tradeDays, 'cyan') : '') +
+    (bodyOn ? todayMomentumRow('Training', trainingDays, 'green') : '');
 }
 
 /* Der Ueberblick ist eingeklappt, weil man ihn nicht taeglich braucht. Der
@@ -318,7 +323,14 @@ function renderToday() {
   renderTodayNow(state);
   renderTodayNext(state);
   renderTodayMomentum();
+  const learnHint = $('#todayLearnHint');
+  if (learnHint) {
+    const html = typeof learnPathTodayHint === 'function' ? learnPathTodayHint() : '';
+    learnHint.innerHTML = html;
+    learnHint.classList.toggle('hide', !html);
+  }
   restoreTodayOverview();
   /* Hero und Bento-Kacheln oben (home.js). */
   if (typeof renderHomeBento === 'function') renderHomeBento();
+  if (typeof chrovaApplyAreaVisibility === 'function') chrovaApplyAreaVisibility();
 }

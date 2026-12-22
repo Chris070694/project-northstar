@@ -147,6 +147,7 @@ const mobileWissenPages = new Set([
   'vorwald',
   'traderdna',
   'basics',
+  'learnpath',
 ]);
 const MOBILE_SHEETS = {
   wissen: { sheet: '#mobileWissenSheet', button: '#mobileWissenButton' },
@@ -197,6 +198,14 @@ function showPage(id) {
   /* Dashboard ist in "Heute" aufgegangen. Alte Links und gespeicherte
      ?page=home-Adressen sollen trotzdem irgendwo landen. */
   if (id === 'home') id = 'today';
+  if (
+    typeof chrovaPageAllowed === 'function' &&
+    id !== 'today' &&
+    id !== 'account' &&
+    !chrovaPageAllowed(id)
+  ) {
+    id = 'today';
+  }
   const target = $('#' + id);
   if (!target?.classList.contains('page')) return;
   const previous = $('.page.active')?.id;
@@ -204,6 +213,10 @@ function showPage(id) {
     $$('.page').forEach(page => page.classList.remove('active'));
     target.classList.add('active');
     if (id === 'today') renderToday();
+    if (id === 'learnpath' && typeof renderLearnPath === 'function') renderLearnPath();
+    if (id === 'account' && typeof renderChrovaPrefsCard === 'function') renderChrovaPrefsCard();
+    if (typeof learnPathNoteVisit === 'function') learnPathNoteVisit(id);
+    if (typeof learnPathSyncLockBanner === 'function') learnPathSyncLockBanner(id);
     /* Hell/Dunkel und Akzentfarbe der Seite (home.js + design.js). */
     if (typeof homeSyncTheme === 'function') homeSyncTheme(id);
     if (id === 'fitness' && typeof onFitnessPageOpen === 'function') onFitnessPageOpen();
@@ -294,6 +307,7 @@ function showAccountIdentity() {
     avatar.textContent = source.slice(0, 1).toUpperCase();
   }
   $('#inviteAdmin')?.classList.toggle('hide', !currentProfile?.is_admin);
+  if (typeof renderChrovaPrefsCard === 'function') renderChrovaPrefsCard();
 }
 
 function showApp() {
@@ -347,6 +361,8 @@ function reloadUserLocalProgress() {
     traderDnaPlanMemory = null;
   }
   if (typeof homeSyncTheme === 'function') homeSyncTheme();
+  if (typeof chrovaLoadPrefs === 'function') chrovaLoadPrefs();
+  if (typeof learnPathLoad === 'function') learnPathLoad();
   if (typeof renderMarketProfile === 'function') {
     try {
       renderMarketProfile();
@@ -403,6 +419,8 @@ function resetSessionMemory() {
   }
 
   currentProfile = null;
+  if (typeof chrovaResetPrefsMemory === 'function') chrovaResetPrefsMemory();
+  if (typeof learnPathResetMemory === 'function') learnPathResetMemory();
   trades = [];
   focus = null;
   goals = [];
