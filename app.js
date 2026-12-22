@@ -60,6 +60,7 @@ async function loadAll() {
     renderTraderDna();
     if (typeof renderLernordner === 'function') renderLernordner();
     if (typeof renderMegaquiz === 'function') renderMegaquiz();
+    if (typeof renderLearnPath === 'function') renderLearnPath();
     await renderLibrary();
     renderCalendar();
     renderWeeklyReview();
@@ -125,10 +126,16 @@ async function enterApp(user) {
   enteredUserId = user.id;
   chrovaMigrateLegacyStorage();
   reloadUserLocalProgress();
+  if (typeof chrovaLoadPrefs === 'function') chrovaLoadPrefs();
+  if (typeof learnPathLoad === 'function') learnPathLoad();
   showApp();
+  if (typeof chrovaApplyPersonalization === 'function') chrovaApplyPersonalization();
   await loadAll();
+  if (typeof learnPathLoad === 'function') learnPathLoad();
+  if (typeof renderLearnPath === 'function') renderLearnPath();
   if (typeof renderInviteAdmin === 'function') renderInviteAdmin();
   showAccountIdentity();
+  if (typeof chrovaMaybeOnboard === 'function') chrovaMaybeOnboard();
 }
 
 async function boot() {

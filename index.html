@@ -29,7 +29,8 @@
     <link rel="stylesheet" href="styles-market-profile.css?v=1" />
     <link rel="stylesheet" href="styles-lernordner.css?v=5" />
     <link rel="stylesheet" href="styles-megaquiz.css?v=6" />
-    <link rel="stylesheet" href="styles-ds.css?v=11" />
+    <link rel="stylesheet" href="styles-learnpath.css?v=1" />
+    <link rel="stylesheet" href="styles-ds.css?v=12" />
     <script>
       /* iOS-PWA: env(safe-area-inset-*) ist beim ersten Frame oft 0.
          Fallback-Minima setzen, bevor Header und Tab-Leiste gezeichnet werden. */
@@ -225,6 +226,7 @@
           ><small>Personal OS</small>
         </div>
         <button class="nav active" data-page="today">◎ Heute</button
+        ><button class="nav" data-page="learnpath">🧭 Lernpfad</button
         ><button class="nav" data-page="trading">↗ Trading</button
         ><button class="nav" data-page="marketprofile">📊 Market Profile</button
         ><button class="nav" data-page="goals">🎯 Goals & Vision</button
@@ -252,6 +254,7 @@
       <main class="main">
         <div class="layout-shell">
           <div>
+            <div id="learnLockBanner" class="learn-lock-banner hide"></div>
             <section id="today" class="page active">
               <div id="pwaNotice" class="pwa-notice">
                 <span
@@ -287,12 +290,13 @@
                 <p id="homeLead" class="home-lead"></p>
               </header>
               <div id="homeBento" class="home-bento" aria-label="Dein Tag auf einen Blick"></div>
+              <div id="todayLearnHint" class="hide"></div>
               <!-- Unterer Teil im Bento-Raster (styles-home.css). Die Reihenfolge im
                    DOM bleibt wie gehabt, das Raster ordnet nur die Optik. -->
               <div id="homeLower" class="home-lower">
               <!-- Zone 1 — JETZT. Der Wirtschaftskalender steht ganz oben:
                    morgens ist die erste Frage, was heute den Markt bewegt. -->
-              <section id="newsCard" class="card news-card">
+              <section id="newsCard" class="card news-card" data-area="trading">
                 <div class="news-head">
                   <div>
                     <div class="eyebrow">Wichtige News · USD</div>
@@ -323,7 +327,7 @@
               <!-- Stempeluhr. Steht in der Jetzt-Zone, weil sie zum Tagesanfang
                    gehoert: an einem Arbeitstag ist der erste Griff der Stempel.
                    Der fertige Tag landet ueber einen Trigger im Kalender. -->
-              <section id="workCard" class="card work-card">
+              <section id="workCard" class="card work-card" data-area="focus">
                 <div class="work-head">
                   <div>
                     <div class="eyebrow">Arbeitszeit</div>
@@ -338,11 +342,11 @@
               </section>
 
               <!-- Zone 2 — HEUTE: alles zum Abhaken, in einer Optik. -->
-              <div class="today-zone">Heute</div>
+              <div class="today-zone" data-area="focus">Heute</div>
               <!-- Ringe wie bei der Watch: Aufgaben, Gewohnheiten, Trinken (home.js).
                    Nur Anzeige; abgehakt wird weiter in den Karten darunter. -->
-              <section id="homeRings" class="bento-tile home-rings-tile" aria-label="Dein Tag in Ringen"></section>
-              <section class="card today-tasks-card">
+              <section id="homeRings" class="bento-tile home-rings-tile" data-area="focus" aria-label="Dein Tag in Ringen"></section>
+              <section class="card today-tasks-card" data-area="focus">
                 <div class="today-tasks-head">
                   <button class="task-heading-link" type="button" onclick="showPage('tasks')">
                     Heutige Aufgaben →</button
@@ -350,7 +354,7 @@
                 </div>
                 <div id="homeTaskList" class="home-task-list"></div>
               </section>
-              <section id="habitCard" class="card habit-card">
+              <section id="habitCard" class="card habit-card" data-area="focus">
                 <div class="habit-head">
                   <div>
                     <div class="eyebrow">Gewohnheiten</div>
@@ -375,15 +379,15 @@
               <!-- Platz für die Trinkkarte. hydration.js baut sie zur Laufzeit und
                    hängt sie hier ein — ohne diesen Anker verschwindet sie still.
                    Sie gehört zum Abhaken, deshalb steht sie hier und nicht unten. -->
-              <div id="hydrationSlot"></div>
-              <section id="todayNextSection" class="card today-next-card">
+              <div id="hydrationSlot" data-area="body"></div>
+              <section id="todayNextSection" class="card today-next-card" data-area="focus">
                 <div class="today-card-head">Termine heute</div>
                 <div id="todayNext" class="today-list"></div>
               </section>
 
               <!-- Zone 3 — ÜBERBLICK: alles zum Anschauen. Eingeklappt, weil man es
                    nicht täglich braucht; toggleTodayOverview merkt sich den Zustand. -->
-              <details id="todayOverview" class="today-overview">
+              <details id="todayOverview" class="today-overview" data-area="trading">
                 <summary class="today-zone today-zone-toggle">
                   <span>Überblick</span><i aria-hidden="true">▾</i>
                 </summary>
@@ -432,9 +436,9 @@
                    nicht besetzen. Sie bleiben aber sichtbar und nicht eingeklappt:
                    ueber den Anker wird die Tagespriorität gesetzt, und was man
                    zuklappt, benutzt man gar nicht mehr. -->
-              <div class="today-zone">Priorität</div>
-              <div id="todayAnchor" class="card today-anchor"></div>
-              <div id="todayNow" class="card today-now"></div>
+              <div class="today-zone" data-area="focus">Priorität</div>
+              <div id="todayAnchor" class="card today-anchor" data-area="focus"></div>
+              <div id="todayNow" class="card today-now" data-area="focus"></div>
               </div>
             </section>
 
@@ -1076,6 +1080,10 @@
               <div id="notesList" class="grid thirds"></div>
             </section>
 
+            <section id="learnpath" class="page">
+              <div id="learnpathRoot"></div>
+            </section>
+
             <section id="academy" class="page">
               <div class="top">
                 <div>
@@ -1099,6 +1107,7 @@
                   Alle zurücksetzen
                 </button>
               </div>
+              <div id="learnpathTeaser"></div>
               <div id="megaquizTeaser"></div>
               <div id="lernordnerTeaser"></div>
               <div id="basicsTeaser"></div>
@@ -1656,6 +1665,8 @@
                 </article>
               </section>
 
+              <article id="chrovaPrefsCard" class="card chrova-prefs-card"></article>
+
               <article id="inviteAdmin" class="card invite-admin hide">
                 <div class="backup-card-head">
                   <span>✉</span>
@@ -1797,67 +1808,67 @@
             </section>
           </div>
           <aside class="right-rail">
-            <div class="module-card" onclick="showPage('weekly')">
+            <div class="module-card" data-page="weekly" onclick="showPage('weekly')">
               <div class="icon">↻</div>
               <b>Weekly Review</b><span>Woche analysieren und planen</span>
             </div>
-            <div class="module-card" onclick="showPage('marketprofile')">
+            <div class="module-card" data-page="marketprofile" onclick="showPage('marketprofile')">
               <div class="icon">📊</div>
               <b>Market Profile</b><span>Lektion und Checkliste</span>
             </div>
-            <div class="module-card" onclick="showPage('fitness')">
+            <div class="module-card" data-page="fitness" onclick="showPage('fitness')">
               <div class="icon">💪</div>
               <b>Fitness</b><span>Übungen und Trainingsplan</span>
             </div>
-            <div class="module-card" onclick="showPage('notes')">
+            <div class="module-card" data-page="notes" onclick="showPage('notes')">
               <div class="icon">📝</div>
               <b>Notizen</b><span>Gedanken und Screenshots</span>
             </div>
-            <div class="module-card" onclick="showPage('library')">
+            <div class="module-card" data-page="library" onclick="showPage('library')">
               <div class="icon">📖</div>
               <b>Bibliothek</b><span>PDF-Guides lesen und fortsetzen</span>
             </div>
-            <div class="module-card" onclick="showPage('academy')">
+            <div class="module-card" data-page="academy" onclick="showPage('academy')">
               <div class="icon">📚</div>
               <b>Academy</b><span>MSS, FVG, SMT und mehr</span>
             </div>
-            <div class="module-card" onclick="showPage('lernordner')">
+            <div class="module-card" data-page="lernordner" onclick="showPage('lernordner')">
               <div class="icon">📂</div>
               <b>Lernordner</b><span>Einsteiger-Guides</span>
             </div>
-            <div class="module-card" onclick="showPage('megaquiz')">
+            <div class="module-card" data-page="megaquiz" onclick="showPage('megaquiz')">
               <div class="icon">✍️</div>
               <b>Mega-Quiz</b><span>Freitext Active Recall</span>
             </div>
-            <div class="module-card" onclick="showPage('orderflow')">
+            <div class="module-card" data-page="orderflow" onclick="showPage('orderflow')">
               <div class="icon">📈</div>
               <b>Orderflow</b><span>Bootcamp lesen und üben</span>
             </div>
-            <div class="module-card" onclick="showPage('fabio')">
+            <div class="module-card" data-page="fabio" onclick="showPage('fabio')">
               <div class="icon">🧠</div>
               <b>Fabio</b><span>Prop-Modell und Gamma Scalping</span>
             </div>
-            <div class="module-card" onclick="showPage('footprint')">
+            <div class="module-card" data-page="footprint" onclick="showPage('footprint')">
               <div class="icon">👣</div>
               <b>Footprint</b><span>Auktionen erkennen und üben</span>
             </div>
-            <div class="module-card" onclick="showPage('intentios')">
+            <div class="module-card" data-page="intentios" onclick="showPage('intentios')">
               <div class="icon">🎯</div>
               <b>Intentios</b><span>Order- und Optionflow-Modell</span>
             </div>
-            <div class="module-card" onclick="showPage('basics')">
+            <div class="module-card" data-page="basics" onclick="showPage('basics')">
               <div class="icon">🧱</div>
               <b>Basics</b><span>Futures-Grundlagen</span>
             </div>
-            <div class="module-card" onclick="showPage('vorwald')">
+            <div class="module-card" data-page="vorwald" onclick="showPage('vorwald')">
               <div class="icon">🏆</div>
               <b>Vorwald</b><span>PbD-Methode und Trader-Typ</span>
             </div>
-            <div class="module-card" onclick="showPage('traderdna')">
+            <div class="module-card" data-page="traderdna" onclick="showPage('traderdna')">
               <div class="icon">🧬</div>
               <b>Trader DNA</b><span>Awareness, Avatare, Replay</span>
             </div>
-            <div class="module-card" onclick="showPage('calendar')">
+            <div class="module-card" data-page="calendar" onclick="showPage('calendar')">
               <div class="icon">📅</div>
               <b>Kalender</b><span>Termine und Routinen</span>
             </div>
@@ -1904,7 +1915,9 @@
             <button class="btn" type="button" onclick="closeMobileSheet()">✕</button>
           </div>
           <div class="mobile-more-grid">
-            <button data-page="library">
+            <button data-page="learnpath">
+              <span>🧭</span><b>Lernpfad</b><small>0 bis Master</small></button
+            ><button data-page="library">
               <span>📖</span><b>Bibliothek</b><small>PDF-Guides lesen</small></button
             ><button data-page="notes">
               <span>📝</span><b>Notizen</b><small>Gedanken sammeln</small></button
@@ -2926,10 +2939,19 @@
       <p class="lo-zoom-help">Wischen, um die Markierungen zu lesen. ✕ schließt.</p>
       <img alt="" onclick="event.stopPropagation()" />
     </div>
-    <script src="modules/core.js?v=18"></script>
-    <script src="modules/today.js?v=6"></script>
+    <div
+      id="onboardModal"
+      class="modal onboard-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Willkommen bei Chrova"
+    ></div>
+    <script src="modules/core.js?v=19"></script>
+    <script src="modules/prefs.js?v=1"></script>
+    <script src="modules/learnpath.js?v=1"></script>
+    <script src="modules/today.js?v=7"></script>
     <script src="modules/design.js?v=2"></script>
-    <script src="modules/home.js?v=5"></script>
+    <script src="modules/home.js?v=6"></script>
     <script src="modules/news.js?v=1"></script>
     <script src="modules/quotes.js?v=2"></script>
     <script src="modules/focus.js?v=6"></script>
@@ -2976,7 +2998,7 @@
     <script src="modules/backup.js?v=13"></script>
     <script src="modules/pwa.js?v=4"></script>
     <script src="modules/bento.js?v=3"></script>
-    <script src="modules/account.js?v=1"></script>
-    <script src="app.js?v=2"></script>
+    <script src="modules/account.js?v=2"></script>
+    <script src="app.js?v=3"></script>
   </body>
 </html>

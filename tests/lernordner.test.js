@@ -30,7 +30,7 @@ assert.match(sw, /'\.\/assets\/lernordner\/cvd\/01-delta-cvd\.svg'/);
 assert.match(sw, /'\.\/assets\/lernordner\/vorwald\/vorwald-monitor-1-kontext\.png'/);
 assert.match(sw, /'\.\/assets\/lernordner\/vorwald\/vorwald-monitor-2-footprint\.png'/);
 assert.match(sw, /'\.\/assets\/lernordner\/vorwald\/vorwald-monitor-3-dom\.png'/);
-assert.match(sw, /^const CACHE\s*=\s*'cprb-chrova-18';/m);
+assert.match(sw, /^const CACHE\s*=\s*'cprb-chrova-\d+';/m);
 assert.match(css, /#lernordnerZoom img\[src\^='assets\/lernordner\/cvd\/'\]/);
 assert.match(index, /<section id="lernordner" class="page orderflow-page lernordner-page"/);
 assert.match(index, /class="nav" data-page="lernordner"/, 'Seitenleiste');
