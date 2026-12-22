@@ -325,6 +325,18 @@ function chrovaApplyPersonalization() {
       console.warn('Lernpfad', error);
     }
   }
+  if (typeof homeLayoutEffective === 'function') {
+    try {
+      const layout = homeLayoutEffective();
+      if (!layout.customized && typeof homeLayoutTemplate === 'function') {
+        homeLayoutState = homeLayoutTemplate();
+        if (typeof homeLayoutWriteLocal === 'function') homeLayoutWriteLocal(homeLayoutState);
+      }
+      if (typeof homeLayoutApply === 'function') homeLayoutApply();
+    } catch (error) {
+      console.warn('Startseite', error);
+    }
+  }
   if (typeof renderToday === 'function' && $('#today')?.classList.contains('active')) {
     try {
       renderToday();
@@ -348,11 +360,19 @@ function chrovaRenderOnboarding() {
   const name = typeof accountDisplayName === 'function' ? accountDisplayName() : '';
   const hello = name ? `Willkommen, ${escapeHtml(name)}` : 'Willkommen bei Chrova';
   const steps = [
-    `<p class="onboard-kicker">Schritt ${chrovaOnboardStep} von 3</p>
+    `<p class="onboard-kicker">Schritt ${chrovaOnboardStep} von 4</p>
      <h2>${hello}</h2>
      <p class="onboard-lead">Schön, dass du da bist. In einer Minute richten wir Chrova so ein, dass du ruhig starten kannst — ohne dich in zu vielen Tabs zu verlieren.</p>
      <button class="btn primary" type="button" onclick="chrovaOnboardNext()">Weiter</button>`,
-    `<p class="onboard-kicker">Schritt 2 von 3</p>
+    `<p class="onboard-kicker">Schritt 2 von 4</p>
+     <h2>Was gibt es in Chrova alles?</h2>
+     <p class="onboard-lead">Kurz der Überblick, damit du nicht raten musst. Später findest du das wieder unter Konto → Personalisierung.</p>
+     ${typeof chrovaCatalogHtml === 'function' ? chrovaCatalogHtml() : ''}
+     <div class="onboard-actions">
+       <button class="btn" type="button" onclick="chrovaOnboardBack()">Zurück</button>
+       <button class="btn primary" type="button" onclick="chrovaOnboardNext()">Weiter</button>
+     </div>`,
+    `<p class="onboard-kicker">Schritt 3 von 4</p>
      <h2>Wo stehst du gerade?</h2>
      <p class="onboard-lead">Davon hängt ab, wie ruhig die Oberfläche startet und wo der Lernpfad beginnt.</p>
      <div class="onboard-choice-grid">
@@ -381,7 +401,7 @@ function chrovaRenderOnboarding() {
        <button class="btn" type="button" onclick="chrovaOnboardBack()">Zurück</button>
        <button class="btn primary" type="button" onclick="chrovaOnboardNext()">Weiter</button>
      </div>`,
-    `<p class="onboard-kicker">Schritt 3 von 3</p>
+    `<p class="onboard-kicker">Schritt 4 von 4</p>
      <h2>Welche Bereiche sollen aktiv sein?</h2>
      <p class="onboard-lead">Du kannst das später jederzeit unter Konto ändern. Mindestens ein Bereich bleibt an.</p>
      <div class="onboard-choice-grid">
@@ -425,11 +445,12 @@ function chrovaHideOnboarding() {
 
 function chrovaOnboardNext() {
   if (chrovaOnboardStep === 1) chrovaOnboardStep = 2;
-  else if (chrovaOnboardStep === 2) {
+  else if (chrovaOnboardStep === 2) chrovaOnboardStep = 3;
+  else if (chrovaOnboardStep === 3) {
     if (!chrovaOnboardDraft.areas.length) {
       chrovaOnboardDraft.areas = chrovaDefaultAreas(chrovaOnboardDraft.level);
     }
-    chrovaOnboardStep = 3;
+    chrovaOnboardStep = 4;
   }
   chrovaRenderOnboarding();
 }
@@ -468,6 +489,7 @@ function chrovaFinishOnboarding() {
     unlockAll: draft.level === 'profi',
   });
   if (typeof learnPathApplyLevelStart === 'function') learnPathApplyLevelStart(draft.level);
+  if (typeof homeLayoutResetToTemplate === 'function') homeLayoutResetToTemplate();
   chrovaHideOnboarding();
   if (draft.areas.includes('trading') && draft.level !== 'profi') showPage('learnpath');
   else showPage('today');
@@ -528,7 +550,49 @@ function renderChrovaPrefsCard() {
     </div>
     <p class="sub">Aktuell: ${escapeHtml(levelLabel[prefs.level])} · ${prefs.areas
       .map(area => (area === 'trading' ? 'Trading' : area === 'body' ? 'Körper' : 'Fokus'))
-      .join(', ')}</p>`;
+      .join(', ')}</p>
+    <button class="btn prefs-catalog-btn" type="button" onclick="chrovaShowCatalog()">Was gibt es in Chrova?</button>`;
+}
+
+const CHROVA_CATALOG = [
+  [
+    '0-bis-Master-Lernpfad & Mega-Quiz',
+    'Fünf Stufen durch die Kurse, Checkpoints und Freitext-Fragen zum Selbstprüfen.',
+  ],
+  ['Trade-Journal & Cockpit', 'Trades planen, Regeln prüfen und den Tag ehrlich auswerten.'],
+  ['Fokus, Aufgaben & Gewohnheiten', 'Tagesanker, To-dos, Routinen und die Wochenrückschau.'],
+  ['Fitness & Wasser-Tracker', 'Trainingspläne, Sätze mitschreiben und die Trinkmenge im Blick.'],
+  ['Tagebuch & Ziele', 'Eine Seite pro Tag, Vision-Ziele und der Trader-Weg.'],
+];
+
+function chrovaCatalogHtml() {
+  return `<div class="onboard-catalog">${CHROVA_CATALOG.map(
+    ([title, text]) =>
+      `<div class="onboard-catalog-item"><b>${escapeHtml(title)}</b><small>${escapeHtml(
+        text,
+      )}</small></div>`,
+  ).join('')}</div>`;
+}
+
+function chrovaShowCatalog() {
+  const root = $('#chrovaCatalogModal');
+  if (!root) return;
+  root.innerHTML = `<div class="card onboard-card">
+      <p class="onboard-kicker">Überblick</p>
+      <h2>Was gibt es in Chrova alles?</h2>
+      <p class="onboard-lead">Die wichtigsten Bereiche auf einen Blick. Was du nicht brauchst, bleibt über Level und Bereiche ausgeblendet.</p>
+      ${chrovaCatalogHtml()}
+      <div class="onboard-actions">
+        <button class="btn primary" type="button" onclick="chrovaHideCatalog()">Schließen</button>
+      </div>
+    </div>`;
+  root.classList.add('open');
+  document.body.classList.add('onboard-open');
+}
+
+function chrovaHideCatalog() {
+  $('#chrovaCatalogModal')?.classList.remove('open');
+  if (!chrovaNeedsOnboarding()) document.body.classList.remove('onboard-open');
 }
 
 function chrovaToggleArea(area, on) {
@@ -554,4 +618,5 @@ function chrovaResetPrefsMemory() {
     chrovaPrefsSaveTimer = null;
   }
   chrovaHideOnboarding();
+  chrovaHideCatalog();
 }

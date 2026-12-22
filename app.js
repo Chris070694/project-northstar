@@ -128,6 +128,7 @@ async function enterApp(user) {
   reloadUserLocalProgress();
   if (typeof chrovaLoadPrefs === 'function') chrovaLoadPrefs();
   if (typeof learnPathLoad === 'function') learnPathLoad();
+  if (typeof homeLayoutLoad === 'function') homeLayoutLoad();
   showApp();
   if (typeof chrovaApplyPersonalization === 'function') chrovaApplyPersonalization();
   await loadAll();
