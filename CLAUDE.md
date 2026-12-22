@@ -59,6 +59,8 @@ tests/          Node-Testskripte
 | `goals.js` | Vision-Ziele inkl. Bild-Upload |
 | `trading.js` | Trading-Cockpit, Journal, Regel-Checkliste, Analytics |
 | `risktools.js` | Risiko-Rechner, Pre-Trade-Checkliste, Tilt-Bremse (Trading-Seite + optionales Startseiten-Modul) |
+| `insights.js` | Automatische Auswertung: beste/schwächste Session, Uhrzeit, Setup, Methode, Regel-Treue |
+| `tradertype.js` | Trader-Typ-Test für jeden Nutzer, Ergebnis in `trading_tools.trader_type` |
 | `market-profile.js` | Market Profile Lektion (Unterseite von Trading), Checkliste im localStorage |
 | `fitness.js` | Trainingspläne, Sessions, satzgenaues Logging, A/B-Vergleich |
 | `notes.js` | Notizen, inkl. Pencil-Handschrift |

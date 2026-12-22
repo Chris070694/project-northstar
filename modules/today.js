@@ -168,6 +168,14 @@ function todayNowCard(state) {
   if (state.kind === 'evening') {
     const rSum = todayRSum(state.trades);
     const parts = [];
+    /* Notizen gehoeren zum Trading-Bereich. Ohne ihn fuehrt der Knopf ins Tagebuch
+       oder zum Training, sonst landet er wieder auf der Startseite. */
+    const areaOn = area => typeof chrovaAreaOn !== 'function' || chrovaAreaOn(area);
+    const [action, target] = areaOn('trading')
+      ? ['Notiz schreiben', 'notes']
+      : areaOn('focus')
+        ? ['Tagebuch öffnen', 'diary']
+        : ['Training öffnen', 'fitness'];
     if (state.trades.length) parts.push(`${state.trades.length} Trades · ${formatTodayR(rSum)}`);
     if (state.training) parts.push(escapeHtml(state.training.plan_name_snapshot || 'Training'));
     return {
@@ -175,8 +183,8 @@ function todayNowCard(state) {
       eyebrow: 'JETZT — TAG ABSCHLIESSEN',
       title: 'Was war heute dein größter Hebel?',
       sub: parts.length ? parts.join(' · ') : 'Halte fest, was den Tag ausgemacht hat',
-      action: 'Notiz schreiben',
-      onclick: "showPage('notes')",
+      action,
+      onclick: `showPage('${target}')`,
     };
   }
 

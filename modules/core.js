@@ -424,6 +424,7 @@ function resetSessionMemory() {
   if (typeof learnPathResetMemory === 'function') learnPathResetMemory();
   if (typeof homeLayoutResetMemory === 'function') homeLayoutResetMemory();
   if (typeof riskToolsResetMemory === 'function') riskToolsResetMemory();
+  if (typeof traderTypeResetMemory === 'function') traderTypeResetMemory();
   trades = [];
   focus = null;
   goals = [];
