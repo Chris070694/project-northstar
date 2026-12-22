@@ -31,7 +31,7 @@ const APP_SHELL = [
   './icons/chrova-header-128.png',
   './favicon.ico',
   './modules/core.js?v=22',
-  './modules/prefs.js?v=2',
+  './modules/prefs.js?v=3',
   './modules/learnpath.js?v=1',
   './modules/homelayout.js?v=2',
   './modules/today.js?v=8',
