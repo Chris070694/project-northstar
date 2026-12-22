@@ -122,7 +122,9 @@ async function enterApp(user) {
       console.error(error);
     }
     showAuth();
-    setAuthMessage('Dieses Konto ist nicht freigeschaltet. Bitte Chris um einen Einladungs-Code.');
+    setAuthMessage(
+      'Dieses Konto ist nicht freigeschaltet. Den Einladungs-Code bekommst du von der Person, die dich eingeladen hat.',
+    );
     return;
   }
   currentProfile = profile;

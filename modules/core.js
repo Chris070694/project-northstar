@@ -287,11 +287,11 @@ async function switchAccount() {
   );
 }
 
+/* Ein Name kommt nur aus dem geladenen Profil. Bis dahin (App-Start, Login) und
+   ohne eingetragenen Namen bleibt er leer, die Begruessung ist dann neutral.
+   Hier nie einen festen Namen einsetzen: er blitzt sonst bei jedem Nutzer auf. */
 function accountDisplayName() {
-  const fromProfile = String(currentProfile?.display_name || '').trim();
-  if (fromProfile) return fromProfile;
-  if (!currentProfile || currentProfile.is_admin || currentProfile.legacy) return 'Christian';
-  return '';
+  return String(currentProfile?.display_name || '').trim();
 }
 
 function showAccountIdentity() {
@@ -303,7 +303,7 @@ function showAccountIdentity() {
   if (mail) mail.textContent = email;
   const avatar = $('#whoAvatar');
   if (avatar) {
-    const source = (name || email || 'C').trim();
+    const source = (name || email).trim();
     avatar.textContent = source.slice(0, 1).toUpperCase();
   }
   $('#inviteAdmin')?.classList.toggle('hide', !currentProfile?.is_admin);
@@ -334,7 +334,7 @@ async function loadCurrentProfile() {
     if (isMissingSchemaError(error)) {
       return {
         user_id: currentUser.id,
-        display_name: 'Christian',
+        display_name: '',
         email: currentUser.email || '',
         is_admin: true,
         approved: true,

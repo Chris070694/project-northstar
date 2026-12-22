@@ -16,11 +16,8 @@
    - Bewegung (Reveal, Hover-Glanz, Countdown-Puls) nur ohne
      prefers-reduced-motion. */
 
-const HOME_NAME = 'Christian';
-
 function homeDisplayName() {
-  if (typeof accountDisplayName === 'function') return accountDisplayName();
-  return HOME_NAME;
+  return typeof accountDisplayName === 'function' ? accountDisplayName() : '';
 }
 const HOME_THEME_KEY = 'northstar-theme';
 const HOME_DEFAULT_MAX_STOPS = 2;

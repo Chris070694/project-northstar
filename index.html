@@ -198,7 +198,7 @@
           <button type="button" id="authTabRegister" role="tab" aria-selected="false" onclick="setAuthMode('register')">Registrieren</button>
         </div>
         <div id="authRegisterFields" class="hide">
-          <p class="sub">Registrieren mit Einladungs-Code. Ohne Code von Chris bleibt das Konto zu.</p>
+          <p class="sub">Registrieren mit Einladungs-Code. Ohne gültigen Code bleibt das Konto zu.</p>
           <label for="inviteCode">Einladungs-Code</label>
           <input id="inviteCode" autocomplete="off" spellcheck="false" placeholder="z. B. ABCD-2345" />
           <label for="displayName">Name</label>
@@ -1715,7 +1715,7 @@
               </div>
               <section class="account-grid">
                 <article class="card account-profile-card">
-                  <span id="whoAvatar" class="account-avatar">C</span>
+                  <span id="whoAvatar" class="account-avatar"></span>
                   <div>
                     <small>Angemeldet als</small><b id="who"></b><em id="whoEmail">Persönliches Chrova-Konto</em>
                   </div>
