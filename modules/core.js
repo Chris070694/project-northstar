@@ -363,6 +363,7 @@ function reloadUserLocalProgress() {
   if (typeof homeSyncTheme === 'function') homeSyncTheme();
   if (typeof chrovaLoadPrefs === 'function') chrovaLoadPrefs();
   if (typeof learnPathLoad === 'function') learnPathLoad();
+  if (typeof homeLayoutLoad === 'function') homeLayoutLoad();
   if (typeof renderMarketProfile === 'function') {
     try {
       renderMarketProfile();
@@ -421,6 +422,7 @@ function resetSessionMemory() {
   currentProfile = null;
   if (typeof chrovaResetPrefsMemory === 'function') chrovaResetPrefsMemory();
   if (typeof learnPathResetMemory === 'function') learnPathResetMemory();
+  if (typeof homeLayoutResetMemory === 'function') homeLayoutResetMemory();
   trades = [];
   focus = null;
   goals = [];

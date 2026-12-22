@@ -37,6 +37,8 @@ assert.match(prefs, /Anfänger/);
 assert.match(prefs, /Fortgeschritten/);
 assert.match(prefs, /Profi/);
 assert.match(prefs, /Trading & Lernen/);
+assert.match(prefs, /Was gibt es in Chrova alles/);
+assert.match(index, /id="chrovaCatalogModal"/);
 assert.match(prefs, /chrovaReadStorage/);
 assert.match(prefs, /isMissingPrefsSchema/);
 assert.match(pathJs, /0 bis Master|Lern-Roadmap/);
@@ -238,7 +240,10 @@ assert.strictEqual(bert.lauf('chrovaNeedsOnboarding()'), true);
 assert.strictEqual(bert.lauf('learnPathCheckpointPassed("s1")'), false);
 assert.doesNotMatch(bert.lauf('chrovaReadStorage("chrova-learn-path")') || '', /"s1"\s*:\s*true/);
 assert.match(bert.bund.daten['chrova-learn-path::anna'], /"s1":true/);
-assert.strictEqual(bert.bund.daten['chrova-learn-path::bert']?.includes('"s1":true') || false, false);
+assert.strictEqual(
+  bert.bund.daten['chrova-learn-path::bert']?.includes('"s1":true') || false,
+  false,
+);
 
 const fort = laden({}, { is_admin: false, approved: true, display_name: 'Fort' }, 'fort');
 fort.lauf(

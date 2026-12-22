@@ -333,4 +333,5 @@ function renderToday() {
   /* Hero und Bento-Kacheln oben (home.js). */
   if (typeof renderHomeBento === 'function') renderHomeBento();
   if (typeof chrovaApplyAreaVisibility === 'function') chrovaApplyAreaVisibility();
+  if (typeof homeLayoutApply === 'function') homeLayoutApply();
 }
