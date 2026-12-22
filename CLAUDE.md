@@ -58,6 +58,7 @@ tests/          Node-Testskripte
 | `focus.js` | Tagesfokus, Daily Tasks, Priorität, wiederkehrende Aufgaben |
 | `goals.js` | Vision-Ziele inkl. Bild-Upload |
 | `trading.js` | Trading-Cockpit, Journal, Regel-Checkliste, Analytics |
+| `risktools.js` | Risiko-Rechner, Pre-Trade-Checkliste, Tilt-Bremse (Trading-Seite + optionales Startseiten-Modul) |
 | `market-profile.js` | Market Profile Lektion (Unterseite von Trading), Checkliste im localStorage |
 | `fitness.js` | Trainingspläne, Sessions, satzgenaues Logging, A/B-Vergleich |
 | `notes.js` | Notizen, inkl. Pencil-Handschrift |
@@ -122,7 +123,7 @@ Zwei Ebenen, eine Quelle: jede `<section class="page">` ist eine Seite, `showPag
 `daily_focus` · `daily_tasks` · `recurring_tasks` · `vision_goals` ·
 `fitness_plans` · `fitness_plan_exercises` · `fitness_sessions` ·
 `fitness_session_exercises` · `fitness_set_logs` ·
-`trading_cockpit` · `trading_journal_v2` · `library_books` ·
+`trading_cockpit` · `trading_journal_v2` · `trading_tools` · `library_books` ·
 `habits` + Smart Reminders · `weekly_review` · Academy + Calendar (V033) · `diary_pages` · `trader_roadmap` · `profiles` (Level, Bereiche, Lernpfad)
 
 Storage-Buckets: `northstar-media` (Bilder, Screenshots), `northstar-library` (PDFs).

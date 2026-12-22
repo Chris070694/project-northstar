@@ -8,6 +8,7 @@ const CPRB_BACKUP_TABLES = [
   { name: 'funded_phases' },
   { name: 'funded_payouts' },
   { name: 'trading_settings', conflict: 'user_id' },
+  { name: 'trading_tools', conflict: 'user_id' },
   { name: 'intentio_days', conflict: 'user_id,day,session' },
   { name: 'daily_focus' },
   { name: 'vision_goals' },
@@ -41,6 +42,7 @@ const CPRB_RESTORE_ORDER = [
   'funded_payouts',
   'trades',
   'trading_settings',
+  'trading_tools',
   'intentio_days',
   'daily_focus',
   'vision_goals',
@@ -71,6 +73,7 @@ const CPRB_EXPORT_MODULES = {
   trading: [
     'trades',
     'trading_settings',
+    'trading_tools',
     'intentio_days',
     'funded_accounts',
     'funded_phases',

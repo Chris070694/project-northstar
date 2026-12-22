@@ -1,0 +1,307 @@
+/* Risiko-Rechner, Pre-Trade-Checkliste und Tilt-Bremse (modules/risktools.js).
+   Farben kommen aus dem Design-System, damit Hell und Dunkel von selbst passen. */
+
+.rt-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  margin: 0 0 16px;
+}
+.rt-card {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+  min-width: 0;
+}
+.rt-card h2 {
+  margin: 4px 0 0;
+}
+.rt-card .hide {
+  display: none;
+}
+
+/* ---------- Felder ---------- */
+/* Zwei Spalten nur, wenn die Karte selbst breit genug ist: neben der rechten
+   Leiste ist sie am Desktop schmaler, als die Fensterbreite vermuten laesst. */
+.rt-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 12px;
+  align-items: end;
+}
+.rt-field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  color: var(--ds-muted);
+  font-size: 13px;
+  text-transform: none;
+}
+body.ds .rt-field {
+  letter-spacing: 0;
+}
+/* 16px, sonst zoomt das iPhone beim Antippen ins Feld */
+.rt-field input,
+.rt-field select,
+.rt-edit-row input {
+  min-width: 0;
+  min-height: 46px;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.rt-pair {
+  display: flex;
+  align-items: end;
+  gap: 8px;
+  min-width: 0;
+}
+.rt-pair .rt-field {
+  flex: 1 1 auto;
+}
+.rt-switch {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 14px;
+  background: var(--ds-soft-2);
+}
+.rt-switch button {
+  min-width: 44px;
+  min-height: 40px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 11px;
+  background: transparent;
+  color: var(--ds-muted);
+  font: 600 14px/1 var(--ds-font);
+  cursor: pointer;
+}
+.rt-switch button[aria-pressed='true'] {
+  background: var(--ds-tile-solid);
+  color: var(--ds-text);
+}
+.rt-switch button:focus-visible {
+  outline: 2px solid var(--acc-a);
+  outline-offset: 1px;
+}
+.rt-hint,
+.rt-empty {
+  margin: 0;
+  color: var(--ds-muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+/* ---------- Ergebnis ---------- */
+.rt-output {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-soft);
+}
+.rt-result {
+  display: grid;
+  gap: 4px;
+}
+.rt-result strong {
+  color: var(--ds-text);
+  font-size: clamp(28px, 8vw, 38px);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.rt-result span {
+  color: var(--ds-muted);
+  font-size: 15px;
+}
+.rt-result b {
+  color: var(--ds-text);
+}
+.rt-result.is-zero strong,
+.rt-limit.is-zero strong {
+  color: var(--red);
+}
+.rt-targets {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.rt-targets > div {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.rt-targets small,
+.rt-targets span {
+  color: var(--ds-muted);
+  font-size: 13px;
+}
+.rt-targets b {
+  color: var(--green);
+  font-size: 15px;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.rt-limit {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--ds-line);
+}
+.rt-limit strong {
+  font-size: 30px;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+.rt-limit div {
+  display: grid;
+  gap: 2px;
+}
+.rt-limit span {
+  color: var(--ds-muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+/* ---------- Checkliste ---------- */
+.rt-checks,
+.rt-edit {
+  display: grid;
+  gap: 8px;
+}
+.rt-check {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--ds-soft);
+  color: var(--ds-text);
+  font-size: 15px;
+  line-height: 1.35;
+  text-transform: none;
+  cursor: pointer;
+}
+body.ds .rt-check {
+  letter-spacing: 0;
+}
+.rt-check input {
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  padding: 0;
+}
+.rt-check span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.rt-check:has(input:checked) {
+  color: var(--ds-muted);
+}
+.rt-check-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.rt-status {
+  color: var(--ds-muted);
+  font-size: 14px;
+}
+.rt-status.is-ready {
+  color: var(--green);
+  font-weight: 650;
+}
+.rt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.rt-actions .btn,
+.rt-edit-row .btn {
+  min-height: 44px;
+}
+.rt-checklist {
+  display: grid;
+  gap: 14px;
+}
+.rt-edit-row {
+  display: flex;
+  gap: 8px;
+}
+.rt-edit-row .btn {
+  flex: 0 0 44px;
+  padding: 0;
+}
+.rt-tilt-settings {
+  padding-top: 14px;
+  border-top: 1px solid var(--ds-line);
+}
+
+/* ---------- Tilt-Bremse: ruhig, warm, kein Alarmrot ---------- */
+.rt-tilt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 0 0 16px;
+  padding: 18px;
+  border: 1px solid color-mix(in srgb, #ff9f0a 38%, transparent);
+  border-radius: var(--ds-radius-sm);
+  background: color-mix(in srgb, #ff9f0a 12%, var(--ds-tile-solid));
+  color: var(--ds-text);
+}
+.rt-tilt > div:first-child {
+  flex: 1 1 300px;
+  min-width: 0;
+}
+.rt-tilt b {
+  font-size: 18px;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.rt-tilt p {
+  margin: 4px 0 0;
+  color: var(--ds-muted);
+  font-size: 15px;
+  line-height: 1.45;
+}
+.rt-tilt.is-done {
+  border-color: var(--ds-line);
+  background: var(--ds-tile-solid);
+}
+.rt-card .rt-tilt {
+  margin: 0;
+}
+
+/* ---------- Kompakt auf der Startseite ---------- */
+#riskHomeCard {
+  --acc-a: #30d158;
+  --acc-b: #64d2ff;
+}
+body.home-light #riskHomeCard {
+  --acc-a: #248a3d;
+  --acc-b: #0071a4;
+}
+.rt-home-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+@media (min-width: 1100px) {
+  .rt-grid {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}

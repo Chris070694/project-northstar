@@ -423,6 +423,7 @@ function resetSessionMemory() {
   if (typeof chrovaResetPrefsMemory === 'function') chrovaResetPrefsMemory();
   if (typeof learnPathResetMemory === 'function') learnPathResetMemory();
   if (typeof homeLayoutResetMemory === 'function') homeLayoutResetMemory();
+  if (typeof riskToolsResetMemory === 'function') riskToolsResetMemory();
   trades = [];
   focus = null;
   goals = [];
