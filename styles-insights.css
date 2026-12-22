@@ -1,0 +1,185 @@
+/* Automatische Auswertung (modules/insights.js) und Trader-Typ-Test
+   (modules/tradertype.js). Grundformen kommen aus styles-risktools.css. */
+
+#tradingInsights,
+.tt-card {
+  margin: 0 0 16px;
+}
+.in-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+.in-findings {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.in-findings li {
+  padding-left: 14px;
+  border-left: 3px solid var(--acc-a);
+  color: var(--ds-text);
+  font-size: 16px;
+  line-height: 1.45;
+}
+.in-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 10px;
+}
+.in-tile {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  min-width: 0;
+  padding: 16px;
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-soft);
+}
+.in-tile h3,
+.tt-card h3 {
+  margin: 0;
+  font-size: 16px;
+}
+.in-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.in-entry {
+  display: grid;
+  gap: 2px;
+  align-content: start;
+  min-width: 0;
+}
+.in-entry small,
+.in-entry span {
+  color: var(--ds-muted);
+  font-size: 13px;
+}
+.in-entry b {
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.in-entry em {
+  font-style: normal;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.in-empty {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  padding: 18px;
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-soft);
+}
+.in-empty b {
+  font-size: 17px;
+}
+.in-empty p {
+  margin: 0;
+  color: var(--ds-muted);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+/* ---------- Trader-Typ-Test ---------- */
+.tt-card {
+  scroll-margin: 90px 0 110px;
+}
+.tt-card h2:focus {
+  outline: none;
+}
+.tt-about {
+  max-width: 640px;
+  margin: 0;
+  color: var(--ds-text);
+  font-size: 16px;
+  line-height: 1.5;
+}
+.tt-progress {
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--ds-soft-2);
+}
+.tt-progress i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--acc-a);
+}
+.tt-options {
+  display: grid;
+  gap: 8px;
+}
+.tt-option {
+  min-height: 52px;
+  padding: 12px 16px;
+  border: 1px solid var(--ds-line);
+  border-radius: 14px;
+  background: var(--ds-soft);
+  color: var(--ds-text);
+  font: 600 16px/1.35 var(--ds-font);
+  text-align: left;
+  cursor: pointer;
+}
+.tt-option[aria-pressed='true'] {
+  border-color: var(--acc-a);
+}
+.tt-option:focus-visible {
+  outline: 2px solid var(--acc-a);
+  outline-offset: 2px;
+}
+@media (hover: hover) {
+  .tt-option:hover {
+    background: var(--ds-soft-2);
+  }
+}
+.tt-traps {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tt-traps li {
+  display: grid;
+  gap: 6px;
+  padding: 16px;
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-soft);
+}
+.tt-traps p {
+  margin: 0;
+  color: var(--ds-muted);
+  font-size: 15px;
+  line-height: 1.45;
+}
+.tt-traps .tt-rule {
+  color: var(--ds-text);
+}
+.tt-trap-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 16px;
+}
+.tt-level {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--ds-soft-2);
+  color: var(--ds-text);
+  font-size: 13px;
+  font-weight: 650;
+}
+.tt-level.is-stark,
+.tt-level.is-deutlich {
+  background: color-mix(in srgb, #ff9f0a 24%, var(--ds-tile-solid));
+}

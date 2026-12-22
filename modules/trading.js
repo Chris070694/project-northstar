@@ -1082,4 +1082,5 @@ function renderTrading() {
   if (typeof renderTradingBento === 'function') renderTradingBento();
   /* Rechner, Checkliste und Tilt-Bremse (risktools.js) lesen Trades und Cockpit-Werte. */
   if (typeof renderRiskTools === 'function') renderRiskTools();
+  if (typeof renderInsights === 'function') renderInsights();
 }

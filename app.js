@@ -17,6 +17,7 @@ async function loadAll() {
     await Promise.all([
       loadTrades(),
       loadRiskTools(),
+      loadTraderType(),
       loadFunded(),
       loadGoals(),
       loadRoadmap(),
@@ -40,6 +41,7 @@ async function loadAll() {
     renderTrading();
     renderFunded();
     if (typeof renderTradingPsychology === 'function') renderTradingPsychology();
+    renderTraderType();
     await renderGoals();
     renderRoadmap();
     renderFitness();

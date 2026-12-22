@@ -62,6 +62,30 @@ function chrovaDefaultAreas(level) {
   return ['trading'];
 }
 
+/* Vorlage "Alltag & Fitness": ohne Trading, dafuer Koerper und Fokus. Kein eigenes
+   Level, sondern die vorhandenen Bereiche, deshalb braucht sie keine Migration. */
+const CHROVA_EVERYDAY_AREAS = ['body', 'focus'];
+
+function chrovaWithoutTrading(prefs = chrovaEffectivePrefs()) {
+  return !prefs.areas.includes('trading');
+}
+
+function chrovaApplyEveryday() {
+  if (chrovaIsAdminAccount()) return;
+  chrovaSetPrefs({ level: 'anfaenger', areas: CHROVA_EVERYDAY_AREAS.slice() });
+}
+
+/* Wer aus der Alltags-Vorlage zum Trading wechselt, behaelt Fitness und Fokus. */
+function chrovaPickLevel(level) {
+  if (chrovaIsAdminAccount()) return;
+  const current = chrovaEffectivePrefs();
+  const areas = chrovaDefaultAreas(level);
+  chrovaSetPrefs({
+    level,
+    areas: chrovaWithoutTrading(current) ? [...areas, ...current.areas] : areas,
+  });
+}
+
 function chrovaNormalizeAreas(list, level) {
   const source = Array.isArray(list) ? list : chrovaDefaultAreas(level);
   const next = CHROVA_AREAS.filter(area => source.includes(area));
@@ -243,6 +267,14 @@ function chrovaSetPrefs(patch, persistRemote = true) {
   }
   if (persistRemote) chrovaQueuePrefsSave();
   chrovaApplyPersonalization();
+  /* Der Wochenrueckblick nennt Trading nur mit aktivem Trading-Bereich. */
+  if (typeof renderWeeklyReview === 'function') {
+    try {
+      renderWeeklyReview();
+    } catch (error) {
+      console.warn('Wochenrückblick', error);
+    }
+  }
   return next;
 }
 
@@ -357,6 +389,7 @@ function chrovaRenderOnboarding() {
     level: 'anfaenger',
     areas: chrovaDefaultAreas('anfaenger'),
   };
+  const everyday = chrovaWithoutTrading(draft);
   const name = typeof accountDisplayName === 'function' ? accountDisplayName() : '';
   const hello = name ? `Willkommen, ${escapeHtml(name)}` : 'Willkommen bei Chrova';
   const steps = [
@@ -374,7 +407,7 @@ function chrovaRenderOnboarding() {
      </div>`,
     `<p class="onboard-kicker">Schritt 3 von 4</p>
      <h2>Wo stehst du gerade?</h2>
-     <p class="onboard-lead">Davon hängt ab, wie ruhig die Oberfläche startet und wo der Lernpfad beginnt.</p>
+     <p class="onboard-lead">Wähle dein Trading-Level oder starte ganz ohne Trading. Du kannst das später jederzeit ändern.</p>
      <div class="onboard-choice-grid">
        ${[
          [
@@ -392,14 +425,21 @@ function chrovaRenderOnboarding() {
          .map(
            ([id, title, text]) =>
              `<button type="button" class="onboard-choice${
-               draft.level === id ? ' active' : ''
+               !everyday && draft.level === id ? ' active' : ''
              }" onclick="chrovaOnboardPickLevel('${id}')"><b>${title}</b><small>${text}</small></button>`,
          )
          .join('')}
+       <button type="button" class="onboard-choice${
+         everyday ? ' active' : ''
+       }" onclick="chrovaOnboardPickEveryday()"><b>Alltag & Fitness (ohne Trading)</b><small>To-dos, Gewohnheiten, Tagebuch, Training und Wasser. Alles rund ums Trading bleibt ausgeblendet.</small></button>
      </div>
      <div class="onboard-actions">
        <button class="btn" type="button" onclick="chrovaOnboardBack()">Zurück</button>
-       <button class="btn primary" type="button" onclick="chrovaOnboardNext()">Weiter</button>
+       ${
+         everyday
+           ? '<button class="btn primary" type="button" onclick="chrovaFinishOnboarding()">Los geht’s</button>'
+           : '<button class="btn primary" type="button" onclick="chrovaOnboardNext()">Weiter</button>'
+       }
      </div>`,
     `<p class="onboard-kicker">Schritt 4 von 4</p>
      <h2>Welche Bereiche sollen aktiv sein?</h2>
@@ -467,6 +507,12 @@ function chrovaOnboardPickLevel(level) {
   chrovaRenderOnboarding();
 }
 
+function chrovaOnboardPickEveryday() {
+  chrovaOnboardDraft.level = 'anfaenger';
+  chrovaOnboardDraft.areas = CHROVA_EVERYDAY_AREAS.slice();
+  chrovaRenderOnboarding();
+}
+
 function chrovaOnboardToggleArea(area) {
   if (!CHROVA_AREAS.includes(area) || !chrovaOnboardDraft) return;
   const has = chrovaOnboardDraft.areas.includes(area);
@@ -507,6 +553,7 @@ function renderChrovaPrefsCard() {
   if (!box) return;
   const prefs = chrovaEffectivePrefs();
   const admin = chrovaIsAdminAccount();
+  const everyday = chrovaWithoutTrading(prefs);
   const levelLabel = {
     anfaenger: 'Anfänger',
     fortgeschritten: 'Fortgeschritten',
@@ -526,13 +573,14 @@ function renderChrovaPrefsCard() {
     </div>
     <div class="prefs-level-row">
       ${CHROVA_LEVELS.map(level => {
-        const active = prefs.level === level;
+        const active = !everyday && prefs.level === level;
         return `<button type="button" class="btn${active ? ' primary' : ''}" ${
           admin ? 'disabled' : ''
-        } onclick="chrovaSetPrefs({ level: '${level}', areas: chrovaDefaultAreas('${level}') })">${
-          levelLabel[level]
-        }</button>`;
+        } onclick="chrovaPickLevel('${level}')">${levelLabel[level]}</button>`;
       }).join('')}
+      <button type="button" class="btn${everyday ? ' primary' : ''}" ${
+        admin ? 'disabled' : ''
+      } onclick="chrovaApplyEveryday()">Alltag & Fitness (ohne Trading)</button>
     </div>
     <div class="prefs-area-row">
       ${[
@@ -548,7 +596,7 @@ function renderChrovaPrefsCard() {
         })
         .join('')}
     </div>
-    <p class="sub">Aktuell: ${escapeHtml(levelLabel[prefs.level])} · ${prefs.areas
+    <p class="sub">Aktuell: ${escapeHtml(everyday ? 'Ohne Trading' : levelLabel[prefs.level])} · ${prefs.areas
       .map(area => (area === 'trading' ? 'Trading' : area === 'body' ? 'Körper' : 'Fokus'))
       .join(', ')}</p>
     <button class="btn prefs-catalog-btn" type="button" onclick="chrovaShowCatalog()">Was gibt es in Chrova?</button>`;

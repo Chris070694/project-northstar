@@ -135,7 +135,10 @@ function weeklyRangeLabel(bounds) {
 
 function weeklyInsightMarkup(metrics) {
   const insights = [];
-  if (!metrics.weekTrades.length) {
+  const tradingOn = typeof chrovaAreaOn !== 'function' || chrovaAreaOn('trading');
+  if (!tradingOn) {
+    /* Ohne Trading-Bereich gibt es dazu auch keinen Hinweis. */
+  } else if (!metrics.weekTrades.length) {
     insights.push({
       icon: '📈',
       tone: 'neutral',

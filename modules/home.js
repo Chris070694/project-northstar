@@ -649,9 +649,12 @@ function renderHomeBento() {
         '.</span>'
       : escapeHtml(todayGreeting());
   }
-  const lead = $('#homeLead');
-  if (lead) lead.textContent = homeHeroLead(phase, day);
   const tradingOn = typeof chrovaAreaOn !== 'function' || chrovaAreaOn('trading');
+  const lead = $('#homeLead');
+  if (lead)
+    lead.textContent = tradingOn
+      ? homeHeroLead(phase, day)
+      : 'Ein Schritt nach dem anderen. Was ist dir heute wichtig?';
   const focusOn = typeof chrovaAreaOn !== 'function' || chrovaAreaOn('focus');
   const tomOn =
     tradingOn && (typeof learnPathPageUnlocked !== 'function' || learnPathPageUnlocked('vorwald'));
