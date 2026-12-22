@@ -106,13 +106,17 @@ function habitBand(habitId, heute = habitDateKey(), list = habitEntries) {
 async function loadHabits() {
   const seit = habitDayBefore(habitDateKey(), HABIT_VERLAUF_TAGE + 400);
   const [habitResult, entryResult] = await Promise.all([
-    sb
-      .from('habits')
-      .select('*')
+    (typeof chrovaOwnRows === 'function'
+      ? chrovaOwnRows(sb.from('habits').select('*'))
+      : sb.from('habits').select('*')
+    )
       .is('archived_at', null)
       .order('sort_order', { ascending: true })
       .order('created_at', { ascending: true }),
-    sb.from('habit_entries').select('*').gte('day', seit),
+    (typeof chrovaOwnRows === 'function'
+      ? chrovaOwnRows(sb.from('habit_entries').select('*'))
+      : sb.from('habit_entries').select('*')
+    ).gte('day', seit),
   ]);
 
   const fehler = habitResult.error || entryResult.error;

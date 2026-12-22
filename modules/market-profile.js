@@ -90,7 +90,11 @@ let marketProfileStorageOk = true;
 function loadMarketProfileChecks() {
   marketProfileChecks = {};
   try {
-    const raw = JSON.parse(localStorage.getItem(MARKET_PROFILE_KEY) || '{}');
+    const raw = JSON.parse(
+      (typeof chrovaReadStorage === 'function'
+        ? chrovaReadStorage(MARKET_PROFILE_KEY)
+        : localStorage.getItem(MARKET_PROFILE_KEY)) || '{}',
+    );
     MARKET_PROFILE_CHECKS.forEach(check => {
       if (raw?.[check.id] === true) marketProfileChecks[check.id] = true;
     });
@@ -101,7 +105,9 @@ function loadMarketProfileChecks() {
 
 function saveMarketProfileChecks() {
   try {
-    localStorage.setItem(MARKET_PROFILE_KEY, JSON.stringify(marketProfileChecks));
+    const payload = JSON.stringify(marketProfileChecks);
+    if (typeof chrovaWriteStorage === 'function') chrovaWriteStorage(MARKET_PROFILE_KEY, payload);
+    else localStorage.setItem(MARKET_PROFILE_KEY, payload);
     marketProfileStorageOk = true;
   } catch (error) {
     marketProfileStorageOk = false;

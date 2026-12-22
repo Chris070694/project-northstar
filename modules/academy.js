@@ -1,10 +1,10 @@
 let academyNotes = [];
 
 async function loadAcademy() {
-  const { data, error } = await sb
-    .from('academy_notes')
-    .select('*')
-    .order('updated_at', { ascending: false });
+  const academyQuery = sb.from('academy_notes').select('*');
+  const { data, error } = await (
+    typeof chrovaOwnRows === 'function' ? chrovaOwnRows(academyQuery) : academyQuery
+  ).order('updated_at', { ascending: false });
   if (error) throw error;
   academyNotes = data || [];
 }

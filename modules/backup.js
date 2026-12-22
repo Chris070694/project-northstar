@@ -2,6 +2,7 @@ const CPRB_BACKUP_VERSION = 1;
 const CPRB_BACKUP_MAGIC = 'CPRB01';
 const CPRB_BACKUP_ITERATIONS = 250000;
 const CPRB_BACKUP_TABLES = [
+  { name: 'profiles', conflict: 'user_id' },
   { name: 'trades' },
   { name: 'funded_accounts' },
   { name: 'funded_phases' },
@@ -34,6 +35,7 @@ const CPRB_BACKUP_TABLES = [
 ];
 
 const CPRB_RESTORE_ORDER = [
+  'profiles',
   'funded_accounts',
   'funded_phases',
   'funded_payouts',
@@ -145,10 +147,9 @@ async function fetchAllBackupRows(table) {
   const pageSize = 1000;
   const rows = [];
   for (let from = 0; ; from += pageSize) {
-    const { data, error } = await sb
-      .from(table)
-      .select('*')
-      .range(from, from + pageSize - 1);
+    let query = sb.from(table).select('*');
+    if (typeof chrovaOwnRows === 'function') query = chrovaOwnRows(query);
+    const { data, error } = await query.range(from, from + pageSize - 1);
     if (error) {
       if (isMissingBackupTable(error)) return { rows: [], available: false };
       throw new Error(`${table}: ${error.message}`);
@@ -406,8 +407,16 @@ async function createCprbBackup(includeFiles = true) {
   }
 }
 
-function normalizeRestoredRows(rows) {
-  return (rows || []).map(row => ({ ...row, user_id: currentUser.id }));
+function normalizeRestoredRows(rows, table) {
+  return (rows || []).map(row => {
+    const next = { ...row, user_id: currentUser.id };
+    /* Ein Backup darf niemanden zum Admin machen. */
+    if (table === 'profiles') {
+      delete next.is_admin;
+      delete next.approved;
+    }
+    return next;
+  });
 }
 
 async function restoreBackupFiles(zip, files, onProgress) {
@@ -430,7 +439,7 @@ async function restoreBackupTables(tables, onProgress) {
   let restored = 0;
   for (let index = 0; index < CPRB_RESTORE_ORDER.length; index += 1) {
     const name = CPRB_RESTORE_ORDER[index];
-    const rows = normalizeRestoredRows(tables[name]);
+    const rows = normalizeRestoredRows(tables[name], name);
     if (!rows.length) continue;
     onProgress(index, CPRB_RESTORE_ORDER.length, name);
     const definition = CPRB_BACKUP_TABLES.find(item => item.name === name) || {};

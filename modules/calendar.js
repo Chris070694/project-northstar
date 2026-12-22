@@ -13,9 +13,8 @@ function isMissingCalendarV2Schema(error) {
 }
 
 function calendarQuery(columns = '*') {
-  return sb
-    .from('calendar_events')
-    .select(columns)
+  const calendarQuery = sb.from('calendar_events').select(columns);
+  return (typeof chrovaOwnRows === 'function' ? chrovaOwnRows(calendarQuery) : calendarQuery)
     .order('event_date', { ascending: true })
     .order('start_time', { ascending: true });
 }

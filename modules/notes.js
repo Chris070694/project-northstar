@@ -23,7 +23,10 @@ function isMissingPencilNotesSchema(error) {
 }
 
 function notesQuery(columns = '*') {
-  return sb.from('notes').select(columns).order('created_at', { ascending: false });
+  const notesQueryBuilder = sb.from('notes').select(columns);
+  return (
+    typeof chrovaOwnRows === 'function' ? chrovaOwnRows(notesQueryBuilder) : notesQueryBuilder
+  ).order('created_at', { ascending: false });
 }
 
 async function loadNotes() {

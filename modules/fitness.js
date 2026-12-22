@@ -57,14 +57,26 @@ function setLogsForExercise(sessionId, planExerciseId) {
 
 async function loadFitness() {
   const [legacyResult, plansResult, exerciseResult, sessionResult] = await Promise.all([
-    sb.from('fitness_exercises').select('*').order('created_at', { ascending: true }),
-    sb.from('fitness_plans').select('*').order('position', { ascending: true }),
-    sb
-      .from('fitness_plan_exercises')
-      .select('*')
+    (typeof chrovaOwnRows === 'function'
+      ? chrovaOwnRows(sb.from('fitness_exercises').select('*'))
+      : sb.from('fitness_exercises').select('*')
+    ).order('created_at', { ascending: true }),
+    (typeof chrovaOwnRows === 'function'
+      ? chrovaOwnRows(sb.from('fitness_plans').select('*'))
+      : sb.from('fitness_plans').select('*')
+    ).order('position', { ascending: true }),
+    (typeof chrovaOwnRows === 'function'
+      ? chrovaOwnRows(sb.from('fitness_plan_exercises').select('*'))
+      : sb.from('fitness_plan_exercises').select('*')
+    )
       .order('position', { ascending: true })
       .order('created_at', { ascending: true }),
-    sb.from('fitness_sessions').select('*').order('started_at', { ascending: false }).limit(40),
+    (typeof chrovaOwnRows === 'function'
+      ? chrovaOwnRows(sb.from('fitness_sessions').select('*'))
+      : sb.from('fitness_sessions').select('*')
+    )
+      .order('started_at', { ascending: false })
+      .limit(40),
   ]);
 
   legacyExercises = legacyResult.error ? [] : legacyResult.data || [];

@@ -97,37 +97,74 @@ function markBootDone() {
   window.__chrovaBootDone = true;
 }
 
+async function enterApp(user) {
+  if (!user) return;
+  if (enteredUserId && enteredUserId !== user.id) resetSessionMemory();
+  if (enteredUserId === user.id && currentProfile?.approved) {
+    currentUser = user;
+    showApp();
+    return;
+  }
+  currentUser = user;
+  const profile = await loadCurrentProfile();
+  if (currentUser?.id !== user.id) return;
+  if (!profile?.approved) {
+    resetSessionMemory();
+    enteredUserId = null;
+    currentUser = null;
+    try {
+      await sb.auth.signOut();
+    } catch (error) {
+      console.error(error);
+    }
+    showAuth();
+    setAuthMessage('Dieses Konto ist nicht freigeschaltet. Bitte Chris um einen Einladungs-Code.');
+    return;
+  }
+  currentProfile = profile;
+  enteredUserId = user.id;
+  chrovaMigrateLegacyStorage();
+  reloadUserLocalProgress();
+  showApp();
+  await loadAll();
+  if (typeof renderInviteAdmin === 'function') renderInviteAdmin();
+  showAccountIdentity();
+}
+
 async function boot() {
+  resetSessionMemory();
   if (document.body.classList.contains('boot-session')) paintAppShell();
   try {
     await loadOptionalModule('modules/hydration.js', 3);
     sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
   } catch (err) {
-    $('#authMsg').textContent = err.message || 'config.js konnte nicht geladen werden.';
+    setAuthMessage(err.message || 'config.js konnte nicht geladen werden.');
     showAuth();
     markBootDone();
     return;
   }
-  const {
-    data: { session },
-  } = await sb.auth.getSession();
-  if (session) {
-    currentUser = session.user;
-    showApp();
-    markBootDone();
-    await loadAll();
-  } else {
-    showAuth();
-    markBootDone();
-  }
-  sb.auth.onAuthStateChange(async (_e, s) => {
-    if (s) {
-      currentUser = s.user;
-      showApp();
-      await loadAll();
-    } else {
-      currentUser = null;
+  sb.auth.onAuthStateChange(async (event, session) => {
+    if (session?.user) {
+      if (
+        event === 'TOKEN_REFRESHED' &&
+        currentUser?.id === session.user.id &&
+        currentProfile?.approved
+      ) {
+        currentUser = session.user;
+        return;
+      }
+      await enterApp(session.user);
+      markBootDone();
+      return;
+    }
+    if (event === 'SIGNED_OUT' || event === 'INITIAL_SESSION') {
+      if (event === 'SIGNED_OUT') {
+        resetSessionMemory();
+        enteredUserId = null;
+        currentUser = null;
+      }
       showAuth();
+      markBootDone();
     }
   });
 }

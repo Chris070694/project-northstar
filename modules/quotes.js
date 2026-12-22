@@ -270,7 +270,7 @@ const QUOTES = [
        Vortraegen, nicht aus dem Buch — deshalb hier nur der belegte Satz. */
     t: 'Motivation ist Mist.',
     p: 'David Goggins',
-    w: 'Can\'t Hurt Me',
+    w: "Can't Hurt Me",
   },
   {
     t: 'Der Geist verwandelt jedes Hindernis in einen Antrieb; so wird das, was im Weg steht, zur Förderung des Handelns.',
@@ -1009,9 +1009,7 @@ const QUOTES = [
    Christian sitzt in Oesterreich, es wuerde ihn also nicht treffen — aber ein
    Fehler, der nur woanders auftritt, ist trotzdem ein Fehler. */
 function quoteTagesnummer(datum = new Date()) {
-  return Math.floor(
-    Date.UTC(datum.getFullYear(), datum.getMonth(), datum.getDate()) / 86400000,
-  );
+  return Math.floor(Date.UTC(datum.getFullYear(), datum.getMonth(), datum.getDate()) / 86400000);
 }
 
 /* Der doppelte Modulo faengt negative Tagesnummern ab (Datum vor 1970).
@@ -1029,7 +1027,11 @@ const QUOTE_VERSATZ_KEY = 'northstar-quote-versatz';
    verschieben. */
 function quoteVersatzLesen(tag = quoteTagesnummer()) {
   try {
-    const roh = JSON.parse(localStorage.getItem(QUOTE_VERSATZ_KEY) || 'null');
+    const roh = JSON.parse(
+      (typeof chrovaReadStorage === 'function'
+        ? chrovaReadStorage(QUOTE_VERSATZ_KEY)
+        : localStorage.getItem(QUOTE_VERSATZ_KEY)) || 'null',
+    );
     return roh && roh.tag === tag ? Number(roh.versatz) || 0 : 0;
   } catch (error) {
     return 0;
@@ -1038,7 +1040,9 @@ function quoteVersatzLesen(tag = quoteTagesnummer()) {
 
 function quoteVersatzSchreiben(versatz, tag = quoteTagesnummer()) {
   try {
-    localStorage.setItem(QUOTE_VERSATZ_KEY, JSON.stringify({ tag, versatz }));
+    const payload = JSON.stringify({ tag, versatz });
+    if (typeof chrovaWriteStorage === 'function') chrovaWriteStorage(QUOTE_VERSATZ_KEY, payload);
+    else localStorage.setItem(QUOTE_VERSATZ_KEY, payload);
   } catch (error) {
     /* Ohne Speicher faengt der naechste Start wieder beim Tageszitat an. */
   }
