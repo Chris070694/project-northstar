@@ -23,7 +23,7 @@ const APP_SHELL = [
   './styles-insights.css?v=1',
   './styles-ds.css?v=12',
   './app.js?v=6',
-  './modules/account.js?v=2',
+  './modules/account.js?v=3',
   './config.js',
   './manifest.webmanifest?v=3',
   './icons/chrova-192.png',
