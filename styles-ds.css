@@ -783,7 +783,11 @@ body.ds .mobile-sheet-backdrop {
   -webkit-backdrop-filter: blur(8px);
 }
 body.ds .mobile-sheet {
+  display: flex;
+  flex-direction: column;
   width: min(100%, 620px);
+  max-height: min(86dvh, calc(100dvh - var(--safe-top) - 10px));
+  overflow: hidden;
   padding: 8px 16px calc(22px + var(--safe-bottom));
   border: 0;
   border-top: 1px solid var(--ds-line);
@@ -859,6 +863,17 @@ body.ds .mobile-more-grid {
   grid-template-columns: 1fr 1fr;
   gap: 12px;
   margin-top: 20px;
+}
+body.ds .mobile-sheet-scroll,
+body.ds .mobile-sheet > .mobile-more-grid,
+body.ds .mobile-sheet > .install-steps {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
 }
 body.ds .mobile-more-grid button {
   --acc-a: #0a84ff;

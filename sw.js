@@ -1,8 +1,8 @@
-const CACHE = 'cprb-chrova-23';
+const CACHE = 'cprb-chrova-24';
 const APP_SHELL = [
   './',
   './index.html',
-  './styles.css?v=19',
+  './styles.css?v=20',
   './styles-funded.css?v=1',
   './styles-psychology.css?v=1',
   './styles-orderflow.css?v=3',
@@ -21,7 +21,7 @@ const APP_SHELL = [
   './styles-homelayout.css?v=2',
   './styles-risktools.css?v=1',
   './styles-insights.css?v=1',
-  './styles-ds.css?v=12',
+  './styles-ds.css?v=13',
   './app.js?v=7',
   './modules/account.js?v=3',
   './config.js',
@@ -31,7 +31,7 @@ const APP_SHELL = [
   './icons/chrova-180.png',
   './icons/chrova-header-128.png',
   './favicon.ico',
-  './modules/core.js?v=23',
+  './modules/core.js?v=24',
   './modules/prefs.js?v=4',
   './modules/learnpath.js?v=1',
   './modules/homelayout.js?v=2',
@@ -47,7 +47,7 @@ const APP_SHELL = [
   './modules/psychology.js?v=2',
   './modules/insights.js?v=1',
   './modules/tradertype.js?v=1',
-  './modules/motion.js?v=2',
+  './modules/motion.js?v=3',
   './modules/focus.js?v=6',
   './modules/goals.js?v=1',
   './modules/roadmap.js?v=3',
