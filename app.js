@@ -18,6 +18,7 @@ async function loadAll() {
       loadTrades(),
       loadRiskTools(),
       loadTraderType(),
+      loadTraderDna(),
       loadFunded(),
       loadGoals(),
       loadRoadmap(),

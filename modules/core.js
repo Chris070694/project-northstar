@@ -362,6 +362,7 @@ function reloadUserLocalProgress() {
     traderDnaTrades = [];
     traderDnaPlanMemory = null;
   }
+  if (typeof traderDnaResetPersonal === 'function') traderDnaResetPersonal();
   if (typeof homeSyncTheme === 'function') homeSyncTheme();
   if (typeof chrovaLoadPrefs === 'function') chrovaLoadPrefs();
   if (typeof learnPathLoad === 'function') learnPathLoad();
@@ -492,6 +493,7 @@ function resetSessionMemory() {
     traderDnaPlanMemory = null;
     traderDnaConfirmClear = false;
   }
+  if (typeof traderDnaResetPersonal === 'function') traderDnaResetPersonal();
   if (typeof fabioQuiz !== 'undefined') fabioQuiz = null;
   if (typeof fabioView !== 'undefined') fabioView = { mode: 'overview' };
   if (typeof footprintQuiz !== 'undefined') footprintQuiz = null;

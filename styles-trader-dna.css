@@ -765,3 +765,19 @@ body.ds-light #traderdna .tdna-check.is-on .tdna-check-mark:after {
   display: block;
   color: var(--muted, #9aa6bd);
 }
+.tdna-import-label {
+  display: block;
+  margin: 12px 0 6px;
+}
+.tdna-import {
+  width: 100%;
+  min-height: 160px;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel-solid);
+  color: inherit;
+  font: inherit;
+  resize: vertical;
+}
