@@ -1,9 +1,9 @@
-/* Trader DNA — persönliches Tom-Vorwald-Profil von Chris.
-   Zahlen, Sätze und die Score-Rechnung stammen aus der verifizierten
-   Awareness-Analyse (28.08.2026) und dem Replay-Tracker. Keine neuen Fakten.
-   Einträge liegen nur lokal im Browser (nicht im Journal, nicht in Supabase).
+/* Trader DNA — Tom-Vorwald-Profil, Replay-Tracker und 50K-Plan.
+   Persoenliche Awareness-Werte liegen nicht im Quellcode, sondern in
+   public.trader_dna_private und nur fuer das Admin-Konto.
+   Tracker-Eintraege liegen lokal im Browser (nicht im Journal).
    Der 50K-Plan ist der Challenge-Ablauf von IQ Capital nach Tom Vorwald und
-   Patrick Nill. Seine Tages-Checkliste hat einen eigenen lokalen Schlüssel
+   Patrick Nill. Seine Tages-Checkliste hat einen eigenen lokalen Schluessel
    und schreibt den Replay-Tracker nicht an. */
 
 const TDNA_KEY = 'chris-trader-dna-replay-v1';
@@ -22,78 +22,14 @@ const TDNA_NAT = { ja: 2, teils: 1, nein: 0 };
 const TDNA_REGEL = { alle: 2, klein: 1, bruch: 0 };
 
 const TDNA_FARBEN = [
-  {
-    name: 'Koralle',
-    slug: 'koralle',
-    sinn: 'Sein, Inspiration, Bewegung',
-    ausdruck: 47,
-    anteil: '20,4 %',
-    widerstand: -28,
-    umfeld: 19,
-  },
-  {
-    name: 'Grün',
-    slug: 'gruen',
-    sinn: 'Empathie, Teamplayer, Harmonie',
-    ausdruck: 41,
-    anteil: '17,8 %',
-    widerstand: -28,
-    umfeld: 13,
-  },
-  {
-    name: 'Blau',
-    slug: 'blau',
-    sinn: 'Ordnung, Struktur, Disziplin',
-    ausdruck: 29,
-    anteil: '12,6 %',
-    widerstand: -49,
-    umfeld: -20,
-  },
-  {
-    name: 'Türkis',
-    slug: 'tuerkis',
-    sinn: 'Verbundenheit, Einfachheit, globale Verantwortung',
-    ausdruck: 28,
-    anteil: '12,2 %',
-    widerstand: -20,
-    umfeld: 8,
-  },
-  {
-    name: 'Gelb',
-    slug: 'gelb',
-    sinn: 'Innovation, Fortschritt, Analyse',
-    ausdruck: 23,
-    anteil: '10,0 %',
-    widerstand: -18,
-    umfeld: 5,
-  },
-  {
-    name: 'Rot',
-    slug: 'rot',
-    sinn: 'Durchsetzung, Macht, Tempo',
-    ausdruck: 23,
-    anteil: '10,0 %',
-    widerstand: -19,
-    umfeld: 4,
-  },
-  {
-    name: 'Orange',
-    slug: 'orange',
-    sinn: 'Gewinnstreben, Erfolgsorientierung, Zielstrebigkeit',
-    ausdruck: 21,
-    anteil: '9,1 %',
-    widerstand: -16,
-    umfeld: 5,
-  },
-  {
-    name: 'Lila',
-    slug: 'lila',
-    sinn: 'Loyalität, Tradition, Erfahrung',
-    ausdruck: 18,
-    anteil: '7,8 %',
-    widerstand: -52,
-    umfeld: -34,
-  },
+  { name: 'Koralle', slug: 'koralle', sinn: 'Sein, Inspiration, Bewegung' },
+  { name: 'Grün', slug: 'gruen', sinn: 'Empathie, Teamplayer, Harmonie' },
+  { name: 'Blau', slug: 'blau', sinn: 'Ordnung, Struktur, Disziplin' },
+  { name: 'Türkis', slug: 'tuerkis', sinn: 'Verbundenheit, Einfachheit, globale Verantwortung' },
+  { name: 'Gelb', slug: 'gelb', sinn: 'Innovation, Fortschritt, Analyse' },
+  { name: 'Rot', slug: 'rot', sinn: 'Durchsetzung, Macht, Tempo' },
+  { name: 'Orange', slug: 'orange', sinn: 'Gewinnstreben, Erfolgsorientierung, Zielstrebigkeit' },
+  { name: 'Lila', slug: 'lila', sinn: 'Loyalität, Tradition, Erfahrung' },
 ];
 
 let traderDnaTrades = [];
@@ -101,6 +37,9 @@ let traderDnaLoaded = false;
 let traderDnaStorageOk = true;
 let traderDnaConfirmClear = false;
 let traderDnaPlanMemory = null;
+let traderDnaPersonal = null;
+let traderDnaPersonalError = '';
+let traderDnaRemoteReady = false;
 let traderDnaForm = {
   avatar: 'Counter',
   stress: '2',
@@ -311,26 +250,57 @@ function traderDnaKv(pairs) {
   );
 }
 
+function traderDnaFarben() {
+  const scores = Array.isArray(traderDnaPersonal && traderDnaPersonal.farben)
+    ? traderDnaPersonal.farben
+    : [];
+  return TDNA_FARBEN.map(meta => {
+    const hit = scores.find(row => row && row.slug === meta.slug) || {};
+    const ausdruck = Number(hit.ausdruck);
+    const widerstand = Number(hit.widerstand);
+    const umfeld = Number(hit.umfeld);
+    return {
+      ...meta,
+      ausdruck: Number.isFinite(ausdruck) ? ausdruck : 0,
+      anteil: hit.anteil ? String(hit.anteil) : TDNA_DASH,
+      widerstand: Number.isFinite(widerstand) ? widerstand : 0,
+      umfeld: Number.isFinite(umfeld) ? umfeld : 0,
+    };
+  });
+}
+
+function traderDnaHasPersonalPayload() {
+  return Boolean(
+    traderDnaPersonal &&
+    Array.isArray(traderDnaPersonal.farben) &&
+    traderDnaPersonal.farben.length &&
+    Array.isArray(traderDnaPersonal.profilRows) &&
+    traderDnaPersonal.profilRows.length,
+  );
+}
+
 function traderDnaChart() {
-  const rows = TDNA_FARBEN.map(f => {
-    const neg = (Math.abs(f.widerstand) / 60) * 100;
-    const pos = (f.ausdruck / 60) * 100;
-    return (
-      '<div class="tdna-meter"><div class="tdna-meter-top"><b><i class="tdna-swatch tdna-swatch-' +
-      f.slug +
-      '" aria-hidden="true"></i>' +
-      escapeHtml(f.name) +
-      '</b><span>Widerstand ' +
-      escapeHtml(traderDnaSign(f.widerstand)) +
-      '</span><span>Ausdruck ' +
-      escapeHtml(String(f.ausdruck)) +
-      '</span></div><div class="tdna-track" aria-hidden="true"><span class="tdna-neg" style="width:' +
-      neg.toFixed(2) +
-      '%"></span><span class="tdna-pos" style="width:' +
-      pos.toFixed(2) +
-      '%"></span></div></div>'
-    );
-  }).join('');
+  const rows = traderDnaFarben()
+    .map(f => {
+      const neg = (Math.abs(f.widerstand) / 60) * 100;
+      const pos = (f.ausdruck / 60) * 100;
+      return (
+        '<div class="tdna-meter"><div class="tdna-meter-top"><b><i class="tdna-swatch tdna-swatch-' +
+        f.slug +
+        '" aria-hidden="true"></i>' +
+        escapeHtml(f.name) +
+        '</b><span>Widerstand ' +
+        escapeHtml(traderDnaSign(f.widerstand)) +
+        '</span><span>Ausdruck ' +
+        escapeHtml(String(f.ausdruck)) +
+        '</span></div><div class="tdna-track" aria-hidden="true"><span class="tdna-neg" style="width:' +
+        neg.toFixed(2) +
+        '%"></span><span class="tdna-pos" style="width:' +
+        pos.toFixed(2) +
+        '%"></span></div></div>'
+      );
+    })
+    .join('');
   return (
     '<div class="tdna-chart" role="img" aria-label="Ausdruck und Widerstand je Farbe in Punkten">' +
     '<div class="tdna-chart-legend"><span>Widerstand (links)</span><span>Ausdruck (rechts)</span></div>' +
@@ -342,71 +312,43 @@ function traderDnaChart() {
 function traderDnaFarbenCards() {
   return (
     '<div class="tdna-colors">' +
-    TDNA_FARBEN.map(
-      (f, i) =>
-        '<article class="tdna-color' +
-        (i === 0 ? ' tdna-emph' : '') +
-        '"><header><b><i class="tdna-swatch tdna-swatch-' +
-        f.slug +
-        '" aria-hidden="true"></i>' +
-        escapeHtml(f.name) +
-        '</b><span>Anteil ' +
-        escapeHtml(f.anteil) +
-        '</span></header><p><span class="tdna-lbl">Bedeutung laut Bericht</span> ' +
-        escapeHtml(f.sinn) +
-        '</p>' +
-        traderDnaKv([
-          ['Ausdruck', String(f.ausdruck)],
-          ['Widerstand', traderDnaSign(f.widerstand)],
-          ['Umfeld', traderDnaSign(f.umfeld)],
-        ]) +
-        '</article>',
-    ).join('') +
+    traderDnaFarben()
+      .map(
+        (f, i) =>
+          '<article class="tdna-color' +
+          (i === 0 ? ' tdna-emph' : '') +
+          '"><header><b><i class="tdna-swatch tdna-swatch-' +
+          f.slug +
+          '" aria-hidden="true"></i>' +
+          escapeHtml(f.name) +
+          '</b><span>Anteil ' +
+          escapeHtml(f.anteil) +
+          '</span></header><p><span class="tdna-lbl">Bedeutung laut Bericht</span> ' +
+          escapeHtml(f.sinn) +
+          '</p>' +
+          traderDnaKv([
+            ['Ausdruck', String(f.ausdruck)],
+            ['Widerstand', traderDnaSign(f.widerstand)],
+            ['Umfeld', traderDnaSign(f.umfeld)],
+          ]) +
+          '</article>',
+      )
+      .join('') +
     '</div>'
   );
 }
 
 function traderDnaProfilHtml() {
+  const personal = traderDnaPersonal || {};
   return (
     traderDnaChart() +
     traderDnaFarbenCards() +
-    traderDnaRows([
-      {
-        lead: 'Typ',
-        title: '„Der soziale Seiende“',
-        detail:
-          'So überschreibt der Bericht dein Profil. Koralle und Grün verbinden laut Bericht Spiritualität und Nächstenliebe; was dich besonders auszeichnet, ist deine Selbstreflexion.',
-      },
-      {
-        lead: 'Hauptfarbe',
-        title: 'Koralle · 47 Punkte, 20,4 %',
-        detail:
-          'Stärkster Ausdruck. Korallene Umfelder aktivieren laut Bericht deine gesamte Energie (+19 im Umfeld-Potenzial-Indikator).',
-      },
-      {
-        lead: 'Zweitfarbe',
-        title: 'Grün · 41 Punkte, 17,8 %',
-        detail:
-          'Du liebst Harmonie und Teamgeist. Im grünen Umfeld kannst du dein Potenzial laut Bericht voll leben (+13).',
-      },
-      {
-        lead: 'Widerstand',
-        title: 'Lila · ' + TDNA_MINUS + '52 Widerstand, ' + TDNA_MINUS + '34 Umfeld',
-        detail:
-          'Stärkster Widerstand. „Das haben wir aber schon immer so gemacht“ bringt dich laut Bericht sofort auf die Palme; lilane Umfelder bremsen deinen Fortschritt.',
-      },
-      {
-        lead: 'Widerstand',
-        title: 'Blau · ' + TDNA_MINUS + '49 Widerstand, ' + TDNA_MINUS + '20 Umfeld',
-        detail:
-          'Blaue Umfelder mit vielen Prozessen und Strukturen bremsen dich laut Bericht. Gleichzeitig ist Blau beim Ausdruck mit 29 Punkten deine drittstärkste Farbe, und der Bericht sagt, blaue Menschen schätzen dich für Pflichtbewusstsein und Zuverlässigkeit.',
-      },
-    ]) +
+    traderDnaRows(personal.profilRows || []) +
     traderDnaQuote(
       'Alles was auf der positiven Seite ist, ist das, wie ihr geprägt seid und was euch ausmacht. Und alles das, was auf der negativen [Seite ist,] ist das, wogegen ihr unterbewusst Ablehnungen erzeugt.',
       'Tom Vorwald im Video zur Potenzialanalyse',
     ) +
-    '<p class="tdna-note">Tom nennt im selben Video als gesunden Bereich für den Ausdruck „unter 50, aber über 20“. Deine Werte liegen zwischen 18 (Lila) und 47 (Koralle), keiner darüber.</p>'
+    (personal.profilNote ? '<p class="tdna-note">' + escapeHtml(personal.profilNote) + '</p>' : '')
   );
 }
 
@@ -553,39 +495,8 @@ function traderDnaAvatareHtml() {
 }
 
 function traderDnaPassungHtml() {
-  const rows = [
-    {
-      name: 'Swing',
-      tone: 'ja',
-      pro: 'Koralle 47, Grün 41 und Türkis 28 sind deine drei stärksten Ausdrucksfarben, genau die Kombination, die Tom als typisches Swing-Profil zeigt; Rot (Tempo) liegt nur bei 23',
-      con: 'Du lernst und handelst intraday auf NQ/MNQ, also eher Tageskontext als Positionen über Wochen',
-      fit: 'Wahrscheinlichster Grundtyp',
-    },
-    {
-      name: 'Counter',
-      tone: 'ja',
-      pro: 'Geduld, Bestätigung abwarten und hohes CRV passen zum Swing-Profil; dein Widerstand gegen Lila heißt, du ordnest dich nicht der Masse unter',
-      con: 'Counter braucht mentale Stärke beim Abwarten; dein Widerstand gegen Blau kann das Einhalten des Plans erschweren',
-      fit: 'Stärkstes Intraday-Handwerk dazu',
-    },
-    {
-      name: 'Breakout',
-      tone: 'nein',
-      pro: 'Blau ist bei dir im Ausdruck vorhanden (29)',
-      con:
-        'Tom verlangt für Breakout Orange (bei dir 21, vorletzte Stelle) und Blau im bewussten Feld (bei dir ' +
-        TDNA_MINUS +
-        '49 Widerstand); Koralle/Grün/Türkis vorne spricht laut Tom gegen Breakout',
-      fit: 'Eher nicht',
-    },
-    {
-      name: 'Scalper',
-      tone: 'nein',
-      pro: TDNA_DASH,
-      con: 'Tom: Scalper brauchen Kontrolle, Genauigkeit und Struktur; dein Profil will laut Tom eher Bestätigung als Tempo, und schnelle Regeldisziplin ist genau das blaue Feld, gegen das du Widerstand hast',
-      fit: 'Eher nicht',
-    },
-  ];
+  const personal = traderDnaPersonal || {};
+  const rows = Array.isArray(personal.passungRows) ? personal.passungRows : [];
   const cards = rows
     .map(
       row =>
@@ -609,7 +520,9 @@ function traderDnaPassungHtml() {
     '<div class="tdna-blocks">' +
     cards +
     '</div>' +
-    '<p class="tdna-note">Deine Awareness-Analyse nennt selbst keinen Trader-Typ. Die Zuordnung oben stützt sich auf Toms Farbbeispiel aus dem Video und ist trotzdem eine Ableitung, keine Auswertung von TradeTheTraders.</p>' +
+    (personal.passungNote
+      ? '<p class="tdna-note">' + escapeHtml(personal.passungNote) + '</p>'
+      : '') +
     '<h3>So übersetzt sich das auf dein DeepCharts-Setup</h3>' +
     traderDnaSteps([
       {
@@ -647,45 +560,9 @@ function traderDnaPassungHtml() {
 }
 
 function traderDnaPsycheHtml() {
-  const fallen = [
-    [
-      'Stop verschieben oder entfernen',
-      'Tom: Wer Blau ablehnt, hält Stops schwer ein; dein Blau-Widerstand liegt bei ' +
-        TDNA_MINUS +
-        '49',
-      'Stop ist eine Order im Markt, sobald du drin bist, und wird nie weiter weggeschoben',
-    ],
-    [
-      'Nach Verlusten zocken oder Verlust zurückholen',
-      'Tom: spätestens nach dem fünften, sechsten Stop fängt jemand mit wenig Blau an zu zocken',
-      'Tageslimit vorher festlegen; nach einem Verlust keine sofortige Gegenposition',
-    ],
-    [
-      'Kein oder unregelmäßiges Tagebuch',
-      'Tom: ohne Blau kein vernünftiges Trading-Tagebuch',
-      'Tracker unten: vier Klicks pro Trade, mehr braucht es nicht',
-    ],
-    [
-      'Regeln fühlen sich wie fremder Zwang an',
-      'Dein Bericht: Regeln und Prozesse bremsen dich und kosten dich Kraft',
-      'So wenige Regeln wie möglich, und du formulierst sie selbst',
-    ],
-    [
-      'Einstieg ohne Bestätigung oder zu früh gegen den Trend',
-      'Tom: Profile wie deins wollen Feedback und Bestätigung',
-      'Kein Trade ohne Beweis im Footprint',
-    ],
-    [
-      'Breakouts oder schnelle Scalps ausprobieren, weil andere es tun',
-      'Tom rät Profilen wie deinem von schnellen Scalping- und Breakout-Strategien ab',
-      'In der Testphase nur die geplanten Stile testen und im Tracker vergleichen',
-    ],
-    [
-      'Gewinne zu früh mitnehmen',
-      'Tom: Eingreifen in den Trade drückt das CRV',
-      'Ziel steht vor dem Einstieg; Ziel erreicht heißt raus, sonst laufen lassen',
-    ],
-  ];
+  const fallen = Array.isArray(traderDnaPersonal && traderDnaPersonal.psycheFallen)
+    ? traderDnaPersonal.psycheFallen
+    : [];
   const cards = fallen
     .map(
       row =>
@@ -1327,6 +1204,7 @@ function traderDnaPlanSection() {
 }
 
 function traderDnaShellHtml() {
+  const personal = traderDnaPersonal || {};
   const jump = [
     ['tdna-fazit', 'Fazit'],
     ['tdna-profil', 'Profil'],
@@ -1354,17 +1232,19 @@ function traderDnaShellHtml() {
       'Kurzfazit',
       '',
       traderDnaCallout(
-        'Hypothese für deine Replay-Testphase',
-        'Nach Toms eigenem Farbbeispiel passt dein Profil (Koralle, Grün und Türkis vorne) am ehesten zum ruhigen, geduldigen Swing-Typ, der auf Bestätigung wartet. Für dein Intraday-Setup auf NQ/MNQ heißt das: wenige, gut geplante Trades, die den Tages- und Wochenkontext mitnehmen, und als konkretes Handwerk vor allem Counter-Trades an den Rändern einer Balance. Schnelles Scalping und Ausbrüche jagen passen laut Tom eher nicht zu dir. Ob das stimmt, entscheidet dein Replay-Tracker unten.',
+        personal.fazitLead || 'Hypothese für deine Replay-Testphase',
+        personal.fazitBody || '',
         '',
         'Replay-Hypothese',
       ) +
-        '<p class="tdna-note">Belegt sind die Zahlen aus deiner Awareness-Analyse und das, was Tom im Buch und im Video sagt. Alles, was daraus für dich als Trader folgt, ist eine Ableitung und als solche gekennzeichnet.</p>',
+        (personal.fazitNote
+          ? '<p class="tdna-note">' + escapeHtml(personal.fazitNote) + '</p>'
+          : ''),
     ) +
     traderDnaCard(
       'tdna-profil',
-      'Dein Awareness-Profil (28.08.2026)',
-      'Punkte und Anteile aus den Diagrammen auf Seite 4 und 7 deiner Bewusstseinsanalyse',
+      personal.profilHeading || 'Dein Awareness-Profil',
+      personal.profilCaption || '',
       traderDnaProfilHtml(),
     ) +
     traderDnaCard(
@@ -1375,13 +1255,13 @@ function traderDnaShellHtml() {
     ) +
     traderDnaCard(
       'tdna-passung',
-      'Deine Avatar-Passung & NQ/MNQ-Playbook',
+      personal.passungHeading || 'Avatar-Passung & NQ/MNQ-Playbook',
       '',
       traderDnaPassungHtml(),
     ) +
     traderDnaCard(
       'tdna-psyche',
-      'Deine Psychologie-Fallen & Schutzregeln',
+      personal.psycheHeading || 'Psychologie-Fallen & Schutzregeln',
       '',
       traderDnaPsycheHtml(),
     ) +
@@ -1406,7 +1286,9 @@ function traderDnaShellHtml() {
       'tdna-quellen',
       'Quellen',
       '',
-      '<ul class="tdna-sources"><li>TradeTheTraders „Bewusstseinsanalyse“ für Christian Hofstätter, Analyse vom 28.08.2026 (12 Seiten)</li><li>Tom Vorwald, „Die Vier Trader Avatare“, Ausgabe 11/24</li><li>Tom Vorwald, Video zur Potenzialanalyse und den vier Trader-Avataren (YouTube 86GeA7reEpQ)</li><li>Tom-Vorwald-Recherche-Dossier (frei verfügbare Videos, u. a. Risiko, Prozess, Journal)</li></ul>',
+      '<ul class="tdna-sources">' +
+        (personal.sourceItem ? '<li>' + escapeHtml(personal.sourceItem) + '</li>' : '') +
+        '<li>Tom Vorwald, „Die Vier Trader Avatare“, Ausgabe 11/24</li><li>Tom Vorwald, Video zur Potenzialanalyse und den vier Trader-Avataren (YouTube 86GeA7reEpQ)</li><li>Tom-Vorwald-Recherche-Dossier (frei verfügbare Videos, u. a. Risiko, Prozess, Journal)</li></ul>',
     )
   );
 }
@@ -1419,11 +1301,157 @@ function traderDnaPaintTracker() {
 
 const TDNA_COLORS_KEY = 'chrova-trader-dna-colors-v1';
 
-/* Ohne Profil (Tests, Chris vor der Migration) bleibt die persönliche Auswertung.
-   Neue Konten sehen ein leeres, eigenes Profil statt Koralle/Grün von Chris. */
+/* Admin/Owner sieht die private Auswertung aus Supabase.
+   Ohne Profil (Tests) gilt dasselbe, sobald ein Payload gesetzt ist.
+   Neue Konten sehen ein leeres, eigenes Profil. */
 function traderDnaIsPersonal() {
   if (typeof currentProfile === 'undefined' || !currentProfile) return true;
   return Boolean(currentProfile.is_admin || currentProfile.legacy);
+}
+
+function traderDnaNormalizePayload(raw) {
+  if (!raw || typeof raw !== 'object') return null;
+  const farben = Array.isArray(raw.farben) ? raw.farben : [];
+  const profilRows = Array.isArray(raw.profilRows) ? raw.profilRows : [];
+  if (!farben.length || !profilRows.length) return null;
+  return {
+    v: 1,
+    analyzedOn: String(raw.analyzedOn || ''),
+    profilHeading: String(raw.profilHeading || ''),
+    profilCaption: String(raw.profilCaption || ''),
+    profilRows,
+    profilNote: String(raw.profilNote || ''),
+    fazitLead: String(raw.fazitLead || ''),
+    fazitBody: String(raw.fazitBody || ''),
+    fazitNote: String(raw.fazitNote || ''),
+    passungHeading: String(raw.passungHeading || ''),
+    passungRows: Array.isArray(raw.passungRows) ? raw.passungRows : [],
+    passungNote: String(raw.passungNote || ''),
+    psycheHeading: String(raw.psycheHeading || ''),
+    psycheFallen: Array.isArray(raw.psycheFallen) ? raw.psycheFallen : [],
+    sourceItem: String(raw.sourceItem || ''),
+    farben,
+  };
+}
+
+function traderDnaResetPersonal() {
+  traderDnaPersonal = null;
+  traderDnaPersonalError = '';
+  traderDnaRemoteReady = false;
+}
+
+async function loadTraderDna() {
+  traderDnaResetPersonal();
+  if (!traderDnaIsPersonal()) return;
+  if (typeof sb === 'undefined' || !sb || typeof currentUser === 'undefined' || !currentUser) {
+    traderDnaRemoteReady = true;
+    return;
+  }
+  const userId = currentUser.id;
+  try {
+    let query = sb.from('trader_dna_private').select('user_id,payload');
+    if (typeof chrovaOwnRows === 'function') query = chrovaOwnRows(query);
+    const { data, error } = await query.maybeSingle();
+    if (typeof currentUser !== 'undefined' && currentUser && currentUser.id !== userId) return;
+    if (error) {
+      if (typeof isMissingSchemaError === 'function' && isMissingSchemaError(error)) {
+        traderDnaPersonalError =
+          'Die private Tabelle fehlt noch. Bitte die Migration 20261224_trader_dna_private.sql in Supabase ausführen.';
+      } else {
+        console.error(error);
+        traderDnaPersonalError = 'Die private Trader-DNA konnte nicht geladen werden.';
+      }
+      traderDnaRemoteReady = true;
+      return;
+    }
+    traderDnaPersonal = traderDnaNormalizePayload(data && data.payload);
+    traderDnaRemoteReady = true;
+  } catch (error) {
+    console.error(error);
+    traderDnaPersonalError = 'Die private Trader-DNA konnte nicht geladen werden.';
+    traderDnaRemoteReady = true;
+  }
+}
+
+async function traderDnaImportPersonal() {
+  if (!traderDnaIsPersonal()) return;
+  const field =
+    typeof document !== 'undefined' && document.getElementById
+      ? document.getElementById('tdnaImportJson')
+      : null;
+  const raw = field && field.value ? field.value.trim() : '';
+  let parsed = null;
+  try {
+    parsed = JSON.parse(raw);
+  } catch (error) {
+    traderDnaPersonalError = 'Das ist kein gültiges JSON.';
+    renderTraderDna();
+    return;
+  }
+  const payload = traderDnaNormalizePayload(parsed);
+  if (!payload) {
+    traderDnaPersonalError = 'Im JSON fehlen Farbwerte oder Profilzeilen.';
+    renderTraderDna();
+    return;
+  }
+  if (typeof sb === 'undefined' || !sb || typeof currentUser === 'undefined' || !currentUser) {
+    traderDnaPersonal = payload;
+    traderDnaPersonalError = '';
+    renderTraderDna();
+    return;
+  }
+  const userId = currentUser.id;
+  const { error } = await sb.from('trader_dna_private').upsert(
+    {
+      user_id: userId,
+      payload,
+      updated_at: new Date().toISOString(),
+    },
+    { onConflict: 'user_id' },
+  );
+  if (typeof currentUser !== 'undefined' && currentUser && currentUser.id !== userId) return;
+  if (error) {
+    console.error(error);
+    traderDnaPersonalError =
+      typeof isMissingSchemaError === 'function' && isMissingSchemaError(error)
+        ? 'Die private Tabelle fehlt noch. Bitte zuerst die Migration ausführen.'
+        : 'Speichern ist fehlgeschlagen.';
+    renderTraderDna();
+    return;
+  }
+  traderDnaPersonal = payload;
+  traderDnaPersonalError = '';
+  renderTraderDna();
+}
+
+function traderDnaOwnerEmptyHtml() {
+  const hint = traderDnaPersonalError
+    ? '<p class="tdna-warn">' + escapeHtml(traderDnaPersonalError) + '</p>'
+    : '<p class="tdna-note">Die persönliche Auswertung liegt nicht mehr im Quellcode. Einmal das JSON aus dem bisherigen Stand einfügen und speichern. Danach sieht nur dieses Admin-Konto die volle Analyse.</p>';
+  return (
+    traderDnaCard(
+      'tdna-import',
+      'Persönliche Trader-DNA laden',
+      'Nur für das Owner-Konto. Andere Konten sehen diese Karte nicht.',
+      hint +
+        '<label class="tdna-import-label" for="tdnaImportJson">JSON der privaten Auswertung</label>' +
+        '<textarea id="tdnaImportJson" class="tdna-import" rows="10" spellcheck="false" placeholder="{ ... }"></textarea>' +
+        '<div class="tdna-actions"><button type="button" class="btn primary" onclick="traderDnaImportPersonal()">Einmal speichern</button></div>',
+    ) +
+    traderDnaCard(
+      'tdna-avatare',
+      'Die 4 Trader-Avatare im Vergleich',
+      'Nach Toms Buch „Die Vier Trader Avatare“ (11/24). Tom betont dort, dass die Avatare nicht in Stein gemeißelt sind.',
+      traderDnaAvatareHtml(),
+    ) +
+    traderDnaCard(
+      'tdna-tracker',
+      'Replay-DNA-Tracker (20' + TDNA_DASH + '30 Trades)',
+      'Deine Einträge werden nur lokal in deinem Browser gespeichert.',
+      '<div id="traderDnaTracker">' + traderDnaTrackerHtml() + '</div>',
+    ) +
+    traderDnaPlanSection()
+  );
 }
 
 function traderDnaReadColors() {
@@ -1507,7 +1535,9 @@ function renderTraderDna() {
       if (!root.contains(bar)) bar.remove();
     });
   }
-  root.innerHTML = traderDnaIsPersonal() ? traderDnaShellHtml() : traderDnaNeutralHtml();
+  if (traderDnaIsPersonal() && traderDnaHasPersonalPayload()) root.innerHTML = traderDnaShellHtml();
+  else if (traderDnaIsPersonal()) root.innerHTML = traderDnaOwnerEmptyHtml();
+  else root.innerHTML = traderDnaNeutralHtml();
   traderDnaOnPage(traderDnaCurrentPage());
 }
 

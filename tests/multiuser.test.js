@@ -147,12 +147,56 @@ function zeichneDna(profil) {
   return elemente.traderDnaRoot.innerHTML;
 }
 
-const persoenlich = zeichneDna(null);
-assert.match(persoenlich, /20,4 %/);
+const leerOwner = zeichneDna(null);
+assert.match(leerOwner, /Persönliche Trader-DNA laden/);
+assert.match(leerOwner, /Einmal speichern/);
+assert.doesNotMatch(leerOwner, /11,1 %/);
 const neutral = zeichneDna({ is_admin: false, approved: true, display_name: 'Anna' });
 assert.match(neutral, /Startet leer/);
 assert.match(neutral, /Werte speichern/);
-assert.doesNotMatch(neutral, /20,4 %/);
-assert.doesNotMatch(neutral, /Christian Hofstätter/);
+assert.doesNotMatch(neutral, /Persönliche Trader-DNA laden/);
+assert.doesNotMatch(neutral, /Testquelle der privaten Auswertung/);
+
+function zeichneDnaMitPayload(profil) {
+  const elemente = {};
+  const ctx = vm.createContext({
+    console,
+    currentProfile: profil,
+    currentUser: { id: 'chris' },
+    escapeHtml: value =>
+      String(value ?? '').replace(
+        /[&<>"']/g,
+        ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' })[ch],
+      ),
+    $: sel => (sel.startsWith('#') ? (elemente[sel.slice(1)] ||= { innerHTML: '' }) : null),
+    document: { getElementById: () => null },
+    localStorage: { getItem: () => null, setItem() {} },
+    location: { search: '' },
+  });
+  vm.runInContext(dna, ctx);
+  vm.runInContext(
+    'traderDnaPersonal = ' +
+      JSON.stringify({
+        farben: [{ slug: 'koralle', ausdruck: 11, anteil: '11,1 %', widerstand: -8, umfeld: 4 }],
+        profilRows: [{ lead: 'Typ', title: 'Testtyp', detail: 'Nur Test.' }],
+        profilHeading: 'Dein Awareness-Profil (01.01.2000)',
+        fazitLead: 'Hypothese',
+        fazitBody: 'Testfazit',
+        sourceItem: 'Testquelle der privaten Auswertung',
+      }),
+    ctx,
+  );
+  vm.runInContext('renderTraderDna()', ctx);
+  return elemente.traderDnaRoot.innerHTML;
+}
+
+const persoenlich = zeichneDnaMitPayload({ is_admin: true, approved: true, display_name: 'Chris' });
+assert.match(persoenlich, /11,1 %/);
+assert.match(persoenlich, /Testtyp/);
+assert.match(persoenlich, /Testquelle der privaten Auswertung/);
+const fremd = zeichneDnaMitPayload({ is_admin: false, approved: true, display_name: 'Anna' });
+assert.doesNotMatch(fremd, /11,1 %/);
+assert.doesNotMatch(fremd, /Testquelle der privaten Auswertung/);
+assert.match(fremd, /Startet leer/);
 
 console.log('invite gating, storage isolation and neutral trader dna: OK');

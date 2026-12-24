@@ -46,7 +46,11 @@ assert.match(worker, /^const CACHE\s*=\s*'cprb-chrova-\d+';/m);
 assert.match(index, /<section id="traderdna" class="page">/);
 assert.match(index, /data-page="traderdna"/);
 assert.match(index, /id="traderDnaRoot"/);
+assert.match(app, /loadTraderDna\(\)/);
 assert.match(app, /renderBasics\(\);\s*renderTraderDna\(\)/);
+assert.match(quelle, /trader_dna_private/);
+assert.match(quelle, /function loadTraderDna/);
+assert.match(backup, /trader_dna_private/);
 assert.match(core, /mobileWissenPages\s*=\s*new Set\([^)]*'traderdna'/);
 assert.match(ds, /body\[data-ds-page='traderdna'\]/);
 assert.match(css, /body\.ds-light\s+#traderdna/);
@@ -102,13 +106,60 @@ assert.strictEqual(
 assert.strictEqual(wert('traderDnaFmt1(8)'), '8,0');
 assert.strictEqual(wert('traderDnaPct(2, 3)'), '67 %');
 assert.strictEqual(wert('traderDnaPct(0, 0)'), '\u2013');
-assert.strictEqual(wert('traderDnaSign(-49)'), '\u221249');
-assert.strictEqual(wert('traderDnaSign(19)'), '+19');
+assert.strictEqual(wert('traderDnaSign(-12)'), '\u221212');
+assert.strictEqual(wert('traderDnaSign(8)'), '+8');
 assert.strictEqual(
   wert('traderDnaIsTrade({id:1,avatar:"Nope",stress:1,nat:"ja",regel:"alle",erg:"gewinn"})'),
   false,
 );
 
+const fixture = {
+  v: 1,
+  analyzedOn: '01.01.2000',
+  profilHeading: 'Dein Awareness-Profil (01.01.2000)',
+  profilCaption: 'Punkte aus dem Testbericht',
+  profilRows: [
+    { lead: 'Typ', title: 'Testtyp', detail: 'Nur fuer den Test.' },
+    { lead: 'Hauptfarbe', title: 'Koralle · 11 Punkte, 11,1 %', detail: 'Testwert.' },
+  ],
+  profilNote: 'Testnotiz zum Ausdruck.',
+  fazitLead: 'Hypothese fuer deine Replay-Testphase',
+  fazitBody: 'Counter-Trades an den Rändern einer Balance. Schnelles Scalping passt eher nicht.',
+  fazitNote: 'Belegt sind die Zahlen aus der Testanalyse.',
+  passungHeading: 'Avatar-Passung Test',
+  passungRows: [
+    {
+      name: 'Swing',
+      tone: 'ja',
+      pro: 'Testprofil vorne',
+      con: 'Tageskontext',
+      fit: 'Wahrscheinlichster Grundtyp',
+    },
+    {
+      name: 'Counter',
+      tone: 'ja',
+      pro: 'Geduld',
+      con: 'Abwarten',
+      fit: 'Stärkstes Intraday-Handwerk dazu',
+    },
+    { name: 'Breakout', tone: 'nein', pro: 'Struktur', con: 'Tempo', fit: 'Eher nicht' },
+  ],
+  passungNote: 'Die Testanalyse nennt selbst keinen Trader-Typ.',
+  psycheHeading: 'Psychologie-Fallen Test',
+  psycheFallen: [['Stop verschieben', 'Testwiderstand', 'Stop bleibt stehen']],
+  sourceItem: 'Testquelle der privaten Auswertung',
+  farben: [
+    { slug: 'koralle', ausdruck: 11, anteil: '11,1 %', widerstand: -8, umfeld: 4 },
+    { slug: 'gruen', ausdruck: 10, anteil: '10,0 %', widerstand: -7, umfeld: 3 },
+    { slug: 'blau', ausdruck: 9, anteil: '9,0 %', widerstand: -12, umfeld: -2 },
+    { slug: 'tuerkis', ausdruck: 8, anteil: '8,0 %', widerstand: -6, umfeld: 2 },
+    { slug: 'gelb', ausdruck: 7, anteil: '7,0 %', widerstand: -5, umfeld: 1 },
+    { slug: 'rot', ausdruck: 6, anteil: '6,0 %', widerstand: -4, umfeld: 1 },
+    { slug: 'orange', ausdruck: 5, anteil: '5,0 %', widerstand: -3, umfeld: 1 },
+    { slug: 'lila', ausdruck: 4, anteil: '4,0 %', widerstand: -14, umfeld: -5 },
+  ],
+};
+wert('traderDnaPersonal = ' + JSON.stringify(fixture));
 speicher['chris-trader-dna-replay-v1'] = JSON.stringify([
   { id: 7, avatar: 'Swing', stress: 2, nat: 'ja', regel: 'alle', erg: 'gewinn' },
   { id: 8, avatar: 'Fremd', stress: 1, nat: 'ja', regel: 'alle', erg: 'gewinn' },
@@ -117,14 +168,14 @@ speicher['chris-trader-dna-replay-v1'] = JSON.stringify([
 ]);
 wert('renderTraderDna()');
 const html = elemente.traderDnaRoot.innerHTML;
-assert.match(html, /20,4 %/);
-assert.match(html, /17,8 %/);
-assert.match(html, /Ausdruck 29/);
-assert.match(html, /Ausdruck 47/);
-assert.match(html, /Ausdruck 41/);
-assert.match(html, /\u221249/);
-assert.match(html, /\u221252/);
-assert.match(html, /Der soziale Seiende/);
+assert.match(html, /11,1 %/);
+assert.match(html, /10,0 %/);
+assert.match(html, /Ausdruck 9/);
+assert.match(html, /Ausdruck 11/);
+assert.match(html, /Ausdruck 10/);
+assert.match(html, /\u221212/);
+assert.match(html, /\u221214/);
+assert.match(html, /Testtyp/);
 assert.match(html, /Replay-Hypothese/);
 assert.match(html, /Counter-Trades an den Rändern einer Balance/);
 assert.match(html, /0,5 %/);

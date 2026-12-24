@@ -1,4 +1,4 @@
-const CACHE = 'cprb-chrova-24';
+const CACHE = 'cprb-chrova-25';
 const APP_SHELL = [
   './',
   './index.html',
@@ -13,7 +13,7 @@ const APP_SHELL = [
   './styles-roadmap.css?v=2',
   './styles-home.css?v=3',
   './styles-bento.css?v=1',
-  './styles-trader-dna.css?v=4',
+  './styles-trader-dna.css?v=5',
   './styles-market-profile.css?v=1',
   './styles-lernordner.css?v=5',
   './styles-megaquiz.css?v=6',
@@ -22,7 +22,7 @@ const APP_SHELL = [
   './styles-risktools.css?v=1',
   './styles-insights.css?v=1',
   './styles-ds.css?v=13',
-  './app.js?v=7',
+  './app.js?v=8',
   './modules/account.js?v=3',
   './config.js',
   './manifest.webmanifest?v=3',
@@ -31,7 +31,7 @@ const APP_SHELL = [
   './icons/chrova-180.png',
   './icons/chrova-header-128.png',
   './favicon.ico',
-  './modules/core.js?v=24',
+  './modules/core.js?v=25',
   './modules/prefs.js?v=4',
   './modules/learnpath.js?v=1',
   './modules/homelayout.js?v=2',
@@ -95,7 +95,7 @@ const APP_SHELL = [
   './modules/intentios.js?v=2',
   './modules/vorwald-data.js?v=5',
   './modules/vorwald.js?v=5',
-  './modules/trader-dna.js?v=3',
+  './modules/trader-dna.js?v=4',
   './modules/market-profile.js?v=2',
   './modules/lernordner-data.js?v=3',
   './modules/lernordner.js?v=5',
@@ -133,7 +133,7 @@ const APP_SHELL = [
   './modules/calendar.js?v=3',
   './modules/weekly.js?v=4',
   './modules/reminders.js?v=3',
-  './modules/backup.js?v=14',
+  './modules/backup.js?v=15',
   './modules/pwa.js?v=4',
   './modules/bento.js?v=3',
 ];

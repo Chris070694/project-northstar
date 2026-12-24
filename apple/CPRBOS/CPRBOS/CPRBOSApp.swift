@@ -2,7 +2,7 @@
 //  CPRBOSApp.swift
 //  CPRBOS
 //
-//  Created by Christian Hofstätter on 06.08.26.
+//  Created by Christian on 06.08.26.
 //
 
 import SwiftUI
